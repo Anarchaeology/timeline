@@ -10,84 +10,84 @@
    "heading": "Changes 08.02.02",
    "date": "2002-02-08",
    "text": "- You are now able to take apartment keys out of backpacks again.\n- Backpacks will now open and close as they should.\n- We have had to reduce the effect of the stun nanos, since these\ntrivialised combat when used in a certain manner. NPCs will now have an increased resistance to the stun part of the nanos with both damage and stun effect. The pure stun formulas have had their recharge time increased. We apologise for this inconvenience.",
-   "filed": "dated list, probably",
+   "filed": "dated list, same day as its patch file",
    "build": "",
    "sources": [
     {
      "source": "launcher",
      "where": "launcher 3",
      "date": "",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "http://launcher.anarchy-online.com/patches?patch_id=3"
     },
     {
      "source": "grey",
      "where": "grey article 2062: Version 13.6 Release Notes",
      "date": "2007-06-03",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20080204015007/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2062&sort=RELDATE+desc&table=CONTENT"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20180217 (patch_id=3)",
      "date": "2018-02-17",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20180217153347/http://launcher.anarchy-online.com:80/patches?patch_id=3"
     },
     {
      "source": "funcom",
      "where": "funcom /community/messages/patch.html (20020214)",
      "date": "2002-02-14",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20020214081012/http://www.anarchy-online.com:80/community/messages/patch.html"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/13_6.html (20020602)",
      "date": "2002-06-02",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20020602124152/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_6.html"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/13_6.html (20070516)",
      "date": "2007-05-16",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20070516004929/http://anarchy-online.com:80/content/game/inproduction/live/old/13_6.html"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20071028 (patch_id=3)",
      "date": "2007-10-28",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20071028021319/http://launcher.anarchy-online.com/patches/patch.html?patch_id=3"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20081019 (patch_id=3)",
      "date": "2008-10-19",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20081019200351/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=3"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20090430 (patch_id=3)",
      "date": "2009-04-30",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20090430164552/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=3"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20120206 (patch_id=3)",
      "date": "2012-02-06",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20120206181209/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=3"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20160727 (patch_id=3)",
      "date": "2016-07-27",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20160727080031/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=3"
     }
    ]

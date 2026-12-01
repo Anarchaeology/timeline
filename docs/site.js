@@ -8,14 +8,15 @@
   const pick = $('#tagpick'), chips = $('#chips'), tagn = $('#tagn');
   let index = null, lower = null, loading = null, tags = null, tagLoading = null;
   let onlyHits = false;      // "Matching lines only", shared by every opened version
+  let failed = '';           // a data file that couldn't be fetched: 'search' or 'tags' (shown with a retry)
 
   // the index holds each version's text as written: lowered once to search, kept as written for the row's snippet
   function loadIndex() {
-    if (!loading) loading = fetch('data/search.json').then(r => r.json()).then(j => {
+    if (!loading) loading = fetch('data/search.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       index = j; lower = {};
       for (const k in j) lower[k] = j[k].toLowerCase();
       apply();
-    });
+    }).catch(() => { loading = null; failed = 'search'; apply(); });
     return loading;
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -45,7 +46,8 @@
   }
   // the tags of every note line (data/tags.json), fetched the first time a tag is picked
   function loadTags() {
-    if (!tagLoading) tagLoading = fetch('data/tags.json').then(r => r.json()).then(j => { tags = j.lines; apply(); });
+    if (!tagLoading) tagLoading = fetch('data/tags.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j => { tags = j.lines; apply(); }).catch(() => { tagLoading = null; failed = 'tags'; apply(); });
     return tagLoading;
   }
   const chosen = () => [...pick.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
@@ -158,8 +160,8 @@
     list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
     const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
-    if (terms.length && !index) { loadIndex(); count.textContent = 'Loading the notes to search…'; }
-    if (lt.length && !tags) { loadTags(); count.textContent = 'Loading the tags…'; }
+    if (terms.length && !index) { if (failed !== 'search') loadIndex(); count.textContent = 'Loading the notes to search…'; }
+    if (lt.length && !tags) { if (failed !== 'tags') loadTags(); count.textContent = 'Loading the tags…'; }
     const match = v => !terms.length || (lower && terms.every(t => v.startsWith(t) || (lower[v] || '').includes(t)));
     const tagged = v => !want.length || (lt.length > 0 && tags && versionOk(v, lt, m));   // Events alone: no versions
     let shown = 0, total = 0, evShown = 0, lastYear = null, yearHas = {};
@@ -184,7 +186,9 @@
     // a year's heading shows when anything under it does (2000 has only the beta's events)
     for (const li of rows) if (li.classList.contains('year')) li.hidden = !yearHas[li.dataset.year];
     const evText = `${evShown} event${evShown === 1 ? '' : 's'}`;
-    if (!(terms.length && !index) && !(lt.length && !tags))
+    if ((failed === 'search' && terms.length && !index) || (failed === 'tags' && lt.length && !tags))
+      count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
+    else if (!(terms.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length ? evText
         : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn ? ` · ${evText}` : '');
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, re); }
@@ -200,6 +204,8 @@
   era.addEventListener('change', () => { unlink(); apply(); });
   pick.addEventListener('change', () => { unlink(); apply(); });
   $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; apply(); });
+  // a data file that failed to load: try again
+  count.addEventListener('click', e => { if (e.target.closest('.retry')) { failed = ''; apply(); } });
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip');
     if (!b) return;
@@ -254,6 +260,7 @@
   const ctl = $('.controls');
   if (ctl && window.ResizeObserver)
     new ResizeObserver(() => document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px')).observe(ctl);
+  if (ctl) document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px');   // at once too, before the first report
 
   // open a version in place: its notes from its own page
   async function openVersion(li, open) {
@@ -293,7 +300,7 @@
   // --- links: the address bar always holds the view, so copying it shares it ---
   // ?q=search&tags=pets,engineer&all=1&era=..&year=..&open=18.7,15.5&only=1#18.7/1/380 (the last part: one line,
   // version/set/line). A pixel scroll position isn't shared - it means nothing on another screen - but a line is.
-  let linked = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
+  let linked = '', anchor = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
   const lineVersion = id => id.split('/')[0];
   function viewUrl() {
     const p = [], add = (k, v) => p.push(k + '=' + encodeURIComponent(v).replace(/%2C/g, ','));
@@ -306,12 +313,14 @@
     if (open.length) add('open', open.join(','));
     if (onlyHits) add('only', '1');
     if (linked && !open.includes(lineVersion(linked))) linked = '';
-    return location.pathname + (p.length ? '?' + p.join('&') : '') + (linked ? '#' + linked : '');
+    return location.pathname + (p.length ? '?' + p.join('&') : '') + (linked ? '#' + linked : anchor ? '#' + anchor : '');
   }
   function syncUrl() { if (!ready) return; try { history.replaceState(history.state, '', viewUrl()); } catch (err) {} }
   // the view a link describes, put into the search, tags, Era, Year and the switch; returns the versions to open
   function readUrl() {
-    const p = new URLSearchParams(location.search), h = decodeURIComponent(location.hash.slice(1));
+    const p = new URLSearchParams(location.search);
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (err) {}     // a stray % ("#100%") is read as it is
     q.value = p.get('q') || '';
     const want = (p.get('tags') || '').split(',').filter(Boolean);
     for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = want.includes(c.value);
@@ -319,25 +328,27 @@
     for (const [sel, v] of [[era, p.get('era') || ''], [year, p.get('year') || '']])
       sel.value = [...sel.options].some(o => o.value === v) ? v : '';
     onlyHits = p.get('only') === '1';
+    for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked');
     linked = /^[\d.]+\/\d+\/\d+$/.test(h) ? h : '';
+    anchor = !linked && h && document.getElementById(h) ? h : '';
     const open = (p.get('open') || '').split(',').filter(Boolean);
     if (linked && !open.includes(lineVersion(linked))) open.push(lineVersion(linked));
     return open;
   }
   // the linked line: scrolled to and marked (teal, labelled - the amber outline is the line stepped to), shown even
   // when Matching lines only would hide it
-  function unlink() { linked = ''; for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked'); }
+  function unlink() { linked = ''; anchor = ''; for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked'); }
   function lineEl(id) {
     const v = lineVersion(id), li = list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
     return li && li.querySelector(`.notes [data-l="${CSS.escape(id.slice(v.length + 1))}"]`);
   }
-  function goToLine() {
+  function markLinked() {
     const el = linked && lineEl(linked);
-    if (!el) return;
+    if (!el) return null;
     for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked');
     el.classList.add('linked'); el.classList.remove('nohit');
     const det = el.closest('details'); if (det) det.open = true;
-    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    return el;
   }
 
   // copying a link to one line (the link icon at a line's end, on hover or tap); the whole view is shared from the
@@ -382,11 +393,16 @@
     await Promise.all([q.value.trim() && loadIndex(), lineTags().length && loadTags()].filter(Boolean));
     apply();
     for (const v of open) { const li = list.querySelector(`.v[data-v="${CSS.escape(v)}"]`); if (li) await openVersion(li, true); }
+    const was = linked, el = markLinked();
+    if (linked && !el) linked = '';           // the line isn't there (an old link): its version is shown instead
     ready = true; syncUrl();
+    const toRow = v => { const li = v && list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
+      if (li) window.scrollTo({ top: li.getBoundingClientRect().top + scrollY - $('.controls').offsetHeight - 8, behavior: 'instant' }); };
     if (kept && kept.y != null) window.scrollTo({ top: kept.y, behavior: 'instant' });
-    else if (linked) goToLine();
-    else if (open.length) { const li = list.querySelector(`.v[data-v="${CSS.escape(open[0])}"]`);
-      if (li) window.scrollTo({ top: li.getBoundingClientRect().top + scrollY - $('.controls').offsetHeight - 8, behavior: 'instant' }); }
+    else if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    else if (was) toRow(lineVersion(was));
+    else if (anchor) document.getElementById(anchor).scrollIntoView({ block: 'start', behavior: 'instant' });
+    else if (open.length) toRow(open[0]);
   }
   // a page the browser kept whole (its back-forward cache) is already as it was left; otherwise the address says
   // what to show (read again: the browser may put the form back after this script ran)

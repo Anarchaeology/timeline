@@ -10,28 +10,28 @@
    "heading": "Changes 06.06.02",
    "date": "2002-06-06",
    "text": "You will no longer be deducted tax when zoning.\nThe items that had a wrong description will now have the correct one.\nYou will now be able to do a full IP reset even if you have no IP reset points left.\nWe have fixed a bug with team mission bosses that caused their stats to be added several times. This could result in excessive size and hit points.\nFixed a bug in the launcher that could give you an error message when patching. This would only occur if the client had never been logged in to Anarchy.\nPlayers on Dimension 2 had a few problems that the other Dimensions did not have. This has now been fixed, and the new rules for death penalties will apply on this dimension as well. Also, you will now get the correct experience for picking locks.",
-   "filed": "dated list, probably",
+   "filed": "dated list, same day as its patch file",
    "build": "",
    "sources": [
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/14_2 (20020806)",
      "date": "2002-08-06",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20020806092620/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_2"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/14_2 (20070516)",
      "date": "2007-05-16",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20070516060031/http://anarchy-online.com:80/content/game/inproduction/live/old/14_2"
     },
     {
      "source": "grey",
      "where": "grey article 2065: Version 14.2 Release Notes",
      "date": "2007-06-03",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20080204061255/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2065&sort=RELDATE+desc&table=CONTENT"
     }
    ]

@@ -213,7 +213,13 @@ def pager(key, n, cur):
     if n <= 1: return ''
     return ('<nav class="pages">Page ' + ' '.join(f'<b>{i}</b>' if i == cur else f'<a href="{key}{"" if i == 1 else f"-{i}"}.html">{i}</a>'
                                          for i in range(1, n + 1)) + '</nav>')
+# a saved copy for threads read from files that didn't record where they came from (the 18.7 rebalance threads in
+# HARVEST/events/rebalance; content audit, 1 Dec 2026): HARVEST/inventory/thread_originals.tsv, looked up in the
+# Wayback Machine's capture listing
+_to = os.path.join(harvest, 'inventory', 'thread_originals.tsv')
+ORIGINALS = {r['thread']: r['saved copy'] for r in csv.DictReader(open(_to, encoding='utf-8'), delimiter='	')} if os.path.exists(_to) else {}
 def capsule(t, versions, key, cur=1, n=1, total=0):
+    t = dict(t, original=t['original'] or ORIGINALS.get(key[1:], ''))
     vs = ''.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a> ' for v in versions)
     # a thread saved only in part says so: "113 posts, the first 20 saved"
     n_ = len(t['posts']); posts_word = lambda k: f'{k} post' + ('' if k == 1 else 's')

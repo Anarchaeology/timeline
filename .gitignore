@@ -10,6 +10,7 @@ harvest/inventory/*
 !harvest/inventory/events.tsv
 !harvest/inventory/event_threads.tsv
 !harvest/inventory/event_sources.tsv
+!harvest/inventory/thread_originals.tsv
 # gathered by hand or by research, not rebuilt by a tool: the 2001-07 developer letters and the 18.7 rebalance candidates
 !harvest/inventory/dev_letters_extra.tsv
 !harvest/inventory/rebalance_candidates.tsv

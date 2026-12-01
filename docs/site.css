@@ -270,3 +270,27 @@ html, body { overflow-anchor: none; }
 .tag.ev:has(input:checked) { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--surface)); }
 .tag.ev input { accent-color: var(--amber); }
 .chip.ev { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--surface)); }
+/* a data file that failed to load: the message and its retry button */
+.count .retry { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.5rem; margin-left: 0.4rem; cursor: pointer; }
+.count .retry:hover { border-color: var(--notum); }
+/* an anchor scrolled to (a year, "#y2004") lands below the pinned search area, not under it */
+.timeline [id] { scroll-margin-top: calc(var(--ctl, 0px) + 0.5rem); }
+/* Event rows on the versions' grid (owner, 1 Dec 2026: one layout at every width, not titles that sometimes sit
+   beside the date and sometimes drop under it): number, date, then the title in its own column, wrapping there;
+   the pop-out or thread count at the end. Content starts where a version row's does (its padding plus its button's). */
+.timeline > li.event { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto; column-gap: 0.8rem; row-gap: 0.1rem;
+  align-items: baseline; padding-left: 2.1rem; }
+.event .num { margin-left: 0; }
+.event > details { grid-column: 1 / -1; }
+.event summary { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto; column-gap: 0.8rem; row-gap: 0.1rem; align-items: baseline; }
+.event .popout { margin: -0.2rem 0; }
+@media (max-width: 640px) {
+  /* as the version rows on a phone: number and date on the first line, the title under them */
+  .timeline > li.event, .event summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .timeline > li.event { padding-left: 2.1rem; }
+  .event .num { grid-column: 1; grid-row: 1; }
+  .event .when { grid-column: 2; grid-row: 1; }
+  .event .num:empty + .when, .timeline:not(.ev-on) .event .when { grid-column: 1 / 3; }
+  .event .title { grid-column: 1 / -1; grid-row: 2; }
+  .event > .popout, .event summary .why { grid-column: 3; grid-row: 1; }
+}

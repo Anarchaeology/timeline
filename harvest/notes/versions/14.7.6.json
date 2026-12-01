@@ -10,91 +10,91 @@
    "heading": "Changes 12.12.02",
    "date": "2002-12-12",
    "text": "- A bug where towers would have wrong title level requirements has been fixed.\n- The top Omni-Tek Award Boards, Flags of Glory and Redemption, now correctly add 950 to max health and nano pool.\n- Zoftig Blimp has received some immunity abilities, to allow him to carry out his trade in peace.",
-   "filed": "dated list, probably",
+   "filed": "dated list, same day as its patch file",
    "build": "",
    "sources": [
     {
      "source": "launcher",
      "where": "launcher 10",
      "date": "",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "http://launcher.anarchy-online.com/patches?patch_id=10"
     },
     {
      "source": "funcom",
      "where": "funcom /community/messages/patch.html (20021221)",
      "date": "2002-12-21",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20021221080605/http://www.anarchy-online.com:80/community/messages/patch.html"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/ (20030201)",
      "date": "2003-02-01",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20030201105704/http://www.anarchy-online.com:80/content/game/inproduction/live/"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20030219)",
      "date": "2003-02-19",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20030219011342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20070624)",
      "date": "2007-06-24",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20070624051733/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
     },
     {
      "source": "grey",
      "where": "grey article 2069: Version 14.7 Release Notes",
      "date": "2007-06-03",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20071028 (patch_id=10)",
      "date": "2007-10-28",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20071028020443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=10"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20081019 (patch_id=10)",
      "date": "2008-10-19",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20081019200157/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20090501 (patch_id=10)",
      "date": "2009-05-01",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20090501154840/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20120206 (patch_id=10)",
      "date": "2012-02-06",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20120206182935/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20160727 (patch_id=10)",
      "date": "2016-07-27",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20160727080004/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20180217 (patch_id=10)",
      "date": "2018-02-17",
-     "filed": "dated list, probably",
+     "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20180217153311/http://launcher.anarchy-online.com:80/patches?patch_id=10"
     }
    ]

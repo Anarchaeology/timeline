@@ -373,6 +373,7 @@ from datetime import datetime as _dt
 release = {}
 for r in rows(os.path.join(harvest, 'inventory', 'evidence.tsv'))[1:]:
     if len(r) > 6 and r[6] == 'patch file' and r[5] and (r[0] not in release or r[5] < release[r[0]]): release[r[0]] = r[5]
+PATCH_DAY = dict(release)       # the patch files' own days, before the owner's decided dates replace some of them
 for v, (dec, note, dd) in decisions.items():
     if dd and not dd.startswith('<'): release[v] = dd
 def patch_match(d, series):
@@ -383,8 +384,15 @@ def patch_match(d, series):
     c = sorted((abs(gap(v)), v) for v in release if series_of(v) == series and -3 <= gap(v) <= 1)
     if not c or (len(c) > 1 and c[0][0] == c[1][0]): return None
     v = c[0][1]
-    return v, 'dated list, ' + ('same day as its patch file' if gap(v) == 0 else
-                                f"{abs(gap(v))} day{'s' if abs(gap(v)) > 1 else ''} {'before' if gap(v) > 0 else 'after'} its patch file")
+    return v, 'dated list, ' + day_reason(v, d)
+# How a dated list's day compares with its version's (content audit, 1 Dec 2026: the reason must name what was really
+# compared): with the patch file's own day where there is one; else with the decided release day (15.2, 18.8.55)
+def day_reason(v, d):
+    if v in PATCH_DAY and release.get(v) == PATCH_DAY[v]:
+        g = (_dt.strptime(PATCH_DAY[v], '%Y-%m-%d') - _dt.strptime(d, '%Y-%m-%d')).days
+        return ('same day as its patch file' if g == 0 else
+                f"{abs(g)} day{'s' if abs(g) > 1 else ''} {'before' if g > 0 else 'after'} its patch file")
+    return 'the day it came out' if release.get(v) == d else 'probably'
 
 # The version live on a day: the newest one released on or before it, counting only exact release dates (a patch
 # file, the notes' own date, the day Funcom posted them, a news date, the owner's decision), not "saved by" bounds
@@ -505,11 +513,19 @@ MOVES = [('18.8.37', 'March 2019 Subscription Offer rewards', '18.8.36',
          # "12.6 is identical with 12.63"); the steps' notes are part of what went live (owner, 30 Nov 2026: fold them)
          ('12.6.1', 'Optimized server performance', '12.6', 'step: a step of 12.6 on the test server'),
          ('12.6.2', 'prevent rubberbanding', '12.6', 'step: a step of 12.6 on the test server'),
-         ('12.6.3', 'Fixed a crash when zoning in Car shape', '12.6', 'step: a step of 12.6 on the test server')]
+         ('12.6.3', 'Fixed a crash when zoning in Car shape', '12.6', 'step: a step of 12.6 on the test server'),
+         # the launcher's list dated "March 6, 2019" (Rubi-Ka 2019 opens) came out while 18.8.35 was live; 18.8.36 is
+         # from 7 March (content audit, 1 Dec 2026)
+         ('18.8.36', 'Now Available: Rubi-Ka 2019', '18.8.35', 'dated update, while it was the live version')]
+# a list matched only "probably" whose version has a patch file within a day: say how close (14.8.1: the next day)
+for e in entries:
+    if e['how'] == 'dated list, probably' and e['d'] and e['v'] in PATCH_DAY and release.get(e['v']) == PATCH_DAY[e['v']]:
+        g = (_dt.strptime(PATCH_DAY[e['v']], '%Y-%m-%d') - _dt.strptime(e['d'], '%Y-%m-%d')).days
+        if -1 <= g <= 1: e['how'] = 'dated list, ' + day_reason(e['v'], e['d'])
 for e in entries:
     for frm, has, to, why in MOVES:
         if e['v'] == frm and any(has in l for l in e['lines']):
-            e['v'], e['how'] = to, f'named, {why}'
+            e['v'], e['how'] = to, (why if why.startswith('dated') else f'named, {why}')
 
 # --- merge copies that say the same thing ---
 # (the launcher writes some links as Textile, '"The Council Has Fallen!":/content/story/...')
