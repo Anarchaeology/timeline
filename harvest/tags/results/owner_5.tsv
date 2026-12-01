@@ -1,0 +1,43 @@
+id	family	value	confidence	kind	reason
+13.0/1/19	side		sure		owner (review fixes): general faction line, no side
+14.7.4/1/10	side		sure		owner (review fixes): general faction line, no side
+15.0.6/1/6	side		sure		owner (review fixes): general faction line, no side
+15.7/1/8	side		sure		owner (review fixes): general faction line, no side (PvP kept)
+17.1/1/30	side		sure		owner (review fixes): general faction line, no side
+18.0.4/1/8	side		sure		owner (review fixes): general faction line, no side
+18.4.8/1/41	side		sure		owner (review fixes): general faction line, no side
+18.5.3/1/22	side		sure		owner (review fixes): general faction line, no side
+13.8/1/46	side		sure		owner (review fixes): general faction line, no side
+15.0.4/1/3	side		sure		owner (review fixes): general faction line, no side (Game mechanics kept)
+12.3/1/26	side	Omni;Clan	sure	other	owner (review fixes): keep for both Clan and Omni
+14.0/1/8	bosses		sure		owner (review fixes): a team mission's end mob is not a boss
+14.2.1/1/92	bosses		sure		owner (review fixes): mission bosses carrying a nano are not Bosses
+14.2.1/1/95	bosses		sure		owner (review fixes): mission bosses carrying a nano are not Bosses
+14.4.2/1/108	bosses		sure		owner (review fixes): mission bosses carrying a nano are not Bosses
+14.4.2/1/114	bosses		sure		owner (review fixes): boss monsters dropping a charm are not Bosses
+13.6/1/14	weapons		sure		owner (review fixes): a tradeskill part's booth, not weapons
+14.7.3/1/1	weapons		sure		owner (review fixes): a buff on an MA nano, not weapons
+15.4/1/20	weapons		sure		owner (review fixes): a GUI icon, not weapons
+16.2.1/1/5	weapons		sure		owner (review fixes): nano timer bars, not weapons
+16.2.1/1/5	mechanics	Game mechanics	sure	speed	owner (review fixes): definitely Game mechanics
+18.0/1/11	weapons		sure		owner (review fixes): a weapon perk line is Perks, not Weapons
+14.0/1/17	tradeskills		sure		owner (review fixes): a shop location, not tradeskilling
+18.3.12/1/9	tradeskills		sure		owner (review fixes): a mission item's requirements, not tradeskilling
+12.7/1/5	armor		sure		owner (review fixes): a character-sheet display bug, not armour
+13.9.1/1/1	professions		sure		owner (review fixes): a general weapon bug, not Martial Artist
+17.0/1/5	pvp	PvP	sure	rewards	owner (review fixes): Victory Points are a PvP reward
+17.2/1/7	pvp	PvP	sure	rewards	owner (review fixes): Victory Points are a PvP reward
+17.0/1/14	pvp	PvP	sure	rewards	owner (review fixes): Victory Points are a PvP reward
+18.3.1/1/7	pvp	PvP	sure	rewards	owner (review fixes): Victory Points are a PvP reward
+17.0/1/17	pvp	PvP	sure	rewards	owner (review fixes): Victory Points are a PvP reward
+18.3.8/1/4	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
+14.8/1/81	armor	Armor	sure	social	owner (review fixes): sunglasses and headwear
+18.3.9/1/5	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
+18.3.10/1/5	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
+18.8.15/1/48	pets	Pets	sure	pet	owner (review fixes): Rihwen, the Meta-Physicist pet
+18.8.15/1/49	pets	Pets	sure	pet	owner (review fixes): Rihwen, the Meta-Physicist pet
+18.7.1/1/24	pets	Pets	sure	pet	owner (review fixes): Rihwen, the Meta-Physicist pet
+18.7.1/1/25	pets	Pets	sure	pet	owner (review fixes): Rihwen, the Meta-Physicist pet
+16.1.1/1/2	pets	Pets	sure	pet	owner (review fixes): Ken Fi, a Meta-Physicist pet perk action
+18.6.13/1/7	utilities	Utilities	sure	HUD	owner (review fixes): nanodecks are HUD/util items
+18.8.6/1/10	utilities	Utilities	sure	HUD	owner (review fixes): nanodecks are HUD/util items
