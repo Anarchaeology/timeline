@@ -68,6 +68,14 @@ for e in events:
         if a not in P.order: print('event placed after an unknown version:', a, e['marker'])
         earlier = [v for v in P.order[:P.order.index(a)] if v in shown] if a in P.order else []
         a = earlier[-1] if earlier else ''
+    # and it never stands before a version dated on or before its own day (owner, 1 Dec 2026: the Condemned Subway raid
+    # opened with 18.8.54, so it follows it; Lost Eden follows 17.0): it moves down past the rows that follow at once
+    # and are no later, but no further, so a mis-dated version further on can't pull it out of place
+    if a in shown:
+        k = shown.index(a)
+        while k + 1 < len(shown) and P.J[shown[k + 1]]['date'] and P.J[shown[k + 1]]['date'] <= e['date']:
+            k += 1
+        a = shown[k]
     EV_AFTER.setdefault(a, []).append(e)
 EV_PAGE = {}
 for e in events: EV_PAGE.setdefault(e['page'], []).append(e)
