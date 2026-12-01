@@ -175,7 +175,7 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
    (owner, 1 Dec 2026); otherwise the column stays empty, as before */
 .timeline:not(.ev-on) .event .num { visibility: hidden; }
 @media (max-width: 640px) { .timeline:not(.ev-on) .event .num { display: none; } }
-.event .num { flex: 0 0 5.7rem; font: 500 0.95rem var(--mono); color: color-mix(in srgb, var(--amber) 60%, var(--muted)); text-decoration: none; }
+.event .num { flex: 0 0 5.2rem; margin-left: 0.5rem; font: 500 0.95rem var(--mono); color: color-mix(in srgb, var(--amber) 60%, var(--muted)); text-decoration: none; }
 .event a.num:hover { color: var(--amber); text-decoration: underline; }
 .event.staff .num { color: color-mix(in srgb, var(--violet) 60%, var(--muted)); }
 @media (max-width: 640px) { .event > .when, .event summary > .when { flex-basis: auto; } .event .num { flex-basis: auto; } .event .num:empty { display: none; } }
