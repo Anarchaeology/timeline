@@ -43,3 +43,11 @@ id	family	value	confidence	kind	reason
 18.8.6/1/10	utilities	Utilities	sure	HUD	owner (review fixes): nanodecks are HUD/util items
 15.0/1/53	mechanics	Game mechanics	sure	combat	owner (review fixes): mobs see sitting and injured characters as easy kills - an interesting game mechanic
 15.0/1/56	mechanics	Game mechanics	sure	combat	owner (review fixes): mobs no longer take environment damage, same section
+15.6.4/1/3	professions	Doctor	sure		owner (review fixes): passing mention of a Complete Healing Doctor counts
+18.5.3/1/12	professions	Fixer	sure		owner (review fixes): item name, Instant Fixer Grid Conversion, counts
+18.5/1/59	professions	Soldier	sure		owner (review fixes): settled by the passing-mention ruling
+15.8/1/14	implants		sure		owner (review fixes): pocket bosses aren't interesting for Implants
+17.3/1/4	implants		sure		owner (review fixes): pocket bosses aren't interesting for Implants
+18.4.8/1/36	implants		sure		owner (review fixes): pocket boss patterns aren't interesting for Implants
+18.4.8/1/39	implants		sure		owner (review fixes): pocket boss patterns aren't interesting for Implants
+18.4.13/1/4	implants		sure		owner (review fixes): pocket bosses aren't interesting for Implants
