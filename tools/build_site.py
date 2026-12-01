@@ -286,7 +286,7 @@ tag_picker = ('<details class="tagpick" id="tagpick"><summary>Tags <span id="tag
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
                   f'<label class="tag{" ev" if k == "events" else ""}"><input type="checkbox" value="{k}" data-label="{esc(LABEL[k])}"> {esc(LABEL[k])} <span class="n">{TAG_VERSIONS[k]}</span></label>'
                   for k in ks if TAG_VERSIONS[k]) + '</fieldset>' for g, ks in GROUP.items())
-              + '<p class="tagfoot"><span class="why">The number is how many versions have a line matching the tag.</span> '
+              + '<p class="tagfoot"><span class="why">The number is how many versions or events match the tag.</span> '
               '<button type="button" id="tagclear">Clear</button></p></div></details>')
 index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          # the title back (owner, 1 Dec 2026), its one sentence under it
