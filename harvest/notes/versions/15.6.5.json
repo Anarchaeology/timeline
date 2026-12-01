@@ -1,0 +1,103 @@
+{
+ "version": "15.6.5",
+ "date": "2004-09-15",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update - Wednesday September 15th 2004: Version 15.6.5",
+   "date": "2004-09-15",
+   "text": "We've changed the Alien XP system to work more like the regular XP and SK system. This means Alien XP will no longer carry over to the next level, and losing Alien XP will no longer bring you below what's needed for your current alien title. We have also tweaked the Alien XP needed for each alien title.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 24",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=24"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20040917)",
+     "date": "2004-09-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040917080410/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20041012)",
+     "date": "2004-10-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041012022452/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20041031)",
+     "date": "2004-10-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041031055523/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_6_1.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070706133251/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_6_1.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2078: Version 15.6 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204015018/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2078&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=24)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021500/http://launcher.anarchy-online.com/patches/patch.html?patch_id=24"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=24)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200314/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=24"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=24)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154850/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=24"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=24)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206182919/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=24"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=24)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075110/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=24"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=24)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153342/http://launcher.anarchy-online.com:80/patches?patch_id=24"
+    }
+   ]
+  }
+ ]
+}

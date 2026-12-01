@@ -1,0 +1,2 @@
+drwxr-xr-x   2 root     funcom       4096 Nov 20  2001 manuals_pdf
+drwxr-xr-x   2 root     funcom      45056 Jun  8  2023 patches

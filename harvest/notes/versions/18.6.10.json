@@ -1,0 +1,68 @@
+{
+ "version": "18.6.10",
+ "date": "2013-11-04",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.10 Update Release Notes",
+   "date": "",
+   "text": "**Item Updates**\n- The Vagabond Cloak no longer has any sub-criteria and the debuff to strength has been replaced by a concealment debuff. Wearing this cloak makes you so smelly, you cannot hide!\n- NCU Robot Reed no longer has a Zone validation or sub-criteria.\n- Bodum-Larga NCU will now increase psy-mod.\n- Carrier Craft will now increase strength with an equal amount to that of the Omni-Tek Gun Ship. (Any QQ about this will be noted, but quickly dismissed!)\n- Neural Interpreting Nball - Handguns will now buff ranged energy too, but none of the stats on this item will exceed 40 points. It will also require sense instead of stamina and be open for any profession to equip.\n- Neural Interpreting Nball - Melee fighting will now be open for any profession to equip.\n- Metallic Hoop, Support Wire, Candy Cord, Counterfeit Omni Epaulet's highest QL values have been nerfed... slightly.\n- An Omni Epaulet has been made for Omni-Tek players. This will spawn the Counterfeit Omni Epaulet if used by a Clanner. The Counterfeit Omni Epaulet will spawn the Omni Epaulet if used by an Omni.\n- Whistle-box now increases add all def instead of reflect.\n- Capsule of Thin Blood will now require Stamina to equip.\n- Candied Fruit Armband will now increase Nano Prog, Quantum FT, Weapon Smt, Chemistry and Pharma Tech from 1 to 15.\n- Ring of Body Maintenance is no longer Nanomage only.\n- Real Knickers Stockings will now increase Evade and Runspeed by 50 points and Duck/Dodge by 20 points.\n- Reinforced Blackpants will now increase the wearer's Strength by 5 points.\n- Jones Energized Carbonan Helmet will buff 15 comp. lit at the highest QL.\n- Hollow Orange Torch, will only be possible to use by Enforcer and Adventurer and increase all Shield AC by 20 points.\n- Black/White Agent Cloak will now increase Evades by 25 points and Rifle, Aimed Shot and Concealment by 20 points. These items remain Agent only.\n- Ai-X44 Android Head will increase Intelligence and Psychic from 1 to 15.\n**NPC Updates**\n- A couple of the Griefing Uncle Pumpkin-Heads have started to exploit and replicated some items that never should have dropped...\n- Uncle Pumpkin-Heads have now found their lost backpack of Lya Armor.\n**Dungeon Updates**\n- You should now be able to enter the Crypt of Home again.\nAnd we have fixed some more exploits...",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "forum",
+     "where": "thread 608062 post 6157519 (Update Notes, genele): 18.6.10 Update Release Notes",
+     "date": "2013-11-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204324/https://forums-archive.anarchy-online.com/showthread.php?608062-18-6-10-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20140722 (patch_id=49)",
+     "date": "2014-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20140722175950/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20141003 (patch_id=49)",
+     "date": "2014-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20141003233412/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

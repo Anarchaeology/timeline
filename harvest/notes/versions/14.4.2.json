@@ -1,0 +1,482 @@
+{
+ "version": "14.4.2",
+ "date": "2002-06-27",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Changes text v14.4.2",
+   "date": "",
+   "text": "**General Changes:**\n- The one time offer of a full IP reset has now been removed.\n- Health and nano settings will now match for player and team members watching a player, regardless of distance and health or nano modifiers.\n- We have had to do a change to the mission generation to reduce server load. You will now only be able to generate new mission every two seconds.\n- The \"dribble down\" rules for ranged energy weapons have been fixed. There was a bug that let the dribble down be 50% stamina and 50% sense. This has been changed to 40% sense, 40% psychic and 20% intelligence as the description defines.\n- Improved text, layout, colours, links and more in regards to the new help system.\n- Zoning while flying now preserves altitude.\n- We have implemented four new options:\n- Auto-Attack attacking monster regardless of AGGDEF setting. (Default ON)\n- Auto-Target attacking monster when without target. (Default ON)\n- Auto-Attack attacking player regardless of AGG/DEF setting. (Default ON)\n- Auto-target attacking player when without target. (Default on)\nThese options can be accessed from scripts and macros with the following commands:\n/option AutoAttackMOB 0 / 1\n/option AutoTargetMOB 0 / 1\n/option AutoAttackPvP 0 / 1\n/option AutoTargetPvP 0 / 1\n- Using the stationary surgery clinics no longer locks treatment skills since that is no longer necessary.\n- Implemented some minor armour trade-skill processes.\n- Some new chest models have been added.\n- A map of Broken Shores is now available.\n- Shrines called \"Shadow Rifts\" can now be found in mission dungeons. These will cast a buff on you when opened.\n- Fixed a problem with charmed mobs not being cleared from pet's hate lists. This made pets stand passive after fighting a mob that was charmed.\n- Mission keys will now always time out after the mission is completed.\n- Fixed a bug with cloaks not showing on other clients when a player leaves polymorph.\n- Fixed a bug with the surgery clinic, you are now able to use it several times in a row. Earlier you had to zone between each time you could use it.\n- Fixed a bug with the client timer when minimising the window. In some cases this could stop time on your client.\n- Pets will no longer lose health when they zone. Earlier, they would return to low health after zoning.\n- Fixed a bug with the \"Trash King quest\", giving you too many token points under certain circumstances.\n- A character's buff effects and name will no longer be visible before he has actually zoned into a playfield.\n- With this patch we introduce a new tip system specially designed for our new players. It responds to many of the foreseeable actions and encounters that players will be confronted with early on and uses pop-up windows to give them tips about how to respond to the situation. The tip system is profession sensitive and will suggest, based on the player's choice of profession, what skills to concentrate on to begin with as well as tell them a little bit about the equipment they have received as their start-up gear. The pop-up window has two checkboxes; one of which will disable individual tips (for the advancing player) and one, which will disable all tips (for the expert player). The choices made will be remembered between sessions, but should the player at any point want to re-enable them, there is a checkbox for that in the Options Menu under Miscellaneous.\n**Launcher changes:**\n- The launcher will now give you a warning if you don't have enough graphics memory for the selected resolution.\n- If you're running 32 bit desktop and window-mode on a VooDoo3 graphics card, you will get a warning that you should change desktop to 16-bit (due to VooDoo3's nature).\n- Fixed a bug where the launcher would run in window-mode the first time you ran Anarchy, even though window mode was not selected.\n**Character Creation Changes:**\n- You no longer get a new first name + last name every time you use the nickname terminal, thus making it possible to type in a nickname that matches the first name + last name you have, if you choose to do so.\n- When creating a new character, you will now find the most common action icons default on the shortcut bar.\n**Map changes:**\n- A new world map has been made. New features are zoom functionality and a button for centring the character on the map.\n**Chat changes:**\n- You will now get feedback in the chat when you miss your attack. This is by default on, but can be turned off in the \"Miscellaneous\" menu.\n**NPC and Monster Changes:**\n- The team mission bosses now have more loot. The amount depends on the number of players in the team when accepting the mission.\n- The number of additional NPCs in the team mission boss room has been tweaked. The challenge should now be more in line with the size and power of the group doing the mission. In some cases you will not as many monsters as today, in other cases more.\n- The frightened rollerrats you might encounter when opening chests will now aggro.\n- We have added a couple of new team boss monster types. One of these has the ability to summon players, so be careful.\n- Tarasque and Morgan La Faye have been given some new skills. They are now able to summon you to them.\n- NPCs under the influence of a calm nano will no longer cast beneficial nanos on themselves. This caused them to break the calm.\n- The high level doctors heal \"Complete Healing\" has been removed from all NPCs.\n**Item Changes:**\n- Some new static missions have been introduced. The rewards for these missions are items that behave differently from all other items currently in the game. We will leave it up to the players to figure out how!\n- Changed the description on the \"Clan merits - Blossoms of Summer\" and on \"Omni merits – Ribbon of Strife\"\n- We've increased the amount of charges on some products you can make with pharmacy. These are the swim stim, the muscular stim, the restoration kit, and the emergency treatment laboratory.\n- Tank armour has had its AC increased slightly.\n- The \"Madam Freeze\" weapon incorrectly stated ColdAC as an attacking skill. This description has been changed.\n- Fixed a problem with the graphics of the \"Smelly Butcher Gloves\".\n- Fixed a problem with the requirements of the \"Gift of the Old Gargantula\".\n- You no longer need to have the stamina of a bronto to wear the \"Frederickson Micro-Kinetic Sleeves\"\n- The nano lines \"Siphon AC\", \"Redeem AC\", \"Traffic AC\" and \"False Profession\" have had their descriptions updated.\n- Fixed a bug with the damage given by cloaking devices, they will now inflict damage as described.\n- NPCs should no longer have such a large amount of critical hits against Grid armor.\n**Playfield Changes:**\n- Different types of monsters in Andromeda have established small camps. Careful, they are being ruled by a strong leader.\n- Profession-specific implant departments are now available in the basic supermarkets.\n- Introduced some more changes to the Whom-Pah system.\n- The clans have built a new outpost in Varmint Woods.\n- Omni-Tek has reopened a base in Southern Artery Valley.\n- Omni-Tek now has an operational save terminal in Southern Artery Valley.\n- Chaos minions will no longer spawn at the NW mine in Lush Fields.\n- Suppression gas in Belial Forest and Southern Artery Valley has been increased to monster only.\n- ICC has opened a Whom-Pah node to easier make contact with the different alignments. Consequentially, a shop has been removed from the area in an attempt to avoid crowding.\n- Neutral traders have opened a new shop in Newland Desert.\n- The sun will no longer set in the training grounds. Permanent daylight will make things a little easier for new players.\n- Fixed some shop signs in Omni-Entertainment and 4 Holes. They now reflect the type of store better.\n- Aquaan monsters have been removed from Newland. They were never supposed to be in this area.\n- Some monsters have established new camps in Southern Artery Valley\n- Water animations have been improved.\n**Nano-Technician Changes:**\n- Four of the humidity extractors had faulty data and where only giving you nano for the first 30 minutes of the buff, rather than for the full 60 minutes. This has now been fixed so they will continue to be effective for the full 60 minutes. The affected nanos were \"Boundless Humidity Extractor\", \"Personal Notum Harvester\", \"Efficient Humidity Extractor\" and \"Superior Humidity Extractor\".\n**Trader Changes:**\n- Trader health-transfers have been changed in the following manner:\n- When the 50% PvP damage reduction was introduced, this lowered the damage inflicted upon the trader as well. This has been fixed, and Trader's heal transfer nanos will inflict the correct amount of damage on the Trader.\n- When using a team health-transfer nano, a 15 second damage-over-time nano will be placed on the trader. During these 15 seconds, the trader will not be able to use that same team health-transfer nano again, but is able to use a different team health-transfer nano. For example, using \"Premium Delayed Health Payment\" will mean that you cannot cast that nano for another 15 seconds, but you could use \"Exceptional Delayed Health Payment\" during that time (which would then mean that you could not use \"Exceptional Delayed Health Payment\" for 15 seconds). The damage-over-time nano associated with each of the team health-transfers will hit you for damage 5 times. Be aware that the damage-over-time nanos associated with each of the different team health-transfers will stack with each other, so using multiple team transfers will be risky.\n**Fixer Changes:**\n- We are proud to introduce a new grid for the Fixers. They are the only ones able to use it, but in order to do so they must first solve a mission!\n- Added a new item that enables the Fixer to \"fix\" better nano skills for themselves.\n- Added a new line of heal-over-time nanos. These have a longer duration than your existing line (between 15 and 30 minutes), and stack with the existing line of HoT nanos. They heal less often than the existing line, but heal for more and with a tighter range.\n- The NCU cost on your existing HoT (Heal over time) buffs has been decreased.\n- The damage penalty associated with the run speed buffs has been removed.\n- Added team versions of the run speed buffs. These are slightly less effective than the single-target versions.\n- Added a line of team NCU buffs. These range from +20 at the lowest level to +250 at the highest. Note that these buffs are level limited - both for the Fixer executing the nano and the members of the team receiving the buff.\n- The \"Minor Suppressor\" line has been extended. There is now a line of SMG + burst combo buffs. They are self-only and executable only by Fixers.\n- The items summoned with the \"Smuggler's Shipment\", \"Bootleg Blades'n Blunts\" and \"Bootlet Beamers'n Bolters\" will now exist for 12 hours, rather than two. Additionally, the credit cost of summoning these items has been lowered dramatically.\n**Martial Artist Changes:**\n- \"Lesser Controlled Rage\" now stacks with \"First Strike.\"\n- \"Healing Aura\" now has the correct crystal icon (blue instead of red).\n- Added a minor form of crowd control, a short duration area of effect fear nano. It also operates as a taunt.\n- The first version of the \"Shen\" attack had some bogus data and was missing a damage type on the initial attack. This has been fixed and will inflict melee damage like the later versions.\n- The wall blade and parry stick have had their damage increased somewhat. Please note that these weapons are meant for defensive situations (e.g. when the Martial Artist tanks for a group), hence their damage output is not supposed to be comparable to what a Martial Artist does with fists or special weapons.\n- \"Cohort\" and \"Horde\" have been fixed and buff MAs in the team.\n- Martial Artists will now use their kick animation more often.\n- The martial arts special attacks have been changed slightly to stop an exploitable situation. You must now be in a fight to use these\n**Agent Changes:**\n- The Agent hologram items that we introduced in the last patch have been fixed. They should now work properly.\n- The cool down periods associated with the \"Sureshot\" and \"Concentration\" lines are no longer reset on death - you have to wait out the full duration.\n**Adventurer Changes:**\n- Added three new lines of nano buffs. The first buffs 1h-edged weapon skill. The second buffs pistol skill. The third buffs both multi-melee and multi-range skills. All are self-only buffs. Check out the team mission boss monsters, they may drop one of these new nanos.\n- A number of nanos have been added. They are only possible to execute when in polymorph form.\n- Wolf form: a series of team auras (90sec refresh) that increase damage and evade skills. They are more effective on people also in wolf form. A series of large perception buffs (and minor evasion buffs) that can be run on others provided the target is also in wolf form.\n- Sabre tooth form: self-only short duration damage buffs that also increase attack and defensive skills and boost agg/def. These have a cool-down period of 2 or 3 minutes. A line of self-only instant-cast heals that can be used every 30secs or so.\n- Pit lizard: a couple of nukes. A single-target nuke that can be used every minute; an AoE (area of effect) nuke that can be used every two minutes; and an AoE DoT (damage over time) that can be used every five minutes. Note that during the cool down period of one of these nukes you cannot use another. And finally a self-only massive HP boost + HoT, that can be used every 20 minutes.\n- Added a series of secondary damage shield nanos. These stack with the normal damage shield nanos, increasing the amount of damage inflicted upon the attacker. You will need a damage shield of sufficient power up and running before you can run one of these damage shield upgrade nanos. Check out the boss monsters, they may drop one of these nanos.\n- Added a line of leet charms that are only useable when you are polymorphed into leet form. This line is purely for fun - and will allow you to charm a leet, eleet, leetas and finally a soleet. The charm is \"permanent\" (it lasts 12 hours), but the leet will not zone with you. Check out the boss monsters, they may drop one of the \"Leet Friend\" nanos.\n- The night vision effect from the adventurer's wolf and pit lizard polymorph has been removed.\n- Fly mode has been disabled from the pit lizard polymorphs, as it isn't working properly. The primary purpose of the pit lizard polymorphs is combat, and this was stopping it from being used in combat correctly.\n- The adventurers have gotten new deflection shield items usable only by them, which recycle faster than the normal ones. They have also received a \"Flurry of Blows\" look-alike item that recycles quicker. These are found in various places, and can be produced through trade-skill processes by kind friends of the Adventurer.\n- The adventurer now has some crowd control. It is a line of mesmerise nanos that can only be executed on the monster when the monster is not in combat mode. There is also a single area-affect version that can only be executed when outdoors (and will only affect monsters not in combat mode).\n**Soldier Changes:**\n- \"Phalanx\" has been fixed and is now truly an AC buff affecting all soldiers in the team.\n**Trade skill Changes:**\n- You can now make \"Treatment Libraries\". These come on two types, one for doctors only.\n- The price of the trade-skill components for making nano crystals has been dramatically decreased. If you have all the parts, it should now be cheaper to build nano crystals rather than buy them from shops.\n- It is now possible to over-tune tank armour.\n- For the dexterous among you there now exists a method of removing nano clusters from implants. The nano cluster is destroyed in the process, but you keep the basic implant.\n**Organisation Changes:**\n- Two new organisation commands have been added :\n- /org bank paymembers (amount) *\n*Pay (amount) credits to each member of the organisation.*\n- /org debt\n*Displays your unpaid organisation debt.*\n- Organisation leadership maintenance: If the leader of an organisation is deleted or becomes inactive for whatever reason, a leadership election will commence automatically. The election candidates are chosen based on seniority in the organisation.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020804)",
+     "date": "2002-08-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020804095719/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020802)",
+     "date": "2002-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020802095226/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20020802)",
+     "date": "2002-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020802174738/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020806090406/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 28.06.02",
+   "date": "2002-06-28",
+   "text": "- You should no longer take fall damage when using elevators in team missions.\n- Fixed a bug that made it impossible to run nano programs in indoor playfields.\n- Fixed a server crash.\n- We have made two optimisations that will improve server frame rate.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020804)",
+     "date": "2002-08-04",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020804095719/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020802)",
+     "date": "2002-08-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020802095226/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20020802)",
+     "date": "2002-08-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020802174738/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020806090406/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 03.07.02",
+   "date": "2002-07-03",
+   "text": "- We have disabled fall damage in indoor playfields, since this was never used. This will prevent you from taking damage when using elevators in team mission dungeons.\n- We have reduced the de-spawn rate on Alvin and Dodga.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020804)",
+     "date": "2002-08-04",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020804095719/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020802)",
+     "date": "2002-08-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020802095226/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20020802)",
+     "date": "2002-08-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020802174738/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020806090406/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 31.07.02",
+   "date": "2002-07-31",
+   "text": "- Mission keys will now time out faster if dropped to the ground.\n- We have made three optimisations to reduce lag in the most\npopulated places.\n- Fixed an exploit related to PvP and one related to trading items.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020804)",
+     "date": "2002-08-04",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020804095719/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020802)",
+     "date": "2002-08-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020802095226/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20020802)",
+     "date": "2002-08-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020802174738/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020806090406/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 14.08.02",
+   "date": "2002-08-14",
+   "text": "- Fixed the recent bank exploit, and re-enabled the organisation banks and the tax system.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    }
+   ]
+  }
+ ]
+}

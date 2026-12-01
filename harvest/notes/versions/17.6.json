@@ -1,0 +1,82 @@
+{
+ "version": "17.6",
+ "date": "2007-10-09",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "17.6 Release Notes",
+   "date": "",
+   "text": "**New Vehicles and Paid Points system**\n- The new vehicles are now available from the special Phasefront Vendor at Newland Lake.\n- Paid Points can be used to make purchases from these vendors. Paid Points can be purchased through your account page on our registration site and then transferred into the game.\n- The vendors sells individual items and 'bundles' of items. When opening any bundled pack please ensure that you have the relevant inventory slots available. The larger bundles (i.e. the 'get all vehicles' bundle will spawn an additional bundle for each vehicle type when activated so you can activate them one by one)\n- The new vehicles are activated through nano-formulas that will upload like any other nano and can then be used to activate the vehicle.\n- The hoverboards operate as ground vehicles (using jump while on a hoverboard will perform a 'trick')\n- The Jetbikes operate as air vehicles in the same way as existing flight modes.\n- All the new vehicle nanos have a 100% break chance on hit, so being struck in combat will remove you from the vehicle.\n**Perk Changes**\n- All perks should now scale correctly if the user has over 3,000 Attack rating.\n- Red Dusk perk now correctly lists a recharge time.\n- All levels of Curing Touch should now have the same effect icon in the target's NCU.\n- Fixed Curing Touch to remove additional blinds that were not being effected by the action.\n- Corrected stacking order on the Keeper's Physique ability. It will now replace Iron Circle in your NCU. Casting Iron Circle on a keeper with Keeper's Physique running will no longer replace Keeper's Physique\n- Keeper perk action Mark of Sufferance should now remove DoTs correctly.\n- Doctor perk action Viral Combination should no longer lock when no damage is done due to a DoT effect not running.\n- Bio Shielding 10 now correctly shows the Bio Regrowth special and its description in the perk window tooltip.\n- Fixed subcriteria for the following perk specials: Bluntness, Crave, Collapser, Fuzz, and Nano Feast. You should now correctly get the damage bonuses intended when using these perks together.\n- Bloodletting should now correctly increase the damage over time done by leg-shot.\n- Corrected perk requirements for Nanobreed Secondary Genome 5.\n- Notum Overflow should now work correctly on both monster and players\n- Fixed all the Accelerate Decaying Quarks perk actions so they now check for Sabotage Quark Field and will now work correctly.\n- Updated the Close Call perk action to scale correctly.\n- The description of the perk ability Bot Confinement should now be correct.\n- Updated the Ken Fi perk special. So it can now improve both heal pet and attack pet.\n- The Guardian Perk special should now work with Augmented Mirror shields as well.\n- Trader perk accumulator level 2 should now be functioning properly.\n**Nano Changes**\n- It is no longer possible to delete Nano Formulas from your nano menus.\n- Corrected the modifiers on Art of Peace to correctly add to Projectile Damage Modifier instead of Projectile AC.\n- Revised stacking and line information for the Nullity Sphere nanolines to prevent agents in mimic form being able to break the root effect using their Bail nanoline. The nanos still function in exactly the same way.\n- NT 'Explosive' nanos now correctly require a basic rather then an augmented cyberdeck\n- Trader mind control nanos will no longer show LDBIntern errors when examined in the NCU.\n- Removed the CannotRefresh flag from the Keeper ward nanoline, this should prevent being spammed by the \"NCU error: This nano program can't automatically replace other program.\" message.\n- Changed both the \"Ambient ...\" and the \"Tone of ...\" Keeper aura lines so they have correct stacking information. So now only one of multiple auras at a time has effect as intended (You can of course still run heal and nano auras in parallel).\n- Swapped the stacking lines on the effects in the Fixer Shadow Step nano. The evades are now in the Run/Evade Buff stacking line, while the runbuffs are in the Shadowlands Run Buff line. Now when a fixer casts shadow step and a MA casts elusive target on the fixer, it will no longer overwrite the runspeed buff. It now just overwrites the duck/dodge/evade buff.\n- Added detailed feedback message for when you try and use Nano Crystal (Energize Rubi-Ka Grid Tunnel) without having combined it with the Quiescent Wave Form Template first.\n- Nano Crystal (Calia's Form: Dragon) now shows as Nano Crystal (Calia's Form: Pit Lizard), properly matching the nano formula.\n- Team-Enhanced Deathless Blessing now displays icons properly in both the caster and teams NCU and can be cancelled accordingly.\n- The adventurer nano improved serene sky and friend of the wild now work as intended, only calming mobs which are not in combat mode. The non-Improved nanos are now Target only, while the Improved nanos are AoE. They should all only be castable on NPCs which are not fighting. The AOE effect will also only affect non-fighting NPCs.\n- Corrected the Damage Modifiers and cast requirements of Rampage of the Berserker.\n- Corrected the upload specialization requirements for Team Empowered Mental Domination.\n- The Team Eagle Eye nano should now affect everyone in the caster's team.\n- Fixed requirements on nanos and sub-nanos in the Trader nano-over time lines so that you now don't have to select a target with the SL expansion to cast nano, only team members with the SL expansion will get the nano heal.\n- Velocity should now not overwrite Free Movement.\n- Aegis of Notum, Aegis of Metal and Aegis of Stone now have their own stacking line and no longer clash with evade buffs.\n- The Hack Grid Data Stream nanos now have a casting sound.\n**Item Changes**\n- It should no longer be possible to delete a bag that still contains items.\n- All tiers of Shadowlands upgradeable armor now have different requirements for wear and use. This means you should no longer be able to level the item above your ability to wear it\n- The Repairman's Hat now has different requirements for wear and use. This means you should no longer be able to level the item above your ability to wear it\n- The Reanimator's Cloak now has different requirements for wear and use. This means you should no longer be able to level the item above your ability to wear it\n- Revised AMS skill of all cyberdecks so that they now use Matter Creation as their attack skill. This should mean NTs should no longer be disadvantaged when using general perk actions.\n- Corrected Disease AC modifier on Penultimate Ofab Shade Gloves, QL 300.\n- Corrected Pharma Tech and Max Health modifiers for Ofab Trader Sleeves so they now scale correctly with their upgrades.\n- The pants of the Sanguisugent set now adds to 1HB correctly instead of 2HE twice.\n- The Subspace Storage Device can now be used as an actual storage device!\n- Corrected the Melee Init modifier on the Guardian Conductor of Speed so that it now scales as it should between 40 and 202.\n- Mortig Beaters should no longer use ranged weapon tracers.\n- Vagabond Cloak modifiers should be visible in the item description again.\n- The Compiled Algorithm Wrecking Ball should now look more in line with the other Compiled Algorithms.\n- Corrected incorrect slot descriptions on some Arul Saba Bracelets.\n- Fleshchopper now correctly uses Melee Weapons Initiative.\n- The Energy Damage Add Jobe Cluster naming should now be consistent with other Add Dam. jobe clusters.\n- Tango Dirks are now listed under the Improve Thrusting Weapons section.\n- The Silvertail Horn item no longer incorrectly lists leg as a slot.\n- Corrected description on Omni-Tek gunship.\n- Revised ColdAC modifiers on the Fly Catcher's Specs so they are not displaying and applying twice.\n- Corrected issue where certain Quality levels of Coil of Nano Energy would not run alongside health coils.\n- Added polymorphed check for the Charred Abaddon Chassis. It should no longer crash when you try and use it while polymorphed.\n- the 1750 Merit boards should no longer give confusing feedback messages when being equipped.\n- Corrected Icon, Texture, and requirements for Nano Input Hoods.\n- Tier Three MP head armour should now display correctly on male opifex when the shoulders are also equipped.\n- Supporting Carbonan Holster should now have a default equip slot so it can be equipped by right clicking.\n- Chosen/Faithful Engineer Helper should now have correct mesh when equipped by all possible breed and sex combinations.\n- HSR Hedgehog 23 Throwing Grenade should now work correctly.\n- The Precious Metal Reclaimer is no longer consumed when used.\n- Corrected MultiRange requirements for the entire line of Polizziotto pistols.\n- Right-Wrist Implants with Run Speed, Shiny installed should now update correctly after zoning.\n- Crat suits should now correctly buff your XP Modifier.\n- Sancrosanct Assault Rifle should now be upgradeable correctly between levels 100 and 199.\n- Revised description of the \"Half Digested Human ...\" items to warn that the tool may be destroyed in the process of refining them.\n**Exploit Fixes**\n- Due to an exploit we have removed the flag from many containers and bags that allowed them to be placed on the ground. It will no longer be possible to place out these items in the game world.\n**World and NPC Changes**\n- Uncle Bazzit has finally found the missing Yalmaha shipment and has several new models in stock.\n- Patricia Johnson should no longer spawn with the incorrect mesh\n- Sentries and cameras in the Shadowlands missions will no longer drop credits.\n- The Gallant Slave nanos that were missing from shops should now be available.\n- Some cyborgs have taken a renewed interest in an old favourite. Reports say that the Hellspinner and Hellfury Cannons are carried around more often.\n- Greatly improved the drop rate of the Advanced Scent Sensor.\n- Urqhart the Absorber's reflect shield can no longer be removed by Epsilon Purge.\n- Resolved issue where the debuffs NPCs use in Steps of Madness was not returning your Psychological Modification skill to the correct value after the debuff has ended.\n- Corrected the modifiers of Shadow Rift of the Wolf so that it now correctly works for players between levels 61 and 90.\n**System Changes**\n- XP gain message will now show even if gain caused level up.\n- New characters now run by default instead of walking.\n- The refresh of the Gazump aura should no longer break sneak\n**Technical Changes**\n- Resolved several possible client crashes.\n- Resolved two rare server crashes.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 38",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=38"
+    },
+    {
+     "source": "forum",
+     "where": "thread 510201 post 4918315 (Update Notes, pharamond): 17.6 Update Notes",
+     "date": "2007-10-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250608053727/https://forums-archive.anarchy-online.com/showthread.php?510201-17-6-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2353: Version 17.6 Release Notes",
+     "date": "2007-10-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071024003648/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2353&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=38)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152948/http://launcher.anarchy-online.com:80/patches?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=38)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020533/http://launcher.anarchy-online.com/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=38)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200436/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=38)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165114/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=38)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132743/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=38)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074931/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=38"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+id	family	value	confidence	kind	reason
+17.6.4/1/3	armour	Armour	likely	piece	The Grinning Devil is a wearable item in the game data; drop level range fix
+17.6.4/1/4	armour	Armour	sure	piece	Vagabond Cloak (back item) drop level range
+17.6/1/50	armour	Armour	sure	set	Shadowlands upgradeable armour wear requirements
+17.6/1/51	armour	Armour	sure	piece	Repairman's Hat wear requirements
+17.6/1/52	armour	Armour	sure	piece	Reanimator's Cloak wear requirements
+17.6/1/54	armour	Armour	sure	piece	OFAB Shade Gloves AC modifier fix
+17.6/1/55	armour	Armour	sure	piece	OFAB Trader Sleeves modifiers fix
+17.6/1/56	armour	Armour	sure	piece	Sanguisugent set pants modifier fix
+17.6/1/57	armour	Armour	likely	utility	Subspace Storage Device is a worn item in the game data; now works as storage
+17.6/1/58	armour	Armour	likely	piece	Guardian Conductor of Speed is a worn item in the game data; init modifier fix
+17.6/1/60	armour	Armour	sure	piece	Vagabond Cloak description fix
+17.6/1/62	armour	Armour	sure	jewellery	Arul Saba bracelets slot descriptions
+17.6/1/66	armour	Armour	sure	piece	Silvertail Horn worn item slot fix
+17.6/1/68	armour	Armour	sure	piece	Fly Catcher's Specs ColdAC modifier fix
+17.6/1/73	armour	Armour	sure	piece	Tier three MP head armour display fix
+17.6/1/74	armour	Armour	sure	utility	Supporting Carbonan Holster equip slot
+17.6/1/75	armour	Armour	likely	piece	Engineer Helper is a worn item in the game data; mesh fix
+17.7/1/4	armour	Armour	sure	utility	New Dust Brigade HUD/util slot item per profession
+17.7/1/15	armour	Armour	likely	rules	Heading for shoulderpad rendering options
+17.7/1/16	armour	Armour	sure	rules	Option to choose which shoulderpads render
+17.7/1/37	armour	Armour	sure	piece	Jobe helmet display fix
+17.7/1/40	armour	Armour	sure	piece	Improved OFAB Agent Sleeve stat scaling
+17.8.1/1/6	armour	Armour	sure	piece	Miir corset and Galean Body Armor crash fix
+17.8/1/57	armour	Armour	sure	rules	Option to hide helmet visuals
+17.9/1/51	armour	Armour	sure	piece	Necromancer Cloak drop rate
+18.1/1/2	armour	Armour	sure	social	New social items for the 8th anniversary
+18.1/1/34	armour	Armour	sure	jewellery	Arul Saba bracelets renamed
+18.2.2/1/7	armour	Armour	sure	set	New armour set for Title Level 5 players
+18.3.11/1/9	armour	Armour	sure	piece	Silium's Combined Mercenary Headwear usable by Shades
+18.3.11/2/9	armour	Armour	sure	piece	Silium's Combined Mercenary Headwear usable by Shades
+18.3.13/1/4	armour	Armour	sure	jewellery	Pandemonium protection rings requirement
+18.3.13/1/12	armour	Armour	likely	utility	Visual backpack selection (worn back visual)
+18.3.14/2/2	armour	Armour	sure	social	New Halloween t-shirts
+18.3.2/1/20	armour	Armour	sure	piece	Clan start-up quest shoulderpad reward
+18.3.6/1/3	armour	Armour	likely	piece	Burden of Competence is a worn item in the game data; restored
+18.3.7/1/10	armour	Armour	sure	social	Social armour drops from the Collector
+18.4.11/1/13	armour	Armour	unsure	other	NPC Vanguards get new armour visuals, not player gear
+18.4.11/1/17	armour	Armour	sure	set	Armour texture updates for several sets
+18.4.11/2/16	armour	Armour	unsure	other	NPC Vanguards get new armour visuals, not player gear
+18.4.11/2/20	armour	Armour	sure	set	Armour texture updates
+18.4.12/1/11	armour	Armour	sure	set	SSC Bastion armour requirements lowered
+18.4.12/1/12	armour	Armour	sure	set	SSC Bastion armour nanocost fix
+18.4.12/1/19	armour	Armour	sure	piece	Sentinel and Senpai armour texture fix
+18.4.12/2/14	armour	Armour	sure	set	SSC Bastion armour requirements lowered
+18.4.12/2/15	armour	Armour	sure	set	SSC Bastion armour nanocost fix
+18.4.12/2/23	armour	Armour	sure	piece	Sentinel and Senpai armour texture fix
+18.4.14/1/14	armour	Armour	sure	social	Snowflake shirt display fix
+18.4.5/2/4	armour	Armour	sure	social	Items can be made wearable in shoulder slots
+18.4.5/2/6	armour	Armour	likely	social	Floating Angel made wearable in shoulder slot
+18.4.5/2/7	armour	Armour	likely	social	Floating Devil made wearable in shoulder slot
+18.4.5/2/8	armour	Armour	likely	social	Rollerrat Balloon made wearable in shoulder slot
+18.4.6/1/14	armour	Armour	sure	social	Holiday Hovering Lantern wearable in shoulder slot
+18.4.6/1/15	armour	Armour	unsure	jewellery	Bracer of Focused Concentration; game data lists it as an AI perk action, line calls it an item
+18.4.6/1/17	armour	Armour	unsure	jewellery	Power of the Muscle AI bracer; game data lists it as a perk action
+18.4.6/1/22	armour	Armour	likely	jewellery	Quest reward necklace level corrected for Shades
+18.4.8/1/22	armour	Armour	sure	piece	Hyper-Radiation Protection Skin and Glasses requirement
+18.4.8/1/23	armour	Armour	sure	set	OFAB Adventurer Protective Gear requirements
+18.4.8/1/25	armour	Armour	sure	set	Manex armour tradeskill
+18.4.8/1/26	armour	Armour	likely	piece	Profiteer's Helper is a worn item in the game data; right-click equip
+18.4.8/1/27	armour	Armour	sure	piece	Desert Nomad shoulder pad display
+18.4.8/1/29	armour	Armour	sure	piece	Basic Cloak slot fixed to back
+18.4.8/1/33	armour	Armour	likely	jewellery	Improved (Dust Brigade) bracer accepted in SL start-up missions
+18.4/1/11	armour	Armour	sure	set	Basic OFAB armour no longer no-drop
+18.4/1/20	armour	Armour	sure	jewellery	Signet of the Apocalypse and HHAB rings protection
+18.4/2/14	armour	Armour	sure	jewellery	Signet of the Apocalypse and HHAB rings protection
+18.5.1/1/7	armour	Armour	sure	social	Basic Armor renamed Basic Fashion Armor
+18.5.1/1/38	armour	Armour	sure	set	New textures for Grid Armor, Bureaucrat suits and other sets
+18.5.1/1/39	armour	Armour	sure	social	New black dress at clothing vendor
+18.5.2/1/37	armour	Armour	sure	social	Fancy black dress visual fix
+18.5.2/1/39	armour	Armour	sure	jewellery	Kyr'Ozch Nano Protection Ring zone validation
+18.5.2/1/45	armour	Armour	sure	piece	OFAB NT Helmet nanocost fix
+18.5.2/1/46	armour	Armour	likely	other	Unique flag removed from several items, many of them armour and rings
+18.5.2/1/51	armour	Armour	sure	jewellery	Scourged Bracer of Jobe fix
+18.5.3/1/16	armour	Armour	sure	jewellery	De'Valos Protection Ring zone validation
+18.5/1/32	armour	Armour	sure	jewellery	Dust Brigade Bracer level requirements
+18.5/1/42	armour	Armour	sure	set	Molybdenum Plate and Proactive/Reactive helmet drop rates
+18.5/1/50	armour	Armour	sure	jewellery	New ring drop
+18.5/1/51	armour	Armour	sure	social	New social items as bug-report rewards
+18.6.10/1/2	armour	Armour	sure	piece	Vagabond Cloak modifiers
+18.6.10/1/6	armour	Armour	likely	utility	Neural Interpreting Nball is a worn item in the game data; stat changes
+18.6.10/1/7	armour	Armour	likely	utility	Neural Interpreting Nball is a worn item in the game data; opened to all professions
+18.6.10/1/8	armour	Armour	likely	piece	Metallic Hoop, Support Wire, Candy Cord, Omni Epaulet are worn items; top QL values nerfed
+18.6.10/1/9	armour	Armour	sure	piece	Omni Epaulet added for Omni players
+18.6.10/1/11	armour	Armour	likely	piece	Capsule of Thin Blood is a worn item in the game data; equip requirement
+18.6.10/1/12	armour	Armour	sure	jewellery	Candied Fruit Armband stat change
+18.6.10/1/13	armour	Armour	sure	jewellery	Ring of Body Maintenance open to all breeds
+18.6.10/1/14	armour	Armour	likely	social	Real Knickers Stockings stat change
+18.6.10/1/15	armour	Armour	sure	piece	Reinforced Blackpants stat change
+18.6.10/1/16	armour	Armour	sure	piece	Jones Energized Carbonan Helmet stat change
+18.6.10/1/18	armour	Armour	sure	piece	Black/White Agent Cloak stat change
+18.6.10/1/19	armour	Armour	sure	piece	Ai-X44 Android Head stat change
+18.6.10/1/22	armour	Armour	sure	set	Uncle Pumpkin-Heads drop Lya armour
+18.6.11/1/5	armour	Armour	sure	social	Tree dress and hat for winter holiday
+18.6.11/1/7	armour	Armour	likely	social	Winter holiday social items from gifts
+18.6.11/2/8	armour	Armour	likely	social	Winter holiday social items from gifts
+18.6.12/1/6	armour	Armour	sure	piece	De'Valos sleeves assembly fix
+18.6.12/1/8	armour	Armour	sure	piece	Advanced Jobe Suit Helmet display
+18.6.12/1/11	armour	Armour	sure	piece	Cloak of the Reanimated Illusionist name fix
+18.6.12/1/12	armour	Armour	likely	social	Santa Head Mask texture fix
+18.6.15/1/15	armour	Armour	sure	set	OFAB shoulder pads added for several professions
+18.6.15/1/17	armour	Armour	likely	piece	Frederickson Micro-kinetic Sleeves usable by Neutrals
+18.6.16/1/15	armour	Armour	sure	piece	Agent OFAB shoulder pads requirements
+18.6.16/1/21	armour	Armour	sure	set	Lya armour drop chance
+18.6.16/1/22	armour	Armour	sure	set	Miy armour drops
+18.6.17/1/19	armour	Armour	sure	set	Carbonum armour pieces in side armour shops
+18.6.5/1/4	armour	Armour	sure	set	Nomad Armor set reward
+18.6.8/1/13	armour	Armour	sure	piece	Miy cloaks drop
+18.6.8/1/21	armour	Armour	sure	social	Entvined Facemask social item
+18.6.8/1/24	armour	Armour	sure	social	Christmas tree dress
+18.6/1/12	armour	Armour	sure	social	White Fancy outfit at Veteran Vendor
+18.7.1/1/46	armour	Armour	unsure	set	QL 300 AI Bots from Collector chests, possibly Alien armour viralbots
+18.7.1/1/49	armour	Armour	sure	jewellery	De'Valos Protection Ring modifiers
+18.7.2/1/8	armour	Armour	sure	piece	Pelisse of the Elysian Nymph drop
+18.7.2/1/10	armour	Armour	sure	jewellery	Glowing Biotech rings
+18.7.2/1/17	armour	Armour	sure	social	Bodyguard Outfit cost and chest slot
+18.7.4/1/3	armour	Armour	sure	jewellery	Grand Armbands and Aban Fala bracers Neutral-friendly
+18.7.4/1/46	armour	Armour	likely	piece	Fixer Grid Armor gives nano resist
+18.7.4/1/52	armour	Armour	sure	jewellery	Knights' Ring of Honour modifier
+18.7/1/61	armour	Armour	sure	piece	Sided shoulder pad mission items
+18.7/1/110	armour	Armour	likely	social	Replica armours equippable in chest slot
+18.7/1/290	armour	Armour	sure	piece	Fixer grid armor usable in Shadowlands, nano resist removed
+18.8.14/1/8	armour	Armour	sure	piece	Dustbrigade Operative Covering display
+18.8.15/1/54	armour	Armour	sure	rules	Alien Armor equip requirement relaxed with Apotheosis 10
+18.8.15/1/61	armour	Armour	sure	piece	Growing Lilac Helmet added to Veteran Shop
+18.8.15/1/62	armour	Armour	sure	piece	Prototype Nano Armor Cloak added to Veteran Shop
+18.8.15/1/63	armour	Armour	sure	set	Vacuum Packed Newcomer's Armor added to Veteran Shop
+18.8.15/1/66	armour	Armour	sure	piece	OFAB MP chest Melee AC fix
+18.8.28/1/2	armour	Armour	sure	social	Digummy social armour description
+18.8.28/1/3	armour	Armour	sure	set	Dust Brigade Tech Unit armour modifiers
+18.8.28/1/4	armour	Armour	sure	piece	Statuesque Gloves drop
+18.8.28/1/5	armour	Armour	sure	set	Rusted Carbonum armour drop rate
+18.8.3/1/16	armour	Armour	likely	set	Viralbots for Alien armour, including Arithmetic
+18.8.3/1/17	armour	Armour	likely	set	Viralbots for Alien armour
+18.8.3/1/18	armour	Armour	likely	utility	Subspace Storage Device (worn item) components
+18.8.3/1/19	armour	Armour	sure	piece	Bellum Badonis Armor Helmet fit
+18.8.3/1/21	armour	Armour	sure	piece	Net of Adonis equippable
+18.8.3/1/22	armour	Armour	sure	piece	Worn ICC Cloaks at ICC armour shop
+18.8.40/1/1	armour	Armour	sure	set	Vacuum Packed Striped Silencer Armor
+18.8.47/1/1	armour	Armour	sure	piece	Serpentine Gloves obtainable by mission
+18.8.7/1/2	armour	Armour	sure	piece	Hiisi Pupil Breastplate and Boots scaling
+18.8.7/1/3	armour	Armour	sure	piece	Awakened Burden of Competence modifier fix
+18.8.7/2/11	armour	Armour	sure	piece	Hiisi Pupil Breastplate and Boots scaling
+18.8.7/2/12	armour	Armour	sure	piece	Awakened Burden of Competence modifier fix
+18.8.9/1/5	armour	Armour	unsure	other	Fountain of Life nano requirement of an Awakened armour sleeve
+18.8.9/1/6	armour	Armour	sure	piece	Hiisi Pupil Boots wear requirement

@@ -1,0 +1,172 @@
+id	family	value	confidence	kind	reason
+11.3/1/6	tradeskills	Tradeskills	unsure	skill	Ability IP costs; trade skills named only as an example of skill hobbies
+11.5.5/1/3	tradeskills	Tradeskills	sure	process	Implant and weapon tradeskills work as intended
+12.5/1/9	tradeskills	Tradeskills	sure	skill	Seburo weapons no longer need Mechanical Engineering to use
+12.8/1/59	tradeskills	Tradeskills	sure	skill	Trader Computer Literacy buffs made self-only
+12.8/1/64	tradeskills	Tradeskills	sure	process	New nano crystals obtainable through tradeskills
+12.8/1/67	tradeskills	Tradeskills	sure	process	Tradeskill processes for all nano crystals added
+12.8/1/68	tradeskills	Tradeskills	sure	process	Tradeskill-only weapons added
+12.8/1/70	tradeskills	Tradeskills	sure	process	Rubies and other gems can be refined into more valuable objects
+12.8/1/76	tradeskills	Tradeskills	unsure	tools	More higher-level tools for Clan side; may mean shop goods in general rather than tradeskill tools
+13.0.1/1/2	tradeskills	Tradeskills	likely	other	Tradeskill stores stocked again
+13.0/1/85	tradeskills	Tradeskills	sure	materials	Tradeskill items for making Med Packs available
+13.0/1/111	tradeskills	Tradeskills	sure	process	Gold items can be melted into ingots for jewellery tradeskills
+13.4/1/13	tradeskills	Tradeskills	sure	process	Pioneer Backpack modified with a screwdriver
+13.4/1/28	tradeskills	Tradeskills	sure	process	Tradeskills for improving melee weapons added
+13.6/1/14	tradeskills	Tradeskills	sure	materials	Auto Targeting Computers for ranged weapon tradeskills moved to the right booth
+14.0/1/17	tradeskills	Tradeskills	likely	other	Tools and Trade-skill shops in City of Home moved
+14.0/1/28	tradeskills	Tradeskills	sure	skill	Grid terminal Computer Literacy requirement lowered
+14.0/1/66	tradeskills	Tradeskills	sure	other	Trade Skill Changes section heading
+14.0/1/67	tradeskills	Tradeskills	sure	process	New process for making normal arrows
+14.0/1/68	tradeskills	Tradeskills	sure	materials	Nano wires available in tradeskill departments
+14.2.1/1/73	tradeskills	Tradeskills	likely	skill	Exploit with Pharma Tech tutoring devices (items that raise a tradeskill skill)
+14.2.1/1/128	tradeskills	Tradeskills	sure	other	Trade Skill Changes section heading
+14.2.1/1/129	tradeskills	Tradeskills	sure	materials	Nano circuitry wire added to a tradeskill shop
+14.2.1/1/130	tradeskills	Tradeskills	sure	process	Virral Triumvirate Egg process fixed (low-level soul fragments)
+14.4.2/1/19	tradeskills	Tradeskills	sure	process	Armour tradeskill processes added
+14.4.2/1/54	tradeskills	Tradeskills	likely	process	More charges on products made with pharmacy (stims, kits)
+14.4.2/1/117	tradeskills	Tradeskills	sure	process	Adventurer deflection shield items can be made by tradeskill
+14.4.2/1/121	tradeskills	Tradeskills	sure	other	Trade skill Changes section heading
+14.4.2/1/122	tradeskills	Tradeskills	sure	process	Treatment Libraries can be made
+14.4.2/1/123	tradeskills	Tradeskills	sure	materials	Cheaper tradeskill components for building nano crystals
+14.4.2/1/124	tradeskills	Tradeskills	sure	process	Tank armour can be over-tuned
+14.4.2/1/125	tradeskills	Tradeskills	sure	implants	Method to remove nano clusters from implants
+14.5.1/1/2	tradeskills	Tradeskills	likely	implants	Quality ranges of Jobe and Refined Jobe implants (built from clusters only)
+14.5.1/1/3	tradeskills	Tradeskills	sure	implants	Wrong results from some implant and cluster combinations fixed
+14.5/1/13	tradeskills	Tradeskills	sure	materials	Arul Saba gems shattered; no longer usable to make the bracelets
+14.5/1/15	tradeskills	Tradeskills	sure	process	Living Dragon armour parts no longer unique, to avoid losses when assembling
+14.5/1/16	tradeskills	Tradeskills	sure	implants	Jobe implants added; only ever built, never found assembled
+14.5/1/17	tradeskills	Tradeskills	sure	implants	Refined implants and clusters QL 201-220 added
+14.6/1/27	tradeskills	Tradeskills	sure	process	Graft and Organic armour can be improved by tradeskills
+14.6/1/76	tradeskills	Tradeskills	sure	skill	Nano Programming buffs for Nano-Technicians
+14.6/1/99	tradeskills	Tradeskills	sure	other	Trade skill changes section heading
+14.6/1/100	tradeskills	Tradeskills	sure	process	Cost of making Special Arrows reduced
+14.6/1/101	tradeskills	Tradeskills	likely	tools	Coffee machine fixed, under the trade skill heading
+14.6/1/155	tradeskills	Tradeskills	sure	implants	Implant and cluster combinations that could not be assembled fixed
+14.6/1/157	tradeskills	Tradeskills	sure	process	Broken tradeskill processes repaired
+14.7.1/1/22	tradeskills	Tradeskills	sure	skill	Nano Programming buffs for Nano-Technicians as camp boss loot
+14.7.10/1/25	tradeskills	Tradeskills	sure	other	Trade skill changes section heading
+14.7.10/1/26	tradeskills	Tradeskills	sure	process	Notum Nugget made into a Notum Fragment with a tool
+14.7.10/1/27	tradeskills	Tradeskills	sure	process	Alternative way of making plate armour activated
+14.7.8/1/40	tradeskills	Tradeskills	sure	process	Tradeskill processes no longer give the last XP for a level
+14.8/1/41	tradeskills	Tradeskills	sure	other	Trade skills section heading
+14.8/1/42	tradeskills	Tradeskills	sure	process	Health and nano kits can be built
+14.8/1/43	tradeskills	Tradeskills	sure	process	Adaga motifs can be removed or swapped
+14.8/1/44	tradeskills	Tradeskills	sure	tools	Precious Metal Reclaimer warning about low-value junk
+14.8/1/45	tradeskills	Tradeskills	sure	process	Additional processes added
+14.8/1/46	tradeskills	Tradeskills	sure	process	Stiletto Building Kit instructions improved
+14.8/1/47	tradeskills	Tradeskills	sure	process	Jobe-Made Bladestaff Construction Manual fixed
+14.8/1/84	tradeskills	Tradeskills	sure	skill	Instruction discs for Nano Programming buffs available
+14.8/1/89	tradeskills	Tradeskills	sure	materials	Tarasque parts unstackable so a stack is not lost in the process
+14.8/1/90	tradeskills	Tradeskills	likely	skill	Pills and blister packs lock Pharmaceuticals (Pharma Tech) for 3 minutes
+14.8/1/101	tradeskills	Tradeskills	likely	implants	Implant Disassembly Clinic (cluster removal tool) made Fixer-only
+14.9/1/9	tradeskills	Tradeskills	sure	other	Trade skills section heading
+14.9/1/10	tradeskills	Tradeskills	sure	process	Improved Solar-Powered Pistol can be built
+15.0.2/1/9	tradeskills	Tradeskills	sure	other	Chat message about not levelling by tradeskills turned off at level 200
+15.0.6/1/26	tradeskills	Tradeskills	likely	process	4-gem Arul Saba bracelet with Infinite Moebius gems fixed
+15.0.8/1/6	tradeskills	Tradeskills	unsure	materials	Blueprint components easier to collect; may be pocket boss pattern pieces rather than tradeskill parts
+15.2/1/30	tradeskills	Tradeskills	likely	materials	Shadowlands monsters leave salvageable body remnants
+15.2/1/39	tradeskills	Tradeskills	unsure	materials	Quest NPCs hand out QL 210 blueprints; unclear whether these are tradeskill blueprints
+15.2/1/62	tradeskills	Tradeskills	sure	other	Trade skills section heading
+15.2/1/63	tradeskills	Tradeskills	sure	process	Shadowlands gems cut, polished and set into filigree
+15.2/1/64	tradeskills	Tradeskills	sure	tools	New use for screwdrivers for Traders
+15.2/1/65	tradeskills	Tradeskills	sure	process	Arul Saba bracelets from gems and blueprints; level requirement fixed
+15.2/1/66	tradeskills	Tradeskills	sure	process	Requirements of blueprint processes lowered
+15.4.1/1/13	tradeskills	Tradeskills	sure	process	Meta-Physicists combine urns and crystals to create pets
+15.4/1/47	tradeskills	Tradeskills	unsure	process	Key quest blueprints charged with lower level crystals; quest-item combine
+15.4/1/53	tradeskills	Tradeskills	unsure	process	Wording about novictalizing the key quest blueprint
+15.4/1/90	tradeskills	Tradeskills	unsure	process	Breed requirements removed from using several blueprints
+15.4/1/103	tradeskills	Tradeskills	sure	other	Trade skills section heading
+15.4/1/104	tradeskills	Tradeskills	sure	process	Process upgrading Tier 1 Adventurer suit to Tier 2 fixed
+15.4/1/153	tradeskills	Tradeskills	unsure	process	Breed requirements removed from using several blueprints
+15.4/1/166	tradeskills	Tradeskills	sure	other	Trade skills section heading
+15.4/1/167	tradeskills	Tradeskills	sure	process	Process upgrading Tier 1 Adventurer suit to Tier 2 fixed
+15.5.3/1/5	tradeskills	Tradeskills	sure	process	Chosen and Faithful back items made by combining with glyphs
+15.5.4/1/25	tradeskills	Tradeskills	likely	skill	Control Unit Chest Plate now buffs Chemistry
+15.5.5/1/52	tradeskills	Tradeskills	sure	other	Trade Skills section heading
+15.5.5/1/53	tradeskills	Tradeskills	sure	process	Process for Chosen Fixer Boots and Pants fixed
+15.5.5/1/54	tradeskills	Tradeskills	sure	process	Broken processes fixed, incl. hacking Portable Surgery Clinics
+15.5/1/77	tradeskills	Tradeskills	likely	materials	Yuttos sell a resource used for upgrading weapons
+15.5/1/92	tradeskills	Tradeskills	sure	other	Trade Skills section heading
+15.5/1/93	tradeskills	Tradeskills	likely	skill	New tradeskill use for Breaking and Entering
+15.6.4/1/29	tradeskills	Tradeskills	sure	other	Trade Skills section heading
+15.6.4/1/30	tradeskills	Tradeskills	sure	tools	Nano Programming Interface works better in armour creation
+15.7/1/48	tradeskills	Tradeskills	sure	process	2-slot Arul Saba bracelet combined with Arbiter Gem gives the right result
+15.7/1/51	tradeskills	Tradeskills	likely	process	Weapons made with the Viral Weapons Upgrade need Alien Invasion
+15.8.3/1/13	tradeskills	Tradeskills	unsure	other	Intrusion Countermeasure Electronics Upgrade fixed; unclear whether a tradeskill item
+15.8/1/9	tradeskills	Tradeskills	sure	materials	Disk of Cloudy Crystal works in tradeskills
+15.8/1/10	tradeskills	Tradeskills	sure	process	Process for Pulsing Biotech Rod Ring fixed
+15.9/1/21	tradeskills	Tradeskills	likely	materials	NPC trades wills, advents, visions and fruitions for those needed in armour processes
+15.9/1/24	tradeskills	Tradeskills	sure	tools	Disassembler Tool on cyberdecks no longer changes their requirements
+17.1.2/1/32	tradeskills	Tradeskills	unsure	other	Karl Berth jewellery quest; unclear whether it involves making jewellery
+17.3/1/7	tradeskills	Tradeskills	unsure	skill	IPR price at Jobe varies with Computer Literacy (shop price)
+17.5.1/1/9	tradeskills	Tradeskills	unsure	process	New upgradeable shoulder pads; how they are upgraded not stated
+17.5.1/1/37	tradeskills	Tradeskills	sure	implants	Jobe NFRange clusters labelled correctly
+17.5.1/1/38	tradeskills	Tradeskills	sure	implants	Jobe RangeInc clusters labelled correctly
+17.5.1/1/39	tradeskills	Tradeskills	sure	implants	Jobe Nano Point Cost Modifier clusters labelled correctly
+17.5.1/1/59	tradeskills	Tradeskills	unsure	process	Advanced Salesman's Hat upgrade; how it is upgraded not stated
+17.5/1/7	tradeskills	Tradeskills	unsure	process	New upgradeable shoulder pads; how they are upgraded not stated
+17.5/1/35	tradeskills	Tradeskills	sure	implants	Jobe NFRange clusters labelled correctly
+17.5/1/36	tradeskills	Tradeskills	sure	implants	Jobe RangeInc clusters labelled correctly
+17.5/1/37	tradeskills	Tradeskills	sure	implants	Jobe Nano Point Cost Modifier clusters labelled correctly
+17.5/1/57	tradeskills	Tradeskills	unsure	process	Advanced Salesman's Hat upgrade; how it is upgraded not stated
+17.6/1/37	tradeskills	Tradeskills	likely	process	Grid tunnel nano crystal must be combined with a template first
+17.6/1/50	tradeskills	Tradeskills	likely	process	Shadowlands upgradeable armour tiers given separate requirements
+17.6/1/55	tradeskills	Tradeskills	likely	skill	Ofab Trader Sleeves Pharma Tech modifier scales correctly
+17.6/1/64	tradeskills	Tradeskills	sure	implants	Energy Damage Add Jobe Cluster naming made consistent
+17.6/1/81	tradeskills	Tradeskills	unsure	process	Sancrosanct Assault Rifle upgrade fixed; how it is upgraded not stated
+17.6/1/82	tradeskills	Tradeskills	sure	process	Refining Half Digested Human items may destroy the tool
+17.7/1/9	tradeskills	Tradeskills	sure	other	New weapon upgrades (tradeskills) section heading
+17.7/1/10	tradeskills	Tradeskills	sure	process	Tradeskills to upgrade older classic weapons added
+17.7/1/11	tradeskills	Tradeskills	likely	materials	Vendor sells starter weapon upgrade items
+17.7/1/12	tradeskills	Tradeskills	sure	materials	Weapon upgrade items drop from mobs and quests
+17.7/1/13	tradeskills	Tradeskills	sure	process	Upgrade kit starts the weapon upgrade process
+17.7/1/14	tradeskills	Tradeskills	sure	process	Further upgrades added to the weapon
+17.8/1/114	tradeskills	Tradeskills	likely	skill	Computer Literacy bonus to shop prices capped at 3000
+17.9/1/26	tradeskills	Tradeskills	sure	skill	Tradeskill requirements for Infused Dust Brigade Engineer Pistol reduced
+17.9/1/27	tradeskills	Tradeskills	likely	process	New items upgrade the Engineer master pistol
+17.9/1/30	tradeskills	Tradeskills	likely	skill	Shade spirit giving Computer Literacy
+18.1.2/1/6	tradeskills	Tradeskills	unsure	skill	Unlearning device sold by high Computer Literacy professions (shop price)
+18.1.2/1/15	tradeskills	Tradeskills	likely	materials	Kyr'Ozch Bio-Materials given distinct icons
+18.1/1/29	tradeskills	Tradeskills	sure	process	Tradeskills to improve Xan weapons; components in tradeskill shops
+18.3.1/1/20	tradeskills	Tradeskills	sure	materials	Sector 10 tradeskill item drop rate restored
+18.3.1/2/22	tradeskills	Tradeskills	sure	materials	Sector 10 tradeskill item drop rate restored
+18.3.10/1/4	tradeskills	Tradeskills	sure	process	Tradeskills for Alien Invasion social clothing still need the expansion
+18.3.12/1/9	tradeskills	Tradeskills	unsure	process	Daily mission Combined Info Tool requirements lowered; may be a combined item
+18.3.13/1/6	tradeskills	Tradeskills	sure	process	Tradeskill requirements to make Sector 10 boss patterns reduced
+18.3.2/1/17	tradeskills	Tradeskills	likely	materials	Kyr'Ozch Bio-Material no longer NoDrop
+18.3.7/1/4	tradeskills	Tradeskills	sure	materials	Alien biomaterial drops more often and closer to the boss level
+18.3.7/1/8	tradeskills	Tradeskills	sure	skill	Composite tradeskill nanos added to shops
+18.3.8/1/2	tradeskills	Tradeskills	likely	materials	Components for a new player city building
+18.3.9/1/4	tradeskills	Tradeskills	sure	process	Tradeskills for Alien Invasion social clothing still need the expansion
+18.4.11/1/8	tradeskills	Tradeskills	likely	skill	Research Attunement Device - Tradeskills added
+18.4.11/2/10	tradeskills	Tradeskills	likely	skill	Research Attunement Device - Tradeskills added
+18.4.13/1/16	tradeskills	Tradeskills	sure	process	New MA weapon and tradeskill added
+18.4.13/1/17	tradeskills	Tradeskills	sure	tools	Ancient novictum refiner tradeable again
+18.4.14/1/9	tradeskills	Tradeskills	sure	process	Shade Spirits can be combined with Xan Beta Symbiants
+18.4.5/2/4	tradeskills	Tradeskills	sure	process	Items tradeskilled with a screwdriver to wear in shoulder slots
+18.4.6/1/14	tradeskills	Tradeskills	sure	process	Holiday Hovering Lantern tradeskilled for the shoulder slot
+18.4.8/1/17	tradeskills	Tradeskills	sure	process	Old stims and rechargers tradeskilled into new ones
+18.4.8/1/18	tradeskills	Tradeskills	sure	tools	Ancient Novictum Refiner sold by Yutto tool vendors or from a quest
+18.4.8/1/19	tradeskills	Tradeskills	sure	process	Feedback when tradeskilling a stack
+18.4.8/1/24	tradeskills	Tradeskills	sure	process	Mr. Squeaky Lantern and screwdriver process fixed
+18.4.8/1/25	tradeskills	Tradeskills	sure	process	Manex armour process no longer consumes the screwdriver
+18.4.8/1/28	tradeskills	Tradeskills	sure	tools	Level 200 Hacker Tool renamed Advanced Hacker Tool
+18.4/1/8	tradeskills	Tradeskills	sure	other	Tradeskill window slider for result level
+18.4/2/15	tradeskills	Tradeskills	sure	other	Tradeskill window slider for result level
+18.5.2/1/78	tradeskills	Tradeskills	likely	materials	Shining Nano Knot of Swimming removed from tradeskill vendors
+18.6.10/1/12	tradeskills	Tradeskills	likely	skill	Candied Fruit Armband buffs Nano Prog, Quantum FT, Weapon Smt, Chemistry and Pharma Tech
+18.6.12/1/6	tradeskills	Tradeskills	sure	process	De'Valos sleeves assembly fixed; source and target swapped
+18.6.12/1/10	tradeskills	Tradeskills	sure	process	Floating Angel turned back with a screwdriver
+18.6.2/1/28	tradeskills	Tradeskills	sure	process	Broken CRUs repaired with a Nano Programming Interface; CRUs combined
+18.6/1/27	tradeskills	Tradeskills	sure	process	City buildings: final tradeskill step uses Computer Literacy
+18.7.1/1/2	tradeskills	Tradeskills	sure	tools	Hacker Tool added to the Tech item shop
+18.7.1/1/28	tradeskills	Tradeskills	sure	process	AI Level requirement to assemble NT DoTs lowered
+18.7.2/1/14	tradeskills	Tradeskills	likely	skill	Tutoring Devices (raise tradeskill skills) YesDrop again
+18.7.4/1/4	tradeskills	Tradeskills	unsure	process	QL 160 JAME rifles can be upgraded; how not stated
+18.7/1/114	tradeskills	Tradeskills	sure	process	Weird Looking Crystals can no longer be tradeskilled
+18.7/1/309	tradeskills	Tradeskills	unsure	process	Exact Copy of Excalibur upgrade to gain Sneak Attack; how not stated
+18.7/1/384	tradeskills	Tradeskills	sure	process	AI Level requirement to assemble NT DoT programs removed
+18.8.28/1/5	tradeskills	Tradeskills	unsure	materials	Rusted Carbonum armour drops more; may be a tradeskill source item
+18.8.3/1/18	tradeskills	Tradeskills	likely	materials	Subspace Storage Device components drop from Silver Chests
+18.8.48/1/1	tradeskills	Tradeskills	unsure	process	Masterwork Tool of Torturing (MA weapon, probably tradeskill-made) fixed

@@ -1,0 +1,175 @@
+id	professions	confidence	reason
+14.0/1/42	Fixer	sure	Cluster Bullets: names Fixer special attack
+14.0/1/44	Enforcer	sure	Mongo Smash/Slam is an Enforcer taunt nano
+14.0/1/45	Martial Artist	sure	names Martial Artist and MA fist nanos
+14.0/1/46	Martial Artist	unsure	martial arts attacks: MA skill, others can train it
+14.1/1/2	Meta-Physicist	sure	names Meta-Physicist
+14.1/2/3	Engineer	unsure	Beacon Warp: later notes call Team Beacon Warp an Engineer nano
+14.2.1/1/18	Adventurer	sure	names Adventurer
+14.2.1/1/51	Agent	sure	names Agents (item usable only by Agents)
+14.2.1/1/53	Fixer	likely	Grid armour is the Fixer's nano armour
+14.2.1/1/54	Fixer	sure	names Fixer
+14.2.1/1/57	Martial Artist	unsure	martial arts multi-wield: MA skill
+14.2.1/1/58	Agent	unsure	Face Graft nanos: guessed Agent disguise line
+14.2.1/1/60	Doctor	likely	names Doctor (biomech bonus no longer Doctor-only)
+14.2.1/1/62	Fixer	sure	names Fixer
+14.2.1/1/69	Martial Artist	likely	martial arts special attack items
+14.2.1/1/77	Agent	unsure	Total Focus nano: guessed Agent
+14.2.1/1/78	Nano-Technician	unsure	Nano Shutdown: guessed NT nano
+14.2.1/1/79	Martial Artist	likely	Fists of Fire is an MA nano
+14.2.1/1/80	Enforcer	sure	under the Enforcer heading; Rage line
+14.2.1/1/81	Doctor	sure	under the Doctor heading; Epsilon Purge
+14.2.1/1/82	Fixer	sure	under the Fixer heading
+14.2.1/1/86	Meta-Physicist	likely	heal pets are MP pets
+14.2.1/1/90	Agent	sure	names Agent
+14.2.1/1/91	Agent	sure	names Agents
+14.2.1/1/92	Agent	sure	names Agent
+14.2.1/1/93	Agent;Meta-Physicist	sure	names Agent and Meta-Physicist pet nanos
+14.2.1/1/94	Agent	sure	names Agents
+14.2.1/1/95	Agent	sure	names Agents
+14.2.1/1/96	Martial Artist;Agent	sure	names Martial Artists and Agents
+14.4.2/1/50	Doctor	likely	names doctors' Complete Healing (removed from NPCs)
+14.4.2/1/60	Trader;Agent	likely	Siphon/Redeem/Traffic AC are Trader lines; False Profession is Agent
+14.4.2/1/62	Fixer	likely	Grid armor is Fixer nano armour
+14.4.2/1/79	Nano-Technician	sure	Nano-Technician heading
+14.4.2/1/80	Nano-Technician	sure	under the Nano-Technician heading
+14.4.2/1/81	Trader	sure	Trader heading
+14.4.2/1/82	Trader	sure	under the Trader heading
+14.4.2/1/83	Trader	sure	under the Trader heading
+14.4.2/1/84	Trader	sure	under the Trader heading
+14.4.2/1/85	Fixer	sure	Fixer heading
+14.4.2/1/86	Fixer	sure	under the Fixer heading
+14.4.2/1/87	Fixer	sure	under the Fixer heading
+14.4.2/1/88	Fixer	sure	under the Fixer heading
+14.4.2/1/89	Fixer	sure	under the Fixer heading
+14.4.2/1/90	Fixer	sure	under the Fixer heading
+14.4.2/1/91	Fixer	sure	under the Fixer heading
+14.4.2/1/92	Fixer	sure	under the Fixer heading
+14.4.2/1/93	Fixer	sure	under the Fixer heading
+14.4.2/1/94	Fixer	sure	under the Fixer heading
+14.4.2/1/95	Martial Artist	sure	Martial Artist heading
+14.4.2/1/96	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/97	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/98	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/99	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/100	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/101	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/102	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/103	Martial Artist	sure	under the Martial Artist heading
+14.4.2/1/104	Agent	sure	Agent heading
+14.4.2/1/105	Agent	sure	under the Agent heading
+14.4.2/1/106	Agent	sure	under the Agent heading
+14.4.2/1/107	Adventurer	sure	Adventurer heading
+14.4.2/1/108	Adventurer	sure	under the Adventurer heading
+14.4.2/1/109	Adventurer	sure	under the Adventurer heading
+14.4.2/1/110	Adventurer	sure	under the Adventurer heading
+14.4.2/1/111	Adventurer	sure	under the Adventurer heading
+14.4.2/1/112	Adventurer	sure	under the Adventurer heading
+14.4.2/1/113	Adventurer	sure	under the Adventurer heading
+14.4.2/1/114	Adventurer	sure	under the Adventurer heading
+14.4.2/1/115	Adventurer	sure	under the Adventurer heading
+14.4.2/1/116	Adventurer	sure	under the Adventurer heading
+14.4.2/1/117	Adventurer	sure	under the Adventurer heading
+14.4.2/1/118	Adventurer	sure	under the Adventurer heading
+14.4.2/1/119	Soldier	sure	Soldier heading
+14.4.2/1/120	Soldier	sure	under the Soldier heading
+14.4.2/1/122	Doctor	sure	names doctors (doctor-only Treatment Library)
+14.5/1/22	Fixer	sure	names the Fixer grid
+14.6/1/42	Meta-Physicist	sure	names Meta Physicist nano line Instill
+14.6/1/43	Engineer	sure	names Engineer nano
+14.6/1/45	Doctor	likely	Omni-Med Enhancement is a Doctor nano
+14.6/1/46	Adventurer	sure	names Adventure(r) nano line
+14.6/1/47	Doctor	sure	names doctor nano
+14.6/1/49	Bureaucrat	sure	names Bureaucrat nano
+14.6/1/50	Bureaucrat	likely	Blizzard of Red Tape is a Bureaucrat nano
+14.6/1/54	Engineer;Meta-Physicist;Bureaucrat	likely	names pet professions (NPC monsters of those professions)
+14.6/1/65	Enforcer	sure	Enforcer heading
+14.6/1/66	Enforcer	sure	under the Enforcer heading
+14.6/1/67	Enforcer	sure	under the Enforcer heading
+14.6/1/68	Enforcer	sure	under the Enforcer heading
+14.6/1/69	Enforcer	sure	under the Enforcer heading
+14.6/1/70	Enforcer	sure	under the Enforcer heading
+14.6/1/71	Soldier	sure	Soldier heading
+14.6/1/72	Soldier	sure	under the Soldier heading
+14.6/1/73	Soldier	sure	under the Soldier heading; Total Mirror Shield
+14.6/1/74	Soldier	sure	under the Soldier heading
+14.6/1/75	Nano-Technician	sure	Nano-Technician heading
+14.6/1/76	Nano-Technician	sure	under the Nano-Technician heading
+14.6/1/77	Trader	sure	Trader heading
+14.6/1/78	Trader	sure	under the Trader heading
+14.6/1/79	Doctor	sure	Doctor heading
+14.6/1/80	Doctor	sure	under the Doctor heading
+14.6/1/81	Doctor	sure	under the Doctor heading
+14.6/1/82	Martial Artist	sure	Martial Artist heading
+14.6/1/83	Martial Artist	sure	under the Martial Artist heading
+14.6/1/84	Martial Artist	sure	under the Martial Artist heading
+14.6/1/85	Martial Artist	sure	under the Martial Artist heading
+14.6/1/86	Martial Artist	sure	under the Martial Artist heading
+14.6/1/87	Martial Artist	sure	under the Martial Artist heading
+14.6/1/88	Martial Artist	sure	under the Martial Artist heading
+14.6/1/89	Martial Artist	sure	under the Martial Artist heading
+14.6/1/90	Martial Artist	sure	under the Martial Artist heading
+14.6/1/91	Martial Artist;Agent	sure	under the Martial Artist heading; names Agents
+14.6/1/92	Fixer	sure	Fixer heading
+14.6/1/93	Fixer	sure	under the Fixer heading
+14.6/1/94	Adventurer	sure	Adventurer heading
+14.6/1/95	Adventurer	sure	under the Adventurer heading
+14.6/1/98	Agent;Martial Artist	sure	names Agent and Martial Artist
+14.6/1/129	Meta-Physicist	likely	healing pets are MP pets
+14.6/1/137	Bureaucrat;Engineer	sure	names bureaucrat and engineer pet shells
+14.6/1/140	Fixer	sure	names Fixers
+14.6/1/153	Bureaucrat	sure	names Bureaucrat implant shops
+14.6.1/1/9	Martial Artist	likely	Bird of Prey: MA special attack
+14.6.1/1/10	Martial Artist	sure	names the Martial Art's special attack
+14.6.1/1/11	Martial Artist	likely	Bird of Prey: MA special attack
+14.6.1/1/12	Martial Artist	likely	Bird of Prey: MA special attack
+14.6.1/2/7	Fixer	sure	names Fixer Grid mission
+14.7.1/1/21	Enforcer	sure	names Enforcer nano shops
+14.7.1/1/22	Nano-Technician	sure	names Nano Technicians
+14.7.1/1/25	Engineer;Bureaucrat;Meta-Physicist	sure	names Engineers, Bureaucrats and Meta-Physicists
+14.7.1/1/26	Adventurer	likely	names adventurer mesmerise versions
+14.7.1/1/28	Nano-Technician;Bureaucrat	sure	names Nano Technician and Bureaucrat
+14.7.1/1/31	Agent;Bureaucrat;Fixer;Nano-Technician;Trader;Engineer;Meta-Physicist	sure	names the professions
+14.7.1/1/47	Agent	sure	names Agent nano programs
+14.7.1/1/49	Adventurer	sure	Adventurer heading
+14.7.1/1/50	Adventurer	sure	under the Adventurer heading
+14.7.1/1/51	Adventurer	sure	under the Adventurer heading
+14.7.1/1/52	Bureaucrat	sure	Bureaucrat heading
+14.7.1/1/53	Bureaucrat	sure	under the Bureaucrat heading
+14.7.1/1/54	Bureaucrat	sure	under the Bureaucrat heading
+14.7.1/1/55	Doctor	sure	Doctor heading
+14.7.1/1/56	Doctor	sure	under the Doctor heading
+14.7.1/1/57	Engineer	sure	Engineer heading
+14.7.1/1/58	Engineer	sure	under the Engineer heading
+14.7.1/1/59	Engineer	sure	under the Engineer heading
+14.7.1/1/60	Engineer	sure	under the Engineer heading
+14.7.1/1/61	Engineer	sure	under the Engineer heading
+14.7.1/1/62	Engineer	sure	under the Engineer heading
+14.7.1/1/63	Martial Artist	sure	Martial Artist heading
+14.7.1/1/64	Martial Artist	sure	under the Martial Artist heading
+14.7.1/1/65	Nano-Technician	sure	Nano-Technician heading
+14.7.1/1/66	Nano-Technician;Fixer	sure	under the Nano-Technician heading; targets Fixers in Grid Armour
+14.7.1/1/67	Soldier	sure	Soldier heading
+14.7.1/1/68	Soldier;Doctor	likely	under the Soldier heading; blocks Doctor's Complete Healing
+14.7.2/1/7	Engineer	sure	names Engineer nano programs
+14.7.3/1/1	Martial Artist	sure	Upon a Wave of Summer: MA special attack
+14.7.4/1/4	Enforcer	sure	Mongo line is an Enforcer nano line
+14.7.4/1/5	Engineer	sure	names engineer nanos
+14.7.4/1/7	Doctor	likely	Complete Heal is a Doctor nano
+14.7.8/1/11	Nano-Technician	sure	names Nano-Technicians
+14.7.8/1/12	Fixer	sure	names Fixer Grid mission
+14.7.8/1/23	Meta-Physicist	sure	names Meta-Physicist Creation weapons
+14.7.8/1/24	Martial Artist	likely	Upon a Wave of Summer: MA special attack
+14.7.8/1/29	Doctor	unsure	Boil Blood: guessed Doctor DoT
+14.7.8/1/30	Engineer	likely	Team Beacon Warp named as Engineer nano in 14.6
+14.7.10/1/20	Martial Artist	sure	names Martial Artists
+14.8/1/15	Meta-Physicist	likely	healing pets are MP pets
+14.8/1/16	Martial Artist	unsure	martial arts / barehanded attacks: MA skill
+14.8/1/29	Meta-Physicist;Bureaucrat	sure	names Meta-Physicists and Bureaucrats
+14.8/1/50	Trader	likely	Divest Skills is a Trader nano line
+14.8/1/70	Bureaucrat;Trader	sure	names Bureaucrat and Trader (charm)
+14.8/1/84	Nano-Technician	sure	names Nano Technicians
+14.8/1/92	Soldier	sure	names Soldiers
+14.8/1/101	Fixer	sure	names Fixers
+14.8/1/103	Trader	likely	Barter Armor is Trader-only armour
+14.8/1/115	Martial Artist	unsure	Iron Circle: guessed MA nano

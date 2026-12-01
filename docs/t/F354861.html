@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>In-game text formatting and hyperlinks after 15.7.0 - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/15.7.html">15.7</a> </p><h1>In-game text formatting and hyperlinks after 15.7.0</h1><p class="why">Community Corner · started 18 November 2004, 15:06 · 1 post · <a href="https://web.archive.org/web/20250530112029/https://forums-archive.anarchy-online.com/showthread.php?354861-In-game-text-formatting-and-hyperlinks-after-15-7-0">the original</a></p></div></header><main class="wrap thread"><article class="post" id="p3165025"><header><b>Cz</b><span class="when">18 November 2004, 15:06</span></header><div class="message">
+							All text formatting and hyperlinks in the info view is now done using HTML.<br />
+<br />
+In the old format you set the color by inserting #Cnn where &quot;nn&quot; was a color-code number referencing one of the predefined colors. When the text renderer found such a color code it would use that color from that point in the text and until it found another color code, or the end of the text (there was no end-tag).<br />
+<br />
+In the new format you set the color using the &lt;font&gt; tag. To make the text green you write it like this; &quot;This text use the default color &lt;font color=green&gt;this text will be green&lt;/font&gt; and this will be back to default&quot;. Always remember to terminate the colored section with &lt;/font&gt;. This will return the color to whatever it was before the previous &lt;font color=xxx&gt; tag (i.e. font-tags can be nested).<br />
+<br />
+Valid color names for the &lt;font&gt; tag are defined in &quot;/cd_image/Gui/Default/TextColors.xml&quot;. All the standard HTML colors and a lot of AO specific colors are defined there. In addition you can specify any color using; &quot;&lt;font color=#RRGGBB&gt;&quot; where RR, GG, BB is the hexadecimal value for the red, green, and blue color component.<br />
+<br />
+<br />
+Also hyperlinks now use regular HTML syntax. In the old version you would write a hyperlink like this; '#L &quot;Link text&quot; &quot;link-target&quot;'. Now you write it like this; '&lt;a href=&quot;link-target&quot;&gt;Link text&lt;/a&gt;'.<br />
+<br />
+Also the format of the link-targets has changed. In the previous version all links would execute chat commands. So to show a text-file you would point the link at &quot;/showfile MyTextFile.txt&quot;. In the new system you link to it like a regular file (&lt;a href=&quot;file://MyTextFile.txt&quot;&gt;Click here to show MyTextFile.txt&lt;/a&gt;).<br />
+<br />
+The possible formats for the URL's (link targets) are:<br />
+<br />
+- &quot;file://FileName&quot;<br />
+The file &quot;FileName&quot; will be attempted loaded and displayed.<br />
+<br />
+- &quot;text://This text will be inserted into the info view if you click the link&quot;<br />
+Everything after &quot;text://&quot; will be displayed in the info view.<br />
+<br />
+- &quot;chatcmd:///command&quot;<br />
+This will execute &quot;/command&quot; as a chat command. Here are some examples:<br />
+<br />
+To send a message to vicinity:<br />
+'&lt;a href=&quot;chatcmd:///say I clicked the link&quot;&gt;Click here to send a message to vicinity&lt;/a&gt;'<br />
+<br />
+To execute the &quot;/angry&quot; emote:<br />
+'&lt;a href=&quot;chatcmd:///angry&quot;&gt;Click here to freak out&lt;/a&gt;'<br />
+<br />
+When you hover the mouse over a &quot;chatcmd://&quot; link a tool-tip will show what command will be executed so you don't have to blindly trust the link text to tell you what will happen when clicking the link.<br />
+<br />
+In addition to the formatting changes you will have to escape a few characters in the normal text to avoid having them confused with HTML tags. The affected characters are; &quot;&lt;&quot; (write as &amp;lt;), &quot;&gt;&quot; (write as &amp;gt;), and &quot;&amp;&quot; (write as &amp;amp;).
+						</div></article></main></body></html>

@@ -1,0 +1,375 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Post 17.0.3 - Personal Research actions feedback - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/17.0.3.html">17.0.3</a> <a href="../v/17.0.5.html">17.0.5</a> <a href="../v/17.1.html">17.1</a> <a href="../v/17.2.html">17.2</a> </p><h1>Post 17.0.3 - Personal Research actions feedback</h1><p class="why">Knowledge Database · started 11 January 2007, 15:34 · 135 posts · <a href="https://web.archive.org/web/20250601102936/https://forums-archive.anarchy-online.com/showthread.php?478526-Post-17-0-3-Personal-Research-actions-feedback">the original</a></p></div></header><main class="wrap thread"><nav class="pages">Page <a href="F478526.html">1</a> <b>2</b></nav><article class="post" id="p4537779"><header><b>mackormick</b> <span class="why">Eleet</span><span class="when">18 January 2007, 19:03</span></header><div class="message">
+							18/01/2006 19H00 (FR time)<br />
+<br />
+patchnote saws:<br />
+<br />
+- Bureaucrat personal research actions should no longer stun yourself and or your team-mates<br />
+<br />
+used wait in that queue and social services in team......<br />
+<br />
+<br />
+and my team mate was STUN AGAIN :-(<br />
+<br />
+ok it seems only social services is still bugged
+						</div></article><article class="post" id="p4537810"><header><b>Keex</b> <span class="why">Mampfdoc</span><span class="when">18 January 2007, 19:15</span></header><div class="message">
+							well ok type1+2 actions should now work together..but..but..does that mean that agent damage-buff-procs no work together, too? can not believe that <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/redface.gif" border="0" alt="" title="Embarrassment" class="inlineimg" />
+						</div></article><article class="post" id="p4537839"><header><b>Keex</b> <span class="why">Mampfdoc</span><span class="when">18 January 2007, 19:30</span></header><div class="message">
+							never mind, broken as before :\
+						</div></article><article class="post" id="p4537842"><header><b>Berserkmc</b> <span class="why">In hide</span><span class="when">18 January 2007, 19:31</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Keex</strong>
+					<a href="F478526-2.html#p4537810" rel="nofollow"></a>
+				</div>
+				<div class="message">well ok type1+2 actions should now work together..but..but..does that mean that agent damage-buff-procs no work together, too? can not believe that <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/redface.gif" border="0" alt="" title="Embarrassment" class="inlineimg" /></div>
+			
+		</div>
+	</div>
+</div>No, they don't. Still... And even more - they overwritten with research procs. Other professions with SL procs will have it blocked also. I think it's about &quot;no initiative&quot; check, just want to see it in DB in mainframe or Auno...
+						</div></article><article class="post" id="p4537856"><header><b>Silirrion</b> <span class="why">Visiting Android</span><span class="when">18 January 2007, 19:40</span></header><div class="message">
+							They should work together now fine, we havent seen any situation yet where they don't.<br />
+<br />
+Slight cross post now from the other thread, but appropriate to repeat here...<br />
+<br />
+They are however clashing with a couple of perk based proc buffs we missed these, we did catch and prevent some from clashing but it would appear that we missed some. Shades I think should be ok with their proc line, but the ones based in perks were missed.<br />
+<br />
+17.1 is currently only a couple of weeks away (pending testing) so they will most likely be fixed in that update. In the interim (before the below) the solution might require us to keep one 'Type' of proc line to an appropriate init only for those professions with those Shadowlands procs, but I will let you know as soon as I know more.<br />
+<br />
+if we can squeeze another update in next week in the interim we might, but I wont be able to say on that until we have spoken with the QA and server team.<br />
+<br />
+In the longer term though we had already sat down today with the coders and found a better long term system for proc management, as the research actions have shown up design flaws in the original implementation. The current method sets stats on the player and those can be overwritten when there are multiple running and its now apparent that we don't have enough proc slots to handle it as well as we would like.<br />
+<br />
+So for 17.2 we will introduce a whole new system that means players could run as many procs as they like without them clashing with each other.<br />
+<br />
+This was over-reaching on an old system and we misjudged how 'easy' it might be for these to work.<br />
+<br />
+As I said the coders have already come up with a system for revamping the older code and we will make interim fixes in the meantime so that both work together until 17.2 goes live.
+						</div></article><article class="post" id="p4537863"><header><b>Zx9256</b> <span class="why">Hmm, what does this do...</span><span class="when">18 January 2007, 19:42</span></header><div class="message">
+							Aside from the issue of research procs blocking accumulator, rending them useless in the vast majority of situations, skill and ac drains still are not fixed for pvp. Hitting players you do not get any buff portion, even though the target gets the intended debuff.
+						</div></article><article class="post" id="p4537867"><header><b>Zx9256</b> <span class="why">Hmm, what does this do...</span><span class="when">18 January 2007, 19:45</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Silirrion</strong>
+					<a href="F478526-2.html#p4537856" rel="nofollow"></a>
+				</div>
+				<div class="message">Shades I think should be ok with their proc line, but the ones based in perks were missed.</div>
+			
+		</div>
+	</div>
+</div>Slight cross post: agents proc nanos, that is not perks but nanos, are also blocked by research procs.
+						</div></article><article class="post" id="p4537871"><header><b>Silirrion</b> <span class="why">Visiting Android</span><span class="when">18 January 2007, 19:48</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Zx9256</strong>
+					<a href="F478526-2.html#p4537867" rel="nofollow"></a>
+				</div>
+				<div class="message">Slight cross post: agents proc nanos, that is not perks but nanos, are also blocked by research procs.</div>
+			
+		</div>
+	</div>
+</div>Yes, we will be sure to get those too <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" />
+						</div></article><article class="post" id="p4537895"><header><b>Asynja</b> <span class="why">Grumpy Godess</span><span class="when">18 January 2007, 20:01</span></header><div class="message">
+							Just a little reminder... The enforcer challenger type of procs (those with scale modifiers) still bugs out randomly and makes the enforcer really really tiny. This is not very good at all, escpesially in a raid situations when tanking. It has happened a few times now that people haven't been able target me for buffing since I'm so small. And today in a mission an hour or so ago a doc couldn't even cast nanos (ie heals) at me because I was so small, probably because the floor got in the way somehow.<br />
+<br />
+I would also like to ask for a small change. The icons of those same challenger type procs (the resulting nano effect that is) should looks a little different compared to the normal challenger nanos. Having three challenger icons running in your ncu window can make you slightly confused at times and result in unneeded nano shutdown, since all three only lasts a very short time and the normal challenger has a nano shutdown effect. At least my first instinct when I see one of those icens run out is to recast challenger, only to notice a bit late that it actually was a proc effect that terminated and that I'm now running around with unnecessary nano shutdown... Buuut... as I said, only a small thing, but kind of annoying.<br />
+<br />
+One other thing that probably doesn't belong here, but it breaks primarly because of the challenger procs in combination with the extra weapons skills gotten from research. These things makes it very easy to get over 3k attack rating, which in turn breaks one rather nice taunt perk. It is the AI perk Arouse Anger I'm talking about. When having more than 3k attack rating that perk attack will inflict 100 points of damage and taunt for very little instead of the 15k that it used to.<br />
+<br />
+Edit: Forgot one small thing.
+						</div></article><article class="post" id="p4538054"><header><b>Zx9256</b> <span class="why">Hmm, what does this do...</span><span class="when">18 January 2007, 21:50</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Zx9256</strong>
+					<a href="F478526-2.html#p4537863" rel="nofollow"></a>
+				</div>
+				<div class="message">[trader] skill and ac drains [procs] still are not fixed for pvp. Hitting players you do not get any buff portion, even though the target gets the intended debuff.</div>
+			
+		</div>
+	</div>
+</div>Will this be fixed too?
+						</div></article><article class="post" id="p4538194"><header><b>Silirrion</b> <span class="why">Visiting Android</span><span class="when">18 January 2007, 23:12</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Zx9256</strong>
+					<a href="F478526-2.html#p4538054" rel="nofollow"></a>
+				</div>
+				<div class="message">Will this be fixed too?</div>
+			
+		</div>
+	</div>
+</div>Yes they will
+						</div></article><article class="post" id="p4538200"><header><b>Silirrion</b> <span class="why">Visiting Android</span><span class="when">18 January 2007, 23:17</span></header><div class="message">
+							Ok, quick update before bedtime <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" /><br />
+<br />
+We will look to do a 17.0.5 update early next week as we will be able to get another build done inbetween and not interfere with the 17.1 schedule. This should provisionally include:<br />
+<br />
+- Resolving the remaining issues with the Trader procs<br />
+- Resolving the issues with the MP debuffs<br />
+- Ensuring that the Agent Type 1 actions don't clash with their proc based nanolines<br />
+- Ensuring the Trader Type 1 actions don't clash with the Accumulator perk actions<br />
+- Resolving the issue with crat proc social services.<br />
+<br />
+Please note that in order to prevent the clashes for the Agents and Traders the Type 1 actions will be ranged only until 17.2 comes out, but since both professions are generally ranged we feel this is a better interim solution then leaving it as it is.<br />
+<br />
+Obviously as always these are provisional, and might change, but we are reasonably confident we can get this update in ahead on 17.0.5 <br />
+<br />
+We will of course let you know as soon as possible when this is confirmed and the details of the downtime.
+						</div></article><article class="post" id="p4538461"><header><b>krumpfwild</b> <span class="why">Soleet</span><span class="when">19 January 2007, 02:07</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Silirrion</strong>
+					<a href="F478526-2.html#p4538200" rel="nofollow"></a>
+				</div>
+				<div class="message">Ok, quick update before bedtime <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" /></div>
+			
+		</div>
+	</div>
+</div>Who allowed you to sleep ? Aren't u supposed to listen player's constant whining 24/7 ? <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" />
+						</div></article><article class="post" id="p4538481"><header><b>Metaing</b> <span class="why">Content Designer</span><span class="when">19 January 2007, 02:25</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>krumpf</strong>
+					<a href="F478526-2.html#p4538461" rel="nofollow"></a>
+				</div>
+				<div class="message">Who allowed you to sleep ? Aren't u supposed to listen player's constant whining 24/7 ? <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" /></div>
+			
+		</div>
+	</div>
+</div>He is listening. He has a forum reader with his mom's voice, which reads to him in his sleep <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" />
+						</div></article><article class="post" id="p4538482"><header><b>Metaing</b> <span class="why">Content Designer</span><span class="when">19 January 2007, 02:26</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Silirrion</strong>
+					<a href="F478526-2.html#p4538200" rel="nofollow"></a>
+				</div>
+				<div class="message">- Resolving the issues with the MP debuffs</div>
+			
+		</div>
+	</div>
+</div>Sounds good <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p4538685"><header><b>amodrek</b> <span class="why">Supa Leet</span><span class="when">19 January 2007, 06:33</span></header><div class="message">
+							make it an option to CHANGE THE LEFT CLICK MOUSE-CAMERA movement you guys added, i understand it may be needed for the new mechs, but at LEAST make it an option to others who cant stand it, it has really ruined my game experiance
+						</div></article><article class="post" id="p4538735"><header><b>Redbar</b> <span class="why">Opifex</span><span class="when">19 January 2007, 07:55</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Silirrion</strong>
+					<a href="F478526-2.html#p4538200" rel="nofollow"></a>
+				</div>
+				<div class="message">- Resolving the remaining issues with the Trader procs</div>
+			
+		</div>
+	</div>
+</div>Nice.  Any chance this will include the issue with the skill drain procs not working properly in teams?  They seem to proc on random team members as it is.<br />
+<br />
+Alas, the only real info I have on this is the soldier in my team asking &quot;Unforgiven debts what is this&quot; when he really should have no way of knowing I'm running that proc (which means it's showing up in his NCU or log window in some way when it shouldn't).<br />
+<br />
+He also claimed his attack rating was being debuffed, but I did not verify to which extent that was actually happening.  It might have been a client side bug or even something unrelated to my drain proc.<br />
+<br />
+I hope this very non-specific info can at least help you reproduce the problem.<br />
+<br />
+Edit: this is referring to the status as of patch 17.0.4, by the way.
+						</div></article><article class="post" id="p4538812"><header><b>Knight15</b> <span class="why">Leet</span><span class="when">19 January 2007, 09:06</span></header><div class="message">
+							I have a few mid (35-81) toons from an old account.<br />
+<br />
+I seen all this new personal research, well I thought I would start a new charator, and made about 5 over 2 accounts. <br />
+<br />
+I have a lvl 5 or 6 MA, with 2 completed personal research done, noticed all monsters at the beach (newcommers) are now green (with a few exceptions), where, all other new toons are facing yellow and orange.<br />
+<br />
+I will admit my lvl 6 MA has 5 more agility and intel, but not as much advantage as a lvl 7 (with yellow, and orange baddies).<br />
+<br />
+Question more simply put till lvl 220, am I hurting my charators by doing personal research?<br />
+<br />
+Just hate putting the time and effort into it to find I am going to be outclassing myself later.
+						</div></article><article class="post" id="p4538932"><header><b>mackormick</b> <span class="why">Eleet</span><span class="when">19 January 2007, 10:55</span></header><div class="message">
+							proc action &quot;Please Hold&quot; is wrong<br />
+<br />
+not making a AOE stun but a single snare of 3 sec :/<br />
+<br />
+description of &quot;please hold&quot; is wrong too<br />
+<br />
+it says: &quot;Please Hold<br />
+Description:<br />
+In combat you will occasionally cause your target to have their runspeed reduced. This is a Type 2 action.&quot;<br />
+<br />
+but on auno description is:<br />
+&quot;Please Hold <br />
+In combat when wielding ranged weapons, you will occasionally cause opponents in the area to be immobilized. This is a Type 2 action. &quot;<br />
+<br />
+and its logicaly make an AOE 8m &quot;Wait in that queue&quot;
+						</div></article><article class="post" id="p4538951"><header><b>Healyhatman</b> <span class="why">Supa Leet</span><span class="when">19 January 2007, 11:08</span></header><div class="message">
+							A lot of the proc descriptions on auno show procs far more powerful and doing completely differnt things than they do in game
+						</div></article><article class="post" id="p4538963"><header><b>mackormick</b> <span class="why">Eleet</span><span class="when">19 January 2007, 11:20</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				A lot of the proc descriptions on auno show procs far more powerful and doing completely differnt things than they do in game
+			
+		</div>
+	</div>
+</div>if the auno description is wrong i lost all my &quot;team building&quot; proc line SKs for nothing cause i did it only for the &quot;please hold&quot; action proc.
+						</div></article><article class="post" id="p4538977"><header><b>varrus</b> <span class="why">Supa Leet</span><span class="when">19 January 2007, 11:28</span></header><div class="message">
+							Procs have been modified several times since the last update of Auno database. Give it time <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p4539009"><header><b>Zx9256</b> <span class="why">Hmm, what does this do...</span><span class="when">19 January 2007, 11:55</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Candyxv</strong>
+					<a href="F478526-2.html#p4538812" rel="nofollow"></a>
+				</div>
+				<div class="message"><br />
+I have a lvl 5 or 6 MA, with 2 completed personal research done, noticed all monsters at the beach (newcommers) are now green (with a few exceptions), where, all other new toons are facing yellow and orange.</div>
+			
+		</div>
+	</div>
+</div>Green leets, reets, lizards and snakes at the beach at level 5-6 sounds about right... orange would mean they were higher in level than you, that is over level 5-6. Which they are not.
+						</div></article><article class="post" id="p4539314"><header><b>muha</b> <span class="why">Former Engi Professional</span><span class="when">19 January 2007, 15:18</span></header><div class="message">
+							There is a standing issue with engi procs that overwrite buffs, making them useless.<br />
+Specifically Energy Transfer overwrites any damage shield you might have running, and Splinter Preservation overwrites any absorb shields such as cocoon. The later is quite dangrtous, I perked an emergency cocoon, and it was immediatly overwriten with the 300ish absorb. I'm quite sure all other damage shields and absorbs do the same.
+						</div></article><article class="post" id="p4539789"><header><b>Knight15</b> <span class="why">Leet</span><span class="when">19 January 2007, 19:45</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Zx9256</strong>
+					<a href="F478526-2.html#p4539009" rel="nofollow"></a>
+				</div>
+				<div class="message">Green leets, reets, lizards and snakes at the beach at level 5-6 sounds about right... orange would mean they were higher in level than you, that is over level 5-6. Which they are not.</div>
+			
+		</div>
+	</div>
+</div><br />
+That would be true, and even &quot;some&quot; on the west shore, but I am talking all &quot;stalkers&quot; and critters on the west beach, BTW leets and reets are white.
+						</div></article><article class="post" id="p4539806"><header><b>IHaveHugeNick</b> <span class="why">Supa Leet</span><span class="when">19 January 2007, 19:54</span></header><div class="message">
+							As mentioned, Splinter Preservation wasnt really fixed in 17.0.4, but instead of overwriting our special blockers, it overwrites our BioCocoon now. Cant say whats worse to be honest but instead of problem with special blockers, this harms both pvm and pvp players. Its the long know problem (adventures have to deal with absorb from damage shields overwriting their cocoon for quite a while). Why fix something in a way that causes a new bug - one well known since 3 years?
+						</div></article><article class="post" id="p4541961"><header><b>champof420</b> <span class="why">Leet</span><span class="when">21 January 2007, 08:29</span></header><div class="message">
+							For Adventurer<br />
+<br />
+Description:<br />
+When struck by an opponent, you will occasionally improve your defense. This is a Type 1 action<br />
+<br />
+when proc fires off i get <br />
+<br />
+Stupor Inducing Herbs<br />
+NaCost: 135NCU cost: 30<br />
+Duration: 00:00:30<br />
+Range: 25m<br />
+Speed:<br />
+Attack 1.36s<br />
+Recharge 3.27s<br />
+Modifier:<br />
+Add All Def. -200
+						</div></article><article class="post" id="p4545567"><header><b>Deaconfrost</b> <span class="why">Leetas</span><span class="when">23 January 2007, 08:52</span></header><div class="message">
+							This issue seems to have arisen in the last few days only...<br />
+<br />
+Disharmony will NOT fire if you have LE Procs running... when running Smashing Fist and Debilitating Strike then Disharmony wont fire... remove them and it does.<br />
+<br />
+WTB Fixed pls <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p4545608"><header><b>Deaconfrost</b> <span class="why">Leetas</span><span class="when">23 January 2007, 09:30</span></header><div class="message">
+							If only running Debilitating Strike, Disharmony will fire.<br />
+<br />
+If I add Smashing Fist as well, it wont fire anymore...<br />
+<br />
+Fix plx <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p4546672"><header><b>louisecyphre</b> <span class="why">Sexeh Zergling</span><span class="when">23 January 2007, 16:11</span></header><div class="message">
+							Yeah, want my disharmony procs back! Fix please!<br />
+when running debilitating strike and strenghten Ki, i don't have my disharmony procs anymore.
+						</div></article><article class="post" id="p4547856"><header><b>Deaconfrost</b> <span class="why">Leetas</span><span class="when">23 January 2007, 23:44</span></header><div class="message">
+							and isnt mentioned in 17.1 preliminary patch notes...<br />
+<br />
+Hope another fix is coming before 17.1, MA's need disharmony! <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" />
+						</div></article><article class="post" id="p4551928"><header><b>deniska</b> <span class="why">Supa Leet</span><span class="when">25 January 2007, 15:41</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Deaconfrost</strong>
+					<a href="F478526-2.html#p4547856" rel="nofollow"></a>
+				</div>
+				<div class="message">and isnt mentioned in 17.1 preliminary patch notes...<br />
+<br />
+Hope another fix is coming before 17.1, MA's need disharmony! <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" /></div>
+			
+		</div>
+	</div>
+</div>Bamp, fix it plx!
+						</div></article><article class="post" id="p4554825"><header><b>DaviasI</b> <span class="why">DEFENSIVE_MODIFICATION</span><span class="when">26 January 2007, 21:15</span></header><div class="message">
+							Any particular insight on why:<br />
+<br />
+1) Why the MP proc  research 10 proc super-ego strike was nerfed to less than half of what it started out as?<br />
+<br />
+2) Why the MP research 10 proc supress fury is actually nothing more than Wrath Abatement?  Especially when prior to the &quot;Fix&quot;, the proc was landing on the MP who tried to use it for significantly more than that.
+						</div></article><article class="post" id="p4566363"><header><b>Zindle</b> <span class="why">Leet</span><span class="when">2 February 2007, 00:42</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>doogyrev</strong>
+					<a href="F478526.html#p4523656" rel="nofollow"></a>
+				</div>
+				<div class="message">FIXER <br />
+<br />
+Proc: Fish in a barrel <br />
+<br />
+Still lowers my evades <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/frown.gif" border="0" alt="" title="Frown" class="inlineimg" /></div>
+			
+		</div>
+	</div>
+</div>This is still happening to my fixer in 17.0.5. I'm not sure but it may not happen until after I've used the Acrobat and/or Reinforce Slugs perks.<br />
+<br />
+I should also mention that it appears to stack, i.e. my evades appear to get lower and lower as the mission progresses. There is no evade debuff visible in my NCU other than 'fish in a barrel' though I'd assume if it were the debuff and not the buff it was showing I'd get a second NCU entry for that.
+						</div></article><article class="post" id="p4603522"><header><b>Nemessis</b> <span class="why">Leetas</span><span class="when">22 February 2007, 23:55</span></header><div class="message">
+							Keeper Proc Bugged:<br />
+<br />
+Type 1 Affiliated Renewal<br />
+<br />
+i have never ever seen this one go off..<br />
+<br />
+i trained Symbiotic bypass and it rocks, it fires quite often kind of reminds me of Glory from ai weapons
+						</div></article><nav class="pages">Page <a href="F478526.html">1</a> <b>2</b></nav></main></body></html>

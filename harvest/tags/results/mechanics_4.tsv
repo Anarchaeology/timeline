@@ -1,0 +1,93 @@
+id	family	value	confidence	kind	reason
+17.7/1/45	mechanics	Game mechanics	unsure	combat	Engineer pet dogs: damage no longer drops with more attack rating at some AR ranges (bug fix)
+17.7/1/52	mechanics	Game mechanics	likely	combat	Ranged attacks on NPCs no longer allowed from beyond the range they can return fire
+17.7/1/54	mechanics	Game mechanics	likely	progression	Dying in a mech now gives resurrection sickness; no mech can be ordered while sick (outside the battlestation)
+17.7/1/57	mechanics	Game mechanics	likely	pvp	Dying on the battlestation removes all hostile PvP effects
+17.8.2/1/3	mechanics	Game mechanics	unsure	pvp	Area-of-effect abilities no longer affect duel encounters
+17.8/1/25	mechanics	Game mechanics	likely	pvp	Team PvP: all team members in the vicinity get credit for a kill
+17.8/1/31	mechanics	Game mechanics	likely	pvp	Duelling players are not affected by outside buffs or heals
+17.8/1/44	mechanics	Game mechanics	likely	pvp	PvP kill rewards outside the battlestation diminish: kills remembered 4 hours, more than five on one target give nothing
+17.8/1/49	mechanics	Game mechanics	likely	stats	Social-tab items check no requirements except gender, breed, profession and side, and give no benefits
+17.8/1/50	mechanics	Game mechanics	unsure	other	Equipping an item in a social weapon slot disables combat
+17.8/1/63	mechanics	Game mechanics	likely	combat	Perks always land on the target selected when fired, even if the target is switched before they complete
+17.8/1/64	mechanics	Game mechanics	likely	combat	Perk action chains needing several professions' perks changed
+17.8/1/65	mechanics	Game mechanics	likely	combat	Chain perks now work without the previous chain step running, at reduced effect
+17.8/1/66	mechanics	Game mechanics	likely	combat	Chain perks keep their full, unchanged effect when used as part of the chain
+17.8/1/83	mechanics	Game mechanics	unsure	combat	Listed perks now require the user to be in combat to execute
+17.8/1/114	mechanics	Game mechanics	sure	stats	Computer Literacy counts only up to 3000 for the shop buy and sell price bonus
+17.8/1/115	mechanics	Game mechanics	likely	other	Items can no longer be used while in a mech
+17.8/1/116	mechanics	Game mechanics	likely	pvp	Friendly buffs are no longer removed on death in the battlestation
+17.8/1/117	mechanics	Game mechanics	unsure	pvp	Lasertags can no longer be placed during the grace period
+17.8/1/118	mechanics	Game mechanics	unsure	pvp	Leaving the battlestation before the session ends locks you out of re-entering for 10 minutes
+17.9.2/1/2	mechanics	Game mechanics	unsure	nanos	Fear no longer affects players
+17.9/1/19	mechanics	Game mechanics	likely	combat	Shade perk chains now check the user, not the target, for the previous step, so chains carry from one target to another
+17.9/1/60	mechanics	Game mechanics	unsure	pvp	DoT effects no longer kill players after a duel ends
+17.9/1/61	mechanics	Game mechanics	unsure	pvp	Players must be above 25% health to finish planting PvP attack beacons
+17.9/1/62	mechanics	Game mechanics	unsure	pvp	Neutral players can be buffed by their chosen side on the battlestation
+17.9/1/65	mechanics	Game mechanics	sure	other	Stealth: Concealment vs Perception checks now use buffed values
+18.0.1/1/8	mechanics	Game mechanics	likely	nanos	Pets and NPCs are not affected by the PvP fear nanos
+18.0.2/1/3	mechanics	Game mechanics	likely	stats	Everyone gets one full IP reset (not saveable or collectable) after the LOX character changes
+18.0.2/1/5	mechanics	Game mechanics	unsure	progression	Perk reset NPC added on the Jobe Platform
+18.0.2/1/8	mechanics	Game mechanics	unsure	pvp	All debuffs are removed from pets and owners in the battlestation decontamination room
+18.0.2/1/11	mechanics	Game mechanics	likely	stats	Monsters no longer get out-of-combat heal delta during combat
+18.0.3/1/2	mechanics	Game mechanics	likely	nanos	Stuns no longer break charmed pets
+18.0.3/1/4	mechanics	Game mechanics	unsure	stats	Monster in-combat regeneration fixed
+18.0.4/1/3	mechanics	Game mechanics	likely	nanos	NCU wipes of any kind no longer remove reward buffs
+18.0/1/10	mechanics	Game mechanics	likely	pvp	Orbital strikes no longer kill full-health players: they knock back, damage and briefly snare
+18.1/1/7	mechanics	Game mechanics	likely	stats	Map Navigation can now be reset; resetting removes maps and map upgrades
+18.2.2/1/15	mechanics	Game mechanics	unsure	pvp	Battlestation player kills have a random chance to drop a VP reward item scaled by level
+18.3.1/1/46	mechanics	Game mechanics	unsure	progression	Chain death now works correctly for neutral players
+18.3.10/1/1	mechanics	Game mechanics	likely	other	Loot rights: NPCs forget damage done to them over time, so a later full kill gets the loot
+18.3.11/1/10	mechanics	Game mechanics	likely	pvp	Friendly AoEs no longer benefit your opponent in a duel
+18.3.12/1/1	mechanics	Game mechanics	likely	nanos	All hostile nanos are removed from pets when the master dies
+18.3.13/1/1	mechanics	Game mechanics	unsure	pvp	Always-open PvP area added with seven level ranges (level 10+)
+18.3.13/1/2	mechanics	Game mechanics	likely	pvp	New battlestation level ranges: 10-30, 31-60, 61-100, 101-150, 151-174, 175-214, 215-220; fewer players needed
+18.3.13/1/5	mechanics	Game mechanics	likely	progression	Deaths in PvP no longer lose unsaved XP
+18.3.14/1/1	mechanics	Game mechanics	sure	speed	Martial Arts special attacks no longer put the user in nano recharge
+18.3.2/1/30	mechanics	Game mechanics	likely	combat	Players summoned by a boss get a 5-second root with a 37% chance to break on hit
+18.3.2/1/39	mechanics	Game mechanics	likely	other	Stealth: Concealment/Perception checks now made on the server, not the client
+18.3.6/1/4	mechanics	Game mechanics	likely	combat	Concealment vs Perception checked on each use attempt in PvM, so repeated Aimed Shots work in teams
+18.3.9/1/1	mechanics	Game mechanics	likely	other	Loot rights: NPCs forget damage done to them over time, so a later full kill gets the loot
+18.3/1/27	mechanics	Game mechanics	unsure	progression	Chain death now works correctly for neutral players
+18.4.13/1/19	mechanics	Game mechanics	unsure	other	Treatment kits can be used on pets out of combat
+18.4.3/1/1	mechanics	Game mechanics	likely	pvp	Battlestation ranges 151-174 and 175-214 become 151-200 and 201-214
+18.4.6/1/6	mechanics	Game mechanics	likely	progression	Being killed by an alien no longer loses AXP
+18.4.8/1/11	mechanics	Game mechanics	unsure	pvp	Battlestation decontamination time adjusted; its heal stops outside the room
+18.4.8/1/12	mechanics	Game mechanics	unsure	pvp	Battlestation control points cannot be captured during the grace period
+18.4.8/1/31	mechanics	Game mechanics	unsure	speed	Many high-level monsters get their intended Initiative skills, so they hit faster and are harder to debuff
+18.4/1/15	mechanics	Game mechanics	likely	progression	XP gained with XP gain disabled now goes to the XP pool
+18.4/1/16	mechanics	Game mechanics	likely	progression	Terminating adds current unsaved XP to the XP pool
+18.4/2/10	mechanics	Game mechanics	likely	progression	XP gained with XP gain disabled now goes to the XP pool
+18.4/2/11	mechanics	Game mechanics	likely	progression	Terminating adds current unsaved XP to the XP pool
+18.5.1/1/16	mechanics	Game mechanics	likely	pvp	Only items flagged Use Hostile or Use Friendly now PvP-flag the user
+18.5.1/1/28	mechanics	Game mechanics	likely	nanos	Debuffs that break on attack or debuff no longer taunt and so break themselves
+18.5.1/1/36	mechanics	Game mechanics	likely	nanos	All boss and raid reward buffs share one stacking line, with level ranges
+18.5.2/1/38	mechanics	Game mechanics	unsure	pvp	Last items that unintentionally PvP-flagged players cleaned up
+18.5.2/1/47	mechanics	Game mechanics	likely	progression	Experience constructs, shop, PvP and seasonal XP buffs no longer stack with the Bureaucrat XP aura (given higher multipliers)
+18.5.2/1/66	mechanics	Game mechanics	likely	nanos	All long-term XP buffs are in the same nano line
+18.5.2/1/70	mechanics	Game mechanics	likely	nanos	Raid buffs are zone-validated and cannot be used below their intended level range
+18.5.2/1/81	mechanics	Game mechanics	sure	combat	Shadowlands environmental damage is now nano damage, so the player's damage add no longer increases it
+18.5.2/1/83	mechanics	Game mechanics	likely	pvp	The PvP flag no longer lets team members damage each other through pets or perks
+18.5.3/1/22	mechanics	Game mechanics	unsure	progression	Shadow Knowledge needs a higher faction standing (pop-up replaces the Shadowlands question)
+18.5.4/1/4	mechanics	Game mechanics	likely	progression	Players no longer lose SK when levelling up
+18.5/1/28	mechanics	Game mechanics	likely	other	Pets: Meta-Physicist and Bureaucrat robot pets no longer despawn; only social and charmed pets are temporary
+18.5/1/29	mechanics	Game mechanics	likely	nanos	Engineer and Bureaucrat AoE auras now work as team auras, not vicinity auras
+18.5/1/30	mechanics	Game mechanics	likely	nanos	Team auras: no more accidental PvP flagging from players nearby, and no buffing a duel opponent
+18.5/1/31	mechanics	Game mechanics	likely	nanos	Team auras also affect the user's pets and team mates out of vicinity
+18.5/1/33	mechanics	Game mechanics	likely	pvp	PvP flag for acting against an already flagged player cut from 15 to 5 minutes
+18.5/1/34	mechanics	Game mechanics	likely	pvp	PvP flag from certain daily missions no longer gives the Land Control Tower flag; still 15 minutes
+18.5/1/35	mechanics	Game mechanics	likely	pvp	PvP flag from the I Fail button cut to 5 minutes
+18.5/1/36	mechanics	Game mechanics	likely	pvp	PvP flag for attacking a Land Control Tower with no organization cut from 4 hours to 1 hour
+18.5/1/43	mechanics	Game mechanics	likely	nanos	Buff nano formulas with zero duration no longer count as buffs
+18.5/1/44	mechanics	Game mechanics	unsure	nanos	Low-level fear nanos no longer fear the target permanently
+18.5/1/45	mechanics	Game mechanics	unsure	combat	Taunt nanos no longer damage the target for 1 health
+18.5/1/46	mechanics	Game mechanics	sure	combat	Nano damage is now affected by the individual damage modifier stats
+18.5/1/47	mechanics	Game mechanics	sure	combat	Damage modifier gear now raises casters' nano damage output
+18.5/1/48	mechanics	Game mechanics	likely	combat	Items and buffs with NanoDamageMultiplier adjusted for damage modifiers now applying to nanos
+18.5/1/65	mechanics	Game mechanics	likely	pvp	Actions on a PvP-flagged player now give the user a temporary PvP flag
+18.5/1/66	mechanics	Game mechanics	likely	pvp	Temporary PvP flag: casting a friendly or hostile nano on a flagged player
+18.5/1/67	mechanics	Game mechanics	likely	pvp	Temporary PvP flag: attacking a flagged player with a pet
+18.5/1/68	mechanics	Game mechanics	likely	pvp	Temporary PvP flag: using an item on a flagged player
+18.5/1/69	mechanics	Game mechanics	unsure	combat	Auto Attack disabled (unclear whether only against PvP-flagged players)
+18.5/1/70	mechanics	Game mechanics	unsure	other	/pet hunt command disabled (unclear whether only against PvP-flagged players)
+18.5/1/84	mechanics	Game mechanics	likely	nanos	Instance reward buffs no longer stack with each other, and show in the target's NCU window

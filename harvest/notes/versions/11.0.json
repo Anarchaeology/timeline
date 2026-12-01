@@ -1,0 +1,9 @@
+{
+ "version": "11.0",
+ "date": "2001-06-11",
+ "date_from": "decisions.tsv, on or before",
+ "decision": "keep: beta start",
+ "note": "Timeline marker: the client the 2001 beta started from. The first notes are \"Changes from 11.0 to 11.1\" (11.1 by 11 June 2001), so 11.0 came out on or before that; its exact day isn't known (a 2002 forum thread naming it is not its date).",
+ "inventory_notes_in": "",
+ "notes": []
+}

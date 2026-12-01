@@ -1,0 +1,182 @@
+{
+ "version": "15.9.2",
+ "date": "2005-05-04",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.9.2",
+   "date": "",
+   "text": "- Reduced the timer that dictates when you can re-take CRU missions from 24 hours to 20 hours.\n- Resolved the issue with symbiants and implants reporting to be in the incorrect category in shops.\n- Removed the LFT channels from the chat servers as the new LFT interface makes them redundant.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 27",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=27"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050901)",
+     "date": "2005-09-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050901191049/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018192012/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20070630)",
+     "date": "2007-06-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070630235631/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2081: Version 15.9 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204071749/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2081&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=27)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021410/http://launcher.anarchy-online.com/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=27)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200329/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=27)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154855/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=27)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145651/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=27)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074920/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=27)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153448/http://launcher.anarchy-online.com:80/patches?patch_id=27"
+    }
+   ]
+  },
+  {
+   "heading": "Server Side Update 9th May 2005",
+   "date": "2005-05-09",
+   "text": "- Increased the difficulty of Camera Sentinels in Shadowlands indoor instances\n- Fixed the drop rate of The Chirop eggs required for building player city structures",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 27",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=27"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050901)",
+     "date": "2005-09-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20050901191049/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20051018)",
+     "date": "2005-10-18",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20051018192012/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20070630)",
+     "date": "2007-06-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070630235631/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2081: Version 15.9 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204071749/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2081&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=27)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028021410/http://launcher.anarchy-online.com/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=27)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200329/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=27)",
+     "date": "2009-05-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090501154855/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=27)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206145651/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=27)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727074920/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=27)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153448/http://launcher.anarchy-online.com:80/patches?patch_id=27"
+    }
+   ]
+  }
+ ]
+}

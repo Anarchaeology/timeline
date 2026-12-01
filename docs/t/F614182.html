@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Any updated damage dumpers for 18.7? - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/18.7.html">18.7</a> </p><h1>Any updated damage dumpers for 18.7?</h1><p class="why">18.7 Update Forum · started 25 May 2015, 15:46 · 3 posts · <a href="https://web.archive.org/web/20250605185245/https://forums-archive.anarchy-online.com/showthread.php?614182-Any-updated-damage-dumpers-for-18-7">the original</a></p></div></header><main class="wrap thread"><article class="post" id="p6213844"><header><b>nanoforcer</b> <span class="why">Small boned damnit!</span><span class="when">25 May 2015, 15:46</span></header><div class="message">
+							Any dumpers out there that have been updated to handle the new deflect of 18.7? Not sure how the dumpers handle it, if they read it as simple damage or skip the line etc.  In any case it would be helpfull if the parser could handle it gracefully, so we can se how many of my hits actually got deflected on a certain target and how many i myself deflected etc etc.
+						</div></article><article class="post" id="p6213876"><header><b>Otansaanpas</b> <span class="why">Supa Leet</span><span class="when">26 May 2015, 07:16</span></header><div class="message">
+							The combat logging in AO has been awkwardly bad since beginning of time.<br />
+<br />
+for example lines like<br />
+[&quot;#000000004200000a#&quot;,&quot;Other hit by other&quot;,&quot;&quot;,1276564490]Someone absorbed 9397 points of fire damage.<br />
+makes really not much sense and yet there they are. <br />
+id like to know who absorbed 9k and who was the source, but nocando.<br />
+<br />
+it wouldn't surprise me if deflection is as much of a mess.<br />
+someone deflected 638 points of damage.
+						</div></article><article class="post" id="p6213907"><header><b>lainbr</b> <span class="why">MP Professional</span><span class="when">26 May 2015, 17:31</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Otansaanpas</strong>
+					<a href="F614182.html#p6213876" rel="nofollow"></a>
+				</div>
+				<div class="message">someone deflected 638 points of damage.</div>
+			
+		</div>
+	</div>
+</div>Actually it is &quot;Someone hit 10 points of whatever damage on Someone else. Glancing hit.&quot;<br />
+Current dumper probably consider they as normal damage, but it is possible to get the info about deflect. It just need to be coded the same way as critical hit detection.
+						</div></article></main></body></html>

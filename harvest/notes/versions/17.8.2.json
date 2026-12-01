@@ -1,0 +1,26 @@
+{
+ "version": "17.8.2",
+ "date": "2008-05-07",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from the forum",
+ "note": "Tarib (Funcom), Update Notes board, 7 May 2008: \"Here are the release notes for today's update 17.8.2 (short but nice)\", three fixes. Its patch file's date (29 July 2008) is a re-upload: 17.8.2 to 17.9.0 is dated 18 June 2008.",
+ "inventory_notes_in": "forum later",
+ "notes": [
+  {
+   "heading": "",
+   "date": "",
+   "text": "Here are the release notes for today's update 17.8.2 (short but nice ):\n- Resolved several issues where pets would get disconnected from their master in the battlestation.\n- Resolved issue with some area of effect abilities effecting duel encounters.\n- Resolved several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 528875 post 5178489 (Update Notes, tarib): 17.8.2 Update Notes",
+     "date": "2008-05-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250530092614/https://forums-archive.anarchy-online.com/showthread.php?528875-17-8-2-Update-Notes"
+    }
+   ]
+  }
+ ]
+}

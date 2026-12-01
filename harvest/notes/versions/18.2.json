@@ -1,0 +1,54 @@
+{
+ "version": "18.2",
+ "date": "2009-09-29",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.2 Update Release Notes",
+   "date": "",
+   "text": "- New Orbital Nightclub “The Grind” added to Sunrise Station. Watch the launcher for news of the big opening night!\n- Client should now switch to the default map should the custom one not exist.\n- Character preferences should now save correctly on new characters.\n- Xan pistols can now be “used” in the inventory to create a left-handed version that fits the character model better when held in the left hand.\n- Startup missions in the shuttleport now have waypoints.\n- Surgery Clinic added to the Sunrise Station Luxury Apartments.\n- ICC Grid entrance and exit added.\n- Full Auto support added for Fixers through personal research lines and perks.(310 additional points available for now…more to come with the upcoming AI perk changes.)\n- Experienced Survivor should now display correctly in the NCU after zoning.\n- Nanoprogram: “Wake Up Call” recharge reduced from 3 to one second.\n- Level 200+ Neutral Side change forms now available in SL gardens.\n- /stuck functionality fixed in several locations.\n- Xan Merit board base neck modifiers increased.\n- Corrected several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 45",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=45"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2541: Version 18.2 Release Notes",
+     "date": "2009-10-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20100526141659/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2541&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=45)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132339/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=45)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080456/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=45)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153412/http://launcher.anarchy-online.com:80/patches?patch_id=45"
+    }
+   ]
+  }
+ ]
+}

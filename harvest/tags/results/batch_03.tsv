@@ -1,0 +1,111 @@
+id	professions	confidence	reason
+14.9/1/12	Nano-Technician	sure	names Nano Technician
+14.9/1/13	Soldier;Doctor	sure	names soldier and doctor; Alpha and Omega is a Doctor team heal
+14.9/1/14	Trader	sure	names trader (Margin Call)
+15.0/1/3	Bureaucrat	sure	names Bureaucrat nano programs
+15.0/1/6	Martial Artist	sure	names Martial Artists
+15.0/1/9	Adventurer;Shade	sure	names Adventurers and Shades (Backstab)
+15.0/1/11	Martial Artist;Keeper;Shade	likely	names Martial Artists; Dimach also used by Keeper and Shade
+15.0/1/25	Meta-Physicist	sure	names Meta-Physicists' pets
+15.0/1/41	Fixer	likely	Grid Armor is a Fixer nano line
+15.0/1/42	Nano-Technician	unsure	Nullity Sphere thought to be an NT shield
+15.0/1/44	Adventurer	sure	names Adventurers
+15.0/1/45	Meta-Physicist	sure	names Meta-Physicists
+15.0/1/46	Meta-Physicist	sure	names Meta-Physicists
+15.0/1/47	Meta-Physicist	sure	names Meta-Physicists and MPs
+15.0/1/48	Fixer	sure	names Fixers
+15.0/1/69	Nano-Technician	sure	names Nano Technicians
+15.0.2/1/12	Meta-Physicist	sure	names Meta-Physicist pets
+15.0.2/1/17	Agent	sure	names Agents
+15.0.2/1/20	Adventurer;Doctor	sure	names Adventurer and Doctor nano programs
+15.0.6/1/8	Fixer	sure	names Fixer
+15.0.7/1/2	Fixer	sure	names Fixer
+15.0.7/1/3	Keeper	sure	names Keeper (Fury)
+15.0.7/1/6	Bureaucrat	likely	Directorship: Bureaucrat perk line
+15.0.8/2/3	Fixer	sure	names Fixers and the Fixer Grid
+15.2/1/20	Bureaucrat	sure	names Bureaucrat
+15.2/1/21	Bureaucrat	sure	names Bureaucrat
+15.2/1/22	Fixer	sure	names Fixer (Tap Notum Vein)
+15.2/1/23	Engineer	sure	names engineer
+15.2/1/24	Fixer	sure	names Fixer
+15.2/1/64	Trader	sure	names Traders
+15.2/1/82	Keeper;Shade	sure	names Keeper and Shade
+15.2/1/83	Shade	sure	names Shades
+15.3/1/14	Enforcer	unsure	Bane of the Challenger thought to be an Enforcer Challenger-line nano
+15.3/1/24	Trader	sure	names Trader
+15.3/1/31	Agent	sure	names Agents
+15.3/1/32	Agent	likely	under the Agent throwing-weapons list
+15.3/1/33	Agent	likely	under the Agent throwing-weapons list
+15.3/1/34	Agent	likely	under the Agent throwing-weapons list
+15.3/1/35	Agent	likely	under the Agent throwing-weapons list
+15.3/1/36	Agent	likely	under the Agent throwing-weapons list
+15.3/1/37	Agent	likely	under the Agent throwing-weapons list
+15.3/1/38	Agent	likely	under the Agent throwing-weapons list
+15.3/1/39	Agent	likely	under the Agent throwing-weapons list
+15.3/1/40	Agent	likely	under the Agent throwing-weapons list
+15.3/1/41	Agent	likely	under the Agent throwing-weapons list
+15.3/1/46	Bureaucrat	likely	Directorship: Bureaucrat perk line
+15.4/1/14	Keeper;Shade	sure	names Keepers and Shades
+15.4/1/16	Agent	sure	names Agent
+15.4/1/17	Bureaucrat	sure	names Bureaucrat
+15.4/1/18	Bureaucrat	sure	names Bureaucrat
+15.4/1/19	Bureaucrat;Doctor;Trader	sure	names Bureaucrat, Doctor and Trader
+15.4/1/20	Keeper	sure	names Keepers
+15.4/1/21	Trader	likely	Wrangle is a Trader nano line
+15.4/1/22	Meta-Physicist	sure	names Meta-Physicists
+15.4/1/49	Nano-Technician	sure	names Nano Technicians
+15.4/1/82	Meta-Physicist	sure	names Meta-Physicist
+15.4/1/92	Enforcer;Bureaucrat	sure	names Enforcers and Bureaucrats
+15.4/1/97	Adventurer;Fixer	sure	names Adventurers and Fixers
+15.4/1/104	Adventurer	sure	names Adventurer Suit
+15.4/1/107	Enforcer;Keeper	sure	names Enforcers and Keepers
+15.4/1/108	Bureaucrat	likely	Directorship: Bureaucrat perk line
+15.4/1/145	Meta-Physicist	sure	names Meta-Physicist
+15.4/1/155	Enforcer;Bureaucrat	sure	names Enforcers and Bureaucrats
+15.4/1/160	Adventurer;Fixer	sure	names Adventurers and Fixers
+15.4/1/167	Adventurer	sure	names Adventurer Suit
+15.4/1/170	Enforcer;Keeper	sure	names Enforcers and Keepers
+15.4/1/171	Bureaucrat	likely	Directorship: Bureaucrat perk line
+15.4.1/1/13	Meta-Physicist	sure	names Meta-Physicists
+15.4.1/1/15	Bureaucrat	sure	names Bureaucrat
+15.4.1/2/3	Trader	likely	Wranglers are Trader nanos
+15.5/1/16	Bureaucrat	sure	names Bureaucrat
+15.5/1/17	Bureaucrat	sure	names Bureaucrat
+15.5/1/18	Trader	sure	names Trader
+15.5/1/20	Nano-Technician	unsure	Null Space Disruptor thought to be an NT nano
+15.5/1/21	Fixer	sure	names Fixer
+15.5/1/24	Bureaucrat;Fixer	unsure	Cut Red Tape thought Bureaucrat; checks Fixer Grid Armor
+15.5/1/25	Enforcer	likely	Mongo's: Enforcer taunt line
+15.5/1/28	Nano-Technician	likely	Izgimmer's: NT nuke
+15.5/1/29	Nano-Technician	likely	Izgimmer's: NT nuke
+15.5/1/30	Meta-Physicist	likely	confuse-and-cloud-the-mind pets are MP pets
+15.5/1/31	Martial Artist	sure	names Martial Artist
+15.5/1/32	Bureaucrat	sure	names Bureaucrat
+15.5/1/33	Adventurer	sure	names Adventurer
+15.5/1/69	Engineer	sure	names Engineer
+15.5/1/80	Agent	sure	names Agent
+15.5/1/101	Doctor	unsure	Malicious Prohibition thought to be a Doctor perk
+15.5/1/102	Nano-Technician	unsure	Notum Overflow thought to be an NT perk
+15.5/1/103	Agent	likely	Assassin: Agent perk line
+15.5/1/104	Soldier	unsure	Triangulate Target thought to be a Soldier assault-rifle perk
+15.5/1/110	Soldier	unsure	Triangulate Target thought to be a Soldier assault-rifle perk
+15.5.3/1/5	Adventurer;Agent;Bureaucrat;Doctor;Enforcer;Engineer;Fixer;Keeper;Martial Artist;Meta-Physicist;Nano-Technician;Shade;Soldier;Trader	sure	names all fourteen professions
+15.5.4/1/4	Martial Artist	sure	names Martial Artists
+15.5.4/1/6	Adventurer	sure	names Adventurers
+15.5.4/1/7	Bureaucrat	likely	Voice of Truth: Bureaucrat nano
+15.5.4/1/8	Bureaucrat	unsure	My Way / Peer Pressure / Voice of One thought Bureaucrat nanos
+15.5.4/1/9	Bureaucrat	sure	names Bureaucrat
+15.5.4/1/10	Doctor	sure	names Doctor
+15.5.4/1/11	Fixer	sure	names Fixers
+15.5.4/1/12	Martial Artist	sure	names Martial Artists
+15.5.4/1/15	Trader	sure	names Traders
+15.5.4/1/16	Enforcer	sure	names Enforcer
+15.5.4/1/20	Keeper	sure	names Keepers
+15.5.4/1/23	Adventurer	sure	names Adventurer Armor
+15.5.4/1/28	Meta-Physicist	sure	names Meta-Physicist
+15.5.4/1/29	Nano-Technician	likely	Izgimmer-Modified Cyberdeck: NT item
+15.5.4/1/32	Meta-Physicist	sure	names Metaphysicist Body Armors
+15.5.4/1/34	Engineer	sure	names Engineer
+15.5.4/1/35	Engineer	sure	names Engineer
+15.5.4/1/38	Doctor	likely	Nano Surgeon: Doctor perk line
+15.5.4/1/39	Soldier	likely	assault-rifle perks (Laser Paint Target, Napalm Spray): Soldier

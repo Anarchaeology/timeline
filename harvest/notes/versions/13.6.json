@@ -1,0 +1,96 @@
+{
+ "version": "13.6",
+ "date": "2002-02-06",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)",
+ "notes": [
+  {
+   "heading": "Changes text 13.6",
+   "date": "",
+   "text": "**Mission Changes:**\n- On certain settings (Bad/Money) you would occasionally get only two missions to choose from instead of five. This should now be fixed.\n**GUI Changes:**\n- A new help menu has been added. If you type /help you will now open a new window with an overview of all the different help menus available. Here, you will find information about the basics of the game, and how to use the different commands.\n**Item Changes:**\n- All Hacked Symbio-Grafts should now work.\n- Trimmers: The feedback in the chat window when using trimmers on robot pets has been corrected.\n- Added a new taunt item, Da Taunter!\n- All Omni-Med Uniform pieces should now give the bonus listed in the item description. Hellooooo Nurse!\n- Attack of the Snake should now work properly, even when the item has a Quality Level over 100.\n- \"Rubi-Ka World Collectables\" now use their proper icons.\n- Reflect Bracelets should now work. The reason they didn't work was a missing stat.\n- Tank Armours will no longer turn black/brown/worn after zoning - They will keep their original colours.\n- Auto Targeting Computers (for Ranged Weapon Tradeskills) were in the incorrect booth. They've been moved from the Melee parts booth to the Ranged booth. Lazy shopkeepers!\n- New deflection shields are available!\n- The damage type of the Stigma Rifle has been changed from projectile to poison, to reflect the description it has had all along, \"The Stigma Rifle is a well-known rifle, as it is outlawed in most areas of the galaxy. It fires a small stream of poisonous gas, flaring up on impact.\"\n- Ring of Luck - Defensive now adds to your defensive skill (it added to offensive instead).\n- There are more kinds of backpacks now! -w00t!-\n- The \"Kalinkalov Mz-99\" had \"brawl\" as a requirement. We don't have support for brawling with ranged weapons, so we've removed \"brawl\" from this Assault Rifle.\n- The description on damage increasing items has been fixed. Previously it stated that this was a % increased, which was wrong. It is a straight increase, not a %. Be aware that this is not a nerf as the way the items operate has not changed in any manner, only the description of the item was fixed.\n**Chat Changes:**\n- JAPANESE CHAT - INFORMATION\nFrom patch 13.6 there is support for Japanese characters and input methods in the in-game chat. First and foremost it supports Windows 98, 2k and XP.\nThis adds several new elements to the user interface for Japanese users.\nThere are two new hotkeys that are used to toggle between Japanese and English input.\nTo switch from English to Japanese, you hit CTRL-I. To toggle between Hiragana and Katakana conversion mode you hit CTRL-K.\nThere are some restrictions however:\nIn public channels (vicinity, shopping, seeking team, OOC clan, Omni, Neutral) you MUST tick the check box to be able to both receive and send Japanese messages. If you do NOT tick this box, which can be found in the Misc options menu, you will neither receive nor be able to send Japanese text messages. The reason for this is to avoid \"spamming\" to English speaking players who can't understand the character-set.\nThe Japanese channel only works within the playfield you're in, for further distances you must still use /tell.\nYou cannot use Japanese characters in names\nThe font, which is used by the chat-window, is now user-configurable. This allows Japanese players to select a font that supports Japanese characters (the default font does NOT). As an added feature for all languages, it allows all players to change both the font and the font-size in the chat-window. The font can be configured from the settings-panel in the launcher.\n**NOTE:**I.e. /tell, /me, /macro etc. must still be written in English, the message afterwards can be written in Japanese. If you are not allowed to write Japanese, you will receive an error message.\n- Chat will no longer be spammed when leaving the Grid.\n- You can now set the \"colours of chat channels\":/content/support/guides/manual/chapter07/colours.html in a text file (this only affects what you see)\n- Grid Terminals will now let you know when you do not meet the skill requirements.\n- You will now get an appropriate message when trying to trade with a character already in trade.\n**Nano Changes:**\n- Adjusted how NPCs react to \"Healing over Time\" nano programs. This change should make the life of Doctors a little easier.\n- It is now possible to upload the nano program \"Aggressive Captivation.\"\n- Size problems with the Ruse of Taren lines have been fixed\n- Several Nano Programs with stunning effects did not work properly, they now do:\n- Curse of Chronos\n- Neural Stunner (NT)\n- Tight Embrace (BC)\n- Living Embalmment (BC)\n- Flash Coma (BC)\n- Confining Bonds (BC)\n- Chains of Iron (BC)\n- Death's Gaze (AG)\n- The stun segments of the following direct-damage nanos were also fixed:\n- Thunderous Blow (NT)\n- Furious Assault (NT)\n- Electrifying Containment (NT)\n- The \"Thought Juggler\" nano is now possible to execute.\n- Bureaucrat Fix: The remainder of the bureaucrat's speech nanos have been added.\n- Projectile Magnet nano program has been fixed: The crystal and nano had different skills and requirements.\n- Team Terrain Knowledge and Team Free Movement had a problem and now affect all members in the team as intended.\n- Team Skill Wrangler (Superior) didn't process the buff aspect at all, now it does.\n- Engineer: Trap Artifice will now stack with Crowbar Subtlety.\n- Personal Grid Beacon nano was missing the nano points cost stat.\n- The duration of Quivering Wreck was too short. It has now been set to 29 seconds.\n- Engineer's buff and debuff auras were in the same stacking line. This has been changed so that the engineer can have 1 buff and 1 debuff aura going at the same time.\n- The Martial Artist's controlled destruction nanos (Crash of Thunder, etc) no longer debuff nano skills for 2 minutes. They now debuff for 15 or 20 seconds. The recharge delay on these nanos was also reduced accordingly. They have also been drastically reduced in nano point cost and NCU requirements.\n**Playfield Changes:**\n- One new static dungeon: Camelot Castle!\n- Fixed a Reclaim Terminal in Andromeda.\n- Some trees in Clondyke were floating in mid-air. They are now firmly placed on the ground, as trees usually are.\n- Carbon rich rocks can now be found in certain playfields.\n- All mission dungeons in the \"Brown Cave\" style have been upgraded. This will improve pet pathing a great deal.\n- The exit points for Rome and Omni HQ have been switched in the Grid, to correspond better with the two cities' level range.\n- We have made the exit points in the Grid a bit smaller, to prevent players from triggering them accidentally.\n**General Changes:**\n- Fixed a number of spelling errors.\n- Slightly changed the way the stationary automated surgery clinic places the treatment buff on you. It now does this as a hostile nano (both so you cannot remove it manually and also so it does not take any NCU space). The effect still only lasts for 5 minutes, and is still removed when you zone. This was done to once and for all stop the ability to stack the treatment buff by cheating. The way it works has not changed in any other way.\n- Also fixed a bug where if you used the clinic with exactly 300 credits it wasn't working correctly.\n- Adventurers in Sabre Tooth and Wolf form can now go through doorways without a problem.\n- Large pets such as Slayerdroids can now fit through doorways.\n- We have had to increase the hitpoints on several NPCs that are meant for missions. These were giving too much experience compared to the risk involved.\n- Scooplets have been removed from missions.\n\"Provide your feedback to the patch here.\":https://forums.anarchy-online.com/showthread.php?s=7e69e5f2bdff12287c373904da87df7f&threadid=9769",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 3",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=3"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020214)",
+     "date": "2002-02-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020214081012/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_6.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602124152/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_6.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_6.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516004929/http://anarchy-online.com:80/content/game/inproduction/live/old/13_6.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2062: Version 13.6 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204015007/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2062&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=3)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153347/http://launcher.anarchy-online.com:80/patches?patch_id=3"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=3)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021319/http://launcher.anarchy-online.com/patches/patch.html?patch_id=3"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=3)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200351/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=3"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=3)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164552/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=3"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=3)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206181209/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=3"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=3)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080031/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=3"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "version": "16.0",
+ "date": "2005-09-21",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot, forum later (preliminary)",
+ "notes": [
+  {
+   "heading": "Version 16.0",
+   "date": "",
+   "text": "**Alien Invasion Changes**\n- Trimmer - Improve Actuators will now work as intended.\n- Fixed an issue with aliens having problems pathing to a city controller in Stret East Bank.\n- Chopped down some trees to make it easier for aliens to reach their targets in Central Artery Valley.\n- Fixed a problem in 4 Holes where aliens had problems pathing to the city.\n- Removed some monsters that spawned inside a city in Stret West Bank.\n- Fixed a city slot in Lush Fields to prevent a problem with floating buildings.\n- Fixed feedback for missing Alien Invasion expansion in criteria checks.\n- The clinique plastique no longer renders your head invisible if you were wearing sunglasses when using it.\n**Shadowlands Changes**\n- New Nano Technician Nano line. NTs will find a new line of nano resist debuffing nanos in the Shadowlands Gardens.\n- Nano Technicians now have access to improved versions of some of their root and calm nanos.\n- Shadowlands Bureaucrat charms have had specialization requirements fixed and their durations adjusted to correctly reflect the hierarchy of difficulty required to execute them.\n- Mobs in Inferno missions have had their Psychic skills lowered, this should make it easier for Bureaucrat’s to find a useable pet.\n- The Fixer snare line nanos Intense Micro Entanglement, Intense Personal Entanglement, Intense Gravity Bindings and Intense Targeted Nanoweb should be working properly now.\n- The Fixer nano Slip of Intent should now upload properly.\n- Placed the nano Primordial Dissipation in the Inferno Garden shops.\n- Red Dusk should now work as intended.\n- The Shadowlands Temples will now reset after 90 minutes.\n- Self-only perks now execute on yourself correctly even if you have no target, or have a monster targeted.\n- Added PvP level restriction checks for using friendly perk items on players. This now correctly follows the same rules that govern nanos.\n- It is no longer possible to use friendly items and perks on towers.\n- Body Tackle, Curing Touch, Moonmist, Nano Feast, Chaos Ritual and Pulverize Perk Specials should all now grey out correctly.\n- Fixed a spelling error in the dialog of Prophet Nar Shere.\n- Spirits of Feet Defence now have a foot spirit icon.\n**Classic Changes**\n- **New Ground Textures**New high quality ground textures have been added on Rubi-Ka. You can now choose what quality of ground textures to display from the options menu. (F10 > Visual > Textures > Ground Texture Quality)\n- The city of Old Athens has been given a significant facelift.\n- The mountain view from Borealis is now more impressive.\n- **Biomare Dungeon Overhaul**– The Biomare dungeon in the longest road has been overhauled with new adventures for players up to level 100. You can find the release article \"here\":http://www.anarchyonline.com/content/game/inproduction/features/foremans.html\n- The dungeon has been level locked accordingly.\n- All the previous loot still drops in the dungeon (although it may now appear in a different location) however the most sought after items that previously dropped in the dungeon now also appear as drops from some of the existing Rubi-Ka boss encounters. This will enable those players that may still want to acquire these items to do so even if they are over level 100.\n- A new Whom-Pah route has been added between Biomare and 2HO\n- Players who logged out in the old version of Biomare prior to the patch will find themselves outside the next time they log in.\n- **Pet AI Changes**- The following improvements have been made to pet AI and commands:\n- When the master performs a local teleport, the pet will immediately reconnect regardless of the distance between the pet and the master. (It was previously limited to 25 meters)\n- Pet command range, and the distance a master can stay away from an attacking pet has both been set to 42 meters. If you give a command to a pet that is outside of this range, you will receive a warning.\n- Pets will now clear their hatelist on /pet attack, /pet behind and /pet follow. This should allow their masters to help prevent them wandering off and trying to fight mobs you didn’t ask them to.\n- Pets no longer attack anything that has its master on its hatelist. Pets should now only go after those mobs that are actually attacking the master's team or their pets.\n- Engineer dog pets now give their masters feedback when commands are issued.\n- Added \"Coast of Peace\" and \"Coast of Tranquillity\" to the Rubi-Ka in-game planet map. (Moved map coordinates to the file. cd_image/Gui/Default/MapCoords.xml.)\n- Vicinity Loot messages. When you loot items from a corpse what you loot will now be reported to new vicinity channels. There are two new virtual chat groups, one for team loot messages and one for vicinity loot messages.\n- Items no longer go to reclaim upon death. They will stay in your inventory. Reclaim terminals will remain in game so that any players who logged out with items in reclaim can still reclaim them.\n- PLEASE NOTE: this does not remove the need to use the save terminal ! It is simply that your items now stay in your inventory, you still die as normal and return to your last save location.\n- Nano programs will now automatically add themselves to the first available shortcut bar slot when they are uploaded for the first time. This feature can be enabled and disabled in options. (F10 > GUI > Misc)\n- A new option has been added to enable or disable the NCU window opening when you upload a new nano for the first time. (F10 > GUI > Misc)\n- The nano casting animation will now be played even when the last animation isn't finished.\n- The level limit for free for all PvP has been increased to 200 (please note that level ranges still apply so being below 200 is not ‘protection from all above that’ a level 220 player can legally fight down to level 175 for example).\n- Side change forms now give a more accurate estimate of the time that they lock the side skill.\n- Tower attack messages are now sent when an attacker has initiated a new attack. An attack is considered new if it is the first in a tower combat cycle, or if the attacker has not started attacks for more than one hour.\n- The Iron Circle buff now properly requires 26 NCUs.\n- Slayerdroid Transference can no longer be executed while polymorphed.\n- Trader Nano leech nanos are now cancelled when the target leaves the playfield.\n- Beacon warp has been disabled in the ICC shuttleport.\n- Trader charms will now be broken if the trader is shaken out of his trance.\n- Neutral characters will no longer receive token chance progression messages (as they cannot receive quest tokens).\n- Added check in the tower build menu for the NW expansion.\n- You will no longer get the \"Executing Nano Program: ...\" if you don't meet the requirements.\n- Missions from mission terminals now have a shorter description.\n- The description of the Omni-Tek Award - Triple Flag of Humility is now changed to reflect the name of the award, as well as the number of tokens needed for the next version.\n- Advanced Restoration Kit is now properly locking the First Aid skill of the user rather then the recipient of the heal.\n- Second Tier Keeper Greaves now display properly.\n- Corpses would sometimes not disappear...this has been fixed.\n- NPC's will no longer wander into water when they aren't supposed to.\n- Removed a couple of big monsters from the ACG missions.\n- Fixed a visual bug allowing wielding of several weapons in one hand.\n- Changed the text for when the player is missed by a special attack, or the player misses with a special attack.\n- The \"/stuck\" command now does a fair attempt at using valid language in the feedback.\n- Added confirmation dialogs to \"/org leave\" and \"/quit\".\n- When your head flashes during talking, helmets will no longer change colour.\n- Enhanced the dialogue messages you receive when disbanding an organisation.\n- Assigned the correct Mesh to certain NPC's.\n- Fixed a problem with zoning between 4 Holes and Andromeda.\n- Fixed a hole in the ground in 4 Holes.\n- The party mixers who give the cyber armour quests should now have slightly different chats. (Not all of them talking about Newland anymore)\n- Cleared up some confusion about the goals of Jack Legchopper quests.\n- Simon Silverstone's dialog is updated.\n- Fixed a spelling error on the Failed Ring of Flying.\n- Long Axe and Whings construction manuals will no longer be available from vendors.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 28",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=28"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050924)",
+     "date": "2005-09-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050924211151/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20051003)",
+     "date": "2005-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051003230505/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018160240/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018163358/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_0_0.html (20051217)",
+     "date": "2005-12-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051217135928/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_0_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_0_0.html (20070614)",
+     "date": "2007-06-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070614210611/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_0_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1963: Version 16.0 Release Notes",
+     "date": "2005-10-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204031627/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1963&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=28)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153453/http://launcher.anarchy-online.com:80/patches?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=28)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021515/http://launcher.anarchy-online.com/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=28)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200335/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=28)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154900/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=28)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132737/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=28)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082333/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=28"
+    }
+   ]
+  }
+ ]
+}

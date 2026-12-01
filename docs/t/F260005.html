@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>15.5 CHAT - Converting bots to use new references (TECHNICAL) - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/15.5.html">15.5</a> </p><h1>15.5 CHAT - Converting bots to use new references (TECHNICAL)</h1><p class="why">Knowledge Database · started 30 March 2004, 00:08 · 26 posts · <a href="https://web.archive.org/web/20250608002736/https://forums-archive.anarchy-online.com/showthread.php?260005-15-5-CHAT-Converting-bots-to-use-new-references-(TECHNICAL)">the original</a></p></div></header><main class="wrap thread"><article class="post" id="p2401345"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">30 March 2004, 00:08</span></header><div class="message">
+							<i>N.B. This is only as accurate as the current patch on Testlive (<b>15.5.0.9</b>) - and yes, I've tried it all myself. :-)<br />
+<br />
+(Copied from my post on Test forums about the same topic)</i><br />
+<br />
+<br />
+Hi all,<br />
+<br />
+For those of you who are messing about with chat bots and things, here are a couple of guides to making links that work in the new chat.<br />
+<br />
+<br />
+<b><i>ITEM REFERENCES</i></b><br />
+These are simple.  The format is:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;a href=&quot;itemref://lowid/highid/ql&quot;&gt;Item Name&lt;/a&gt;</pre>
+</div>You replace <span style="font-family: courier new">lowid</span> with the first (lowest) AOID of the item and <span style="font-family: courier new">highid</span> with the second (highest) AOID of the item.  <span style="font-family: courier new">ql</span> is quality level of the item.  So a couple of examples are in order I feel:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">1. &lt;a href=&quot;itemref://222879/222880/120&quot;&gt;First Tier Nano Technician Gloves&lt;/a&gt;
+2. &lt;a href=&quot;itemref://204755/204755/1&quot;&gt;Stygian Desolator&lt;/a&gt;</pre>
+</div>So you can see example 1, shows QL120 Tier1 NT gloves <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" /> and example 2 shows the Stygian Desolator (check the QL for SPECIAL items on aodb.info, because it's not always 1.)<br />
+<br />
+<br />
+<b><i>CHARACTER REFERENCES</i></b><br />
+Character references are equally as simple.  The format for character references is given as:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;a href=&quot;charref://type/instance/description&quot;&gt;Character Name&lt;/a&gt;</pre>
+</div>The only part of this we are interested in is <span style="font-family: courier new">description</span>.  The other two don't really seem to be meaningful (for us as players), so I just set them to <span style="font-family: courier new">1</span>.  Some people say you should be setting <span style="font-family: courier new">type</span> to <span style="font-family: courier new">50000</span> but I haven't seen a difference; at the end of the day it's pretty much up to you.  In any case, example time! (Blatantly stolen from Cz's post, but modified to work...)<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;a href='charref://1/1/Donte &quot;Fluffy&quot; Rm\r\n
+Dated: 12/01/03\r\n
+Breed: Nanomage\r\n
+Gender: Male\r\n
+Profession title: NoTitle\r\n
+Profession: Not chosen yet.\r\n
+Level: 0\r\n
+Alignment: omni\r\n
+Side Xp Bonus: 0.24%\r\n
+Specializations:\r\n
+\r\n
+Maps: None\r\n
+Map reader upgrades: None.'&gt;Donte &quot;Fluffy&quot; Rm&lt;/a&gt;</pre>
+</div>Whew! Note that where <span style="font-family: courier new">\r\n</span> is shown, that's actually the ASCII sequence (hex) 0D0A.  (e.g. a carriage return followed by a linefeed.)  Ignore the actual linebreaks there, they're just there to make the post a bit less wide (you had to scroll for 3 hours to see the end of it.)<br />
+<br />
+So as you can see all the data is passed in the HREF. This has a couple of interesting side effects (one of which we'll explore in a sec).<br />
+<br />
+<br />
+<b><i>CUSTOM DIALOGS/REFERENCES</i></b><br />
+Which brings us nicely onto custom dialogs!  I was a bit worried at first actually, because I couldn't see a way of doing this, but after discussing things with Marius (that poor chat coder...) I've figured out a way of getting custom dialogs to work with minimum hassle for _now_ at least.  What we're going to do is use the charref:// protocol and cheat.  <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" /><br />
+<br />
+Check it out:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;a href=&quot;charref://1/1/blob&quot;&gt;Link Text&lt;/a&gt;</pre>
+</div>Remember the old blobs you used to have to send?  Let's have an example of one of those... say some happy dialog with a bit of colour and a link:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">#C19 My Funky Dialog\r\n#L&quot;Click me for FUN!&quot; &quot;/tell funbot cybor&quot;</pre>
+</div>(Again, the <span style="font-family: courier new">\r\n</span> there is a CR/LF pair.)<br />
+The simple way to get this to work is simply pass that as your charref description. Blindingly obvious when you think about it. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" /><br />
+Okay, going to throw a bit of PHP code at you here (since most people seem to use the PHP bots...)<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">$dialog = &quot;#C19 My Funky Dialog\r\n#L\&quot;Click me for FUN!\&quot; \&quot;/tell funbot cybor\&quot; &quot;;
+tell_user($sender, &quot;&lt;a href='charref://1/1/&quot; . $dialog . &quot;'&gt;Funky Dialog&lt;/a&gt;&quot;);</pre>
+</div>Note that I have used <span style="font-family: courier new">'</span> in the &lt;a&gt; tag instead of <span style="font-family: courier new">&quot;</span> deliberately, to avoid confusing the parser.  (And yes I know about the PHP tags, but they made it unreadable! :P)<br />
+<br />
+Well with that knowledge you should be able to convert almost all of the old stuff into the new (I'm pretty sure I'm going to be able to convert <i>everything</i>. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />)<br />
+<br />
+Hopefully this'll help someone... any further explanation needed feel free to hit me up in-game or PM me. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />  <br />
+<br />
+If you have comments etc please post here, I'm subscribed to this thread so I'll see it that way... <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" />
+						</div></article><article class="post" id="p2401378"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">30 March 2004, 00:17</span></header><div class="message">
+							<b><i>THINGS TO BEAR IN MIND!!</i></b><br />
+<ul><li style="">If you need to use the <span style="font-family: courier new">&quot;</span> character in your custom reference, enclose the entire thing with <span style="font-family: courier new">'</span>s ... e.g. <span style="font-family: courier new">&lt;a href='charref://1/1/Pink &quot;Byrn&quot; Boots'&gt;</span><br /></li><li style="">If you do the above you CANNOT USE <span style="font-family: courier new">'</span> in the custom ref anywhere!!  It'll break it.<br /></li><li style="">You cannot use <span style="font-family: courier new">&gt;</span> symbols in the custom reference AT ALL.  The parser incorrectly interprets them as the end of the &lt;a&gt; tag... <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/rolleyes.gif" border="0" alt="" title="Roll Eyes (Sarcastic)" class="inlineimg" /> </li></ul><br />
+<br />
+<b><i>edit</i></b>: If you want to use a &gt; in the custom reference, using <span style="font-family: courier new">&amp;gt;</span> instead works as of 15.5.0.7. :-)
+						</div></article><article class="post" id="p2401894"><header><b>Mordeathen</b> <span class="why">Phear Leet</span><span class="when">30 March 2004, 04:20</span></header><div class="message">
+							&gt; ' &quot; etc can't be escaped with a blackslash?
+						</div></article><article class="post" id="p2402231"><header><b>Eclipce</b> <span class="why">Leetas</span><span class="when">30 March 2004, 07:17</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">$dialog = '#C19 My Funky Dialog\r\n #L &quot;Click me for FUN!&quot; &quot;/tell funbot cybor&quot;';
+tell_user($sender, '&lt;a href=&quot;charref://1/1/'.$dialog.'&quot;&gt;Funky Dialog&lt;/a&gt;');</pre>
+</div>If you use single quotes instead of double quotes you will gain speed by not making php parse the entire string for variables and the like.<br />
+<br />
+I have never understood why people insist on using double quotes<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">echo &quot;mytext $myvar&quot;;</pre>
+</div>When using single quotes, even when using concatenation, is faster.<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">echo 'mytext '.$myvar;</pre>
+</div>
+						</div></article><article class="post" id="p2402617"><header><b>_______________Predi</b> <span class="why">Leet</span><span class="when">30 March 2004, 10:05</span></header><div class="message">
+							can somebody send me the ip from chat-testlive ???
+						</div></article><article class="post" id="p2402953"><header><b>Docgalaad</b> <span class="why">Phear Leet</span><span class="when">30 March 2004, 12:48</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				// &quot;chat1.d1.funcom.com&quot; is the Test Server
+			
+		</div>
+	</div>
+</div>
+						</div></article><article class="post" id="p2403045"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">30 March 2004, 13:26</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<i>Originally posted by Mordeathen </i><br />
+<b>&gt; ' &quot; etc can't be escaped with a blackslash? </b>
+			
+		</div>
+	</div>
+</div>The parser, as far as I can tell, totally ignores backslashes (i.e. they're treated just like any other regular character.)<br />
+<br />
+<br />
+Most people use &quot;s I think because it's easier to just use them everywhere than try to remember which language needs which quotes. :P  (I always get it wrong in Pascal-based languages. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="wink2" class="inlineimg" />)<br />
+<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">$dialog = '#C19 My Funky Dialog\r\n #L &quot;Click me for FUN!&quot; &quot;/tell funbot cybor&quot;';
+tell_user($sender, '&lt;a href=&quot;charref://1/1/'.$dialog.'&quot;&gt;Funky Dialog&lt;/a&gt;');</pre>
+</div>This, won't work - you have &quot;s in the string you're sending, so you need to use 's for the href.  If you want to do this, do it like so:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">$dialog = '#C19 My Funky Dialog\r\n #L &quot;Click me for FUN!&quot; &quot;/tell funbot cybor&quot;';
+tell_user($sender, '&lt;a href=\\'charref://1/1/'.$dialog.'\\'&gt;Funky Dialog&lt;/a&gt;');</pre>
+</div>Incidentally if you've ever looked at the Zend engine, it's pretty intelligent; if there's no $ in the string, it won't go trying to parse variables out of it.  So you only lose a scan of the string, which is negligible on modern processors.  Personally I tend to lean towards readability. :-)
+						</div></article><article class="post" id="p2403433"><header><b>Eclipce</b> <span class="why">Leetas</span><span class="when">30 March 2004, 15:41</span></header><div class="message">
+							*sigh* I still dont like to use double quotes <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p2413680"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">2 April 2004, 11:25</span></header><div class="message">
+							Something that I've been asked a lot on test:  Colours and links in the refs work the same way (for colours - use <span style="font-family: courier new">#C?</span> where ? is the colour number.  For links use <span style="font-family: courier new">#L</span>.).<br />
+<br />
+For colours in actual messages use<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;font color=&quot;#RRGGBB&quot;&gt;text&lt;/font&gt;</pre>
+</div>e.g.<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;font color=&quot;#FF9090&quot;&gt;Pretty pink text!&lt;/font&gt;</pre>
+</div>edit: lol, fixed &quot;color&quot;, sorry about that, English heritage eh wot old chaps. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" />
+						</div></article><article class="post" id="p2413834"><header><b>Valoor</b> <span class="why">Leet</span><span class="when">2 April 2004, 12:40</span></header><div class="message">
+							So there is an essential question for me. Is it possible to fake itemrefs just by typing &lt;a href=&quot;itemref://204755/204755/1&quot;&gt;Stygian Desolator&lt;/a&gt; into the chatline?<br />
+<br />
+This would open scammers a new way of offering items they do not have...
+						</div></article><article class="post" id="p2413858"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">2 April 2004, 12:53</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<i>Originally posted by Xarrion </i><br />
+<b>So there is an essential question for me. Is it possible to fake itemrefs just by typing &lt;a href=&quot;itemref://204755/204755/1&quot;&gt;Stygian Desolator&lt;/a&gt; into the chatline?<br />
+<br />
+This would open scammers a new way of offering items they do not have... </b>
+			
+		</div>
+	</div>
+</div>No. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" /><br />
+<br />
+When you enter &lt; or &gt; as a player, they are automatically converted into &amp;lt; and &amp;gt; by the chat system.  So, you can't even post random coloured messages <i>at the moment</i> (note that as this is a testlive patch, it's all subject to change)<br />
+<br />
+The result of this is that if you typed in <span style="font-family: courier new">&lt;a href=&quot;itemref://204755/204755/1&quot;&gt;Stygian Desolator&lt;/a&gt;</span> it would appear exactly as that.
+						</div></article><article class="post" id="p2413886"><header><b>Cz</b><span class="when">2 April 2004, 13:08</span></header><div class="message">
+							Sticky. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p2414043"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">2 April 2004, 14:13</span></header><div class="message">
+							Oh no, I guess this means I have to keep it updated. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" /><br />
+<br />
+( Thanks Cz :-) )
+						</div></article><article class="post" id="p2421548"><header><b>______________Hessax</b> <span class="why">Leet</span><span class="when">5 April 2004, 07:44</span></header><div class="message">
+							editted out, bit too technical.
+						</div></article><article class="post" id="p2426801"><header><b>_____________Migisan</b> <span class="why">Eleet</span><span class="when">6 April 2004, 09:44</span></header><div class="message">
+							it's font color, not font colour<br />
+currently it doesn't matter because color is deactivated...
+						</div></article><article class="post" id="p2426951"><header><b>ktyak</b> <span class="why">Leetas</span><span class="when">6 April 2004, 10:15</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<i>Originally posted by Migisan </i><br />
+<b>it's font color, not font colour<br />
+currently it doesn't matter because color is deactivated... </b>
+			
+		</div>
+	</div>
+</div>Apologies if you were 'joking' but the spelling of color / colour depends on whether you are using American English or British English.<br />
+<br />
+British English: Colour<br />
+American English: Color<br />
+<br />
+<img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p2427053"><header><b>ktyak</b> <span class="why">Leetas</span><span class="when">6 April 2004, 10:40</span></header><div class="message">
+							Hi,<br />
+<br />
+You can use &amp;amp;quot; to put in a &quot;.<br />
+<br />
+E.g.<br />
+<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;a href=&quot;charref://1/1/It's some &amp;amp;quot;Quoted&amp;amp;quot; text in a window&quot;&gt;Left Click this Underlined Link&lt;/a&gt;</pre>
+</div>If you do it this way then you can use the ' (single quote / apostrophe) character in the referenced text (window/blob/dialog). It doesn't support &amp;amp;apos; or &amp;amp;#xx; unfortunately.<br />
+<br />
+It is particularly useful when you need to use the #L &quot;...&quot; &quot;...&quot; construct.<br />
+<br />
+<img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" />
+						</div></article><article class="post" id="p2428344"><header><b>Presco</b> <span class="why">Leet</span><span class="when">6 April 2004, 15:46</span></header><div class="message">
+							I have been reading up on this post, and noticed that no one has mentioned that you can increment the highid, for each charref you have in the same message. By doing this, you will allow the reciever of the message to click on the first link, and then on the second without the window closing. <br />
+<br />
+So no more &quot;click on the first link (window pops up) then click on the second link (window is closed) click on the second link (window pops up)&quot;.<br />
+<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">&lt;a href='charref://1/1/my link content'&gt;First link&lt;/a&gt; &lt;a href='charref://1/2/my link content'&gt;Second link&lt;/a&gt;</pre>
+</div>There has been some talk about how this should be done. Some say that it should be 20 digits to make sure it does not collide with some highid's that FC uses. <br />
+<br />
+For my own part I am just using a random 8 digit number, and I have not had any problems with it so far.
+						</div></article><article class="post" id="p2432315"><header><b>Docgalaad</b> <span class="why">Phear Leet</span><span class="when">7 April 2004, 13:18</span></header><div class="message">
+							What amona said is not that you have to use a 20 digit random ID, but you can use UP TO a 20 digit random number. That is infinetly safe and doesnt use more ressources to generate.
+						</div></article><article class="post" id="p2508388"><header><b>r4v3n</b> <span class="why">Leetas</span><span class="when">28 April 2004, 09:07</span></header><div class="message">
+							hiya, <br />
+<br />
+was just wondering if it is at all possible to use dynamic variables within 'The chat references system' as it stands atm.<br />
+<br />
+For example:<br />
+(viewer) name of the person viewing it if not the same as the sender<br />
+(sender) name of the person triggering/sending the content<br />
+(sender-prof) profession of the person viewing an info/net-info/news<br />
+<br />
+And also if you can use (if) (else) (do) commands.<br />
+<br />
+Why ask..<br />
+<br />
+I have wanted to create an info for a while now for Teir2 parts lists &amp; dont really want to create a seperate one for every prof.<br />
+<br />
+If you can throw some light on this subject i'd be v chuffed <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" /><br />
+<br />
+Example as follows (It doesnt work coz im no coder, but hopefully someone that knows about this sort of thing may be able to help).<br />
+<br />
+The following is put into a script in the script folder.<br />
+<br />
+/tell %t For Tier2 Info Click &lt;a href=&quot;charref://50000/4104/(green)This info is to help with Tier2 Raid part distrobution (2)(white)Name: (viewer)(1)Profession : (sender-prof)(2)Due to your Profession [ (sender-prof) ](1)you need the following: (1)(if)(sender-prof)=agent(do)(yellow)Advent of the Impeteus(1)Will of the Tempestuous(else)(/if)(if)(sender-prof)=fixer(do)(yellow)Advent of the Impeteus(1)Will of the Reposeful(else)(/if)(if)(sender-prof)=martial artist(do)(yellow)Advent of the Impeteus(1)Will of the unshakable(else)(/if)(if)(sender-prof)=doctor(do)(yellow)Advent of the Benign(1)Will of the Reposeful(else)(/if)(if)(sender-prof)=keeper(do)(yellow)Advent of the Benign(1)Will of the unshakable(else)(/if)(if)(sender-prof)=nano technician(do)(yellow)Advent of the Benign(1)Will of the Tempestuous(else)(/if)(if)(sender-prof)=soldier(do)(yellow)Advent of the Prudent(1)Will of the Tempestuous(else)(/if)(if)(sender-prof)=enforcer(do)(yellow)Advent of the Prudent(1)Will of the unshakable(else)(/if)(if)(sender-prof)=adventurer(do)(yellow)Advent of the Prudent(1)Will of the Reposeful(else)(/if)(if)(sender-prof)=engineer(do)(yellow)Advent of the Industrious(1)Will of the unshakable(else)(/if)(if)(sender-prof)=trader(do)(yellow)Advent of the Industrious(1)Will of the Reposeful(else)(/if)(if)(sender-prof)=shade(do)(yellow)Advent of the Passionate(1)Will of the unshakable(else)(/if)(if)(sender-prof)=meta physicist(do)(yellow)Advent of the Passionate(1)Will of the Reposeful(else)(/if)(if)(sender-prof)=bureaucrat(do)(yellow)Advent of the Passionate(1)Will of theTempestuous(else)(white)hmmm k no profession :/(new)GM's &amp; testers should not be collecting Tier2 parts..unless they are to be donated to me :P(/if)&quot;&gt;here&lt;/a&gt; enjoy !!<br />
+<br />
+<br />
+I bet someone says something about nested IF statements...<img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/confused.gif" border="0" alt="" title="Confused" class="inlineimg" />
+						</div></article><article class="post" id="p2509009"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">28 April 2004, 13:12</span></header><div class="message">
+							*boggle*<br />
+<br />
+Well you could have a bot that like, listened out for a command like <div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">info tier2 &lt;prof&gt;</pre>
+</div> and then made the ref from that...
+						</div></article><article class="post" id="p2509106"><header><b>r4v3n</b> <span class="why">Leetas</span><span class="when">28 April 2004, 13:47</span></header><div class="message">
+							Thx for the reply Byrn...<br />
+<br />
+didnt think i'd get one tbh <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/tongue.gif" border="0" alt="" title="Stick Out Tongue" class="inlineimg" /> <br />
+<br />
+But do you know if  what i suggest is possible...?<br />
+<br />
+I did set up infos/ refs that did this on a bot a long time ago... but thought the idea of using dynamic infos looked quite fun &amp; possibly have lots more uses than the one i listed.<br />
+<br />
+Maybe guild roleplay quests...<br />
+<br />
+anyway thx again for the reply <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" />
+						</div></article><article class="post" id="p2512549"><header><b>Docgalaad</b> <span class="why">Phear Leet</span><span class="when">29 April 2004, 10:32</span></header><div class="message">
+							Unfortunatly (or fortunatly) it's not possible to do exactly what you described. But, as Byrn said it, a bot could do it for you very well. <br />
+<br />
+In AO, the scripts are just a batch of successive commands you would type in the chatline yourself. There are no trick commands common to a basic language. No if/then/else statements.<br />
+And no lookup functions either. <br />
+<br />
+You need a bot <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/tongue.gif" border="0" alt="" title="Stick Out Tongue" class="inlineimg" />
+						</div></article><article class="post" id="p2512561"><header><b>Byrn</b> <span class="why">Supa Leet</span><span class="when">29 April 2004, 10:38</span></header><div class="message">
+							At the moment there's no way of actually doing that kind of thing in the ref itself as far as I know; you could possibly do something with a GUI modification though (since you have access to the player's profession in that)
+						</div></article><article class="post" id="p2560223"><header><b>Cz</b><span class="when">12 May 2004, 10:54</span></header><div class="message">
+							Cleaning up the stickies a bit. Guess most bot makers have updated. If not, they'll find somebody who knows how to. <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/wink.gif" border="0" alt="" title="Wink" class="inlineimg" />
+						</div></article><article class="post" id="p2575310"><header><b>Saathi</b> <span class="why">Eleet</span><span class="when">16 May 2004, 18:52</span></header><div class="message">
+							Talsim,<br />
+<br />
+Those dynamic variables you are thinking of are something specific to IGN bots, they are not part of the chat system <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" /><br />
+<br />
+For more info about that, you can do a &quot;/tell yourbot help dynamics&quot;.
+						</div></article></main></body></html>

@@ -1,0 +1,100 @@
+{
+ "version": "14.2.2",
+ "date": "2002-06-06",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "/content/game/inproduction/live/old/14_2 (Funcom's site): Changes 06.06.02, matched by Funcom's patch file of 2002-06-06 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 06.06.02",
+   "date": "2002-06-06",
+   "text": "You will no longer be deducted tax when zoning.\nThe items that had a wrong description will now have the correct one.\nYou will now be able to do a full IP reset even if you have no IP reset points left.\nWe have fixed a bug with team mission bosses that caused their stats to be added several times. This could result in excessive size and hit points.\nFixed a bug in the launcher that could give you an error message when patching. This would only occur if the client had never been logged in to Anarchy.\nPlayers on Dimension 2 had a few problems that the other Dimensions did not have. This has now been fixed, and the new rules for death penalties will apply on this dimension as well. Also, you will now get the correct experience for picking locks.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_2 (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20020806092620/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_2"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_2 (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20070516060031/http://anarchy-online.com:80/content/game/inproduction/live/old/14_2"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2065: Version 14.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204061255/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2065&sort=RELDATE+desc&table=CONTENT"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 12.06.02",
+   "date": "2002-06-12",
+   "text": "Team mission bosses have had their loot increased. They will now drop more items when they are killed.\nAll pets have had their NCUs increased. They will now start with 8 NCUs, and then add one for each level they go up.\nThe NCU increase given by the android NCU upgrade will no longer vanish when you zone.\nAlvin and Dodga are back in business!",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_2 (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020806092620/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_2"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_2 (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070516060031/http://anarchy-online.com:80/content/game/inproduction/live/old/14_2"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2065: Version 14.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204061255/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2065&sort=RELDATE+desc&table=CONTENT"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 19.06.02",
+   "date": "2002-06-19",
+   "text": "You should no longer be teleported back in when trying to zone out of a dungeon.\nA few memory leaks have been fixed.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_2 (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020806092620/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_2"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_2 (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070516060031/http://anarchy-online.com:80/content/game/inproduction/live/old/14_2"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2065: Version 14.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204061255/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2065&sort=RELDATE+desc&table=CONTENT"
+    }
+   ]
+  }
+ ]
+}

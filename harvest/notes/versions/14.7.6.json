@@ -1,0 +1,196 @@
+{
+ "version": "14.7.6",
+ "date": "2002-12-12",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 10 (Build Notes v14.7.5): Changes 12.12.02, matched by Funcom's patch file of 2002-12-12 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 12.12.02",
+   "date": "2002-12-12",
+   "text": "- A bug where towers would have wrong title level requirements has been fixed.\n- The top Omni-Tek Award Boards, Flags of Glory and Redemption, now correctly add 950 to max health and nano pool.\n- Zoftig Blimp has received some immunity abilities, to allow him to carry out his trade in peace.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 10",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=10"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20021221)",
+     "date": "2002-12-21",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20021221080605/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030201)",
+     "date": "2003-02-01",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20030201105704/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20030219)",
+     "date": "2003-02-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20030219011342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20070624)",
+     "date": "2007-06-24",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20070624051733/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2069: Version 14.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=10)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028020443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=10)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200157/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=10)",
+     "date": "2009-05-01",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090501154840/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=10)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206182935/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=10)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727080004/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=10)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217153311/http://launcher.anarchy-online.com:80/patches?patch_id=10"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 16.12.02",
+   "date": "2002-12-16",
+   "text": "- We have made another fix to the \"black door\" issue that should prevent you from getting stuck in mission dungeons. You will still experience warping when your client is out of sync with the server, but this should only happen on rare occasions. You may still see black doors, but the quick server update will make you able to continue exploration within seconds.\n- Fixed a bug where you could not paint a Yalmaha below quality level 130.\n- The exit point of the Tir Grid has been moved away from the city gates.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 10",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=10"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20021221)",
+     "date": "2002-12-21",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021221080605/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030201)",
+     "date": "2003-02-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030201105704/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20030219)",
+     "date": "2003-02-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030219011342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20070624)",
+     "date": "2007-06-24",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070624051733/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2069: Version 14.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=10)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=10)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200157/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=10)",
+     "date": "2009-05-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090501154840/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=10)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206182935/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=10)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727080004/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=10)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153311/http://launcher.anarchy-online.com:80/patches?patch_id=10"
+    }
+   ]
+  }
+ ]
+}

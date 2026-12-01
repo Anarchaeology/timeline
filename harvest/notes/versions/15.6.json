@@ -1,0 +1,9 @@
+{
+ "version": "15.6",
+ "date": "2004-09-01",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: series name",
+ "note": "Live went from 15.5.6 straight to 15.6.1 (AOPatch_v15.5.6-v15.6.1.exe, 1 September 2004, the Alien Invasion launch). 15.6 is the series; its live release was 15.6.1.",
+ "inventory_notes_in": "grey",
+ "notes": []
+}

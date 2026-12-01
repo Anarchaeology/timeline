@@ -1,0 +1,7 @@
+name	id	what the line says about it
+Fixer Galean Body Armor	17.8.1/1/6	wearing it crashed the client; tagged Fixer from the item name; game data has only open Galean close combat armour, so Fixer-only is unconfirmed
+OFAB NT Helmet	18.5.2/1/45	added nanocost instead of subtracting; tagged Nano-Technician from the item name; game data has only NT replica OFAB sets
+Tiny Sword	18.4.14/1/11	now has appropriate melee combat range; a weapon, who may use it unknown
+The Leet Spine Sword	18.4.14/1/11	now has appropriate melee combat range; a weapon, who may use it unknown
+tokengun (Token Gun)	18.3.1/1/17	3rd tokengun now gives token (Token Gun Quest Changes); unknown whether it is a weapon
+tokengun (Token Gun)	18.3.1/2/18	same line in the second copy of these notes

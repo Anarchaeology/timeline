@@ -1,0 +1,146 @@
+name	professions	verdict	evidence	note
+Droid Pressure Matrix	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=302248&ql=200	nano crystal (Bur: Droid Pressure Matrix), Profession: Bureaucrat; buffs the bureaucrat's robot pet
+Sedative Injectors	Engineer	clear	https://www.aogalaxy.com/_items/item.php?aoid=302255&ql=200	nano crystal (Eng: Sedative Injectors), Profession: Engineer; robot pet proc
+Induced Apathy	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=301889&ql=200	nano crystal (MP: Induced Apathy), Profession: Meta-Physicist; attack-pet proc
+Riot Control	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=29363&ql=126	nano crystal, Profession: Soldier; Burst skill buff
+Malaise of Emotion	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=236509&ql=171	nano crystal, Profession: Bureaucrat
+Semi-Sentient Augmentation Cloud	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=81889&ql=169	nano crystal, Profession: Fixer
+Mutagenic Venom	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=223262&ql=100	nano crystal, Profession: Doctor
+Hacked Medi-Blade		shared	https://www.aogalaxy.com/_items/item.php?aoid=274974&ql=300	weapon, no profession requirement (Piercing, Sneak Attack, Fast Attack, Dimach)
+Shield of Zset	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=273378&ql=215	nano crystal (Creation: Shield of Zset), Profession: Meta-Physicist
+Refactor NCU Matrix	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=275680&ql=215	nano, Profession: Fixer
+Wake Up Call	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=279375&ql=20	nano crystal (Fix: Wake Up Call), Profession: Fixer
+Vicious Support Beam of Malice	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=305965&ql=300	weapon, Profession: Enforcer
+Awakened Burden of Competence		shared	https://www.aogalaxy.com/_items/item.php?aoid=302730&ql=300	armour, no profession requirement (Computer Literacy, level 215)
+Anticipation of Retaliation	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=29369&ql=50	nano crystal, Profession: Meta-Physicist
+Odin's Eye	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=29406&ql=165	nano crystal (Odin's Missing Eye), Profession: Meta-Physicist; also Odin's Other Eye
+Carlo Pinnetti	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=258563&ql=220	nano crystal (pet), Profession: Bureaucrat
+Bring the Pain	Enforcer;Meta-Physicist	shared	https://www.aogalaxy.com/_items/item.php?aoid=226536&ql=1	perk action, needs Blunt Mastery 8; Blunt Mastery is shared by Enforcer and Meta-Physicist
+Devastating Blow	Enforcer;Meta-Physicist	shared	https://www.aogalaxy.com/_items/item.php?aoid=226537&ql=1	perk action, needs Blunt Mastery 10; Blunt Mastery is shared by Enforcer and Meta-Physicist
+Power of Light	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=281526&ql=1	perk action, needs Lightstalker 4 (Adventurer perk line)
+Champion of Light Artillery		shared	https://www.aogalaxy.com/_perks/planner.php	general perk line open to every profession
+Form of Risan	Martial Artist	clear	https://www.aogalaxy.com/_items/item.php?aoid=275700&ql=215	nano, Profession: Martial Artist
+Overwhelming Storm	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=259353&ql=202	nano crystal, Profession: Nano-Technician
+Incessant Fury	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=259347&ql=143	the database calls it Incessant Flurry; nano crystal, Profession: Nano-Technician
+Distracting Shower	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=259343&ql=101	nano crystal, Profession: Nano-Technician
+Dreadloch		ambiguous	https://www.aogalaxy.com/_items/item.php?aoid=267257&ql=300	family of Dreadloch weapons and utilities: Tigress needs Meta-Physicist; Damage Amplifier names Soldier and Martial Artist; Shen Sticks, Remodulator, Combat Remodulator, Modified Shark, Obliterator, Rapier and Sniper's Friend have no profession requirement
+NCU Hacker	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=284599&ql=220	NCU Hacker Interface, utility item, Profession: Fixer
+Profiteer's Helper		shared	https://www.aogalaxy.com/_items/item.php?aoid=223466&ql=1	item, no profession requirement (neutral faction, Intelligence 500)
+Rage	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=100264&ql=30	Rage nano line (e.g. Berserk Rage crystal), Profession: Enforcer
+Wolf Morph	Adventurer	clear	https://www.aogalaxy.com/nanos?aoProfID=3	Adventurer morph; the Adventurer nano list has a Wolf morph section
+Directorship	Bureaucrat	clear	https://www.aogalaxy.com/_perks/planner.php	Bureaucrat-only perk line
+Leadership	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=225575&ql=1	perk action, needs Directorship 4 (Bureaucrat perk line)
+Cut Red Tape	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=30109&ql=159	nano crystal, Profession: Bureaucrat
+Nullity Sphere	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=150504&ql=90	nano crystal, Profession: Nano-Technician
+Null Space Disruptor	Engineer	clear	https://www.aogalaxy.com/_items/item.php?aoid=154729&ql=189	nano crystal, Profession: Engineer
+Notum Overflow	Meta-Physicist;Nano-Technician	shared	https://www.aogalaxy.com/_items/item.php?aoid=227324&ql=1	perk action, needs Notum Source 10; Notum Source is shared by Meta-Physicist and Nano-Technician (not the Notum Overflow Injector nano)
+Malicious Prohibition	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=227040&ql=1	perk action, needs Nano Surgeon 5 (Doctor perk line)
+Triangulate Target	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=226699&ql=1	perk action, needs Heavy Ranged 5 (Soldier perk line)
+Called Shot	Agent;Soldier	shared	https://www.aogalaxy.com/_items/item.php?aoid=226732&ql=1	perk action, needs Rifle Mastery 10; Rifle Mastery is shared by Agent and Soldier
+Bane of the Challenger		shared	https://www.aogalaxy.com/_items/item.php?aoid=230417&ql=390	nano crystal with no profession requirement (level 90 only)
+My Way	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=231023&ql=190	nano crystal, Profession: Bureaucrat
+Peer Pressure	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=231027&ql=190	nano crystal, Profession: Bureaucrat
+Voice of One	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=231026&ql=200	nano crystal (The Voice of One), Profession: Bureaucrat
+Soothing Spirit	Meta-Physicist	clear	https://www.aogalaxy.com/_perks/planner.php	Meta-Physicist-only perk line (listed as Soothing Spirits)
+Spirit of Blessing	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=241166&ql=1	perk action, needs Soothing Spirits 2 (Meta-Physicist perk line)
+Ethereal Touch	Shade	clear	https://www.aogalaxy.com/_items/item.php?aoid=216948&ql=1	perk action, needs Sublime Rapport 2 (Shade perk line)
+Battlegroup Heal	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=215456&ql=1	perk action, needs Assault Force Medic (Doctor perk line)
+Breach Defenses	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=213413&ql=1	perk action, needs Enhanced Nano Damage 4 (Nano-Technician perk line)
+Element of Ice	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=222707&ql=149	nano crystal, Profession: Enforcer
+Slip of Mind	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=227399&ql=216	nano crystal, Profession: Fixer
+Face Graft	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=116858&ql=77	nano crystal, Profession: Agent
+Training of The Executioner	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=160821&ql=53	nano crystal, Profession: Agent
+Sabotage Quark Field	Engineer;Trader	shared	https://www.aogalaxy.com/_items/item.php?aoid=212997&ql=1	perk action, needs Tinkerer 2; Tinkerer is shared by Engineer and Trader
+Reap Life	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=227641&ql=1	perk action, needs Distill Life 1 (Trader perk line)
+Bloodletting	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=226685&ql=1	perk action, needs Distill Life 6 (Trader perk line)
+Disharmony	Martial Artist	clear	https://www.aogalaxy.com/_perks/planner.php	Martial Artist-only perk line
+Channel Rage	Meta-Physicist	clear	https://www.aogalaxy.com/_perks/planner.php	Meta-Physicist-only perk line (perk action of the same name)
+Snipe Shot	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=226201&ql=1	perk action, needs Sharpshooter (Agent perk line)
+Frenzy of Shells	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=162495&ql=169	nano crystal, Profession: Fixer
+OFAB Shark		shared	https://www.aogalaxy.com/_items/item.php?aoid=265101&ql=200	OFAB weapon line (assault rifle), no profession requirement
+OFAB Hawk		shared	https://www.aogalaxy.com/_items/item.php?aoid=265192&ql=200	OFAB weapon line (SMG), no profession requirement
+Easy Shot	Engineer;Soldier;Trader	shared	https://www.aogalaxy.com/_items/item.php?aoid=225813&ql=1	perk action, needs Shotgun Mastery 7; Shotgun Mastery is shared by Engineer, Soldier and Trader
+Spiritual Master	Martial Artist	clear	https://www.aogalaxy.com/_perks/planner.php	Martial Artist-only perk line
+Shadowstalker	Adventurer	clear	https://www.aogalaxy.com/_perks/planner.php	Adventurer-only perk line
+Rampage of the Berserker	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=202819&ql=197	nano crystal, Profession: Enforcer
+Droid Damage Flurry	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=267919&ql=200	the proc nano itself lists no profession; it is the proc of Droid Damage Matrix, whose crystal (Bur: Droid Damage Matrix) needs Profession: Bureaucrat and describes extra attacks by the bureaucrat's robot
+Bot Confinement		shared	https://www.aogalaxy.com/_items/item.php?aoid=253122&ql=1	perk action, needs Champion of Nano Combat 10, a general perk line open to all
+Deathless Blessing	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=43989&ql=182	nano crystal, Profession: Doctor
+Curing Touch	Keeper	clear	https://www.aogalaxy.com/_items/item.php?aoid=215864&ql=1	perk action, needs Blessing 6 (Keeper perk line)
+Righteous Strike	Keeper	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Keeper research Wisdom 1
+Pure Strike	Keeper	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Keeper research Loyalty 3
+Pack Hunter	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=269915	nano strain Pack Hunter (Howl of the Wolf, Leader of the Pack); description: the adventurer in wolf form runs it. No crystal with a requirement found
+Howl of the Wolf	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=269915	nano in the Pack Hunter strain; description: the adventurer in wolf form runs it. No crystal with a requirement found
+Leader of the Pack	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=269310	nano in the Pack Hunter strain; description: the adventurer in wolf form runs it. No crystal with a requirement found
+Power of Three	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=203130&ql=88	nano crystal (The Power of Three), Profession: Soldier
+Power Burst	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=203132&ql=64	nano crystal, Profession: Soldier
+Art of Peace	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=203120&ql=161	nano crystal, Profession: Soldier
+Kyudo	Martial Artist	clear	https://www.aogalaxy.com/_items/item.php?aoid=263247&ql=126	nano crystal, Profession: Martial Artist
+Enmity Personification	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=43792&ql=159	pet nano crystal, Profession: Meta-Physicist
+Channelling of Notum	Nano-Technician	clear	https://www.aogalaxy.com/_perks/planner.php	Nano-Technician-only perk line (listed as Channeling of Notum)
+Ken Fi	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=252296&ql=1	perk action, needs Ancient Knowledge 1 (Meta-Physicist perk line)
+NCU Booster	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=214069&ql=1	perk action, needs Grid NCU Extension 1 (Fixer perk line)
+Mistreatment	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=248140&ql=1	perk action, needs Embrace 1 (Doctor perk line)
+Gazump	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=223200&ql=217	nano crystal (Gazump Fight (Team)), Profession: Soldier
+Epsilon Purge	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=28772&ql=149	nano crystal, Profession: Doctor
+Body Tackle		shared	https://www.aogalaxy.com/_items/item.php?aoid=252487&ql=1	perk action, needs Atrox Primary Genome 3, a breed perk line open to any Atrox
+Isochronal Sloughing	Engineer	clear	https://www.aogalaxy.com/_items/item.php?aoid=223308&ql=128	nano family; Protective Barrier crystal Profession: Engineer, and every Isochronal Sloughing shield is in the Engineer nano list
+Exhaust Defense	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=226739&ql=211	nano crystal, Profession: Trader
+Abolish Tin	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=226719&ql=203	nano crystal, Profession: Trader
+Contemplation	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=155578&ql=189	nano crystal, Profession: Bureaucrat
+Guard Convoy	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=30772&ql=149	nano crystal, Profession: Trader
+Ragebringer	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=226282&ql=214	nano crystal, Profession: Enforcer
+Durable Bandages		not found	https://www.aogalaxy.com/_items/item.php?aoid=266729	the heal effect exists but shows no profession, and it is not among any profession's current research procs
+Primordial Dissipation	Shade	clear	https://www.aogalaxy.com/_items/item.php?aoid=210396&ql=196	nano crystal, Profession: Shade
+Thermal Reprieve	Nano-Technician	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Nano-Technician research Intellectual Refinement 9
+Layered Amnesty	Nano-Technician	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Nano-Technician research Practical Use 4
+Anatomic Blight	Doctor	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Doctor research Toxicology 7
+Astringent	Doctor	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Doctor research Rehabilitation 2
+Splinter Preservation	Engineer	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Engineer research Process Refinement 3
+Ego Strike	Meta-Physicist	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Meta-Physicist research Foresight 6
+Regain Focus	Meta-Physicist	clear	https://www.aogalaxy.com/_perks/planner.php	research proc, Meta-Physicist research Perseverences 3
+Muscular Malaise	Doctor	clear	https://www.aogalaxy.com/_perks/planner.php	research proc now named Muscle Memory, Doctor research Aggressive Surgery 5 (renamed in 18.7)
+Mortificant	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=225903&ql=207	pet; Calling of Mortificant the Eternal crystal, Profession: Meta-Physicist
+Gallant Slave	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=230373&ql=30	pet nano line, Profession: Bureaucrat
+Slayerdroid	Engineer	clear	https://www.aogalaxy.com/nanos?aoProfID=11	Engineer pet: Slayerdroid Annihilator is in the Engineer nano list; also Engineer Slayerdroid Shell
+Iron Circle	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=42415&ql=83	nano crystal, Profession: Doctor
+Prodigious Strength	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=29814&ql=136	nano crystal, Profession: Enforcer
+Guardian of Might	Keeper	clear	https://www.aogalaxy.com/_items/item.php?aoid=211163&ql=170	nano crystal, Profession: Keeper
+Hold Victim	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=56246&ql=83	nano crystal, Profession: Agent
+Meld with Background	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=160898&ql=169	nano crystal, Profession: Agent
+Fists of Fire	Martial Artist	clear	https://www.aogalaxy.com/_items/item.php?aoid=28927&ql=66	nano crystal, Profession: Martial Artist
+Shocking Touch	Martial Artist	clear	https://www.aogalaxy.com/_items/item.php?aoid=81846&ql=47	nano crystal (Fists of Shocking Touch), Profession: Martial Artist
+Beauty of Life	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=223168&ql=213	nano crystal, Profession: Adventurer
+Red Dusk	Martial Artist	clear	https://www.aogalaxy.com/_items/item.php?aoid=248729&ql=1	perk action, needs Xuyun 10 (Martial Artist perk line)
+OFAB Mk6		ambiguous	https://www.aogalaxy.com/_items/item.php?aoid=264896&ql=200	family of OFAB Mk 6 weapons (Shark, Hawk, Silverback, Tiger, Panther and more); the three read have no profession requirement
+Notum Overflow Injector	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=263267&ql=126	nano crystal, Profession: Nano-Technician (also Superior Notum Overflow Injector)
+Augmentation Cloud	Fixer	clear	https://www.aogalaxy.com/_items/item.php?aoid=81895&ql=106	nano family; Augmentation Cloud, Hasty and Semi-Sentient Augmentation Cloud crystals all Profession: Fixer (Targeted, Advanced, Neural Interfaced not read)
+Hearty Constitution	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=220730&ql=76	weird looking nano crystal, Profession: Doctor
+Serene Sky	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=223082&ql=172	weird looking nano crystal, Profession: Adventurer
+Soothing Breeze	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=222473&ql=24	weird looking nano crystal, Profession: Adventurer
+Soothing Calm	Bureaucrat	clear	https://www.aogalaxy.com/_items/item.php?aoid=220625&ql=90	weird looking nano crystal, Profession: Bureaucrat
+Tranquillity of the Vale	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=223081&ql=139	the database spells it Tranquility of the Vale; weird looking nano crystal, Profession: Adventurer
+Poisoned Wounds	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=263284&ql=126	nano crystal, Profession: Doctor
+Continuous Reconstruction	Doctor	clear	https://www.aogalaxy.com/_items/item.php?aoid=220710&ql=146	weird looking nano crystal, Profession: Doctor
+Decision by Committee	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=258658&ql=220	pet nano (Business Card (Decision by Committee)), Profession: Trader
+Calling of Belamorte	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=125754&ql=186	pet nano crystal, Profession: Meta-Physicist
+Instant Fixer Grid Conversion		shared	https://www.aogalaxy.com/_items/item.php?aoid=296805&ql=1	nano can, no profession requirement
+Ruse of Taren	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=32100&ql=40	nano crystal (Ruse of Taren - Phase 1), Profession: Agent
+Sparrow Flight	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=82839&ql=24	nano crystal, Profession: Adventurer
+Aggressive Captivation	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=29330&ql=90	nano crystal, Profession: Soldier
+Curse of Chronos	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=29382&ql=169	nano crystal, Profession: Meta-Physicist
+Thought Juggler	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=143903&ql=159	nano crystal, Profession: Trader
+Projectile Magnet	Agent	clear	https://www.aogalaxy.com/_items/item.php?aoid=32099&ql=73	nano crystal, Profession: Agent
+Personal Grid Beacon	Trader	clear	https://www.aogalaxy.com/_items/item.php?aoid=142743&ql=100	nano crystal, Profession: Trader
+Quivering Wreck	Enforcer	clear	https://www.aogalaxy.com/_items/item.php?aoid=121149&ql=70	nano crystal, Profession: Enforcer
+Slime Cascade	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=28839&ql=93	nano crystal, Profession: Nano-Technician
+Team Terrain Knowledge	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=38531&ql=24	nano crystal, Profession: Adventurer
+Team Free Movement	Adventurer	clear	https://www.aogalaxy.com/_items/item.php?aoid=28749&ql=66	nano crystal, Profession: Adventurer
+Angel of Night		shared	https://www.aogalaxy.com/_items/item.php?aoid=70607&ql=200	special-attack item, no profession requirement (Martial Arts and Riposte skills)
+Beacon Warp	Engineer	clear	https://www.aogalaxy.com/nanos?aoProfID=11	Engineer nano: Beacon Warp and Team Beacon Warp have their own section in the Engineer nano list
+Total Focus	Soldier	clear	https://www.aogalaxy.com/_items/item.php?aoid=29329&ql=136	nano crystal, Profession: Soldier
+Nano Shutdown	Meta-Physicist	clear	https://www.aogalaxy.com/_items/item.php?aoid=29403&ql=162	nano crystal, Profession: Meta-Physicist; Nanite Enhanced Nano Shutdown also Meta-Physicist. Some lines use nano shutdown as a generic effect (Enforcer Challenger line)
+Boil Blood	Nano-Technician	clear	https://www.aogalaxy.com/_items/item.php?aoid=28799&ql=152	nano crystal, Profession: Nano-Technician
+Weapon Enhancement		shared	https://www.aogalaxy.com/_items/item.php?aoid=27325&ql=17	nano crystal with no profession requirement
+Harmonize Body and Mind		shared	https://www.aogalaxy.com/_items/item.php?aoid=227151&ql=1	perk action, needs Kung-Fu Master 5, a general perk line open to all
+Dimach		shared	https://www.aogalaxy.com/_items/item.php?aoid=82213&ql=1	special attack, no profession requirement on its page

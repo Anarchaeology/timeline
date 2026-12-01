@@ -1,0 +1,333 @@
+id	family	value	confidence	kind	reason
+15.0.2/1/6	perks	Perks	sure	system	Perk button on the menu
+15.0.6/1/9	perks	Perks	sure	other	Perks section heading
+15.0.6/1/10	perks	Perks	sure	line	training the Outdoorsman perk line
+15.0.6/1/11	perks	Perks	sure	action	descriptions of perk specials
+15.0.7/1/4	perks	Perks	sure	other	Perks section heading
+15.0.7/1/5	perks	Perks	sure	action	Ethereal Touch (Shade perk action) recharge
+15.0.7/1/6	perks	Perks	sure	line	Directorship perk line bonuses
+15.2/1/11	perks	Perks	likely	system	perk Resist Nano bonus shown correctly (tooltip)
+15.2/1/67	perks	Perks	sure	other	Perks section heading
+15.2/1/68	perks	Perks	sure	action	perk special recharge greying after zoning
+15.2/1/69	perks	Perks	sure	line	Enhanced Nano Damage perk line bonus
+15.2/1/70	perks	Perks	sure	line	Soothing Spirit perk line gets two specials
+15.2/1/71	perks	Perks	sure	action	Limber and Dance of Fools perk specials stacking
+15.2/1/72	perks	Perks	sure	action	Heal special of the First Aid perk line
+15.2/1/73	perks	Perks	sure	action	perk special descriptions (recharge)
+15.2/1/74	perks	Perks	sure	action	perk special execution bar
+15.2/1/75	perks	Perks	sure	action	self-only perk specials targeting
+15.2/1/76	perks	Perks	sure	line	Outdoorsman line: Stoneworks moved to third perk
+15.2/1/77	perks	Perks	sure	action	Battle Group Heal perk actions recharge
+15.3/1/46	perks	Perks	sure	line	Directorship perk line bonuses
+15.4/1/7	perks	Perks	sure	action	stun prevents perk actions
+15.4/1/105	perks	Perks	sure	other	Perks and Shadowbreeds section heading
+15.4/1/106	perks	Perks	sure	line	Enhanced Nano Damage perk line multiplier
+15.4/1/107	perks	Perks	sure	action	Reaver perk attacks scaling
+15.4/1/108	perks	Perks	sure	action	Leadership perk action and Directorship description
+15.4/1/109	perks	Perks	sure	action	Breach Defenses perk action
+15.4/1/110	perks	Perks	sure	action	Battlegroup Heal 3 perk action icon
+15.4/1/111	perks	Perks	sure	action	Access Notum Source perk action
+15.4/1/168	perks	Perks	sure	other	Perks and Shadowbreeds section heading
+15.4/1/169	perks	Perks	sure	line	Enhanced Nano Damage perk line multiplier
+15.4/1/170	perks	Perks	sure	action	Reaver perk attacks scaling
+15.4/1/171	perks	Perks	sure	action	Leadership perk action and Directorship description
+15.4/1/172	perks	Perks	sure	action	Breach Defenses perk action
+15.4/1/173	perks	Perks	sure	action	Battlegroup Heal 3 perk action icon
+15.4/1/174	perks	Perks	sure	action	Access Notum Source perk action
+15.5.4/1/36	perks	Perks	sure	other	Perks section heading
+15.5.4/1/37	perks	Perks	sure	action	Snipe Shot 1 and Called Shot perk actions
+15.5.4/1/38	perks	Perks	sure	action	Treatment Transfer perk action
+15.5.4/1/39	perks	Perks	sure	action	weapon perk actions use Assault Rifle
+15.5.4/1/40	perks	Perks	sure	action	Violence perk special
+15.5.4/1/41	perks	Perks	sure	line	Accumulator perk line nano pool bonus
+15.5.4/1/42	perks	Perks	sure	action	Brawler perk attacks scaling
+15.5.5/1/55	perks	Perks	sure	other	Perks section heading
+15.5.5/1/56	perks	Perks	sure	action	fighting-target perks targeting
+15.5.5/1/57	perks	Perks	sure	action	perk attack scaling
+15.5.5/1/58	perks	Perks	sure	action	Channel Rage perk action requirement
+15.5.5/1/59	perks	Perks	sure	action	Ignition Flare perk action
+15.5.5/1/60	perks	Perks	sure	action	Team Hale and Hearty perk action
+15.5.5/1/61	perks	Perks	sure	action	perk action descriptions
+15.5.5/1/62	perks	Perks	sure	action	Guardian perk action requirement
+15.5.5/1/63	perks	Perks	sure	action	Jarring Burst perk action effect
+15.5.5/1/64	perks	Perks	sure	action	Big Smash perk action targeting
+15.5/1/94	perks	Perks	sure	other	Perks and Shadowbreeds section heading
+15.5/1/98	perks	Perks	sure	action	Pistol Mastery perk attacks scaling
+15.5/1/99	perks	Perks	sure	action	Devour perk attack scaling
+15.5/1/100	perks	Perks	sure	action	Taunt perk action
+15.5/1/101	perks	Perks	sure	action	Malicious Prohibition perk action
+15.5/1/102	perks	Perks	sure	action	Notum Overflow perk action
+15.5/1/103	perks	Perks	sure	action	Tranquilizer perk attack
+15.5/1/104	perks	Perks	sure	action	Triangulate Target and Called Shot perk attacks
+15.5/1/105	perks	Perks	sure	action	Dazzle with Lights perk action
+15.5/1/106	perks	Perks	sure	action	Detonate Stoneworks perk action
+15.5/1/107	perks	Perks	sure	action	Encase in Stone perk action
+15.5/1/108	perks	Perks	sure	action	Sabotage Quark Field perk action
+15.5/1/109	perks	Perks	sure	action	Reap Life and Bloodletting perk actions
+15.5/1/110	perks	Perks	sure	action	Triangulate Target perk action
+15.5/1/111	perks	Perks	sure	action	Bio Cocoon perk special stacking
+15.5/1/112	perks	Perks	sure	action	Deconstruction perk action skill lock
+15.5/1/113	perks	Perks	sure	line	Disharmony perk line rank 8 bonus
+15.5/1/114	perks	Perks	sure	action	Harmonize Body and Mind perk action NCU cost
+15.5/1/115	perks	Perks	sure	line	Outdoorsman perk line description
+15.5/1/116	perks	Perks	sure	action	perk action descriptions
+15.5/1/117	perks	Perks	sure	action	Channel Rage perk action description
+15.5/1/118	perks	Perks	sure	line	Insurance Agent perk description
+15.5/1/119	perks	Perks	sure	action	Escape perk action description
+15.5/1/120	perks	Perks	sure	action	Big Smash perk action feedback
+15.7.1/1/9	perks	Perks	sure	other	Perks section heading
+15.7.1/1/10	perks	Perks	sure	action	self-only perks targeting
+15.7.1/1/11	perks	Perks	sure	action	Bio Rejuvenation perk action scaling
+15.7.2/1/1	perks	Perks	sure	other	Perks section heading
+15.7.2/1/2	perks	Perks	sure	action	self-only perks bug
+15.7.2/1/3	perks	Perks	sure	system	perk reset timer
+15.7.3/1/10	perks	Perks	sure	other	Perks section heading
+15.7.3/1/11	perks	Perks	sure	action	Red Dawn perk action scaling
+15.7.3/1/12	perks	Perks	sure	action	Red Dusk perk action targeting
+15.7/1/55	perks	Perks	likely	other	AI bracers made by Alien Technology Expertise perk actions
+15.7/1/64	perks	Perks	sure	other	Perks section heading
+15.7/1/65	perks	Perks	sure	action	Bio Rejuvenation perk action scaling
+15.8/1/10	perks	Perks	likely	other	AI ring made by Alien Technology Expertise perk actions
+15.8/1/12	perks	Perks	sure	line	Combat Knowledge AI perk line
+15.8/1/23	perks	Perks	sure	action	Power Bolt perk action scaling
+15.9.4/1/2	perks	Perks	sure	action	client crash from perk use
+15.9/1/7	perks	Perks	likely	other	feedback for items that require a perk
+15.9/1/13	perks	Perks	likely	other	AI bracer made by Alien Technology Expertise perk actions
+15.9/1/27	perks	Perks	sure	action	Reinforce Slugs perk action duration
+15.9/1/29	perks	Perks	sure	action	Reaver perk special descriptions
+15.9/1/30	perks	Perks	sure	line	Accumulator perk line description
+15.9/1/34	perks	Perks	sure	action	Full Frontal and Confinement perk actions
+15.9/1/35	perks	Perks	sure	action	Close Call perk action requirement
+15.9/1/36	perks	Perks	sure	action	Violence perk special NCU and duration
+15.9/1/38	perks	Perks	sure	action	perk special icons greying out
+15.9/1/42	perks	Perks	sure	line	Disharmony perk line proc
+16.0.3/1/2	perks	Perks	sure	action	AoE perk abilities on team mates
+16.0/1/18	perks	Perks	sure	action	Red Dusk perk action
+16.0/1/20	perks	Perks	sure	action	self-only perks targeting
+16.0/1/21	perks	Perks	sure	action	PvP level checks for friendly perks
+16.0/1/22	perks	Perks	sure	action	friendly perks on towers
+16.0/1/23	perks	Perks	sure	action	perk specials greying out
+16.1.1/1/2	perks	Perks	sure	action	Ken Fi perk action error
+16.1.2/1/5	perks	Perks	sure	action	Blindside Blow perk attack errors
+16.1/1/21	perks	Perks	sure	action	Gutting Blow perk action in Sabretooth form
+16.2/1/21	perks	Perks	sure	action	perk special recharge feedback after teleport
+16.3/1/20	perks	Perks	sure	system	new-perk icon opens the perk view
+16.3/1/42	perks	Perks	sure	action	Fire Frenzy perk action text
+16.4.4/1/9	perks	Perks	sure	line	training the Alien Technology Expertise perk line
+17.0.5/1/4	perks	Perks	unsure	line	research proc change to stop clashing with Accumulator perk procs; perk itself unchanged
+17.1.2/1/26	perks	Perks	sure	action	Body Tackle perk action targeting
+17.1.2/1/27	perks	Perks	sure	action	Body Tackle perk action requirements
+17.1/1/63	perks	Perks	sure	action	Endorphin Factory AI perk action description
+17.1/1/64	perks	Perks	sure	action	Adrenaline Factory AI perk action description
+17.2.1/1/12	perks	Perks	sure	system	perk retrain screen text
+17.2/1/41	perks	Perks	sure	system	perk reset timer
+17.3/1/26	perks	Perks	sure	action	Cripple and Numb perk actions
+17.3/1/50	perks	Perks	sure	action	NCU Booster perk action description
+17.3/1/51	perks	Perks	sure	action	NCU Booster perk action icon
+17.4/1/35	perks	Perks	sure	action	Mistreatment perk action requirements
+17.5.1/1/65	perks	Perks	likely	other	Nano and Perk Changes section heading
+17.5.1/1/66	perks	Perks	sure	system	reset perk button in the perk window
+17.5.1/1/77	perks	Perks	sure	action	Chemical Blindness perk action icons
+17.5.1/1/78	perks	Perks	sure	action	Triangulate Target perk action icons
+17.5.1/1/79	perks	Perks	sure	action	Consume the Soul perk action feedback
+17.5.1/1/80	perks	Perks	sure	action	Spirit Dissolution perk action requirements
+17.5/1/63	perks	Perks	likely	other	Nano and Perk Changes section heading
+17.5/1/64	perks	Perks	sure	system	reset perk button in the perk window
+17.5/1/75	perks	Perks	sure	action	Chemical Blindness perk action icons
+17.5/1/76	perks	Perks	sure	action	Triangulate Target perk action icons
+17.5/1/77	perks	Perks	sure	action	Consume the Soul perk action feedback
+17.5/1/78	perks	Perks	sure	action	Spirit Dissolution perk action requirements
+17.6.2/1/2	perks	Perks	sure	action	Battlegroup Heal 2 perk action icon
+17.6.3/1/5	perks	Perks	sure	action	Battlegroup Heal 2 perk action at Assault Force Medic 5
+17.6/1/9	perks	Perks	sure	other	Perk Changes section heading
+17.6/1/10	perks	Perks	sure	action	perk scaling above 3000 attack rating
+17.6/1/11	perks	Perks	sure	action	Red Dusk perk action recharge text
+17.6/1/12	perks	Perks	sure	action	Curing Touch perk action icon
+17.6/1/13	perks	Perks	sure	action	Curing Touch perk action
+17.6/1/14	perks	Perks	unsure	other	under Perk Changes, but game data has Keeper's Physique only as a Keeper nano
+17.6/1/15	perks	Perks	sure	action	Mark of Sufferance perk action
+17.6/1/16	perks	Perks	sure	action	Viral Combination perk action
+17.6/1/17	perks	Perks	sure	system	perk window tooltip for Bio Shielding 10
+17.6/1/18	perks	Perks	sure	action	perk special chain damage bonuses
+17.6/1/19	perks	Perks	sure	action	Bloodletting perk action
+17.6/1/20	perks	Perks	sure	line	Nanobreed Secondary Genome 5 requirements
+17.6/1/21	perks	Perks	sure	action	Notum Overflow perk action
+17.6/1/22	perks	Perks	sure	action	Accelerate Decaying Quarks perk actions
+17.6/1/23	perks	Perks	sure	action	Close Call perk action scaling
+17.6/1/24	perks	Perks	sure	action	Bot Confinement perk action description
+17.6/1/25	perks	Perks	sure	action	Ken Fi perk special
+17.6/1/26	perks	Perks	sure	action	Guardian perk special
+17.6/1/27	perks	Perks	sure	line	Accumulator perk level 2
+17.6/1/53	perks	Perks	likely	action	cyberdeck AMS change so NTs are not disadvantaged with perk actions
+17.7.1/1/1	perks	Perks	sure	action	Notum Overflow perk exploit
+17.7/1/17	perks	Perks	sure	other	Perk Changes section heading
+17.7/1/18	perks	Perks	unsure	other	under Perk Changes, but game data has Blunt Defense and Cripple Defense only as Trader nanos
+17.7/1/19	perks	Perks	sure	action	Grasp perk action description
+17.7/1/20	perks	Perks	sure	action	Symbiosis perk special
+17.7/1/21	perks	Perks	sure	action	Double Shot perk action scaling
+17.7/1/22	perks	Perks	sure	action	Weapon Bash perk action skill
+17.7/1/23	perks	Perks	sure	action	Arouse Anger perk action scaling
+17.7/1/24	perks	Perks	likely	line	Righteous Strike and Pure Strike procs (game data: perk effects)
+17.7/1/25	perks	Perks	sure	action	Tremor Hand perk action
+17.8/1/60	perks	Perks	sure	other	Perk Changes section heading
+17.8/1/61	perks	Perks	sure	action	Ignition Flare perk action description
+17.8/1/62	perks	Perks	sure	action	Easy Shot perk action scaling
+17.8/1/63	perks	Perks	sure	action	perks land on the selected target
+17.8/1/64	perks	Perks	sure	action	perk action chains
+17.8/1/65	perks	Perks	sure	action	perk action chains
+17.8/1/66	perks	Perks	sure	action	perk action chains
+17.8/1/67	perks	Perks	sure	action	perk action chain: Nano Shakes
+17.8/1/68	perks	Perks	sure	action	perk action chain: Blast Nano
+17.8/1/69	perks	Perks	sure	action	perk action chain: Strip Nano
+17.8/1/70	perks	Perks	sure	action	perk action chain: Annihilate Notum Molecules
+17.8/1/71	perks	Perks	sure	action	perk action chain: Bleeding Wounds
+17.8/1/72	perks	Perks	sure	action	perk action chain: Incapacitate
+17.8/1/73	perks	Perks	sure	action	perk action chain: Detonate Stoneworks
+17.8/1/74	perks	Perks	sure	action	perk action chain: Shadow Killer
+17.8/1/75	perks	Perks	sure	action	perk action chain: Night Killer
+17.8/1/76	perks	Perks	sure	action	perk action chain: Sabotage Quark Field
+17.8/1/77	perks	Perks	sure	action	perk action chain: Accelerate Decaying Quarks
+17.8/1/78	perks	Perks	sure	action	perk action chain: Power Combo
+17.8/1/79	perks	Perks	sure	action	perk action chain: Snipe Shot 2
+17.8/1/80	perks	Perks	sure	action	perk action chain: Easy Shot
+17.8/1/81	perks	Perks	sure	action	perk action chain: Ignition Flare
+17.8/1/82	perks	Perks	sure	action	perk action chain: Flesh Quiver
+17.8/1/83	perks	Perks	sure	action	perks that require combat
+17.8/1/84	perks	Perks	sure	action	Assume Target perk action requires combat
+17.8/1/85	perks	Perks	sure	action	Opening perk action requires combat
+17.8/1/86	perks	Perks	sure	action	Derivate perk action requires combat
+17.8/1/87	perks	Perks	sure	action	Dizzying Heights perk action requires combat
+17.8/1/88	perks	Perks	sure	action	Grasp perk action requires combat
+17.8/1/89	perks	Perks	sure	action	Silent Plague perk action requires combat
+17.8/1/90	perks	Perks	sure	action	The Shot perk action requires combat
+17.8/1/91	perks	Perks	sure	action	Ken Si perk action requires combat
+17.8/1/92	perks	Perks	sure	action	Ka Mon perk action requires combat
+17.8/1/93	perks	Perks	sure	action	Triangulate Target perk action requires combat
+17.9/1/18	perks	Perks	sure	other	Perk Changes section heading
+17.9/1/19	perks	Perks	sure	action	Shade perk chains
+17.9/1/20	perks	Perks	sure	action	Piercing Mastery perk chains
+17.9/1/21	perks	Perks	sure	action	Incapacitate perk effect
+17.9/1/22	perks	Perks	sure	action	Bio Cocoon perk special stacking
+18.0.2/1/5	perks	Perks	sure	system	perk-reset NPC
+18.0/1/11	perks	Perks	sure	line	Champion of Light Artillery perk line adds Bow
+18.0/1/12	perks	Perks	sure	system	cool-down timers on perk icons
+18.1.1/1/1	perks	Perks	sure	system	perks vanishing from characters
+18.1.2/1/16	perks	Perks	sure	action	Devastating Blow and Bring the Pain perk actions
+18.1.2/1/17	perks	Perks	sure	action	Devastating Blow and Bring the Pain chain
+18.1.2/1/18	perks	Perks	sure	action	Power of Light and Devastating Blow descriptions
+18.1.3/1/1	perks	Perks	likely	system	Shadowbreeds shown in the perk window
+18.1/1/25	perks	Perks	sure	line	pistol perk lines
+18.1/1/26	perks	Perks	sure	line	Blunt perk lines
+18.1/1/27	perks	Perks	sure	line	Fixer perk lines
+18.1/1/28	perks	Perks	sure	line	new perk line for Adventurers
+18.2.1/1/9	perks	Perks	sure	system	perk reset blocker mission
+18.2/1/8	perks	Perks	sure	line	Full Auto from Fixer perks; AI perk changes coming
+18.3.13/1/10	perks	Perks	likely	action	Bureaucrat XP perks cancelling vehicles
+18.3.2/1/24	perks	Perks	sure	action	Bring the Pain perk cooldown and death
+18.4.6/1/15	perks	Perks	likely	other	AI bracer made by Alien Technology Expertise perk actions
+18.4.6/1/16	perks	Perks	likely	other	AI bracer made by Alien Technology Expertise perk actions
+18.4.6/1/17	perks	Perks	likely	other	AI bracer made by Alien Technology Expertise perk actions
+18.5.1/1/20	perks	Perks	likely	other	Profession Nanos and Perk Updates section heading
+18.5.1/1/21	perks	Perks	sure	action	Tranquilizer perk action snare
+18.5.1/1/26	perks	Perks	sure	line	Disharmony perk line proc
+18.5.2/1/83	perks	Perks	sure	action	PvP flag and team damage through perks
+18.5/1/56	perks	Perks	sure	system	Alien Perk help button
+18.6.15/1/16	perks	Perks	sure	action	pistol perks with more pistols
+18.7.4/1/6	perks	Perks	sure	action	weapon perk chains need the first perk
+18.7.4/1/7	perks	Perks	sure	line	Unstunnable perk line Brawl stun resist
+18.7.4/1/24	perks	Perks	sure	action	Soften Up perk action check
+18.7.4/1/28	perks	Perks	sure	action	Armor Piercing Shot, Called Shot, Find the Flaw perk actions
+18.7.4/1/37	perks	Perks	sure	action	Close Call perk action
+18.7.4/1/44	perks	Perks	sure	action	Siphon Box perk action
+18.7.4/1/58	perks	Perks	sure	line	Unstunnable perk line
+18.7/1/134	perks	Perks	sure	other	General Perk Changes section heading
+18.7/1/135	perks	Perks	sure	line	Cartographer perk line teleport
+18.7/1/136	perks	Perks	sure	line	Explorer perk line
+18.7/1/137	perks	Perks	sure	line	Training Seminar perk line
+18.7/1/138	perks	Perks	sure	action	Point Blank perk action added
+18.7/1/139	perks	Perks	sure	action	Leg Shot perk action snare
+18.7/1/140	perks	Perks	sure	action	Blindside Blow perk action
+18.7/1/141	perks	Perks	sure	action	Freak Strength perk actions
+18.7/1/142	perks	Perks	sure	line	Blunt Mastery perk line subheading
+18.7/1/143	perks	Perks	sure	action	Bring the Pain perk action
+18.7/1/144	perks	Perks	sure	action	Crush Bone perk action
+18.7/1/145	perks	Perks	sure	action	Devastating Blow perk action
+18.7/1/146	perks	Perks	sure	action	Quick Bash perk action
+18.7/1/147	perks	Perks	sure	line	Edged Mastery perk line subheading
+18.7/1/148	perks	Perks	sure	action	Quick Cut perk action
+18.7/1/149	perks	Perks	sure	action	Flay perk action
+18.7/1/150	perks	Perks	sure	action	Flurry of Cuts perk action
+18.7/1/151	perks	Perks	sure	action	Ribbon Flesh perk action
+18.7/1/152	perks	Perks	sure	line	Bone Crusher perk line subheading
+18.7/1/153	perks	Perks	sure	action	Hammer and Anvil perk action
+18.7/1/154	perks	Perks	sure	action	Overwhelming Might perk action
+18.7/1/155	perks	Perks	sure	action	Pulverize perk action
+18.7/1/156	perks	Perks	sure	action	Seismic Smash perk action
+18.7/1/157	perks	Perks	sure	line	Reaver perk line subheading
+18.7/1/158	perks	Perks	sure	action	Cleave perk action
+18.7/1/159	perks	Perks	sure	action	Transfix perk action
+18.7/1/160	perks	Perks	sure	action	Pain Lance perk action
+18.7/1/161	perks	Perks	sure	action	Slice and Dice perk action
+18.7/1/162	perks	Perks	sure	action	Clearsight perk action
+18.7/1/163	perks	Perks	sure	action	Dazzle with Lights perk action
+18.7/1/164	perks	Perks	sure	action	Starfall perk actions
+18.7/1/165	perks	Perks	sure	line	Atrox Primary Genome perk line subheading
+18.7/1/166	perks	Perks	sure	action	Mongo Rage perk action
+18.7/1/167	perks	Perks	sure	action	Body Tackle perk action
+18.7/1/168	perks	Perks	sure	line	Atrox Secondary Genome perk line subheading
+18.7/1/169	perks	Perks	sure	line	Atrox Secondary Genome: perk levels for its actions
+18.7/1/170	perks	Perks	sure	action	My Own Fortress perk action
+18.7/1/171	perks	Perks	sure	action	Wit of the Atrox perk action
+18.7/1/172	perks	Perks	sure	line	Nanomage Primary Genome perk line subheading
+18.7/1/173	perks	Perks	sure	action	Reject perk action
+18.7/1/174	perks	Perks	sure	action	Sword perk action
+18.7/1/175	perks	Perks	sure	line	Nanomage Secondary Genome perk line subheading
+18.7/1/176	perks	Perks	sure	action	Pen perk action
+18.7/1/177	perks	Perks	sure	action	Notum Shield perk action
+18.7/1/178	perks	Perks	sure	line	Opifex Primary Genome perk line subheading
+18.7/1/179	perks	Perks	sure	action	Opening perk action
+18.7/1/180	perks	Perks	sure	action	Derivate perk action
+18.7/1/181	perks	Perks	sure	line	Opifex Secondary Genome perk line subheading
+18.7/1/182	perks	Perks	sure	action	Blinded by Delights perk action
+18.7/1/183	perks	Perks	sure	action	Dizzying Heights perk action
+18.7/1/184	perks	Perks	sure	line	Solitus Primary Genome perk line subheading
+18.7/1/185	perks	Perks	sure	action	Tacky Hack perk action
+18.7/1/186	perks	Perks	sure	action	Sphere perk action
+18.7/1/187	perks	Perks	sure	line	Solitus Secondary Genome perk line subheading
+18.7/1/188	perks	Perks	sure	action	Feel perk action
+18.7/1/189	perks	Perks	sure	action	Survival perk action
+18.7/1/229	perks	Perks	sure	action	Agent offensive perks execution time
+18.7/1/290	perks	Perks	unsure	line	grid armor loses the AAD the Careful in Battle perk line gives (Fixers get that line in this patch)
+18.7/1/298	perks	Perks	sure	action	Reinforce Slugs perk action duration
+18.7/1/310	perks	Perks	sure	line	Aura of Revival perk line (Keeper)
+18.7/1/344	perks	Perks	sure	line	Meta-Physicists get Blunt Mastery and Ranger perk lines
+18.7/1/430	perks	Perks	sure	other	Profession Perk Changes section heading
+18.7/1/432	perks	Perks	sure	line	Shadowstalker perk line bonus
+18.7/1/433	perks	Perks	sure	action	Shadow Killer perk action snare
+18.7/1/434	perks	Perks	sure	action	Shadow Stab perk action
+18.7/1/435	perks	Perks	sure	action	Ferocity of Nature perks in morphs
+18.7/1/436	perks	Perks	sure	action	Gutting Blow perk action requirement
+18.7/1/438	perks	Perks	sure	action	Agent offensive perks
+18.7/1/440	perks	Perks	sure	action	Succumb and Confound with Rules perk actions
+18.7/1/441	perks	Perks	sure	action	Dodge the Blame perk action
+18.7/1/443	perks	Perks	sure	action	Gadgeteer perks
+18.7/1/444	perks	Perks	sure	action	Demolitions perks
+18.7/1/446	perks	Perks	sure	line	Fixers get Careful in Battle; Defensive Stance line removed
+18.7/1/447	perks	Perks	sure	action	Reinforce Slugs perk action recharge
+18.7/1/449	perks	Perks	sure	line	Aura of Revival perk line (Keeper)
+18.7/1/450	perks	Perks	sure	line	Street Samurai perk line renamed Cybernetic Samurai
+18.7/1/451	perks	Perks	sure	action	Honoring the Ancients perk action
+18.7/1/452	perks	Perks	sure	action	Force Opponent perk action
+18.7/1/454	perks	Perks	sure	action	Channel Rage perk action
+18.7/1/455	perks	Perks	sure	action	Spirit of Blessing/Purity perk actions
+18.7/1/456	perks	Perks	sure	action	Popshot/Clearshot perk actions
+18.7/1/457	perks	Perks	sure	action	Shutdown Removal 1 perk action replaced
+18.7/1/459	perks	Perks	sure	action	Nano Heal perk action
+18.7/1/460	perks	Perks	sure	action	Tap Notum Source perk action
+18.7/1/461	perks	Perks	sure	action	Flim Focus perk action
+18.7/1/462	perks	Perks	sure	action	Program Overload perk action
+18.7/1/463	perks	Perks	sure	line	Enhanced Nano Damage perk line
+18.8.15/1/46	perks	Perks	sure	action	defensive check for hostile perk actions
+18.8.15/1/54	perks	Perks	likely	line	Alien Armor without the Alien Technology perk line (via Apotheosis research)
+18.8.3/1/2	perks	Perks	sure	action	Night Killer perk action
+18.8.5/1/6	perks	Perks	sure	action	Beckoning perk action description

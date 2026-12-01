@@ -1,0 +1,103 @@
+{
+ "version": "16.3.3",
+ "date": "2006-09-21",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 16.3.3 Update",
+   "date": "",
+   "text": "- You are no longer required to be on the team that kills Libra in the new inferno quests to complete that quest, but need to bring back an item from his remains instead. (Note: Having this mission before the update will still work in the update. Otherwise, you can delete it and restart.)\n- You can now get the mission to go into the dungeon to find the Recovery Unit for Ergo over again should you fail to complete it somehow.\n- Increased spawn rate on Ember Chimera\n- Stephen Richards will pay the correct amount of credits for the Smokey Salamander skin and the Coal Lizard skin.\n- Berserker Rage implants and spirits no longer cause damage.\n- Modfied cash and exp rewards on many of the older quests to ensure the rewards given are appropriate to the level and / or difficulty of the quest\n- Reduced the instances where you can fail to playshift into missions\n- Resolved some memory leaks that apppeared in 16.3",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 31",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=31"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20061010)",
+     "date": "2006-10-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061010023727/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20061016)",
+     "date": "2006-10-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061016005114/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/1_6_3_0.html (20070109)",
+     "date": "2007-01-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070109042238/http://www.anarchy-online.com:80/content/game/inproduction/live/old/1_6_3_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/1_6_3_0.html (20070326)",
+     "date": "2007-03-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070326041505/http://www.anarchy-online.com:80/content/game/inproduction/live/old/1_6_3_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1960: Version 16.3 Release Notes",
+     "date": "2006-08-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204025641/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1960&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=31)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021102/http://launcher.anarchy-online.com/patches/patch.html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=31)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200401/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=31)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161652/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=31)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206171828/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=31)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075120/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=31)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153458/http://launcher.anarchy-online.com:80/patches?patch_id=31"
+    }
+   ]
+  }
+ ]
+}

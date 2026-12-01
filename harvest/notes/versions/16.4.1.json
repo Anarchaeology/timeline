@@ -1,0 +1,110 @@
+{
+ "version": "16.4.1",
+ "date": "2006-10-27",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 16.4.1",
+   "date": "",
+   "text": "- Notum Wars Towers should be viewable from distance again.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 32",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=32"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20061205)",
+     "date": "2006-12-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061205032812/http://anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20061207)",
+     "date": "2006-12-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061207204950/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_4.html (20070114)",
+     "date": "2007-01-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070114070227/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_4.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_4.html (20070614)",
+     "date": "2007-06-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070614133412/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_4.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 467071 post 4398276 (Update Notes, silirrion): 16.4.1 Update Notes",
+     "date": "2006-10-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250601135711/https://forums-archive.anarchy-online.com/showthread.php?467071-16-4-1-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1959: Version 16.4 Release Notes",
+     "date": "2006-10-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204071330/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1959&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=32)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021125/http://launcher.anarchy-online.com/patches/patch.html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=32)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200406/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=32)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165048/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=32)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132333/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=32)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075125/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=32)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153503/http://launcher.anarchy-online.com:80/patches?patch_id=32"
+    }
+   ]
+  }
+ ]
+}

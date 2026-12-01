@@ -1,0 +1,101 @@
+id	family	value	confidence	kind	reason
+15.0/1/66	side		sure		owner: general faction lines get no side
+15.0.6/1/5	side		sure		owner: general faction lines get no side
+15.0.6/1/15	side		sure		owner: general faction lines get no side
+15.0.6/1/16	side		sure		owner: general faction lines get no side
+15.0.6/1/18	side		sure		owner: general faction lines get no side
+15.2.1/1/3	side		sure		owner: general faction lines get no side
+15.4/1/9	side		sure		owner: general faction lines get no side
+15.4/1/10	side		sure		owner: general faction lines get no side
+15.4.1/1/3	side		sure		owner: general faction lines get no side
+15.6.6/1/24	side		sure		owner: general faction lines get no side
+16.3/1/7	side		sure		owner: general faction lines get no side
+17.3/1/62	side		sure		owner: general faction lines get no side
+18.5.2/1/5	side		sure		owner: general faction lines get no side
+18.5.3/1/27	side		sure		owner: general faction lines get no side
+13.8/1/40	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+18.4.14/1/16	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+17.3/1/40	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+18.4/1/29	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+18.4.2/1/5	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+12.8/1/88	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+16.2/1/26	mechanics	Game mechanics	likely	speed	attack bars appear only in combat (owner: attack-timer bars are game-mechanicy)
+16.2/1/27	mechanics	Game mechanics	likely	speed	attack bars synchronised between client and server (owner: attack-timer bars are game-mechanicy)
+16.2.1/1/5	mechanics	Game mechanics	likely	speed	nano timer bars no longer interrupted by reloads and item use (owner: attack-timer bars are game-mechanicy)
+17.8/1/47	armor	Armor	sure	social	the social clothing mode arrives (owner: the social tab was a big change)
+17.8/1/47	pvp	PvP	sure	other	the social clothing mode arrives (owner: a big impact on the PvP scene)
+17.8/1/51	armor	Armor	sure	social	the social clothing mode arrives (owner: the social tab was a big change)
+17.8/1/51	pvp	PvP	sure	other	the social clothing mode arrives (owner: a big impact on the PvP scene)
+17.8/1/53	armor	Armor	sure	social	the social clothing mode arrives (owner: the social tab was a big change)
+17.8/1/53	pvp	PvP	sure	other	the social clothing mode arrives (owner: a big impact on the PvP scene)
+14.4.2/1/29	bosses		sure		owner: Trash King quest lines, not his fight
+15.0.8/2/4	bosses		sure		owner: Trash King quest lines, not his fight
+15.1/1/16	bosses		sure		owner: Trash King quest lines, not his fight
+16.3/1/45	bosses		sure		owner: Trash King quest lines, not his fight
+16.4.4/1/21	bosses		sure		owner: Trash King quest lines, not his fight
+17.8/1/107	bosses		sure		owner: Trash King quest lines, not his fight
+15.6.2/1/10	pets		sure		owner: little social pets are out of Pets
+15.6.4/1/27	pets		sure		owner: little social pets are out of Pets
+17.10.3/1/1	pets		sure		owner: little social pets are out of Pets
+18.3.1/1/6	pets		sure		owner: little social pets are out of Pets
+18.3.1/2/6	pets		sure		owner: little social pets are out of Pets
+18.3.8/1/4	pets		sure		owner: little social pets are out of Pets
+18.6.5/1/10	pets		sure		owner: little social pets are out of Pets
+18.6.5/1/11	pets		sure		owner: little social pets are out of Pets
+18.6.8/1/19	pets		sure		owner: little social pets are out of Pets
+18.6.8/1/22	pets		sure		owner: little social pets are out of Pets
+18.7/1/69	pets		sure		owner: little social pets are out of Pets
+18.7.1/1/43	pets		sure		owner: little social pets are out of Pets
+18.8.1/1/3	pets		sure		owner: little social pets are out of Pets
+18.3.3/1/5	pets		sure		owner: charm daily missions are out of Pets
+18.3.6/1/10	pets		sure		owner: charm daily missions are out of Pets
+13.8/1/2	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+14.7.3/1/3	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+14.7.3/1/4	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+14.7.3/1/5	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+14.7.5/1/5	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+14.8.2/1/10	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+15.5.5/1/5	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+16.0.2/1/6	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+17.8/1/31	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+17.8/1/117	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+17.8/1/117	pvp	PvP	sure	flags	PvP flag and duel procedure (owner)
+17.8.2/1/3	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+17.9/1/60	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+17.10.2/1/11	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.3.11/1/10	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.4.8/1/12	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/30	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/33	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/34	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/35	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/36	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/65	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/66	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/67	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5/1/68	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5.1/1/16	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5.2/1/38	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+18.5.2/1/83	mechanics		sure		owner: PvP flag and duel procedure is not Game mechanics
+11.3/1/6	tradeskills	Tradeskills	likely	skill	Ability IP costs; trade skills named only as an example of skill hobbies (owner: keep; discovering how to make them was part of the fun)
+12.8/1/76	tradeskills	Tradeskills	likely	tools	More higher-level tools for Clan side; may mean shop goods in general rather than tradeskill tools (owner: keep; discovering how to make them was part of the fun)
+15.0.8/1/6	tradeskills	Tradeskills	likely	materials	Blueprint components easier to collect; may be pocket boss pattern pieces rather than tradeskill parts (owner: keep; discovering how to make them was part of the fun)
+15.2/1/39	tradeskills	Tradeskills	likely	materials	Quest NPCs hand out QL 210 blueprints; unclear whether these are tradeskill blueprints (owner: keep; discovering how to make them was part of the fun)
+15.4/1/47	tradeskills	Tradeskills	likely	process	Key quest blueprints charged with lower level crystals; quest-item combine (owner: keep; discovering how to make them was part of the fun)
+15.4/1/53	tradeskills	Tradeskills	likely	process	Wording about novictalizing the key quest blueprint (owner: keep; discovering how to make them was part of the fun)
+15.4/1/90	tradeskills	Tradeskills	likely	process	Breed requirements removed from using several blueprints (owner: keep; discovering how to make them was part of the fun)
+15.4/1/153	tradeskills	Tradeskills	likely	process	Breed requirements removed from using several blueprints (owner: keep; discovering how to make them was part of the fun)
+15.8.3/1/13	tradeskills	Tradeskills	likely	other	Intrusion Countermeasure Electronics Upgrade fixed; unclear whether a tradeskill item (owner: keep; discovering how to make them was part of the fun)
+17.1.2/1/32	tradeskills	Tradeskills	likely	other	Karl Berth jewellery quest; unclear whether it involves making jewellery (owner: keep; discovering how to make them was part of the fun)
+17.3/1/7	tradeskills	Tradeskills	likely	skill	IPR price at Jobe varies with Computer Literacy (shop price) (owner: keep; discovering how to make them was part of the fun)
+17.5/1/7	tradeskills	Tradeskills	likely	process	New upgradeable shoulder pads; how they are upgraded not stated (owner: keep; discovering how to make them was part of the fun)
+17.5/1/57	tradeskills	Tradeskills	likely	process	Advanced Salesman's Hat upgrade; how it is upgraded not stated (owner: keep; discovering how to make them was part of the fun)
+17.5.1/1/9	tradeskills	Tradeskills	likely	process	New upgradeable shoulder pads; how they are upgraded not stated (owner: keep; discovering how to make them was part of the fun)
+17.5.1/1/59	tradeskills	Tradeskills	likely	process	Advanced Salesman's Hat upgrade; how it is upgraded not stated (owner: keep; discovering how to make them was part of the fun)
+17.6/1/81	tradeskills	Tradeskills	likely	process	Sancrosanct Assault Rifle upgrade fixed; how it is upgraded not stated (owner: keep; discovering how to make them was part of the fun)
+18.1.2/1/6	tradeskills	Tradeskills	likely	skill	Unlearning device sold by high Computer Literacy professions (shop price) (owner: keep; discovering how to make them was part of the fun)
+18.3.12/1/9	tradeskills	Tradeskills	likely	process	Daily mission Combined Info Tool requirements lowered; may be a combined item (owner: keep; discovering how to make them was part of the fun)
+18.7/1/309	tradeskills	Tradeskills	likely	process	Exact Copy of Excalibur upgrade to gain Sneak Attack; how not stated (owner: keep; discovering how to make them was part of the fun)
+18.7.4/1/4	tradeskills	Tradeskills	likely	process	QL 160 JAME rifles can be upgraded; how not stated (owner: keep; discovering how to make them was part of the fun)
+18.8.28/1/5	tradeskills	Tradeskills	likely	materials	Rusted Carbonum armour drops more; may be a tradeskill source item (owner: keep; discovering how to make them was part of the fun)
+18.8.48/1/1	tradeskills	Tradeskills	likely	process	Masterwork Tool of Torturing (MA weapon, probably tradeskill-made) fixed (owner: keep; discovering how to make them was part of the fun)

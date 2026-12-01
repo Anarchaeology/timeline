@@ -1,0 +1,196 @@
+{
+ "version": "15.4.1",
+ "date": "2004-02-12",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update Thursday February 12th 2004: Version 15.4.1",
+   "date": "2004-02-12",
+   "text": "Game system\n- A bug with teaming has been fixed.\n- Two changes to faction loss: You or your team need to do a substantial amount of damage on a creature to lose faction from killing it. Also, you can no longer lose more than 5% of your faction in one kill.\n- Fall damage has been turned off again.\n- A bug causing people to lose Shadowknowledge when re-enabling the Shadowknowledge question and answering it again has been fixed.\nMonsters and Non-Player Characters (NPCs)\n- Hypnagogic Yutt-Chi Mord has reluctantly moved out of the 100% suppression area.\n- Acolyte Senior Gal Bela is no longer involved the quest for the key to Lord Mordeth's sanctuary. Those seeking to complete this quest should look for Acolyte Gal Bela instead.\nWorld\n- The nano crystal vendors in the Inferno sanctuaries and Pandemonium gardens have made some additions to their stock.\n- The highest level incarnator in Inferno is now level 255.\nItems\n- Special urns and crystals can again be combined by Meta-Physicists to create pets.\nNano Programs\n- Team empowered Bureaucrat charm programs now check the target's Psychic, not the Bureaucrat's.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 20",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=20"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040221)",
+     "date": "2004-02-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040221114357/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040401)",
+     "date": "2004-04-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040401112005/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_4.html (20040224)",
+     "date": "2004-02-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040224133655/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_4.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_4.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070514121313/http://anarchy-online.com:80/content/game/inproduction/live/old/15_4.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2076: Version 15.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204024727/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2076&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=20)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021426/http://launcher.anarchy-online.com/patches/patch.html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=20)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200254/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=20)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154846/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=20)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206171821/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=20)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080021/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=20)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153433/http://launcher.anarchy-online.com:80/patches?patch_id=20"
+    }
+   ]
+  },
+  {
+   "heading": "Server side only update Wednesday February 18th 2004",
+   "date": "2004-02-18",
+   "text": "Items\n- Some readers of Kanel's Story and Afirce's World Catalogue of Books have decided to obtain their own copies. This means they're more likely to have one on their person at any given time.\n- Vendors in gardens and sanctuaries have finally included Umbral Wranglers in their stock.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 20",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=20"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040221)",
+     "date": "2004-02-21",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20040221114357/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040401)",
+     "date": "2004-04-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20040401112005/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_4.html (20040224)",
+     "date": "2004-02-24",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20040224133655/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_4.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_4.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070514121313/http://anarchy-online.com:80/content/game/inproduction/live/old/15_4.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2076: Version 15.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204024727/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2076&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=20)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028021426/http://launcher.anarchy-online.com/patches/patch.html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=20)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200254/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=20)",
+     "date": "2009-05-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090501154846/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=20)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206171821/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=20)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727080021/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=20"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=20)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153433/http://launcher.anarchy-online.com:80/patches?patch_id=20"
+    }
+   ]
+  }
+ ]
+}

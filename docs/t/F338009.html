@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Word from Marius on the coming (15.6.6) AXP tweak - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/15.6.6.html">15.6.6</a> </p><h1>Word from Marius on the coming (15.6.6) AXP tweak</h1><p class="why">Community Corner · started 22 September 2004, 14:22 · 3 posts · <a href="https://web.archive.org/web/20250530111612/https://forums-archive.anarchy-online.com/showthread.php?338009-Word-from-Marius-on-the-coming-(15-6-6)-AXP-tweak">the original</a></p></div></header><main class="wrap thread"><article class="post" id="p3010940"><header><b>Cz</b><span class="when">22 September 2004, 14:22</span></header><div class="message">
+							Got some news from Marius about the AXP tweaking going into the 15.6.6 update.<br />
+<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<b>Alien XP and Alien Titles</b><br />
+<br />
+First let me start this little article by saying I am very sorry for all the changes that have been to the Alien XP calculations and the amount of AXP needed and what have you not. It should not have happened and looking retrospectively on it it's easy to say that, but certain events led to it being the chaos we have just been through. When that is said, make no mistake about it; we learned a lot out of it and Cz has done an amazing job keeping me updated of the feedback from you guys.<br />
+<br />
+Now to the question at hand, Alien XP, why is it required that the players need so much AXP to gain titles?<br />
+<br />
+First of all, the curve for gaining Alien XP is now set in stone. Going in and changing that curve at this time is not an option really. There are two reasons for this. The curve is a good exponential curve that works, and there are many players that have gained many titles already. <br />
+<br />
+When that is said, <i>how</i> we calculate the Alien XP has been changed, meaning you will now get more AXP pr kill. This has been adjusted by a factor of a little more than 4. I'll explain more about what this means later. Let me first give some background to how Alien XP works, as there are certain things you need to be aware of.<br />
+<br />
+You will get more AXP for killing higher level aliens than yourself. And you will get less XP for killing greens and lower level aliens than yourself. Higher level players will get more Alien XP by killing a equal level alien than low level players do.<br />
+<br />
+The Alien XP follows the same rules with regards to XPrange as normal XP does. What that means is that there are limits to who you can get XP with in a team. A level 1 in a team with a level 100 wont get AXP in this team. A level 90 is however within XPrange of the level 100 and will be awarded XP in that team.<br />
+<br />
+AlienXP can not be saved on your character. If an Alien kills you (and only when an Alien kills you, not when you get killed by another monster type) you will loose Alien XP. What's important to note here is that the level of the monster you get killed by determines the amount of AXP you loose. If you get killed by an Alien that's lower level than yourself you loose more XP than if you get killed by an Alien that's higher level than you. Actually the amount you loose is the amount that Alien would have got from killing you times 5. There you have some numbers to play with. You are however not able to loose more than 25% of the total Alien XP needed for your next title. <br />
+<br />
+Your Alien XP gain is capped at 10% of what you need to progress to next title. If you are at Alien Title 1, you need 1500 Alien XP to get to title 1. If you are a high level player with the new AXP reward you risk getting this in two, maybe even one kill. Like I said, this is capped at 10%, meaning, you are not able to gain more than 150 (10% of 1500) in each kill.<br />
+<br />
+So, as I explained earlier the XP you get from killing Aliens has been increased by around a factor of 4. This means a highlevel (200+) player starting from Alien Title 0 will use about 2 months of real hardcore playing. A careful estimate I have done, based on feedback from players and my own numbers, is that it will take around 200 Alien city attacks for a player to max out everything. But, you should note that as things are now, you really don't need to gain the last titles, because of the reward. This is something we might adjust later though. Once you get to Alien Title 25 you are about halfway there, at least in regards to the amount of XP needed, so a casual player should also be able to reach the Alien Titles they really &quot;need&quot; within a decent timeframe.<br />
+<br />
+I hope this has given you some background on the changes and the workings of the Alien XP.<br />
+<br />
+Marius Enge<br />
+Game Director, AO
+			
+		</div>
+	</div>
+</div>
+						</div></article><article class="post" id="p3014666"><header><b>Cz</b><span class="when">23 September 2004, 15:54</span></header><div class="message">
+							The &quot;factor of a little more than 4&quot; is incorrect.<br />
+<br />
+The quadrupling of Alien XP is only for lower levels. At top levels the factor will be close to 2.5. To share details, this is the exact formula for AXP:<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">AXP gained = 850 * ( Alvl / Plvl ) + Alvl</pre>
+</div>Alvl = Alien level<br />
+Plvl = Player level<br />
+<br />
+The 850 factor was increased from 200. Thus a level 10 player killing a level 10 alien will see a rise from 210 AXP to 860 AXP, while a level 220 killing a level 220 alien will see an increase from 420 to 1070.<br />
+<br />
+However, the calculations to indicate about 200 full raids (with boarding the ship) to reach AT 30 is still correct. It indicates approximately 255k AXP per raid, which should be doable by the high level players, as they both kill a lot of aliens and typically kill aliens above their own level. Note that this does not take dying into account, which will typically set you 5 kills back on the AXP scale.<br />
+<br />
+We're of course extremely sorry for the miscommunication, as we have absolutely no intentions of misleading you. Hopefully this explanation helps you understand the system better.
+						</div></article><article class="post" id="p3014781"><header><b>Cz</b><span class="when">23 September 2004, 16:29</span></header><div class="message">
+							One more thing: if you are in a team killing an alien you will get 80% of the AXP you'd get if you killed the alien solo.
+						</div></article></main></body></html>

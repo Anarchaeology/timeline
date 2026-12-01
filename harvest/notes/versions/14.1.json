@@ -1,0 +1,210 @@
+{
+ "version": "14.1",
+ "date": "2002-04-17",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 5 (Build Notes v14.0): Changes 17.04.02, matched by Funcom's patch file of 2002-04-17 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 17.04.02",
+   "date": "2002-04-17",
+   "text": "- Fixed a bug where Team Mission keys would overwrite other items. This happened if you had a full inventory while receiving a new mission.\n- Fixed a crash bug related to using a Meta-Physicist nano program.\n- Added Rome Blue, West Athen and Borealis as startup cities.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 5",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=5"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20020602101455/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020604)",
+     "date": "2002-06-04",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20020604055827/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20020602070841/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_0.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20020806092342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_0.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20070516081454/http://anarchy-online.com:80/content/game/inproduction/live/old/14_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2064: Version 14.0 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204034036/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2064&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=5)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028021443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=5)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200513/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=5)",
+     "date": "2009-05-01",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090501154925/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=5)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206151059/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=5)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727082420/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=5)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217153211/http://launcher.anarchy-online.com:80/patches?patch_id=5"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 02.05.02",
+   "date": "2002-05-02",
+   "text": "- Splintered Test Bone and Rough Club: These items were never intended to be available to players. They are seriously bugged and easily exploitable. We have now removed them from the game, and they have been deleted from the inventory of all players who had them. We apologise for this, but it had to be done.\n- Server side compression: Made some changes to improve server performance and reduced the game's use of band-width.\n- Beacon Warp: Some \"creative\" players found a way to get into Character Creation and the GM playfield by using this nano. That should no longer be possible.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 5",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=5"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020602101455/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020604)",
+     "date": "2002-06-04",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020604055827/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020602070841/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_0.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20020806092342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_0.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070516081454/http://anarchy-online.com:80/content/game/inproduction/live/old/14_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2064: Version 14.0 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204034036/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2064&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=5)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028021443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=5)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200513/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=5)",
+     "date": "2009-05-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090501154925/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=5)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206151059/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=5)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727082420/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=5)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153211/http://launcher.anarchy-online.com:80/patches?patch_id=5"
+    }
+   ]
+  }
+ ]
+}

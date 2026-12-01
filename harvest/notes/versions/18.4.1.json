@@ -1,0 +1,75 @@
+{
+ "version": "18.4.1",
+ "date": "2010-11-25",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.4.1 Update Release Notes",
+   "date": "",
+   "text": "- All \"movement\" bound keys have been reset and will have to be re-bound by users.\n- In chat window alt+arrows now move cursor, alt+shift+arrows selects text and arrows steer character. In other text input modes (ie: GMS fields, Mail), arrows move cursor, shift+arrows selects text and alt+arrows steer character.\n- Mouse scroll-wheel should once again work for affected users.\n- Fixed some rendering issues for ATI/AMD users.\n- Ctrl+Tab should once again change channels in the chat.\n- Alt+Enter should once again switch between chat windows.\n- Hitting the \"esc\" key with text selected should no longer crash the client.\n- Copy and Pasting should once again work as intended.\n- Added a chat \"/open itemstore\" command.\n- Corrected \"stuttering\" when using RMB to adjust camera.\n- Improved and fixed Key Bind systems.\n- Viewing certain item descriptions should no longer crash the client.\n- Free players should once again be able to obtain the Battlestation Daily Mission.\n- Some items broken in the previous version will once again correctly display their bonuses and requirements.\n- Adjusted difficulty in some high-level Alien Daily missions.\n- Corrected several reported daily mission issues.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 584432 post 5901239 (18.4 Update Forum, kintaii): 18.4.1 Update Release Notes",
+     "date": "2010-11-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602093457/https://forums-archive.anarchy-online.com/showthread.php?584432-18-4-1-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 584433 post 5901240 (Update Notes, kintaii): 18.4.1 Update Release Notes",
+     "date": "2010-11-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134317/https://forums-archive.anarchy-online.com/showthread.php?584433-18-4-1-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2650: Version 18.4 Release Notes",
+     "date": "2011-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

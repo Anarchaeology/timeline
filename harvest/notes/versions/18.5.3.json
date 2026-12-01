@@ -1,0 +1,40 @@
+{
+ "version": "18.5.3",
+ "date": "2012-10-15",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Patch Notes: 18.5.3",
+   "date": "",
+   "text": "**Item Shop Changes**\n- Neutral Side Change is now sold in the itemshop.\n- Redeemed and Unredeemed Faction packages are now sold in the itemshop.\n- Heckler juice is now sold in the itemshop.\n- Rubi-Ka Recall Beacon, Shadowlands Recall Beacon, Insurance Claim Recall Beacon are now sold in the item shop.\n**Vendor Updates**\n- The Insurance Claim Recall Beacon should now be added to the Veteran Vendor.\n**Item Updates**\n- A faction reset item has been created for Customer Service. If your faction is below -50.000, please petition about it so customer service can help you. - Unredeemed and Redeemed Faction Package: 10000 should no longer set your faction lower than -50 000.\n- Premium Neutral Application Form has been made.\n- The Premium Health and Nano Recharger is now a wrapper item (yesdrop) that spawns the Premium Health and Nano Recharger which is now nodrop.\n- Nano Can: Instant Fixer Grid Conversion should now spawn a Data Receptacle in your inventory instead of taking you directly in to the fixer grid.\n- Garden Access items should now have a Shadowlands check.\n- NT cyberdecks should now be possible to adapt to your breed and gender by right clicking it.\n- Alien Augmentation Devices have now gotten their description updated.\n- De'Valos Protection Ring should no longer have zone validation.\n- Advanced Scent Sensor should no longer apply night vision at QL 101 and up.\n**Market Updates**\n- Market fee calculations should no longer be wrong because of localization.\n**Client and GUI Updates**\n- Changes to the way character slots are handled have been made in preparation for the server merge.\n- The Shadowlands question has been replaced by a pop up box that informs you that you will need to increase your faction standing to gain Shadow Knowledge.\n- The information window should now display the target correctly.\n- The information window should now display visual profession correctly.\n- The information window should now display \"Charmed Pet\" npcFamily correctly.\n- The information window should now display HasFreeInventorySlots, CanTeleportNow, IsNPC and IsInDuel operator correctly.\n- The information window should now display the faction hit spell correctly.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 48",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=48"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=48)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080507/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=48"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=48)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153538/http://launcher.anarchy-online.com:80/patches?patch_id=48"
+    }
+   ]
+  }
+ ]
+}

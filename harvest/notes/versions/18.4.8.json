@@ -1,0 +1,68 @@
+{
+ "version": "18.4.8",
+ "date": "2011-09-26",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.4.8 Update Release Notes",
+   "date": "",
+   "text": "**New Content:**\n- The final Dust Brigade door is now open. See if you can survive the most challenging DB Team instance yet.\n- Many, many more daily missions added for more regular and alien missions.\n**Daily Mission changes:**- Wider level ranges are now associated with lower level Elite Daily Missions (available to a wider range of player levels).\n- Unicorn Outpost teleporter moved from the Senior Handler room to the Alien Handler room.\n- Everyone able to go into APF is now offered to take the alien team daily mission in the APF sector.\n- Daily Mission: Bar Run - No longer available to players 200-220 (now available to 175-199).\n- Daily Mission: Spaced Out - Cocoons should no longer be aggressive resulting in attack message spam.\n- Daily Mission: The Contingent Spy - The NPCs associated with this mission no longer have a chance of attacking you while you're hiding in the box.\n**Battlestation Changes:**\n- The time spent in Decon on Battlestations has been adjusted and the heal will no longer continue outside the Decontamination room.\n- Battlestation control points are no longer capturable during grace period.\n- The Fixer debuff \"Luck's Improved Capricious Consequence\" will now be cleared in the Battlestation Decontamination room.\n**Item & Nano Changes:**\n- Shade nano \"Defeat Righteousness\" has now been replaced with a new nano \"Shade's Caress\". If you had Defeat Righteousness you will now have the new version instead.\n- New Stims and Rechargers are now available in the shops, they can be used in both RK and SL. The requirements of the new kits are First Aid OR Treatment. The new stims require First Aid.\n- Old-style Stims and Rechargers removed from shops. These will continue to drop in missions and from mobs. They may be tradeskilled into the new-style Stims & Rechargers with use of an item available for sale in RK general stores (QL 1-200) or for sale in Inferno (QL 200+).\n- Ancient Novictum Refiner can now be bought from the Yutto Tools vendors. It is pricey when purchased directly from the Yuttos but may also be obtained for free from a short quest.\n- Attempting to tradeskill a stack of items should now give proper feedback.\n- Old \"Throw Snowball\" nanos may now be used on players, new snowball nano now has a cast and hit effect.\n- Lower-level Adventurer nanos in the \"Lick Wounds\" line no longer give error messages when uploading.\n- Removed Adventuring requirement from Hyper-Radiation Protection Skin and Glasses.\n- OFAB Adventurer Protective Gear now requires same skills as the rest of the OFAB Adventurer gear.\n- Mr. Squeaky Lantern + Screwdriver tradeskill process should now work properly.\n- Manex armor tradeskill process no longer consumes the screwdriver.\n- Profiteer's Helper can now be equipped using right-click.\n- Desert Nomad shoulder pad should now be visible on Atroxes at all QLs.\n- The Level 200 Hacker Tool is now called \"Advanced Hacker Tool\".\n- Basic Cloak is now properly a Back item and not a Head item.\n**Mission, Encounter & NPC Changes:**\n- Many high level monsters will now have their originally intended level of Initiative skills. This will make some monsters hit faster and be more difficult to debuff.\n- Dust Brigade Boss Aune will now stop you briefly before and after summoning you to the center of the great machine.\n- Drake Rodriguez will accept the Improved Bracer during SL start-up missions.\n- The Young Silvertail should once again actually return to his herd.\n- Removed several places where it was possible to break the Nascence Key Quest by closing the chat too quickly.\n- The pocket boss pattern for the Scheol Garden Quest will now drop with the same reliability for both Omni and Clan.\n- The Unredeemed Visionist for the Scheol Garden quest is now located in the Unredeemed Temple.\n- Urns for the Scheol quest now respawn properly every minute or so.\n- The pattern for Infernal Demon (Adonis Sanctuary) now drops from Ghosts and Spirits in Adonis. This pattern no longer drops from sided monsters.\n- Key to Camas Sanctuary quest should once again work as intended and be possible to complete.\n- Grace period removed from most sided monsters in Shadowlands (only quest related monsters should now have this 10-min grace period).\n**World Changes:**\n- The exit in the ruin in Arid Rift can now be accessed at any time.\n- Coast Of Peace grid exit moved to prevent exiting into a city building.\n**GUI & Code Changes:**\n- Feedback regarding player level given by elevators to Alien Sector 10, 13, 28 and 35 should now be less confusing.\n- Inferface for /help updated: no more broken links or outdated information.\n**Misc. Changes:**\n- Camera position in Wolf Morph adjusted to make for less clipping in geometry for less obscured views.\n- Improved animation on all \"Shadowlands\"-style portals, as well as allowing them to be clicked from both sides.\n- Notum Wars towers should once again explode properly when they are destroyed.\n- Fixed several exploits.\n- Fixed various typos.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 594012 post 6010528 (Update Notes, means): 18.4.8 Update Release Notes",
+     "date": "2011-09-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529183253/https://forums-archive.anarchy-online.com/showthread.php?594012-18-4-8-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 594013 post 6010531 (18.4 Update Forum, means): 18.4.8 Update Release Notes",
+     "date": "2011-09-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250531074922/https://forums-archive.anarchy-online.com/showthread.php?594013-18-4-8-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+id	family	value	confidence	kind	reason
+11.1/1/12	side	Omni;Clan;Neutral	sure	other	side-specific chat channels for every side
+11.1/1/42	side	Clan	sure	items	Clan side now gets mission tokens
+11.3/1/42	side	Omni;Clan	sure	pvp	conflict PvP ranking, only for Omni-Tek employees and clan rebels
+11.3/1/46	side	Omni;Clan;Neutral	likely	pvp	mixed-side teams count as neutral and cannot engage in conflict combat
+12.3/1/26	side	Omni;Clan	likely	items	mission tokens given if your side deems you worthy
+12.5/1/6	side	Omni	sure	items	Omni-Tek labelled armour now for Omni-Tek employees only
+12.6/1/7	side	Omni;Clan;Neutral	sure	other	no XP for killing monsters of your own side; neutral teams with clan members
+12.6/1/8	side	Omni;Clan	likely	other	Omni-Tek and Clan guards no longer kill their own kind
+12.8/1/17	side	Omni	likely	places	Rompa Bar opens in Omni-1 Entertainment
+12.8/1/22	side	Omni;Clan;Neutral	likely	other	space-folding warp to the hometown of your faction, separate nanos per side
+12.8/1/76	side	Clan	sure	items	more higher-level tools for the Clan side
+12.8/1/77	side	Neutral	sure	items	superior general shops for Neutral players
+13.0/1/15	side	Omni;Clan;Neutral	likely	other	organisation founding team cannot include an opposing side
+13.0/1/19	side	Omni;Clan;Neutral	likely	other	organisation members must all be of the same side
+13.0/1/67	side	Omni;Clan;Neutral	likely	other	cannot invite someone of another side to an organisation
+13.0/1/108	side	Clan	sure	items	title level requirement removed from second Clan token board
+13.4/1/9	side	Omni	unsure	places	inaccessible mission entrances removed in Omni-Entertainment; side incidental
+13.6/1/70	side	Omni	likely	places	Grid exits for Rome and Omni HQ swapped
+13.8/1/4	side	Neutral	sure	pvp	Neutrals now get PvP titles
+13.8/1/8	side	Omni;Clan	likely	items	chance of special token reward for killing sided monsters
+13.8/1/14	side	Omni;Clan;Neutral	likely	other	your side no longer shown as monster in character creation
+13.8/1/46	side	Omni;Clan;Neutral	likely	other	team warp nano descriptions lacked the side requirement
+14.0/1/19	side	Omni	unsure	places	music in the Dancing Atrox bar in Omni-Forest
+14.0/1/64	side	Omni;Clan;Neutral	sure	faction	confirmation box on side-change forms
+14.2.1/1/74	side	Neutral	sure	items	Dodga and Alvin quest rewards now wearable by neutrals
+14.2.1/1/90	side	Omni;Clan;Neutral	sure	faction	Agent undercover kit swaps sides without losing tokens
+14.4.2/1/53	side	Omni;Clan	sure	items	Clan and Omni merit board descriptions
+14.4.2/1/67	side	Clan	sure	places	clans build an outpost in Varmint Woods
+14.4.2/1/68	side	Omni	sure	places	Omni-Tek reopens a base in Southern Artery Valley
+14.4.2/1/69	side	Omni	sure	places	Omni-Tek save terminal in Southern Artery Valley
+14.4.2/1/73	side	Neutral	sure	places	Neutral traders open a shop in Newland Desert
+14.4.2/1/75	side	Omni	unsure	places	shop signs fixed in Omni-Entertainment and 4 Holes; side incidental
+14.5/1/3	side	Omni;Clan	unsure	story	story link: ICC peacekeepers arrive; conflict story, content not in the line
+14.5/1/18	side	Omni;Clan	sure	faction	side change form to Clan now zeroes Omni-Tek tokens
+14.6/1/7	side	Omni;Clan;Neutral	sure	faction	Arrival Hall lets new characters learn the three sides before choosing
+14.6/1/28	side	Omni;Clan	sure	items	Clan basic merit board sold alongside the Omni-Tek one
+14.6/1/36	side	Clan	sure	items	Clan 1000 token merit board fixed
+14.6/1/37	side	Omni;Clan;Neutral	sure	faction	side change forms usable at level 200
+14.6/2/3	side	Neutral	likely	other	Alvin (sided shoulderpad quest) talks to neutrals again
+14.7.1/1/12	side	Omni;Clan	sure	places	Sentinels take Tir, Omni-Tek employees shot on sight
+14.7.1/1/13	side	Omni;Clan;Neutral	sure	places	continuation: Sentinels in Tir, neutrals warned too
+14.7.1/1/14	side	Omni;Clan	likely	places	Grid terminals moved in Tir and Omni-1 Trade
+14.7.1/1/15	side	Omni	likely	places	bank terminal removed from Omni-1 Trade
+14.7.1/1/18	side	Omni;Clan	sure	items	Sentinels (clan) and Omni-AF armour available
+14.7.3/1/2	side	Neutral	sure	pvp	Neutrals can initiate PvP in 25% gas areas
+14.7.3/1/6	side	Omni	likely	items	Omni-Armed Forces helmet now no-drop
+14.7.4/1/8	side	Omni;Clan	likely	pvp	PvP-enabled characters not attackable by their own side
+14.7.4/1/10	side	Omni;Clan;Neutral	likely	other	side bonus XP message bug
+14.7.5/1/17	side	Omni;Clan;Neutral	sure	other	team side alignment rules for missions
+14.7.6/1/2	side	Omni	sure	items	top Omni-Tek award boards fixed
+14.7.8/1/9	side	Omni;Clan;Neutral	sure	places	neutrals hire Omni-affiliated mercenaries to protect Newland from the Clans
+14.7.8/1/13	side	Omni	unsure	items	Supply Master Eel gets armour from Omni-Engineering
+14.7.8/1/19	side	Omni;Clan	sure	items	Omni Armed Forces and Superior Sentinel armour fix
+14.8/1/20	side	Omni;Clan;Neutral	likely	pvp	land control: no organisation of the same side may build a controller for an hour
+14.8/1/54	side	Omni;Clan;Neutral	sure	places	new arrivals shuttled to Rome Blue, West Athen or Borealis/Newland by side
+14.8/1/55	side	Omni;Clan;Neutral	unsure	places	mission terminals in Tir, Omni-1 Entertainment and Newland capped at level 25
+14.8/1/59	side	Omni;Clan	sure	other	Omni-Tek and clan creatures stop attacking each other
+14.8/1/69	side	Omni	likely	other	Omni-Pol Juggernauts upgraded
+14.8/1/83	side	Omni	sure	items	Omni-Tek employees cannot benefit from Kaehler's sleeves
+14.8/1/99	side	Omni	likely	items	Omni-Tek Armor becomes social clothing
+14.9/1/4	side	Omni;Clan	likely	places	Omni-1 and Tir arenas split off from the cities
+14.9/1/24	side	Omni	likely	items	helmets no longer use the Omni-Pol look, unique to Omni-Tek
+14.9/1/28	side	Omni	sure	items	spangled Omni-Tek cloaks no longer wearable by clan
+15.0.2/1/16	side	Omni	sure	items	Omni Carbonum Plate Helmet reserved for Omni-Tek again
+15.0.4/1/3	side	Omni;Clan	likely	faction	faction system tweaked (sides, or SL Redeemed -> Clan / Unredeemed -> Omni)
+15.0.4/1/10	side	Omni	unsure	faction	Hypnagogic NPC faction check; Hypnagogic NPCs seem Unredeemed -> Omni
+15.0.6/1/5	side	Omni;Clan	likely	faction	faction system tweaked (sides or SL factions)
+15.0.6/1/6	side	Omni;Clan;Neutral	likely	other	TAB treats team-mates as friendly regardless of side
+15.0.6/1/15	side	Omni;Clan	unsure	faction	dungeon creatures hostile even to the same faction
+15.0.6/1/16	side	Omni;Clan	unsure	faction	outdoor creatures no longer attack by faction if much lower level
+15.0.6/1/17	side	Omni;Clan	unsure	faction	Brink monsters aggressive regardless of faction (SL Redeemed -> Clan / Unredeemed -> Omni)
+15.0.6/1/18	side	Omni;Clan	likely	other	NPCs had sides mixed up; Omnifiers and Clanalizers
+15.0/1/66	side	Omni;Clan	sure	faction	side change forms need non-negative faction with the new side
+15.1/1/15	side	Omni	sure	other	Unredeemed followers can complete a quest; Unredeemed -> Omni
+15.2.1/1/3	side	Omni;Clan	likely	faction	team faction gain bug fixed
+15.2/1/29	side	Omni	likely	other	Unredeemed NPC upgrades the Bracer of Jobe; Unredeemed -> Omni
+15.2/1/38	side	Omni	sure	other	Adonis Unredeemed Garden quest fix; Unredeemed -> Omni
+15.2/1/59	side	Omni;Clan	sure	faction	Clan and Omni application forms removed from start-up shops
+15.2/1/61	side	Clan	sure	places	Shining Redeemed Statue of Transit to Garden of Aban; Redeemed -> Clan
+15.3.2/1/8	side	Omni	likely	items	Omni fashion from Omni-Tek salesmen
+15.3.2/1/9	side	Omni	likely	places	new NPC with a task in Omni-1
+15.3.3/1/2	side	Omni;Clan	sure	faction	more faction from Redeemed and Unredeemed creatures; Redeemed -> Clan, Unredeemed -> Omni
+15.3/1/19	side	Omni	sure	places	Elysium Unredeemed garden portals; Unredeemed -> Omni
+15.3/1/45	side	Clan	sure	items	Key to the Garden of Gilthar wearable by Clans not Omni; Redeemed -> Clan
+15.3/1/47	side	Clan	likely	places	NPC moved from the Redeemed temple entrance; Redeemed -> Clan
+15.3/1/56	side	Omni;Clan	sure	faction	Clan and Omni application form text
+15.4.1/1/3	side	Omni;Clan	likely	faction	faction loss rules
+15.4/1/9	side	Omni;Clan	sure	faction	faction gain from own-side creatures; easier side change
+15.4/1/10	side	Omni;Clan	likely	faction	level 220 characters can gain faction
+15.4/1/20	side	Clan	likely	items	clan Keeper Fury nano icon
+15.4/1/29	side	Omni;Clan	sure	places	Unredeemed chased out of the Redeemed temple; Redeemed -> Clan, Unredeemed -> Omni
+15.4/1/31	side	Clan	sure	other	Clan guards attack Omni-Tek from spawn
+15.4/1/43	side	Omni	likely	places	Omni-Pol orders an NPC out of Omni-1
+15.4/1/62	side	Omni	likely	other	Unredeemed Roch spawn fix; Unredeemed -> Omni
+15.4/1/64	side	Omni	likely	places	Mr. Blake moves from Omni-1 to Rome
+15.4/1/65	side	Omni	sure	other	Mr. Blake and Lt. Echholt talk only to Omni-Tek employees
+15.4/1/72	side	Neutral	sure	places	Newland Militia guards the neutral city
+15.4/1/135	side	Neutral	sure	places	Newland Militia guards the neutral city (repeat)
+15.5.4/1/2	side	Omni;Clan	likely	story	Terra Firma clan and Omni-Med blame each other
+15.5.4/1/23	side	Clan	sure	items	Faithful Adventurer Armor clan only
+15.5.4/1/31	side	Omni	sure	items	pistol needs Unredeemed faction above 2500; Unredeemed -> Omni
+15.5.5/1/42	side	Omni;Clan	sure	items	Clan and Omni-Tek basic merit boards no longer Unique
+15.5/1/37	side	Clan	likely	other	Rancid no longer aligned with the Redeemed; Redeemed -> Clan
+15.5/1/47	side	Clan	unsure	other	Skilled Clan Scientist monster made tougher
+15.5/1/51	side	Omni	likely	items	pattern dropped by Unredeemed in Scheol; Unredeemed -> Omni
+15.5/1/57	side	Clan	sure	places	clan Vanguard moves into Athen
+15.5/1/59	side	Omni	sure	places	Unredeemed Pandemonium garden statue; Unredeemed -> Omni
+15.5/1/63	side	Omni	likely	places	Omni-Trans representative in Omni-1 Trade
+15.5/1/84	side	Omni;Clan	sure	items	Alvin and Dodga shoulderpads give no bonus to the wrong side
+15.5/1/95	side	Omni	sure	items	Omni-Tek Nanomage Shadowbreed toned down
+15.5/1/96	side	Clan	sure	items	clan Solitus Shadowbreed limited
+15.5/1/97	side	Clan	sure	items	clan Solitus Shadowbreed icon fixed
+15.6.1/1/5	side	Omni;Clan;Neutral	sure	faction	everyone starts neutral and may choose a side
+15.6.6/1/24	side	Omni;Clan	likely	faction	Faction window names
+15.7.1/1/3	side	Omni	likely	pvp	Unicorn guards PvP-flag attackers of Omni security
+15.7.3/1/4	side	Clan	likely	other	clan-modified droids patrol more
+15.7.3/1/14	side	Omni;Clan	likely	other	Ice Golem quest works for both sides
+15.7/1/5	side	Omni;Clan;Neutral	sure	pvp	XP bonus from your side's land control capped
+15.7/1/8	side	Omni;Clan;Neutral	likely	pvp	shield neutraliser follows PvP side rules
+15.7/1/23	side	Clan	sure	other	Redeemed Penumbra Sanctuary quest; Redeemed -> Clan
+15.7/1/27	side	Omni	sure	places	Unicorn and Omni-AF guards in Omni-Tek cities
+15.7/1/43	side	Omni;Clan	likely	other	boss flag on Redeemed and Unredeemed; Redeemed -> Clan, Unredeemed -> Omni
+15.7/1/45	side	Omni	sure	items	Omni-Tek award board descriptions
+15.8.3/1/8	side	Omni	sure	items	new Omni token board awarded
+15.9.5/1/2	side	Omni;Clan;Neutral	unsure	places	veteran shops in Tir, Borealis and Omni-Ent
+15.9/1/17	side	Omni;Clan	sure	story	Redeemed vs Unredeemed conflict escalates; Redeemed -> Clan, Unredeemed -> Omni
+15.9/1/20	side	Omni;Clan	likely	faction	SL faction bosses for faction bonuses; Redeemed -> Clan, Unredeemed -> Omni
+15.9/1/25	side	Neutral	sure	other	Acolyte Gal Bela talks to neutrals
+15.9/1/55	side	Omni;Clan	sure	faction	no using your own side's application forms
+15.9/1/65	side	Omni	likely	items	Omni-Armed Forces item descriptions
+16.0.2/1/5	side	Clan	sure	items	Clan Nanomage Shadowbreed fixed
+16.0/1/49	side	Omni;Clan;Neutral	sure	faction	side change forms show side skill lock time
+16.0/1/56	side	Neutral	sure	items	neutrals get no token messages (no quest tokens)
+16.0/1/60	side	Omni	sure	items	Omni-Tek Award Triple Flag of Humility description
+16.1/1/7	side	Clan	sure	other	Adonis Redeemed Garden Key quest restartable; Redeemed -> Clan
+16.1/1/20	side	Omni	unsure	places	facing Omni-Trade grid exit; side incidental
+16.1/1/39	side	Omni;Neutral	likely	other	OT Tailor no longer asks neutrals
+16.2.6/1/5	side	Omni;Clan	sure	places	Omni-Tek forces move into Borealis; clan at risk
+16.2.6/1/6	side	Clan	sure	places	clan characters saved in Borealis moved
+16.2.6/1/7	side	Omni;Clan	sure	faction	recruiters in Borealis for Omni-Tek or the clans
+16.2.6/1/11	side	Omni;Clan	sure	places	Unionist Clan seizes 4 Holes; Omni attacked on sight
+16.2.7/1/1	side	Omni;Neutral	unsure	story	Ofoz hides in Newland from Unicorn forces
+16.2.7/1/2	side	Omni;Clan;Neutral	sure	story	Borealis protestor against the Omni-Tek occupation
+16.2.9/1/1	side	Omni	sure	places	Omni-Tek forces in Borealis do not fire first
+16.2.9/1/2	side	Omni;Clan	sure	places	Unicorn troops guard the Borealis radar dish; clan warned
+16.2.9/1/3	side	Omni	unsure	story	Maud Stevens moves away from the Unicorn forces
+16.2.9/1/5	side	Omni;Clan	sure	pvp	Unionist Foreman XP buff for clan, opponents can kill him
+16.2/1/3	side	Omni	sure	faction	Unredeemed Adonis missions gave wrong faction; Unredeemed -> Omni
+16.3/1/7	side	Omni;Clan	sure	pvp	factional quests in enemy cities
+16.3/1/8	side	Clan	sure	pvp	Clan PvP missions from Eleanor Kiamarli
+16.3/1/9	side	Omni	sure	pvp	Omni PvP missions from Bahirae Serugiusu
+16.4.4/1/23	side	Omni;Clan	likely	other	Unredeemed key quest no longer given to clanners; Unredeemed -> Omni
+17.1/1/6	side	Omni	sure	other	Unredeemed Hypnagogic NPC gives garden key quest; Unredeemed -> Omni
+17.1/1/21	side	Omni;Clan	sure	items	Victory Point items redeemable for sided tokens
+17.1/1/30	side	Omni;Clan;Neutral	likely	other	evicted from market building for being on the wrong side
+17.1/1/72	side	Omni;Clan	sure	items	token item messages fixed for both sides
+17.10/1/39	side	Omni;Clan;Neutral	likely	other	tabbing skips raid members regardless of side
+17.2/1/2	side	Omni;Clan	sure	other	Clan boss camps for Omni players
+17.2/1/3	side	Omni;Clan	sure	other	Omni boss camps for Clan players
+17.2/1/4	side	Neutral	sure	other	Neutrals may fight all the sided bosses
+17.2/1/44	side	Omni	unsure	other	Omni Inferno sanctuary quest boss
+17.3/1/33	side	Omni;Clan;Neutral	likely	other	side bonus XP display
+17.3/1/58	side	Clan	sure	items	Clan superior stores get a Superior Bookstore
+17.3/1/62	side	Omni;Clan	likely	other	vendor terminals opened to the opposing faction fixed
+17.5.1/1/24	side	Omni;Clan;Neutral	unsure	faction	faction stats no longer change inside a battlestation mech
+17.5.1/1/53	side	Clan	sure	items	Clan mission tokens match the Omni version
+17.5.1/1/70	side	Omni;Clan	sure	items	Clan Shadowbreeds cleanse effects of the Omni versions
+17.5.2/1/9	side	Neutral	likely	items	Supply Master Eel serves neutrals
+17.5/1/22	side	Omni;Clan;Neutral	unsure	faction	faction stats inside a mech (repeat)
+17.5/1/51	side	Clan	sure	items	Clan mission tokens match the Omni version (repeat)
+17.5/1/68	side	Omni;Clan	sure	items	Clan Shadowbreeds cleanse Omni versions (repeat)
+17.6/1/67	side	Omni	likely	items	Omni-Tek gunship description
+17.7/1/47	side	Omni;Clan	likely	other	Dreadloch bosses punish attackers of their own side
+17.8/1/98	side	Omni	sure	items	Omni version of Keeper wrath nanos
+17.9/1/62	side	Neutral	likely	other	neutrals buffed by their chosen side on the battlestation
+18.0.4/1/8	side	Omni;Clan;Neutral	likely	other	Dust Brigade codes return you to a city of your side
+18.1.2/1/10	side	Omni;Clan	sure	other	Adonis key note drops equally for Redeemed and Unredeemed; Redeemed -> Clan, Unredeemed -> Omni
+18.2.1/1/3	side	Omni;Clan;Neutral	sure	items	formerly neutral sided players can use sided shadowbreeds
+18.2/1/11	side	Neutral	sure	faction	level 200+ Neutral side change forms
+18.3.1/1/46	side	Neutral	likely	other	chain death fixed for Neutral players
+18.3.12/1/6	side	Neutral	likely	other	Crypt of Home monsters no longer neutral-sided, tab-selectable by Neutrals
+18.3.2/1/6	side	Omni;Clan	likely	places	daily missions from sided agencies in Old Athens and Rome Blue
+18.3.2/1/20	side	Clan	sure	items	Clan players get two shoulderpads from start-up quests
+18.3.6/1/9	side	Omni;Clan	likely	faction	escort NPCs return the Clan/Omni application form
+18.3/1/27	side	Neutral	likely	other	chain death fixed for Neutral players (repeat)
+18.4.11/1/14	side	Omni;Clan	unsure	places	NPCs added in Omni-Trade and Old Athen
+18.4.11/1/17	side	Omni;Clan	unsure	items	texture update incl. Sentinels and Omni-Pol armour
+18.4.11/2/17	side	Omni;Clan	unsure	places	NPCs added in Omni-Trade and Old Athen (repeat)
+18.4.13/1/8	side	Omni;Clan	likely	other	Omni-Tek and Clan propaganda signs in a daily mission
+18.4.6/1/8	side	Omni;Clan	sure	items	Redeemed Gilthar drops match Unredeemed Dalja; Redeemed -> Clan, Unredeemed -> Omni
+18.4.8/1/36	side	Omni;Clan	sure	other	Scheol pocket boss pattern drops equally for Omni and Clan
+18.4.8/1/37	side	Omni	sure	places	Unredeemed Visionist in the Unredeemed Temple; Unredeemed -> Omni
+18.4.8/1/39	side	Omni;Clan	likely	items	pattern no longer drops from SL sided monsters; Redeemed -> Clan, Unredeemed -> Omni
+18.4.8/1/41	side	Omni;Clan	likely	other	grace period removed from SL sided monsters; Redeemed -> Clan, Unredeemed -> Omni
+18.5.1/1/41	side	Clan	sure	items	Clan start-up shop sells the Clan basic board
+18.5.1/1/42	side	Omni	sure	items	OT start-up shop sells the Omni-Tek basic board
+18.5.2/1/4	side	Omni;Clan	likely	faction	Side Change sold in the item shop
+18.5.2/1/5	side	Omni;Clan	likely	faction	Faction Increase sold in the item shop
+18.5.3/1/2	side	Neutral	sure	faction	Neutral Side Change sold in the item shop
+18.5.3/1/3	side	Omni;Clan	sure	faction	Redeemed and Unredeemed faction packages; Redeemed -> Clan, Unredeemed -> Omni
+18.5.3/1/9	side	Omni;Clan	sure	faction	faction reset; Unredeemed and Redeemed faction package; Redeemed -> Clan, Unredeemed -> Omni
+18.5.3/1/10	side	Neutral	sure	faction	Premium Neutral Application Form
+18.5.3/1/22	side	Omni;Clan	likely	faction	SL faction standing needed for Shadow Knowledge; Redeemed -> Clan, Unredeemed -> Omni
+18.5.3/1/27	side	Omni;Clan	unsure	faction	faction hit spell display
+18.5/1/76	side	Omni	likely	other	Unredeemed Roch response fix; Unredeemed -> Omni
+18.6.10/1/5	side	Omni;Clan	likely	items	Carrier Craft matched to the Omni-Tek Gun Ship
+18.6.10/1/8	side	Omni;Clan	unsure	items	Counterfeit Omni Epaulet among nerfed items
+18.6.10/1/9	side	Omni;Clan	sure	items	Omni Epaulet for Omni-Tek, Counterfeit version for clanners
+18.6.15/1/17	side	Neutral	sure	items	Hacked gunships and De-Hacked sleeves usable by Neutrals
+18.6.17/1/18	side	Omni;Clan;Neutral	sure	items	Clan and Omni-Tek weapon shops, open to Neutrals
+18.6.17/1/19	side	Omni;Clan;Neutral	sure	items	Clan and Omni-Tek armour shops, open to Neutrals
+18.6.20/1/6	side	Omni;Clan	likely	items	higher level sided monsters drop correct weapons
+18.6.20/2/8	side	Omni;Clan	likely	items	higher level sided monsters drop correct weapons (repeat)
+18.6.3/1/6	side	Omni	likely	other	Omni-Tek Tailor quest accepts Nanomage flesh
+18.6.6/1/6	side	Omni	sure	pvp	Omni PvP mission giver in Omni-Trade replaced
+18.6.8/1/20	side	Omni	unsure	items	Omni-Tek prisoner outfit
+18.7.4/1/3	side	Neutral	sure	items	Grand Armbands and Aban Fala bracers Neutral-friendly
+18.7/1/61	side	Omni;Clan	sure	items	sided shoulderpad mission items upload coordinates
+18.7/1/67	side	Neutral	sure	items	Neutral vending machines updated
+18.7/1/107	side	Omni;Clan;Neutral	sure	faction	side changes keep the item shop garden key
+18.7/1/375	side	Omni;Clan;Neutral	sure	other	NT warp goes to your side's city
+18.8.3/1/20	side	Omni;Clan	likely	other	Redeemed and Unredeemed mobs heal targets less; Redeemed -> Clan, Unredeemed -> Omni
+18.8.38/1/2	side	Omni;Clan	likely	items	cheaper ammo in Clan and Omni shops

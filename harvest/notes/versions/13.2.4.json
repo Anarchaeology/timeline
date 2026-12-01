@@ -1,0 +1,89 @@
+{
+ "version": "13.2.4",
+ "date": "2007-10-28",
+ "date_from": "snapshot, saved by",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Changes from 13.23-13.24",
+   "date": "",
+   "text": "- We have fixed a bug that caused the \"mirror\" effect on doors in missions. If you still experience any problems with this, please let us know as soon as possible.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 1",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=1"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_2.html (20020219)",
+     "date": "2002-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020219115303/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_2.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070514121531/http://anarchy-online.com:80/content/game/inproduction/live/old/13_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2060: Version 13.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204024718/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2060&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=1)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021013/http://launcher.anarchy-online.com/patches/patch.html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=1)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200153/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=1)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161359/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=1)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206023132/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=1)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074900/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=1)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153427/http://launcher.anarchy-online.com:80/patches?patch_id=1"
+    }
+   ]
+  }
+ ]
+}

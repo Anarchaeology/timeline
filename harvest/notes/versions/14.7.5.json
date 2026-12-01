@@ -1,0 +1,103 @@
+{
+ "version": "14.7.5",
+ "date": "2002-12-11",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Build Notes for 14.7.5",
+   "date": "",
+   "text": "**Game-play changes**\n- The merit boards now contain more information about what the benefits of the next level will be. The merit boards have also been adjusted to reflect more accurately the current values for the players. The NanoDamage buff has been removed, as this is no longer used.\n**Land control changes and tweaks**\n- All land control towers have had their HP increased by 12% to 15%. The damage shield on the controller has been increased. Its value reflects the QL of the controller and the number of standing towers in the area. Controllers will also regain HP slightly faster depending on the number of standing towers.\n- We have decided to restrict the positive influence of healing and buffing of lower and higher level players after the Shield Disabler Item has been used. In LC areas, after this has happened, when you are PvP enabled (after Grace) you will no longer be able to heal or buff people outside your PvP attack range.\n**World changes**\n- New dungeon: Will To Fight. Geared towards PvP game-play. The dungeon contains three tunnels that come together in a central cave. The cave is called \"Gnuff's Lair\" after the creature that lives there. Gnuff has a crystal with special powers... Entrance to the new dungeon is in the old mining outpost east of Last Ditch in Stret West Bank.\n- Hats and glasses! Rubi-Ka is a desert planet. The days can get hot and sunny, while nights can get real chilly. A cloak, perhaps one of the new hats or a pair of sunglasses are types of gear you can wear to protect you against the climate.\n- We've made organisation advantage items and tower building components more available at the lowest and highest levels, by making them available at\n- Any level between 10-50\n- Fixed levels between 50 – 200\n- Any level between 200-250.\n**Bug fixes**\n- The map to Wailing Waste has now been added to the Map - Athen Shire. This new map \"Map - Full Athen Shire\" is found in the shops.\n- Certain NPCs were susceptible to fear. This has now been fixed.\n- We have made a fix to the \"black doors\" problem some of you have experienced in mission dungeons. This should prevent you from getting stuck.\n- Teams that have one or more clan member will now have clan alignment, and those having one or more Omni-Tek member will be counted as Omni. This should allow teams with neutral members to still get missions suited for the team. If it contains both Omni-Tek and clan members, the team will be considered neutral.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 10",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=10"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20021221)",
+     "date": "2002-12-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021221080605/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030201)",
+     "date": "2003-02-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030201105704/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20030219)",
+     "date": "2003-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030219011342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_5.html (20070624)",
+     "date": "2007-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070624051733/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_5.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2069: Version 14.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=10)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=10)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200157/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=10)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154840/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=10)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206182935/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=10)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080004/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=10"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=10)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153311/http://launcher.anarchy-online.com:80/patches?patch_id=10"
+    }
+   ]
+  }
+ ]
+}

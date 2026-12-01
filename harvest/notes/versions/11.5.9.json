@@ -1,0 +1,26 @@
+{
+ "version": "11.5.9",
+ "date": "2001-08-03",
+ "date_from": "fansite, saved by",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 11.5.5 to 11.5.9",
+   "date": "",
+   "text": "- we have made several changes to improve the stability of the servers",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ]
+  }
+ ]
+}

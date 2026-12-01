@@ -1,0 +1,26 @@
+{
+ "version": "18.8.54",
+ "date": "2020-10-28",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 28 Oct 2020 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: Funcom release announcement. No notes; Funcom's announcement \"Condemned Subway: Raid Edition - Now Available\" (AndyB, 28 October 2020, the update day): the Condemned Subway reworked as a single-team raid for level 201+, remixed monsters and encounters, new loot, entered from ICC HQ. Announced \"Server Update: October 28 2020\"; patch file 27 October 2020. AOItems: 343 new and 15 changed items.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "October 28, 2020",
+   "date": "2020-10-28",
+   "text": "NEW: Added Condemned Subway Raid. To access the raid, you must be at least level 201+ and be in a raid. You may access the Subway raid from the normal Subway entrance.",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2020-10-28",
+     "date": "2020-10-28",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

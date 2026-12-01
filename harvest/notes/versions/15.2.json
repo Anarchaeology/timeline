@@ -1,0 +1,89 @@
+{
+ "version": "15.2",
+ "date": "2003-11-06",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Its patch file's date (8 June 2005) is a re-upload; Funcom's 15.2.0 page and the launcher (Shadowlands tweaking) date the release Thursday 6 November 2003.",
+ "inventory_notes_in": "funcom, grey, forum 2001-03 (preliminary)",
+ "notes": [
+  {
+   "heading": "Thursday November 6th 2003",
+   "date": "2003-11-06",
+   "text": "Corrections and tweaks, mostly connected with Shadowlands.\nGame Mechanics\n- When you're about to drop an item on the ground, you'll get a pop-up box asking you whether you really want to do this. This pop-up box can be turned off in the Options menu.\n- Charmed creatures should now properly hate their former enslaver when freed.\n- If you were in walk mode before zoning, you will now be in walk mode, not run mode, after zoning too.\n- A bug with increasing temporarily changed skills has been fixed.\n- Geometry interaction has been smoothed a bit. As an example, running into 90-degree corners should no longer make you shake like a rattle.\n- Fall damage has been turned off, due to the bug where you'd get fall damage while flying in a Yalmaha. When the bug has been solved, fall damage will be turned back on, so don't get too used to jumping off cliffs unharmed.\n- Nano programs that were blocked due to innate resist ability will now use its recharge timer correctly. This is done to make innate resist something more than a nano pool drain for the attacker.\n- A bug concerning team alpha loot mode has been fixed.\n- Items and perks with Resist Nano bonus will now show correctly what kind of nano programs they give resist against.\n- Lost Experience (XP) and Shadowknowledge (SK) from dying to environment damage or trap damage now go into the lost XP/SK pool.\n- We have added a reload action. You'll find it in the Normal Actions menu. If you wield two firearms, using this action will reload the one with the emptiest clip percentage-wise.\n- Automatic reloading now goes faster. There was a bug making the character try to attack with the weapon before recharge started.\n- Kiss animations now show properly on clients without Shadowlands installed.\n- Killing creatures of much lower level than yourself (grey health bar) will no longer reward you with a single point of XP or SK. It now gives nothing.\n- Fixed a bug where team-mates executing team nano programs would kick you out of sneak mode.\n- Updated some title level 7 title names.\nNano Programs\n- Fixed some errors in the Shadowlands Bureaucrat roots. The defensive skill was meant to be 90% nano resist, not 80% nano resist + 20% of the target's level. Also fixed a situation where these roots would not actually root.\n- Shadowlands Bureaucrat roots above Puissant Restrict Movement have been changed to be area of effect roots, not single target.\n- Fixed a problem with the Fixer's Tap Notum Vein nano programs. They should work correctly now.\n- The engineer start-up crystal Feeble Automaton can now be uploaded without raising any skills.\n- Fixed a problem with Fixer Shadowland run speed buffs. They now correctly buff run speed, and provide the Fixer (and only the Fixer) with evade benefits.\nNon-Player Characters (NPCs) and monsters\n- We have done some changes to which nano programs are available to NPCs. This may be further tweaked later.\n- Vendors in the Shadowlands have taken a course in self-control and can no longer be charmed. They have also turned pacifist and completely refuse to fight anyone.\n- Some of the lower level boss mobs in the Shadowlands have found a stash of a very sought after super-implants.\n- Unredeemed Celeth-El in Nascence Training Ground may improve the Bracer of Jobe that Drake Rodriguez gives to new arrivals in Jobe.\n- A lot of monsters in the Shadowlands are no longer completely pulverized but some salvageable remnants of their bodies may be left on the corpses.\n- Panicking no longer gives creatures the ability to vanish by running into walls.\n- Creatures that haven't seen action in a while and are bored will not liven up a bit faster when attacked.\nQuests\n- A bug where quests requiring you to return an item to an NPC might not resolve properly has been fixed. This should help with getting the Brink quest from Professor Drake Rodriques, and the sanctuary quests.\n- Some quests with outdoor locations will now have a guiding destination point.\n- The Bracer of Jobe is no longer required to start the quests in Nascense.\n- The Scheol Sanctuary quest should be working as intended now. The device you were supposed to find in one of the sub quests is now placed in Scheol.\n- Prophet Man Dal now returns the \"note\" as part of the Adonis Unredeemed Garden quest.\n- Cama and Vanya now hand out QL 210 blueprints instead of QL 220. They also require a different item from you to do so.\nWorld Design\n- Several new entry and exit points for gardens and sanctuaries have been added to the lower-level playfields in Shadowlands.\n- Characters above level 50 are now denied entrance to the training and testing facilities in Jobe Research.\n- Due to an exploit, Beacon Warping into the Temple of Three Winds has been disabled.\n- Forced scanning when you enter gardens or sanctuaries has been removed. You will now be teleported to a spot beside the scan location instead of on top of it.\nPets\n- Pets now report when they take damage from the environment.\nInteraction\n- We have made a new chat channel called \"Tower Battle Outcome\". This is for information only, not talking, and will report the result of land control battles.\nItems\n- Backpacks and other containers in your inventory should now be more cooperative when it comes to opening them.\n- A bug where some armour types would look different on other clients after zoning has been corrected.\n- You'll now find some more weapons using the \"Sharp Objects\" skill (Throwing weapons).\n- Notum Threaded Backpack now has a proper icon.\n- The containers with application forms now exist to quality level 201, making it possible for level 200 characters to fond some they can actually use.\n- If you were dependant on other equipped items to meet the requirements, Gunner's Cap would stop working after zoning. This has now been fixed.\n- Jumping just when equipping your Yalmaha will no longer render you unable to fly.\n- Some pistols were given lower multi-wield requirements some time back. This was not intended, and those that got too low requirements have had this corrected now.\n- The Pads of Dedication now show the correct requirements again.\n- Clan and Omni application forms have been removed from Omni and Clan start-up shops - as a step to prevent new players from accidentally switching sides. Sided guards don't usually salute players changing sides in front of their eyes.\n- Fixed a bug with the Poliziotto pistol that caused its bonus to appear as gone after zoning.\n- You will now be able to use the Aban garden key on Shining Redeemed Statue of Transit to get transported to the Garden of Aban.\nTrade skills\n- Numerous gems found in the Shadowlands can now be cut and polished and set into filigree gems. These will not only sell for a nice amount of cash, but also give minor stat bonuses if worn.\n- Traders now have an extra use for screwdrivers.\n- Fixed a problem where some Arul Saba bracelets had a level requirement of 300. These specific types of bracers are the weak version of the Arul Saba bracelets, and do not increase in power past the Arbiter Gem. Although it is possible to make bracelet with all 5 gems in these lines, they do not increase in power, so using a single gem bracer is best for these gems (using other blueprints is just a waste of money). The following Arul Saba gems are the weak variety and don't increase in power: Insidious Killer, Decayed Glory, Scarlet Sky, Craggy Landscape, Icy Tundra, Empty Desert, Fiery Plasma, Novice Brawler, Broken Moebius and Frail Juggernaut.\n- We have lowered the requirements on all blueprint trade skill processes slightly.\nPerks\n- Perk specials that are recharging will now stay greyed out after zoning.\n- Enhanced Nano Damage perk line now correctly increases your max nano pool.\n- The Soothing Spirit perk line now contains 2 specials: Spirit of Blessing and Spirit of Purity. Spirit of Blessing is a team heal, while Spirit of Purity is a team nano pool recharge. They get more powerful the more perks in the line you have trained.\n- The Limber and Dance of Fools specials now stack, rather than overwriting each other, as intended. Limber and Dance of fools now buff all evades as was intended.\n- The Heal special ability in the First Aid perk line has been increased in power.\n- Several perks specials have had their description updated to reflect their correct recharge timer.\n- The execution bar for perk specials should no longer get stuck on the screen.\n- Perk specials that can only be used on yourself should no longer require you to target yourself.\n- Fixed an error in the Outdoorsman perk line. The Stoneworks special ability was supposed to be enabled from the third perk in the line, not the second. This is why the Stoneworks ability had the requirement that you need the third perk trained to be able to use. The Stoneworks special ability will not correctly be given from the third perk and not the second.\n- Battle Group Heals now have 10 minute recharge, as they were supposed to.\nSound\n- Some of the Shadowlands districts were supposed to play no music. This caused the previously played music to continue to play there. This is fixed now.\n- Shadowlands combat music should no longer be played on Rubi-Ka.\nTechnical\n- The profession of Keeper and Shade characters is now shown in the launcher.\n- An error with feedback when attempting to equip items not usable by Shades has been removed.\n- We've done some tweaks to the client's memory management.\n- Rumour has it that we've actually fixed the age-old visual bug with male Opifex cloaks. Wearing a cloak will no longer misalign your head.\n- WaitForVerticalSync option is default off.\n- A new fix for mouse syrup (slow moving mouse) has been added. The previous fix we took out had a hardcoded 0 frames pre-rendering limit. This lowered framerate more than it really needed to. This new fix will set a 1 frame pre-rendering limit. The result is that mouse syrup problems should be history. The impact this have on framerate should be small. This problem happens on a lot of hardware and is thus hard to test internally. We have added an option you can use to turn off the fix if you believe that the fix ruins your framerate. You do this by pressing SHIFT + ALT + W at the same time. Your chat view will then display a message that says whether the fix is turned off or on. The hotkey state is not saved when you log out so the fix will be active next time you log in.\n- Not really part of the build, but we changed the setup on a switch on the Atlantean dimension to hopefully stop the \"Player already logged in\" error when going through character generation.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 18",
+     "date": "",
+     "filed": "dated list, same day as its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=18"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_2_0.html (20031119)",
+     "date": "2003-11-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20031119062320/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_2_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_2_0.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20070514121326/http://anarchy-online.com:80/content/game/inproduction/live/old/15_2_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2074: Version 15.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20080204021743/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2074&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=18)",
+     "date": "2007-10-28",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20071028021232/http://launcher.anarchy-online.com/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=18)",
+     "date": "2008-10-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20081019200238/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=18)",
+     "date": "2009-04-30",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20090430164007/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=18)",
+     "date": "2012-02-06",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20120206023157/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=18)",
+     "date": "2016-07-27",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20160727082318/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=18)",
+     "date": "2018-02-17",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20180217152923/http://launcher.anarchy-online.com:80/patches?patch_id=18"
+    }
+   ]
+  }
+ ]
+}

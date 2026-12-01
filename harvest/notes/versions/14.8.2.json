@@ -1,0 +1,224 @@
+{
+ "version": "14.8.2",
+ "date": "2003-05-28",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom",
+ "notes": [
+  {
+   "heading": "Client side update Wednesday May 28th 2003",
+   "date": "2003-05-28",
+   "text": "Some tweaks and corrections that we figure should be rather well received.\nMissions\n- Turrets and cameras will no longer be placed in the same rooms as elevators.\n- A bug causing some mission areas to not be generated properly, denying you access to them, has been fixed.\n- A mission room that, when containing an elevator going up, caused people to be stuck between floors has been removed from the mission generator.\nMonsters and NPCs\n- Creatures will now focus their anger, no longer switching targets at every heartbeat.\nLand control and PvP (Player versus Player)\n- Land control areas now have a period of 75% Suppression Gas (player vs. monster fights allowed) instead of 100% (no fighting possible).\n- The disgrace period leaving you open to attack for one minute after leaving a PvP area now applies to all PvP areas, not just land control.\n- Attacking a PvP enabled character in a a 75% or 100% Suppression Gas area will enable you for PvP for one minute.\nExperience Points (XP)\n- An XP bug, which would lead to characters not gaining any XP from team kills in certain situations, has been sorted out.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 13",
+     "date": "",
+     "filed": "dated list, same day as its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=13"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20030622)",
+     "date": "2003-06-22",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030622171600/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030602)",
+     "date": "2003-06-02",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030602163805/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030621135020/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20030626)",
+     "date": "2003-06-26",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030626071629/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_0.html (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030621151132/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030801231530/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20070706132307/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2070: Version 14.8 (Upgrade: Missions) Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20080204012221/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2070&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=13)",
+     "date": "2007-10-28",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20071028020923/http://launcher.anarchy-online.com/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=13)",
+     "date": "2008-10-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20081019200213/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=13)",
+     "date": "2009-04-30",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20090430170402/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=13)",
+     "date": "2012-02-06",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20120206023137/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=13)",
+     "date": "2016-07-27",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20160727080010/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=13)",
+     "date": "2018-02-17",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20180217153322/http://launcher.anarchy-online.com:80/patches?patch_id=13"
+    }
+   ]
+  },
+  {
+   "heading": "Server side update Wednesday June 4th 2003",
+   "date": "2003-06-04",
+   "text": "Two bugs have been corrected.\n- If a shield disabler had been used in a land control area, building new towers was impossible. Building towers should now work correctly when the suppression gas cycles back to 75%.\n- Creatures meant to patrol an area will now follow their patrol routes instead of wandering like any other creature.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 13",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=13"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20030622)",
+     "date": "2003-06-22",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030622171600/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030621135020/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20030626)",
+     "date": "2003-06-26",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030626071629/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030801231530/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070706132307/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2070: Version 14.8 (Upgrade: Missions) Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204012221/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2070&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=13)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020923/http://launcher.anarchy-online.com/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=13)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200213/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=13)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430170402/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=13)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206023137/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=13)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727080010/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=13)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153322/http://launcher.anarchy-online.com:80/patches?patch_id=13"
+    }
+   ]
+  }
+ ]
+}

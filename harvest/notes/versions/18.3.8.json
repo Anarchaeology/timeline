@@ -1,0 +1,61 @@
+{
+ "version": "18.3.8",
+ "date": "2010-06-23",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.8 Update Notes",
+   "date": "",
+   "text": "- This years 9th Birthday goodies will be available from Miss Nora Fasilia in Borealis by the Whompas.\n- A new mystery building for player cities will be available to those who are able to obtain the components by force from familiar foes. The hidden purpose of this fun addition will be revealed after the birthday period. Get it while you can as the components will not be available after the birthday celebrations!\n- Alien style missions obtained from the daily mission system will be unavailable for a short period while we add them to a larger AXP daily mission system.\n- New Phasefront Vehicle, Sunglasses and a new social pet have been added to the Paid Point vendors.\n- More tweaks have been made to the Daily missions and daily mission style rewards have been added to more Mission Lines.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 577386 post 5811009 (Update Notes, means): 18.3.8 Update Release Notes",
+     "date": "2010-06-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134324/https://forums-archive.anarchy-online.com/showthread.php?577386-18-3-8-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 577387 post 5811011 (18.3 Update Forum, means): 18.3.8 Update Release Notes",
+     "date": "2010-06-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603185440/https://forums-archive.anarchy-online.com/showthread.php?577387-18-3-8-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

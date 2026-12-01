@@ -1,0 +1,49 @@
+id	professions	confidence	reason
+17.10/1/20	Fixer	sure	names Fixer (Fixer Team Grid)
+17.10/1/21	Engineer	sure	names Engineer pets
+17.10/1/29	Engineer	sure	names Engineer Widowmaker pets
+17.10.1/1/2	Trader	sure	names Trader
+17.10.1/1/4	Agent	sure	names Agent (Bullseye)
+17.10.1/1/5	Nano-Technician	sure	names NT (Optic Plague)
+17.10.1/1/7	Fixer	sure	names Fixer (Blessed By Shadow)
+18.0/1/9	Meta-Physicist;Bureaucrat	likely	names MP pets; Carlo Pinnetti looks like a Bureaucrat summon (cf. Carlita Desposito)
+18.0/1/13	Agent	sure	names Agents
+18.0/1/14	Meta-Physicist	unsure	"MP-spawned" crystals; may not mean Meta-Physicist
+18.0.4/1/9	Enforcer	sure	names Enforcer Rage nanos
+18.1/1/23	Bureaucrat	sure	names Bureaucrat research
+18.1/1/27	Fixer	sure	names Fixer perk lines
+18.1/1/28	Adventurer	sure	names Adventurers
+18.2/1/8	Fixer	sure	names Fixers
+18.3.1/1/8	Engineer	sure	names Engineer Mines
+18.3.1/2/8	Engineer	sure	names Engineer Mines
+18.3.2/1/19	Trader	sure	names Trader; Grand Theft Humidity is a Trader nano
+18.3.2/1/21	Meta-Physicist	sure	names MP pet
+18.3.2/1/22	Adventurer	sure	names Adventurer proc
+18.3.2/1/23	Bureaucrat	unsure	Carlo Pinnetti looks like a Bureaucrat summon (cf. Carlita Desposito)
+18.3.11/1/9	Shade	sure	names Shades
+18.3.11/2/9	Shade	sure	names Shades
+18.3.12/1/1	Meta-Physicist	unsure	UBT (Uncontrollable Body Tremors) is an MP debuff, cited as an example
+18.3.13/1/8	Enforcer	likely	Rage is an Enforcer nano line
+18.3.13/1/10	Bureaucrat	sure	names Bureaucrat perks
+18.3.14/1/1	Martial Artist	sure	names Martial Arts / MA
+18.4.5/1/1	Shade	sure	names Shades
+18.4.5/2/1	Shade	sure	names Shades
+18.4.6/1/22	Shade	sure	names Shades
+18.4.8/1/13	Fixer	sure	names Fixer debuff
+18.4.8/1/15	Shade	sure	names Shade nano
+18.4.8/1/21	Adventurer	sure	names Adventurer nanos (Lick Wounds)
+18.4.8/1/23	Adventurer	sure	names OFAB Adventurer gear
+18.4.8/1/49	Adventurer	likely	Wolf Morph: Adventurer morph
+18.4.11/1/9	Engineer	sure	names Engineer Trimmer items
+18.4.11/2/11	Engineer	sure	names Engineer Trimmer items
+18.4.13/1/11	Shade	sure	names Shades
+18.4.13/1/13	Bureaucrat	sure	names Bureaucrat nano
+18.4.13/1/16	Martial Artist	sure	names MA weapon
+18.4.14/1/9	Shade	sure	names Shade Spirits
+18.4.15/1/14	Agent	sure	names Agents (False Profession)
+18.5/1/28	Meta-Physicist;Bureaucrat	sure	names Meta-Physicist and Bureaucrat pets
+18.5/1/29	Engineer;Bureaucrat	sure	names Engineers and Bureaucrats auras
+18.5/1/30	Engineer;Bureaucrat	likely	explains the Engineer/Bureaucrat aura change above
+18.5/1/31	Engineer;Bureaucrat	likely	explains the Engineer/Bureaucrat aura change above
+18.5/1/39	Meta-Physicist	sure	names MP nano
+18.5/1/59	Soldier	unsure	names Soldier only as the old LFT default search

@@ -1,0 +1,89 @@
+{
+ "version": "13.8",
+ "date": "2002-02-27",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum 2001-03, funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Changes text 13.8",
+   "date": "",
+   "text": "**General Changes:**\n- The PVP grace period now works as was originally intended. This means no more grid camping!\n- PvP Title will now update without the need for zoning, so you will see your new PvP title instantly.\n- Neutrals will now have PvP titles.\n- The reward for PvP has been changed. You will now be able to loot all items your opponent has gained since last saving, and you will receive a trophy if the person loses more than 10% of the experience needed to gain a level.\n- You will now be able to apply implants when wearing social armour.\n- You should get more \"points\" from each token at higher levels! This should now better reflect the time it takes to get the tokens at higher levels. Please do not see this as us \"devaluating\" your past accomplishments.\n- There is now a chance of getting a special token reward for killing sided monsters at medium high levels\n- You will now receive feedback when trying to use Brawl and Dimach before the recharge time has expired\n- Fixed a bug that caused locked chests to close again after they where opened.\n- Fixed a bug that caused models to become distorted when using certain levels of detail\n- Some mission descriptions were missing locations. These have now been fixed. Please note that there are still missions without locations, this is intended.\n- Your team members will no longer share the experience gained as a reward when completing a single player mission. All experience gained from killing mobs will still be shared.\n- Your faction will not appear as monster in the character creation any more.\n- You will no longer hear your own footsteps while flying with Quantum Wings.\n- We have added new static missions.\n**Launcher Changes:**\n- Added new background bitmaps in the launcher. NOTE: This means that if you are using a different skin on your launcher now, it will be overwritten. If you would like to keep it, please make a backup.\n**Item Changes:**\n- Fixed the \"unique\" stat. You can no longer have two \"unique\" items of the same type in your inventory. Unfortunately, this means that Engineers and Bureaucrats can only have one pet shell of the same kind in their inventory.\n- Some melee weapons displayed ammotype=0 in the description. This has now been fixed.\n- Fixed the incorrect look of the higher quality level Kodaik vehicles.\n- The Biomech armour cloak will now fit in the correct clothing slot.\n- The Balanced Netgun now has the correct icon.\n- Purchased ammo will now stack with looted ammo.\n- The superior deflection shields from quality level 105 and up gave too much of an AC modification when used. We have now fixed the bug causing this, resulting in the modification being lowered.\n- Special arrows have been added to use with the Bow Special Attack skill. The Bow Special Attack requirement has been removed from all bows that had it. You will still need a bow to fire them, but the bow can be of any quality level. This should make this weapon more flexible.\n- Some armour textures got messed up after un-equipping a vehicle. This has now been fixed.\n- Most Martial Artist's Weapons (weapons that use Martial Arts as their main attack skill), have had their initiative type changed from Melee Initiative to Physical Initiative. This should make them more useful. Due to technical reasons we've not been able to change this on two weapons: They are the \"Click Stabber\" and the \"Burning Crescent\". All the possible \"improved\" versions of these weapons will use Physical Initiative, as they should.\n**Game world changes:**\n- Added a new dungeon: Smugglers Den!\n- The Treepine Hut in Pleasant Meadows now has 100% suppression gas inside.\n- There are a few changes to the borders around the Tir arena.\n- A few graphical glitches in Tir have been fixed\n- Two places where you could get stuck in Tir have been fixed.\n- We have added special shops for Fixers and Traders.\n- Some shops have been cleaned up. A few of them still had trade-skill items that we now have specific shops for.\n**Monster changes:**\n- NPC Nano Technicians have had several nano programs removed, since they made them too powerful.\n- Some NPCs did not have textures on their weapons. This has been fixed.\n- A certain large lizard has some new goodies.\n- Monster AC decreased. There was a bug in the AC of \"human\" monsters. They got their AC added twice. This has now been fixed, and should result in a decreased chance of hitting \"minimum\" damage only.\n- Ghasap's minions have had their spawn time increased.\n- Tarasque will now de-spawn if he is pulled to the 100 % suppression gas area of Camelot, and he will return to his platform when he no longer has any aggro.\n**Nano changes:**\n- The \"Team Warp Time and Space\" programs have had their descriptions changed. The team side requirement was missing.\n- All Taunt nanos now inflict a minor amount of damage and now work as they should.\n- False Profession Engineer and Bureaucrat nanos have had their descriptions changed to clarify their use.\n- We have decreased the duration of the Agent's Assume and Mimic line of nanos. The Assume line now lasts for 25 minutes and the Mimic line now lasts 20 minutes.\n- The DoT (Damage over Time) nano \"Slime Cascade\" will no longer occasionally heal the victim.\n- The following nanos were missing their nano point cost, and will now require the correct amount of nano to execute:\n- Total Focus (Soldier)\n- Limbo Mastery (Martial Artist)\n- Imaginary Distractions (Trader)\n- Mimic Profession: Nano Technician (Agent).\n- All stun nanos will now have their recharge time executed correctly.\n- It will no longer be possible to break Root nanos during a fight by executing hostile nanos on yourself.\n- The feedback has been reduced when Speech nanos are executed on you. You will no longer receive a message each time these nanos refresh.\n- Another size bug with Ruse of Taren has been fixed.\n- Armour summoned by Fixers should now go in the right slots.\n- Quantum Wings will no longer terminate when you zone.\n- Area effect nanos will no longer be non-resistible to anyone who wasn't the original target.\n**Martial Artist changes:**\n- The martial arts damage output has been increased! The \"damage range\" has been increased too, so the chance of doing minimum damage to monsters has decreased.\n- The martial arts critical have been increased quite a bit.\n- Blessed with Thunder has been modified slightly. The data for the DoT part of BwT has been changed to correspond with the damage it was actually inflicting - so, the complete damage has not been changed at all. The damage shield segment has been slightly changed and will result in it no longer being possible to stack this aspect of BwT.\n- Fixed the stun effect on the Bird of Prey special attack. Note: there is only a possibility of achieving a stun with this attack, it won't happen every time.\n- The animations when using special attacks have been fixed.\n- Fixed a bug where MAs stopped doing fist damage after zoning or buffing while wielding a weapon.\n**Fixer changes:**\n- The Area Burst special attack has been added. Please feel free to give feedback and suggestions on this item.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 4",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=4"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_8.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602124425/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_8.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_8.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516021459/http://anarchy-online.com:80/content/game/inproduction/live/old/13_8.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2063: Version 13.8 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204014227/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2063&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=4)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020520/http://launcher.anarchy-online.com/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=4)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200446/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=4)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430170417/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=4)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132814/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=4)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075135/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=4)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153358/http://launcher.anarchy-online.com:80/patches?patch_id=4"
+    }
+   ]
+  }
+ ]
+}

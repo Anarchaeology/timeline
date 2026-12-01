@@ -1,0 +1,145 @@
+{
+ "version": "17.1.2",
+ "date": "2007-02-14",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.1.2",
+   "date": "",
+   "text": "- The clipsize of the Bazooka has been increased to two.\n- resolved issue with weapon procs firing on incorrect target on the following weapons\n- Hellspinner Shock Cannon\n- Hellfury Assault Cannon\n- Asp of Semol\n- Viper Staff\n- Gold Acantophis\n- Coplan's Hand Taipan\n- Bitis Striker\n- Azure Cobra of Orma\n- Wixel's Notum Python\n- Customized IMI Desert Reet 1000\n- Fleshchopper\n- Toothpicker\n- Boosted Hellspinner Shock Cannon\n- Augmented Hellfury Assault Cannon\n- Boosted Hellfury Assault Cannon\n- Stygian Desolator\n- Permafrost\n- Twice Augmented Hellspinner Shock Cannon\n- Twice Augmented Hellspinner Shock Cannon\n- Mudurlurgu Acid Spitter\n- Acid Splash Special\n- Reduced the minimum difference in number of players on each side allowable on the battlestation.\n- Team sign-up on the Battlestation disabled as it was allowing players to access incorrect battlestations. We will be re-evaluating this function and see how we can re-introduce it for a future update.\n- Body Tackle should now fire on the correct target again\n- Rank 9 of Body tackle should now have the correct requirements.\n- Fixed several boss mobs who were debuffing themselves rather then players\n- Removed the 'cant enter in combat' flag from more ACG entrances\n- Coma-Eltah and Or-Moda Taka should no longer have protected periods after spawning\n- Lower level players can now finish Laila Saleems 'Find Jobe scientists and Yuttos' quests.\n- Lower level players can now finish Karl Berth's jewellery quest.\n- Players below level 100 can now summon the Immature Voidling.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 34",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=34"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070218)",
+     "date": "2007-02-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070218144008/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20070227)",
+     "date": "2007-02-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070227203505/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070228)",
+     "date": "2007-02-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070228042328/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20070301)",
+     "date": "2007-03-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070301104549/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070308)",
+     "date": "2007-03-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070308004905/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20070216)",
+     "date": "2007-02-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070216055252/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/ (20070228)",
+     "date": "2007-02-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070228022922/http://www.anarchy-online.com:80/content/game/inproduction/live/old/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_1.html (20070327)",
+     "date": "2007-03-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070327210235/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_1.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_1.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070706132219/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_1.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1957: Version 17.1 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204014947/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1957&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=34)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021045/http://launcher.anarchy-online.com/patches/patch.html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=34)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200416/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=34)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164024/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=34)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206171833/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=34)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082345/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=34)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153513/http://launcher.anarchy-online.com:80/patches?patch_id=34"
+    },
+    {
+     "source": "forum",
+     "where": "thread 483324 post 4588301 (Update Notes, silirrion): 17.1.2 Update Notes",
+     "date": "2007-02-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134259/https://forums-archive.anarchy-online.com/showthread.php?483324-17-1-2-Update-Notes"
+    }
+   ]
+  }
+ ]
+}

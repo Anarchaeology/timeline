@@ -1,0 +1,124 @@
+{
+ "version": "15.7",
+ "date": "2004-11-25",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.7.0",
+   "date": "",
+   "text": "**Game Mechanics**\n- Aliens now give a Shadowknowledge (SK) reward when killed, as long as the alien is not grey to you and you're eligible for earning Shadowknowledge of course.\n- You can now rename your backpacks. The name is stored locally, and thus can only be seen on the client where you renamed the backpack.\n- Done some tweaks to monster and pet pathing.\n- The Experience (XP) bonus based on your side's land control areas is now limited to 10% of the XP cap for your level, i.e. 1% of your level (10% of 10%).\n- Maximum flying height is now calculated from the ground level below you, not sea level.\n- The credit limit in the city upkeep account is now equal to twice the upkeep plus any currently unpaid upkeep.\n- Using an Emergency Defense Shield Neutralizer now follows the regular PvP rules concerning sides and levels.\n- Using friendly item effects on other players in a PvP is now subject to the same rules as using friendly nano programs.\n**Nano Programs**\n- The Agents proc programs should now display what kind of damage they do when they hit a target.\n- Pestilential Stream has gotten its requirement lowered. It now requires specialization 2 and the Augmented Cyberdeck.\n- The Nano Technician's damage over time programs added in Alien Invasion have had their Defender Rank requirements lowered.\n- Peer Pressure now works correctly.\n- Calias forms Parrot, Dragon and Wolf are now available again.\n- Channel Notum Vein: Adonis, Channel Notum Vein: Elysium, and Channel Notum Vein: Scheol no longer give incorrect feedback.\n- The following nano crystals are yet again available: Umbral Wrangler (Superior), Umbral Wrangler (Lesser), Umbral Wrangler (Commonplace), Umbral Wrangler (Minor), and Umbral Wrangler (Patchy). Check the gardens and sanctuaries.\n- The Trader Armor Class drain programs now have the correct effect and duration.\n- Guard Convoy now has a proper duration.\n- Exhaust Defense now works properly and has the correct duration.\n**Quests and Missions**\n- Some missions (from mission terminals) have had their description shortened.\n- Redeemed Penumbra Sanctuary quest locations are now fixed instead of random.\n- You must now have the mission from Simon Stark in order to talk to Ethel Anthony in the quest for the antiseptic protector.\n- Gilbert Glove now requires that you get a delivery note from the bartender upon delivering the bottle for him. Return to Gilbert Glove with the delivery note, and he will be happy to help you getting those sensitive cybernetic fingertips.\n**World**\n- Omni-Tek has increased the security level in their cities, assigning Unicorn and Omni-Armed Forced troops to guard duty.\n- Corrected several alien landing locations with regards to height above ground, distance to the target city and actually landing in the correct city in the first place.\n- Due to continued complaints from their troops about lack of leg space the aliens have increased the number of rooms in their ships.\n- Added a new alien to the backyard to make things more varied.\n- A land control area in Andromeda has had its level changed back to the intended level.\n- Added an NPC to the superior HQs who will allow you to enter Clinique Plastique.\n- Sanctuary statues are now shown on the Shadowlands map.\n- Added maps for the Coast of Peace and the Coast of Tranquility.\n- The Galway County map uploads correctly now.\n- The unused Broken Crest map has been removed from shops.\n- Made some Whom-Pah signs easier to read.\nMonsters and Non-Player Characters (NPCs)\n- The formulas used to calculate the level of the alien general at the city attacks have been tweaked to better suit the defending force.\n- The IPS representatives' dialogue has changed slightly in order to give you the pieces you request much quicker after trading in the money and insignias. However, they will now demand that you also have measurements for the piece you want to have from them. The measurements can be picked up without any additional cost at any local tailor.\n- Done some tweaks to the loot from high-level aliens.\n- Aliens will no longer de-spawn mid-combat. When aliens decide it's time to leave there will be regular intervals at which those not in combat will de-spawn.\n- Added the \"boss\" flag to some Redeemed and Unredeemed that were missing it.\n**Items**\n- Updated the descriptions of Omni-Tek Award - Ribbon of Strife and Omni-Tek Award - Double Ribbons of Skirmish to properly reflect title level requirements to upgrade the boards.\n- Changed the description of Flurry of Blows to match the effect of the item.\n- Enhanced Leather Armor is now available to quality level 200.\n- 2 slot Bracelets of Arul Saba will now produce the proper result when combined with the Arbiter Gem of the Searing Desert.\n- The Toothpicker now uses melee initiative.\n- The Ringlet of Black Panther Whiskers now buffs rifle and aimed shot instead of shotgun and fling shot.\n- Weapons making use of the Viral Weapons Upgrade now require the Alien Invasion expansion.\n- The Green Tank Top of the Souls of Rubi-Ka is now usable by all sexes.\n- The Tentacle clothing set is no longer considered social armor.\n- The additional modifications to the Solitus male version of the Izgimmer-modified Cyberdeck now work properly.\n- Bracer of Striking Force and Bracer of Killing Intent now buff life when they are equipped.\n- You will no longer be able to equip The Mid, the Kodaik Turbo IX, or the Hydro Vehicle while under the effect of Quantum Wings.\n- Fixed the look of the Metawater Repellant Spiritech Suit on Nano and Solitus females.\n- Chosen Metaphysicist Headgear now has the proper color at all quality levels.\n- Removed the unused Nano Damage Modifier from some items. This modifier should not be confused with the Nano Damage Multiplier, which is in use and works correctly.\n- Females are now able to wear the Blue Pajamas Jacket of Shadow Ops.\n- The Appetizer Glass now shows up when worn.\n- The Mid now has the proper icon.\n- IEC Flashpoint Laser Rifles now have a sound for their full auto attack.\n**Perks**\n- Bio Rejuvenation now scales properly for Adventurers too.\n**Pets**\n- Some Bureaucrat pets have gotten different coloration.\n**Technical**\n- Reformatted the tip-of-the-day text so the next/prev hyperlinks are on the top of each page for easier navigation.\n- The information window has been updated to fit the new user interface.\n- The trade window now display the cash amounts according to the current locale's rules about digit grouping to make it easier to read large numbers.\n- The cash-input field in the trade GUI no longer reset to \"0\" when the opponent click the accept button.\n- Fixed a bug that caused the NCU view to get a minimum height of 2 rows if it was closed and reopened while one or more programs where running.\n- Corrected a few rare server crash bugs. Now you're even less likely to encounter them.\n- Some rare client crash bugs have been fixed.\n- Corrected some speling errors heer and tehre. Uhm... wait...",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 25",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=25"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20041208)",
+     "date": "2004-12-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041208050131/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20041220)",
+     "date": "2004-12-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041220141132/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050113)",
+     "date": "2005-01-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050113095458/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20041125)",
+     "date": "2004-11-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041125223515/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20041224)",
+     "date": "2004-12-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041224035115/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_7_0.html (20041126)",
+     "date": "2004-11-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041126232802/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_7_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_7_0.html (20070515)",
+     "date": "2007-05-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070515194741/http://anarchy-online.com:80/content/game/inproduction/live/old/15_7_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2079: Version 15.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204054031/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2079&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=25)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152933/http://launcher.anarchy-online.com:80/patches?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=25)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021152/http://launcher.anarchy-online.com/patches/patch.html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=25)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200319/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=25)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161409/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=25)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132322/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=25)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082328/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=25"
+    }
+   ]
+  }
+ ]
+}

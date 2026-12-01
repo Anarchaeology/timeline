@@ -1,0 +1,26 @@
+{
+ "version": "18.8.56",
+ "date": "2021-02-15",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 15 Feb 2021 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found; announced. Funcom's announcement (forums.funcom.com, AO Announcements): \"Hotfix: February 15, 2021\". Its patch file was put up 13 February 2021.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "February 15, 2021",
+   "date": "2021-02-15",
+   "text": "- Fixed stuff. 🥷",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2021-02-15",
+     "date": "2021-02-15",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

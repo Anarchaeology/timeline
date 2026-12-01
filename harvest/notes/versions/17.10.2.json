@@ -1,0 +1,75 @@
+{
+ "version": "17.10.2",
+ "date": "2008-10-23",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, snapshot",
+ "notes": [
+  {
+   "heading": "17.10.2 - Release Notes",
+   "date": "",
+   "text": "- Halloween Treats will be available starting Friday October 24th. Boo!\n- Base chance to Fumble/Miss removed from success calculations.\n- Falling off the catwalks in the \"Inside the Machine\" team instance will no longer result in immediate death.\n- New Jetbike \"Skullbox\" and Hoverboard \"Harvester Oni\" added to Phasefront vendors.\n- Decreased prices on Phasefront vehicles and reintroduced mega-packs.\n- Team/raid members entering full (non-raid/team) instances will now be sent to a new instance instead of not getting in.\n- Starting to sit down and then quickly running away will no longer show you sliding around on your behind. You will now be firmly rooted to the ground when sitting.\n- The last person leaving team 1 should no longer cause leaderless raids if there are other players left to take over the job.\n- Improved health and nanobar synch in raid interface.\n- Sector 42 should once again function correctly and should now have increased frequency of loot.\n- PVP flagged pets should no longer be possible to kill without consequence.\n- Fixed several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 42",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=42"
+    },
+    {
+     "source": "forum",
+     "where": "thread 539683 post 5327486 (17.10 Update Forum, means): 17.10.2 Release Notes",
+     "date": "2008-10-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250601064742/https://forums-archive.anarchy-online.com/showthread.php?539683-17-10-2-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 550053 post 5468394 (Update Notes, means): 17.10.2 - Update Notes",
+     "date": "2008-10-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134256/https://forums-archive.anarchy-online.com/showthread.php?550053-17-10-2-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2457: Version 17.10.2 Update Notes",
+     "date": "2008-10-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081027074843/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2457&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=42)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164039/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=42)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151024/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=42)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080036/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=42)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153533/http://launcher.anarchy-online.com:80/patches?patch_id=42"
+    }
+   ]
+  }
+ ]
+}

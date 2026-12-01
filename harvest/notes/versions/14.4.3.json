@@ -1,0 +1,154 @@
+{
+ "version": "14.4.3",
+ "date": "2002-08-21",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 6 (Build Notes v14.4.2): Changes 21.08.02, matched by Funcom's patch file of 2002-08-21 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 21.08.02",
+   "date": "2002-08-21",
+   "text": "- Fixed a visual bug with the IP reset. In some cases it would seem as you had more IP then you actually had.\n- Fixed a server crash bug.\n- Two exploits have been removed.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 28.08.02",
+   "date": "2002-08-28",
+   "text": "- We have removed an exploit that could allow players to do full damage with DoTs (damage over time nanos) in PvP.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 6",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2066: Version 14.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=6)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=6)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=6)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=6)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=6)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=6)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
+    }
+   ]
+  }
+ ]
+}

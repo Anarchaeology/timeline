@@ -1,0 +1,209 @@
+id	family	value	confidence	kind	reason
+18.6.15/1/16	professions	Engineer	likely		Dust Brigade Engineer Pistol and Infused Dust Brigade Engineer Pistol: weapon, Engineer; Infused Solar-Powered Master Engineer Pistol: weapon, Engineer (game data); the plain Solar-Powered pistol is open
+18.6.15/1/16	weapons	Weapons	sure	item	Dust Brigade and Solar-Powered pistols now work with pistol perks
+18.6.15/1/17	weapons	Weapons	sure	item	Hacked Omni-Tek Gunship: weapon (game data), now usable by Neutrals
+18.6.15/1/18	professions	Agent;Bureaucrat	sure		line names Agents (rule zero); Improved Cut Red Tape: nano, Bureaucrat (game data)
+18.6.16/1/19	weapons	Weapons	likely	item	Dex's Invisible Gloves: weapon (game data), added to Veteran Shop
+18.6.17/1/16	weapons	Weapons	sure	family	-000 weapons: requirements and damage
+18.6.17/1/17	weapons	Weapons	sure	family	new set of illegally modified weapons
+18.6.17/1/18	weapons	Weapons	sure	family	general weapon shops now sell -000 weapons
+18.6.17/1/20	professions	Enforcer;Keeper	likely		Honed Edge of Tarasque: weapon, Enforcer/Keeper (game data); Blades of Boltar: weapon, open
+18.6.17/1/20	weapons	Weapons	sure	item	Blades of Boltar and Honed Edge of Tarasque improved
+18.6.17/1/21	professions	Soldier	likely		Twice Augmented Hellspinner Shock Cannon: weapon, Soldier (game data)
+18.6.17/1/21	weapons	Weapons	sure	item	Twice Augmented Hellspinner Shock Cannon improved
+18.6.17/1/22	weapons	Weapons	sure	family	Legacy of the Xan weapons: new requirements
+18.6.17/1/23	weapons	Weapons	sure	item	Nano-Charged Stun Gloves become Martial Arts weapons
+18.6.19/1/3	weapons	Weapons	sure	item	Kuma Tonfas: weapon requirements
+18.6.19/1/6	weapons	Weapons	sure	item	Hiisi swords: modifiers fixed
+18.6.2/1/17	professions	Trader	likely		Mudurlugu: weapon, Trader (game data)
+18.6.2/1/17	weapons	Weapons	sure	item	Mudurlugu: weapon (game data), expansion check
+18.6.2/1/20	professions	Keeper	likely		Excalibur: every copy/replica in the game data is a Keeper-only weapon (plain Excalibur not found, listed); Snake Tamer Shield: weapon, open
+18.6.2/1/20	weapons	Weapons	sure	item	Excalibur and Snake Tamer Shield (both weapons in game data): tracers removed
+18.6.20/1/6	weapons	Weapons	likely	other	sided monsters dropping the correct weapons (weapon loot)
+18.6.20/1/10	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
+18.6.20/1/10	weapons	Weapons	sure	item	Nippy John Stilettos: weapon (game data), title level requirement
+18.6.20/2/8	weapons	Weapons	likely	other	sided monsters dropping the correct weapons (weapon loot)
+18.6.20/2/11	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
+18.6.20/2/11	weapons	Weapons	sure	item	Nippy John Stiletto update postponed
+18.6.3/1/6	breeds	Nanomage	sure		names Nanomage characters
+18.7.1/1/4	weapons	Weapons	sure	item	Surge Baseball Bat: melee energy weapon
+18.7.1/1/19	weapons	Weapons	likely	other	Restock Special Ammo: Fixer nano that supplies ammunition, added to shops
+18.7.1/1/42	weapons	Weapons	sure	item	Hacked Medi-Blade (weapon in game data): requirement
+18.7.2/1/8	professions	Agent	likely		Pelisse of the Elysian Nymph: armour, Agent (game data)
+18.7.2/1/13	weapons	Weapons	sure	item	NT cyberdecks (weapons in game data) get Multi Ranged requirements
+18.7.4/1/4	weapons	Weapons	sure	item	QL 160 JAME rifles can be upgraded
+18.7.4/1/6	professions	Adventurer;Enforcer;Keeper;Meta-Physicist	sure		perk lines (game data): Reaver Enforcer/Keeper; Blunt Mastery Enforcer/Meta-Physicist; Edged Mastery Adventurer/Enforcer; Bone Crusher Enforcer
+18.7.4/1/6	weapons	Weapons	likely	weapon perk	Reaver, Blunt Mastery, Edged Mastery, Bone Crusher: melee weapon perk lines
+18.7.4/1/7	professions	Martial Artist	sure		Unstunnable: perk line, Martial Artist (game data)
+18.7.4/1/7	weapons	Weapons	likely	other	resistance to the Brawl special attack stun
+18.7.4/1/24	weapons	Weapons	likely	other	Soften Up attack check changed from Rifle skill to AMS
+18.7.4/1/27	weapons	Weapons	sure	item	Gan'Kar rifle: crit modifier
+18.7.4/1/28	weapons	Weapons	likely	weapon perk	Armor Piercing Shot, Called Shot, Find the Flaw: Rifle Mastery perk actions
+18.7.4/1/29	weapons	Weapons	likely	item	The Repressor: weapon, Agent (game data); cooldown
+18.7.4/1/45	weapons	Weapons	likely	other	Restock Special Ammo summons ammunition based on Burst skill
+18.7.4/1/50	weapons	Weapons	likely	special attack	Dimach cooldown
+18.7.4/1/51	weapons	Weapons	sure	item	Perfect Replica of Excalibur: special attack requirement
+18.7.4/1/52	weapons	Weapons	likely	skill buff	Knights' Ring of Honour adds Melee Energy
+18.7.4/1/58	weapons	Weapons	likely	other	Unstunnable protects against the Brawl special attack stun
+18.7.4/1/59	weapons	Weapons	likely	skill buff	Four Fists of Kali buffs Dimach
+18.7.4/1/60	weapons	Weapons	sure	family	cyberdecks (NT weapons) invalidate weapon skills
+18.7.4/1/63	weapons	Weapons	likely	skill buff	Art of War buffs Assault Rifle
+18.7/1/26	weapons	Weapons	likely	special attack	Parry/Glance Changes heading: Parry (a melee special) and glancing hits on special attacks
+18.7/1/27	weapons	Weapons	likely	special attack	Parry renamed Deflect
+18.7/1/28	weapons	Weapons	likely	special attack	Deflect no longer a melee special; glancing hits
+18.7/1/29	weapons	Weapons	likely	special attack	Fast Attack: how glancing hits affect it
+18.7/1/30	weapons	Weapons	likely	special attack	Fling Shot: how glancing hits affect it
+18.7/1/31	weapons	Weapons	likely	special attack	Sneak Attack: how glancing hits affect it
+18.7/1/32	professions		likely		Aimed Shot is one of the weapon special attacks listed under Parry/Glance Changes, a change for everyone; not an Agent change
+18.7/1/32	weapons	Weapons	likely	special attack	Aimed Shot: how glancing hits affect it
+18.7/1/33	weapons	Weapons	likely	special attack	Backstab: how glancing hits affect it
+18.7/1/34	weapons	Weapons	likely	special attack	Brawl: how glancing hits affect it
+18.7/1/35	weapons	Weapons	likely	special attack	Burst: how glancing hits affect it
+18.7/1/36	professions		likely		Dimach is one of the weapon special attacks listed under Parry/Glance Changes, a change for everyone (like the 11.3 example); not a profession change
+18.7/1/36	weapons	Weapons	likely	special attack	Dimach: how glancing hits affect it
+18.7/1/37	professions		likely		Full Auto is one of the weapon special attacks listed under Parry/Glance Changes, a change for everyone; not a Soldier change
+18.7/1/37	weapons	Weapons	likely	special attack	Full Auto: how glancing hits affect it
+18.7/1/64	weapons	Weapons	sure	item	NT cyberdecks (weapons) no longer given as a quest reward
+18.7/1/70	weapons	Weapons	sure	item	NT cyberdecks (weapons) now bought from a vendor
+18.7/1/78	weapons	Weapons	likely	skill buff	Composite Heavy Artillery: Soldier nano that buffs weapon skills (see 18.7/1/413)
+18.7/1/85	professions	Bureaucrat	sure		Bot Reproduction: nano, Bureaucrat (game data), not Engineer
+18.7/1/118	weapons	Weapons	likely	other	Aimed Shot Incompetence: nano debuff of ranged special attacks
+18.7/1/119	weapons	Weapons	likely	other	1H Edged Weapon Incompetence: nano debuff of melee weapon skills
+18.7/1/121	weapons	Weapons	likely	other	Brawl Incompetence: nano debuff of melee special attacks
+18.7/1/122	weapons	Weapons	likely	other	Pistol Incompetence: nano debuff of ranged weapon skills
+18.7/1/125	professions	Bureaucrat;Engineer;Meta-Physicist	likely		Pet Cleanse: nano, Bureaucrat, Engineer, Meta-Physicist (game data); line says pet users
+18.7/1/130	weapons	Weapons	likely	skill buff	Shade Sneak Attack buffs
+18.7/1/131	weapons	Weapons	likely	skill buff	Sneak Attack buff line
+18.7/1/132	weapons	Weapons	likely	skill buff	Keeper Fast Attack buffs
+18.7/1/138	professions	Engineer;Soldier;Trader	sure		Point Blank: perk action, needs Shotgun Mastery 10: Engineer, Soldier, Trader (game data)
+18.7/1/138	weapons	Weapons	likely	weapon perk	Shotgun Mastery perk action Point Blank
+18.7/1/139	professions	Engineer;Soldier;Trader	sure		Leg Shot: perk action, needs Shotgun Mastery 3: Engineer, Soldier, Trader (game data)
+18.7/1/139	weapons	Weapons	likely	weapon perk	Leg Shot: Shotgun Mastery perk action
+18.7/1/140	professions	Enforcer;Martial Artist	sure		Blindside Blow: perk action, needs Brawler 6: Enforcer, Martial Artist (game data)
+18.7/1/142	professions	Enforcer;Meta-Physicist	sure		Blunt Mastery: perk line, Enforcer, Meta-Physicist (game data); heading for the lines below
+18.7/1/142	weapons	Weapons	likely	weapon perk	Blunt Mastery (blunt weapon perk line) perk action
+18.7/1/143	weapons	Weapons	likely	weapon perk	Blunt Mastery (blunt weapon perk line) perk action
+18.7/1/144	professions	Enforcer;Meta-Physicist	sure		Crush Bone: perk action, needs Blunt Mastery 5: Enforcer, Meta-Physicist (game data)
+18.7/1/144	weapons	Weapons	likely	weapon perk	Blunt Mastery (blunt weapon perk line) perk action
+18.7/1/145	weapons	Weapons	likely	weapon perk	Blunt Mastery (blunt weapon perk line) perk action
+18.7/1/146	professions	Enforcer;Meta-Physicist	sure		Quick Bash: perk action, needs Blunt Mastery 2: Enforcer, Meta-Physicist (game data)
+18.7/1/146	weapons	Weapons	likely	weapon perk	Blunt Mastery (blunt weapon perk line) perk action
+18.7/1/147	professions	Adventurer;Enforcer	sure		Edged Mastery: perk line, Adventurer, Enforcer (game data); heading for the lines below
+18.7/1/147	weapons	Weapons	likely	weapon perk	Edged Mastery (edged weapon perk line) perk action
+18.7/1/148	professions	Adventurer;Enforcer	sure		Quick Cut: perk action, needs Edged Mastery 1: Adventurer, Enforcer (game data)
+18.7/1/148	weapons	Weapons	likely	weapon perk	Edged Mastery (edged weapon perk line) perk action
+18.7/1/149	professions	Adventurer;Enforcer	sure		Flay: perk action, needs Edged Mastery 4: Adventurer, Enforcer (game data)
+18.7/1/149	weapons	Weapons	likely	weapon perk	Edged Mastery (edged weapon perk line) perk action
+18.7/1/150	professions	Adventurer;Enforcer	sure		Flurry of Cuts: perk action, needs Edged Mastery 7: Adventurer, Enforcer (game data)
+18.7/1/150	weapons	Weapons	likely	weapon perk	Edged Mastery (edged weapon perk line) perk action
+18.7/1/151	professions	Adventurer;Enforcer	sure		Ribbon Flesh: perk action, needs Edged Mastery 9: Adventurer, Enforcer (game data)
+18.7/1/151	weapons	Weapons	likely	weapon perk	Edged Mastery (edged weapon perk line) perk action
+18.7/1/152	professions	Enforcer	sure		Bone Crusher: perk line, Enforcer (game data); heading for the lines below
+18.7/1/152	weapons	Weapons	likely	weapon perk	Bone Crusher (blunt weapon perk line) perk action
+18.7/1/153	professions	Enforcer	sure		Hammer and Anvil: perk action, needs Bone Crusher 5: Enforcer (game data)
+18.7/1/153	weapons	Weapons	likely	weapon perk	Bone Crusher (blunt weapon perk line) perk action
+18.7/1/154	professions	Enforcer	sure		Overwhelming Might: perk action, needs Bone Crusher 8: Enforcer (game data)
+18.7/1/154	weapons	Weapons	likely	weapon perk	Bone Crusher (blunt weapon perk line) perk action
+18.7/1/155	professions	Enforcer	sure		Pulverize: perk action, needs Bone Crusher 2: Enforcer (game data)
+18.7/1/155	weapons	Weapons	likely	weapon perk	Bone Crusher (blunt weapon perk line) perk action
+18.7/1/156	professions	Enforcer	sure		Seismic Smash: perk action, needs Bone Crusher 10: Enforcer (game data)
+18.7/1/156	weapons	Weapons	likely	weapon perk	Bone Crusher (blunt weapon perk line) perk action
+18.7/1/157	professions	Enforcer;Keeper	sure		Reaver: perk line, Enforcer, Keeper (game data); heading for the lines below
+18.7/1/157	weapons	Weapons	likely	weapon perk	Reaver (two-handed edged perk line) perk action
+18.7/1/158	professions	Enforcer;Keeper	sure		Cleave: perk action, needs Reaver 1: Enforcer, Keeper (game data)
+18.7/1/158	weapons	Weapons	likely	weapon perk	Reaver (two-handed edged perk line) perk action
+18.7/1/159	professions	Enforcer;Keeper	sure		Transfix: perk action, needs Reaver 4: Enforcer, Keeper (game data)
+18.7/1/159	weapons	Weapons	likely	weapon perk	Reaver (two-handed edged perk line) perk action
+18.7/1/160	professions	Enforcer;Keeper	sure		Pain Lance: perk action, needs Reaver 7: Enforcer, Keeper (game data)
+18.7/1/160	weapons	Weapons	likely	weapon perk	Reaver (two-handed edged perk line) perk action
+18.7/1/161	professions	Enforcer;Keeper	sure		Slice and Dice: perk action, needs Reaver 9: Enforcer, Keeper (game data)
+18.7/1/161	weapons	Weapons	likely	weapon perk	Reaver (two-handed edged perk line) perk action
+18.7/1/162	professions	Agent;Martial Artist;Meta-Physicist	sure		Clearsight: perk action, needs Ranger 10: Agent, Martial Artist, Meta-Physicist (game data)
+18.7/1/162	weapons	Weapons	likely	weapon perk	Clearsight: Ranger (bow) perk action
+18.7/1/163	professions	Bureaucrat;Doctor;Meta-Physicist;Nano-Technician	sure		Dazzle with Lights: perk action, needs Starfall 1: Bureaucrat, Doctor, Meta-Physicist, Nano-Technician (game data)
+18.7/1/164	professions	Bureaucrat;Doctor;Meta-Physicist;Nano-Technician	sure		Starfall: perk line, Bureaucrat, Doctor, Meta-Physicist, Nano-Technician (game data)
+18.7/1/165	breeds	Atrox	sure		Atrox Primary Genome heading
+18.7/1/166	professions		sure		Mongo Rage: perk action, needs Atrox Primary Genome 10: Atrox (game data); under the Atrox Primary Genome heading; the Enforcer tag came from the word Rage
+18.7/1/166	breeds	Atrox	sure		under Atrox Primary Genome; Mongo Rage: perk action, Atrox (game data)
+18.7/1/167	breeds	Atrox	sure		under Atrox Primary Genome; Body Tackle: perk action, Atrox (game data)
+18.7/1/168	breeds	Atrox	sure		Atrox Secondary Genome heading
+18.7/1/169	breeds	Atrox	sure		names Atrox; My Own Fortress and Wit of the Atrox: Atrox Secondary Genome perk actions (game data)
+18.7/1/170	breeds	Atrox	sure		under Atrox Secondary Genome; My Own Fortress: perk action, Atrox (game data)
+18.7/1/171	breeds	Atrox	sure		names Atrox; Wit of the Atrox: perk action, Atrox (game data)
+18.7/1/172	breeds	Nanomage	sure		Nanomage Primary Genome heading
+18.7/1/173	breeds	Nanomage	sure		under Nanomage Primary Genome; Reject: perk action, Nanomage (game data)
+18.7/1/174	breeds	Nanomage	sure		under Nanomage Primary Genome; Sword: perk action, Nanomage (game data)
+18.7/1/175	breeds	Nanomage	sure		Nanomage Secondary Genome heading
+18.7/1/176	breeds	Nanomage	sure		under Nanomage Secondary Genome; Pen: perk action, Nanomage (game data)
+18.7/1/177	breeds	Nanomage	sure		under Nanomage Secondary Genome; Notum Shield: perk action, Nanomage (game data)
+18.7/1/178	breeds	Opifex	sure		Opifex Primary Genome heading
+18.7/1/179	breeds	Opifex	sure		under Opifex Primary Genome; Opening: perk action, Opifex (game data)
+18.7/1/180	breeds	Opifex	sure		under Opifex Primary Genome; Derivate: perk action, Opifex (game data)
+18.7/1/181	breeds	Opifex	sure		Opifex Secondary Genome heading
+18.7/1/182	breeds	Opifex	sure		under Opifex Secondary Genome; Blinded by Delights: perk action, Opifex (game data)
+18.7/1/183	breeds	Opifex	sure		under Opifex Secondary Genome; Dizzying Heights: perk action, Opifex (game data)
+18.7/1/184	breeds	Solitus	sure		Solitus Primary Genome heading
+18.7/1/185	breeds	Solitus	sure		under Solitus Primary Genome; Tacky Hack: perk action, Solitus (game data)
+18.7/1/186	breeds	Solitus	sure		under Solitus Primary Genome; Sphere: perk action, Solitus (game data)
+18.7/1/187	breeds	Solitus	sure		Solitus Secondary Genome heading
+18.7/1/188	breeds	Solitus	sure		under Solitus Secondary Genome; Feel: perk action, Solitus (game data)
+18.7/1/189	breeds	Solitus	sure		under Solitus Secondary Genome; Survival: perk action, Solitus (game data)
+18.7/1/198	weapons	Weapons	likely	skill buff	Eagle Eye buffs Aimed Shot
+18.7/1/223	weapons	Weapons	likely	skill buff	Take the Shot / Assassin's Aimed Shot buff Aimed Shot and Rifle
+18.7/1/225	weapons	Weapons	likely	skill buff	Agent Rifle buffs
+18.7/1/231	weapons	Weapons	likely	item	The Repressor: weapon, Agent (game data)
+18.7/1/273	weapons	Weapons	likely	other	Element of Impact: melee damage override nano
+18.7/1/275	weapons	Weapons	likely	skill buff	Brawl added to Enforcer weapon skill buffs
+18.7/1/281	weapons	Weapons	likely	skill buff	Extreme Prejudice buffs Heavy Weapons
+18.7/1/289	weapons	Weapons	likely	other	nano to summon Cluster Bullets and Homing Permorpha Bullets (ammunition)
+18.7/1/293	weapons	Weapons	likely	skill buff	Fixer Sneak Attack buff
+18.7/1/297	weapons	Weapons	likely	other	nano to summon boxes of ammunition
+18.7/1/298	professions	Fixer;Soldier	likely		under the Fixer heading; Reinforce Slugs: perk action, needs SMG Mastery 2: Fixer, Soldier (game data, shared perk)
+18.7/1/298	weapons	Weapons	likely	weapon perk	Reinforce Slugs: SMG Mastery perk action
+18.7/1/305	weapons	Weapons	likely	skill buff	Multi Melee added to Parry/Riposte buffs
+18.7/1/306	weapons	Weapons	likely	skill buff	Melee Energy added to 2HE buffs
+18.7/1/308	weapons	Weapons	sure	family	Keepers can use more 2HE weapons
+18.7/1/309	weapons	Weapons	sure	item	Exact Copy of Excalibur upgrade
+18.7/1/315	weapons	Weapons	likely	other	Keeper IP cost of weapon skills (Melee Energy, Sneak Attack, Multi Melee)
+18.7/1/321	weapons	Weapons	likely	other	Anvil Fists: Martial Artist melee damage override
+18.7/1/326	weapons	Weapons	likely	skill buff	Four Fists of Kali buffs Martial Arts, Sharp Objects, Fast Attack
+18.7/1/327	weapons	Weapons	likely	skill buff	Martial Arts Mastery buffs Martial Arts and Sharp Objects
+18.7/1/330	weapons	Weapons	likely	other	Martial Artist fist attack speed
+18.7/1/344	weapons	Weapons	likely	weapon perk	Blunt Mastery and Ranger perk lines opened to Meta-Physicists
+18.7/1/345	weapons	Weapons	sure	family	1HB and 2HB creation weapons improved
+18.7/1/346	weapons	Weapons	likely	other	nanos that create creation weapons
+18.7/1/364	weapons	Weapons	sure	family	creation weapons
+18.7/1/366	weapons	Weapons	likely	skill buff	Eye of the Tigress buffs Bow and Aimed Shot
+18.7/1/377	weapons	Weapons	sure	family	cyberdecks can be fired like a normal weapon
+18.7/1/397	weapons	Weapons	sure	item	Nippy Stilettos: level lock
+18.7/1/401	weapons	Weapons	likely	skill buff	Sharp Objects added to Piercing buffs
+18.7/1/407	weapons	Weapons	likely	skill buff	Submachine Gun added to Composite Heavy Artillery
+18.7/1/408	professions	Soldier	sure		Pre-Nullity Sphere: nano, Soldier (game data), not the NT Nullity Sphere; Reactive Reflective Field (Extended): Soldier
+18.7/1/409	professions	Soldier	sure		Augmented/Total Mirror Shield: nanos, Soldier (game data); "nano shutdown" here is the shields' own drawback, not the MP Nano Shutdown nano
+18.7/1/410	professions	Soldier	sure		Pre-Nullity Sphere: nano, Soldier (game data), not the NT Nullity Sphere
+18.7/1/413	weapons	Weapons	likely	skill buff	Improved Automatic Targeting buffs Assault Rifle, Rifle, Grenade, SMG, Heavy Weapons, Ranged Energy
+18.7/1/426	weapons	Weapons	likely	other	Take the Bait reduces the target special attack skills
+18.7/1/432	weapons	Weapons	likely	skill buff	1HE added to the Shadowstalker perk line
+18.7/1/447	professions	Fixer;Soldier	likely		under the Fixer perk heading; Reinforce Slugs: perk action, needs SMG Mastery 2: Fixer, Soldier (game data, shared perk)
+18.7/1/447	weapons	Weapons	likely	weapon perk	Reinforce Slugs: SMG Mastery perk action
+18.7/1/450	weapons	Weapons	likely	skill buff	Cybernetic Samurai perk line buffs Melee Energy
+18.7/1/454	professions	Meta-Physicist	sure		Channel Rage: perk line, Meta-Physicist only (game data); the Enforcer tag came from the word Rage
+18.7/1/456	professions	Meta-Physicist;Agent;Martial Artist	likely		under the MP perk heading; Popshot (Ranger 6) and Clearshot (Ranger 1): perk actions, Agent, Martial Artist, Meta-Physicist (game data, shared perk line)
+18.7/1/456	weapons	Weapons	likely	weapon perk	Popshot/Clearshot: Ranger (bow) perk actions
+18.7/1/457	professions	Meta-Physicist;Trader;Bureaucrat;Doctor;Nano-Technician	likely		under the MP perk heading, names Trader; Shutdown Removal: perk action, needs Nano Doctorate: Bureaucrat, Doctor, Meta-Physicist, Nano-Technician (game data, shared perk line)
+18.7/1/552	professions	Meta-Physicist	sure		Diffuse Rage is a Meta-Physicist research proc (under the MP research heading; game data: open, as procs are); the Enforcer tag came from the word Rage
+18.7/1/599	weapons	Weapons	sure	family	Weapon Changes section heading
+18.7/1/600	weapons	Weapons	sure	item	new weapon added
+18.8.13/1/10	weapons	Weapons	likely	item	Achaean Conqueror is a weapon (game data, added in 18.8.8); line reads as an improvement to it
+18.8.14/1/8	breeds	Solitus	sure		names Solitus Male characters (display of an armour piece)
+18.8.18/1/5	weapons	Weapons	sure	family	Illegally Modified Ofab weapons: expansion requirement removed
+18.8.2/1/6	weapons	Weapons	sure	item	Hacked Medi-Blade appearance
+18.8.3/1/12	weapons	Weapons	sure	item	Medi-Blade appearance
+18.8.3/1/21	professions	Agent;Fixer;Martial Artist;Shade	likely		Net of Adonis: armour, Agent, Fixer, Martial Artist, Shade (game data)
+18.8.3/1/24	weapons	Weapons	sure	family	MP starter weapon upgrade quest
+18.8.38/1/2	weapons	Weapons	sure	mechanics	ammunition: cheaper ammo in shops
+18.8.48/1/1	professions	Martial Artist	likely		Masterwork Tool of Torturing: weapon, Martial Artist (game data)
+18.8.48/1/1	weapons	Weapons	sure	item	Masterwork Tool of Torturing: weapon (game data)
+18.8.55/1/1	weapons	Weapons	sure	item	Vicious Support Beam of Malice: weapon (game data), gains Sneak Attack
+18.8.8/1/5	weapons	Weapons	sure	item	Achaean Conqueror: new Heavy Weapons gun
+18.8.8/1/6	weapons	Weapons	sure	item	Chaos of the Xan / Corrupted Lord of Chaos: weapons (game data)

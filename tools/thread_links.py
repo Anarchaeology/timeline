@@ -1,0 +1,401 @@
+# Forum threads about each version, for the Timeline's version pages (owner, 1 Dec 2026: Timeline focus, no forum of
+# our own; threads as single pages, "capsules"):
+#   2001-2003  linked to the Anarchaeology forum archive (anarchaeology.github.io/forums/thread/<id>.html), already
+#              hosted there
+#   2004 on    hosted here as a capsule each, SITE/t/<key>.html, from the saved pages, so they don't depend on the
+#              Wayback Machine (slow, sometimes offline) or forums.funcom.com (which could close); each links its original
+#   python -I thread_links.py HARVEST SITE
+# Reads HARVEST/taste_sort.tsv (the threads the owner's sort kept: "keep" and "funcom"), the saved 2004-2015 pages
+# (HARVEST/forum, forum_retry, events/rebalance) and forums.funcom.com topics (HARVEST/funcomforum, announcements).
+# Writes SITE/t/*.html and SITE/data/forum_links.json: {version: [[title, url, posts, started], ...]}, most posts first.
+import sys, os, re, csv, json, html, shutil, collections, urllib.parse
+from datetime import datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aover import norm
+
+harvest, site = sys.argv[1:3]
+esc = html.escape
+def plain(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
+
+# Saved forum pages are ISO-8859-1 / Windows-1252 (the forum's own charset), not UTF-8: read as UTF-8 their curly quotes and
+# dashes came out as U+FFFD ("Monthly Development Update – 2nd July"). UTF-8 if the bytes are, else Windows-1252, with
+# the five bytes it leaves undefined taken as Latin-1.
+import codecs
+codecs.register_error('latin1_fallback', lambda e: (e.object[e.start:e.end].decode('latin-1'), e.end))
+def read_page(path):
+    b = open(path, 'rb').read()
+    try: return b.decode('utf-8')
+    except UnicodeDecodeError: return b.decode('cp1252', errors='latin1_fallback')
+
+# ---------- where the saved copies are ----------
+pages = collections.defaultdict(list)             # thread id -> [(page, path, wayback url)]
+for sub in ('forum', 'forum_retry'):
+    done = os.path.join(harvest, sub, 'done.tsv')
+    for r in (l.rstrip('\n').split('\t') for l in open(done, encoding='utf-8')) if os.path.exists(done) else []:
+        m = re.search(r'showthread\.php\?(\d+)', r[1]) if len(r) > 8 and r[2] == 'ok' else None
+        if not m: continue
+        n = int((re.search(r'/page(\d+)$', r[1]) or [0, 1])[1])
+        pages[m.group(1)].append((n, os.path.join(harvest, sub, 'files', r[8]), f'https://web.archive.org/web/{r[3]}/{html.unescape(r[1])}'))
+reb = os.path.join(harvest, 'events', 'rebalance')
+for f in os.listdir(reb) if os.path.isdir(reb) else []:
+    m = re.fullmatch(r't(\d+)\.html', f)
+    if m and m.group(1) not in pages: pages[m.group(1)].append((1, os.path.join(reb, f), ''))
+_later = collections.defaultdict(list)            # fetched later: wb_t<id>.html (page 1), wb3_t<id>_p<n>_<timestamp>.html
+for f in os.listdir(reb) if os.path.isdir(reb) else []:
+    m = re.fullmatch(r'wb_t(\d+)\.html', f) or re.fullmatch(r'wb3_t(\d+)_p(\d+)_(\d+)\.html', f)
+    if not m: continue
+    n = int(m.group(2)) if m.re.groups > 1 else 1
+    wb = f'https://web.archive.org/web/{m.group(3)}/http://forums.anarchy-online.com/showthread.php?t={m.group(1)}' if m.re.groups > 1 else ''
+    _later[m.group(1)].append((n, os.path.join(reb, f), wb))
+for tid, ps in _later.items():
+    if tid not in pages: pages[tid].extend(ps)
+# dungeon threads saved from the Wayback by the dungeon research (page 1 each): HARVEST/events/dungeons/<id>.html
+_dt = os.path.join(harvest, 'events', 'dungeons', 'dungeon_threads.tsv')
+for _r in csv.DictReader(open(_dt, encoding='utf-8'), delimiter='	') if os.path.exists(_dt) else []:
+    _f = os.path.join(harvest, 'events', 'dungeons', _r['thread id'] + '.html')
+    _w = re.findall(r'https://web\.archive\.org/\S+', _r['saved locally'])
+    if os.path.exists(_f) and _r['thread id'] not in pages: pages[_r['thread id']].append((1, _f, _w[0] if _w else ''))
+# Funcom's announcement of Genele and Macrosun leaving (612052): page 1 of 8, saved from the Wayback Machine in 2014's layout
+_ann = os.path.join(harvest, 'events', 'directors', 't612052_20140831015512.html')
+if os.path.exists(_ann) and '612052' not in pages:
+    pages['612052'].append((1, _ann, 'https://web.archive.org/web/20140831015512/http://forums.anarchy-online.com/showthread.php?t=612052'))
+# threads saved whole by other research, page by page as <folder>/p<n>.html: Lilgatester's 6-slot belt (560681)
+EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester')}
+for tid, (folder, wb) in EXTRA.items():
+    d = os.path.join(harvest, folder)
+    for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
+        m = re.fullmatch(r'p(\d+)\.html', f)
+        if m: pages[tid].append((int(m.group(1)), os.path.join(d, f), wb if m.group(1) == '1' else ''))
+# The Beast's first kill, "Ding dong, The Beast is dead!" (276308): pages 2-15 saved from the 2025 archive (the newer
+# layout), page 1 only in a 2004 Wayback copy (the old 2004 layout, read by old_posts below)
+beast = os.path.join(harvest, 'events', 'beast')
+OLD_FIRST = {}
+if os.path.isdir(beast):
+    OLD_FIRST['276308'] = (os.path.join(beast, 'beast_2004.html'),
+                           'https://web.archive.org/web/20040617100719/http://forums.anarchy-online.com/showthread.php?threadid=276308')
+    for f in ['arc_p2_0.html'] + [f'pages/{x}' for x in os.listdir(os.path.join(beast, 'pages'))]:
+        m = re.search(r'Page (\d+)</title>', read_page(os.path.join(beast, f))) or \
+            re.search(r'- Page (\d+)', read_page(os.path.join(beast, f)))
+        if m: pages['276308'].append((int(m.group(1)), os.path.join(beast, f), ''))
+topics = {}
+for d in ('funcomforum', 'announcements'):
+    folder = os.path.join(harvest, d, 'topics')
+    for f in os.listdir(folder) if os.path.isdir(folder) else []:
+        if f.endswith('.json'): topics.setdefault(f[:-5], os.path.join(folder, f))
+
+# ---------- reading a thread ----------
+POST = re.compile(r'<li class="postbit[^"]*" id="post_(\d+)">(.*?)</li>\s*(?=<li class="postbit|</ol>)', re.S)
+def when(s):
+    m = re.match(r'(\w{3})\w* (\d+)\w*, (\d{4}),?\s*(\d\d:\d\d)', s)
+    try: return datetime.strptime(f'{m.group(1)} {m.group(2)} {m.group(3)} {m.group(4)}', '%b %d %Y %H:%M').strftime('%Y-%m-%d %H:%M') if m else s
+    except ValueError: return s
+def old_posts(s):
+    """Posts from a page in the forum's 2004 layout: <a name="post<id>">, author in <b>, title in the next small font,
+    the message up to the signature line or the report link, the date in the row below."""
+    out = []
+    for pid, p in re.findall(r'<a name="post(\d+)"></a>(.*?)(?=<a name="post\d+"></a>|$)', s, re.S):
+        a = re.search(r'<b>(.*?)</b>', p, re.S)
+        ut = re.search(r'</b></font><br>\s*<font[^>]*size="1"[^>]*>(.*?)</font>', p, re.S)
+        b = re.search(r'valign="top">\s*<font[^>]*>\s*<b>.*?</b></font>(.*?)(?:<p><p><font[^>]*>__________________|<p align="right">)', p, re.S)
+        dd = re.search(r'alt="Old Post">\s*(.*?)<font color="#FFFFFF">(.*?)</font>', p, re.S)
+        if b: out.append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
+                             d=when(plain(dd.group(1)) + ' ' + plain(dd.group(2))) if dd else '', h=b.group(1).strip(), pid=pid))
+    return out
+def mid_posts(s):
+    """Posts from a page in the forum's 2008-2014 layout (copies saved then): <!-- post #<id> --> blocks, the author in
+    "bigusername", the title in the first smallfont, the date after the post anchor, the message in post_message_<id>."""
+    out = []
+    for pid, p in re.findall(r'<!-- post #(\d+) -->(.*?)<!-- / post #\1 -->', s, re.S):
+        a = re.search(r'class="bigusername"[^>]*>(.*?)</a>', p, re.S)
+        ut = re.search(r'</script>\s*</div>\s*<div class="smallfont">(.*?)</div>', p, re.S)
+        dd = (re.search(r'<!-- status icon and date -->.*?</a>\s*(.*?)\s*<!--', p, re.S)            # 2005 (vBulletin 3.0)
+              or re.search(r'<a name="post\d+">.*?</a>\s*(.*?)\s*<!--', p, re.S))
+        b = (re.search(r'<div id="post_message_\d+">(.*?)</div>\s*<!-- / message -->', p, re.S)
+             or re.search(r'<!-- message -->\s*<div>(.*?)</div>\s*<!-- / message -->', p, re.S))  # 2005: no id on the message
+        if b: out.append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
+                             d=when(plain(dd.group(1))) if dd else '', h=b.group(1).strip(), pid=pid))
+    return out
+def later_thread(tid):
+    t = dict(title='', board='', original='', posts=[])
+    seen = set()
+    if tid in OLD_FIRST:
+        s = read_page(OLD_FIRST[tid][0])
+        tt = re.search(r'<title>(.*?)</title>', s, re.S)
+        t['title'] = re.sub(r'^Anarchy Online Bulletin Board - ', '', html.unescape(tt.group(1)).strip()) if tt else ''
+        bb = re.findall(r'forumdisplay\.php\?[^"]*forumid=\d+[^"]*">([^<]+)</a>', s)
+        t['board'], t['original'] = (html.unescape(bb[-1]) if bb else ''), OLD_FIRST[tid][1]
+        for p in old_posts(s): seen.add(p['pid']); t['posts'].append(p)
+    for n, path, wb in sorted(set(pages.get(tid, [])), key=lambda x: x[0]):
+        s = read_page(path)
+        if n == 1:
+            t['original'] = t['original'] or wb
+            tt = re.search(r'<title>(.*?)</title>', s, re.S)
+            t['title'] = t['title'] or (re.sub(r'\s*-\s*Anarchy Online Bulletin Board\s*$', '', html.unescape(tt.group(1)).strip()) if tt else '')
+            bb = (re.findall(r'class="navbit"><a href="forumdisplay\.php\?\d+-[^"]*">([^<]*)</a>', s)
+                  or re.findall(r'<span class="navbar">&gt; <a href="forumdisplay\.php\?[^"]*f=\d+"[^>]*>([^<]*)</a>', s))
+            t['board'] = t['board'] or (html.unescape(bb[-1]) if bb else '')
+            pt = re.search(r'Page 1 of (\d+)', s)
+            t['pages_total'] = int(pt.group(1)) if pt else 0      # the forum's own page count
+        if '<!-- post #' in s and not POST.search(s):          # a copy saved in 2008-2014, the forum's layout then
+            for p in mid_posts(s):
+                if p['pid'] not in seen: seen.add(p['pid']); t['posts'].append(p)
+            continue
+        for pid, p in POST.findall(s):
+            if pid in seen: continue
+            seen.add(pid)
+            a = re.search(r'<a class="username[^"]*"[^>]*>(?:\s*<[^>]+>)*\s*([^<]+)', p)
+            ut = re.search(r'class="usertitle"[^>]*>(.*?)</span>', p, re.S)
+            dd = re.search(r'class="date"[^>]*>(.*?)</span>\s*</span>', p, re.S) or re.search(r'class="date"[^>]*>(.*?)</span>', p, re.S)
+            b = re.search(r'<blockquote class="postcontent restore[^"]*">(.*?)</blockquote>', p, re.S)
+            if b: t['posts'].append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
+                                         d=when(plain(dd.group(1))) if dd else '', h=b.group(1), pid=pid))
+    return t
+def funcom_thread(tid, slug):
+    t = dict(title='', board='forums.funcom.com', original=f'https://forums.funcom.com/t/{slug or "-"}/{tid}', posts=[])
+    if tid not in topics: return t
+    j = json.load(open(topics[tid], encoding='utf-8'))
+    t['title'] = j.get('title', '')
+    # its links and pictures are root-relative (/uploads/..., /c/...): to forums.funcom.com
+    absol = lambda h: re.sub(r'(href|src)="/(?!/)', r'\1="https://forums.funcom.com/', h or '')
+    t['posts'] = [dict(a=x.get('username', '?'), ut='', d=(x.get('created_at') or '')[:16].replace('T', ' '), h=absol(x.get('cooked', '')))
+                  for x in (j.get('post_stream') or {}).get('posts') or [] if x.get('post_type') != 3 and (x.get('cooked') or '').strip()]
+    return t
+
+# Item links go to auno.org, as in the forum archive (anarchaeology-forums/tools/ExtractForum.cs, ItemLink): every AO
+# item database named items by the game's item ID, as auno.org still does, so a link becomes auno's page for that item
+# (with its quality level when the link gave one), and a search by name becomes an auno search. Besides the archive's
+# 2001-03 databases (AODB / Anarchy Mainframe, antiguardians.org, HackersQuest, auno's older addresses), threads from 2004
+# on link Anarchy Mainframe's later addresses, xyphos.com, aodb.us and aoitems.com.
+ITEMDB = re.compile(r'^https?://(?:www\.)?(?:aodb\.info|aomainframe\.(?:info|com|net)|64\.106\.154\.149|v020u46eff\.maximumasp\.com|'
+                    r'antiguardians\.org|(?:ao\.)?hackersquest\.(?:org|com)|auno\.org|aoitems\.com|xyphos\.com|aodb\.us)\.?(?::\d+)?/'
+                    r'(?:AODB/|ao/)?(?:showitem\.aspx?|search\.aspx?|itemdb\.php|show\.php3?|db\.php|aodb\.php|index\.php)\?(?P<query>[^#]*)', re.I)
+AOITEMS = re.compile(r'^https?://(?:www\.|tl\.)?aoitems\.com/item/(\d+)(?:/|$)', re.I)
+def item_link(url):
+    url = re.sub(r'^https?://web\.archive\.org/web/\d+[a-z_]*/', '', url)      # a Wayback copy of the link
+    m = AOITEMS.match(url)
+    if m: return f'https://auno.org/ao/db.php?id={m.group(1)}'
+    m = re.match(r'^https?://(?:www\.|tl\.)?aoitems\.com/search/name:([^/]+)/', url, re.I)       # aoitems' name searches
+    if m: return 'https://auno.org/ao/db.php?cmd=search&name=' + urllib.parse.quote_plus(urllib.parse.unquote_plus(m.group(1)).strip())
+    m = ITEMDB.match(url)
+    if not m: return None
+    q = {}
+    for kv in re.split(r'[&;]', m.group('query')):
+        if '=' in kv: q.setdefault(kv.split('=', 1)[0].lower(), kv.split('=', 1)[1])
+    search = q.get('cmd') == 'search' or 'search.asp' in url.lower()
+    iid = q.get('aoid') or q.get('lowid') or q.get('id')
+    if not search and iid and iid.isdigit():
+        return f'https://auno.org/ao/db.php?id={iid}' + (f'&ql={q["ql"]}' if q.get('ql', '').isdigit() else '')
+    name = q.get('itemname') or q.get('iname') or (q.get('name') if search else None)
+    plain_name = urllib.parse.unquote_plus(name).strip() if name else ''
+    return 'https://auno.org/ao/db.php?cmd=search&name=' + urllib.parse.quote_plus(plain_name) if plain_name else None
+def clean(h):
+    h = re.sub(r'(?is)<script\b.*?</script>', '', h)
+    h = re.sub(r'<img\b[^>]*\bsrc="(?!https?://)[^"]*"[^>]*>', '', h)      # the 2025 archive's own icons and smilies
+    h = re.sub(r'<img\b', '<img loading="lazy"', h)
+    h = re.sub(r'\son\w+="[^"]*"', '', h)
+    # code boxes came with a fixed height and the forum's scrollbar; here they grow to fit, or they spill over the posts below
+    h = re.sub(r'(<pre\b[^>]*?)\s+style="[^"]*"', r'\1', h)
+    h = h.replace('href="email:', 'href="mailto:')             # Funcom's 2004 pages wrote their e-mail links as "email:"
+    def link(m):
+        u = item_link(html.unescape(m.group(1)))
+        return f'href="{html.escape(u)}"' if u else m.group(0)
+    return re.sub(r'href="([^"]+)"', link, h)
+def nice(d):
+    for f, o in (('%Y-%m-%d %H:%M', '%#d %B %Y, %H:%M' if os.name == 'nt' else '%-d %B %Y, %H:%M'), ('%Y-%m-%d', '%#d %B %Y' if os.name == 'nt' else '%-d %B %Y')):
+        try: return datetime.strptime(d[:len(datetime.now().strftime(f))], f).strftime(o)
+        except ValueError: pass
+    return d
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
+PER_PAGE = 100          # posts per page: the longest threads run to 800+ posts
+def pager(key, n, cur):
+    if n <= 1: return ''
+    return ('<nav class="pages">Page ' + ' '.join(f'<b>{i}</b>' if i == cur else f'<a href="{key}{"" if i == 1 else f"-{i}"}.html">{i}</a>'
+                                         for i in range(1, n + 1)) + '</nav>')
+def capsule(t, versions, key, cur=1, n=1, total=0):
+    vs = ''.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a> ' for v in versions)
+    # a thread saved only in part says so: "113 posts, the first 20 saved"
+    n_ = len(t['posts']); posts_word = lambda k: f'{k} post' + ('' if k == 1 else 's')
+    saved_pages = len({x[0] for x in pages.get(key[1:], [])}) if key.startswith('F') else 0
+    count = (f'{total} posts, the first {n_} saved' if total > n_ else
+             f'{posts_word(n_)} saved, page 1 of {t["pages_total"]}' if t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1 else posts_word(n_))
+    meta = (f'{esc(t["board"])} · started {esc(nice(t["posts"][0]["d"]))} · {count}'
+            + (f' · <a href="{esc(t["original"])}">the original</a>' if t['original'] else ''))
+    # each post keeps its forum id as an anchor (p<id>), so an event can point at one post: t/F610384-5.html#p6177530
+    posts = ''.join(f'<article class="post"' + (f' id="p{p["pid"]}"' if p.get('pid') else '') + f'><header><b>{esc(p["a"])}</b>' + (f' <span class="why">{esc(p["ut"])}</span>' if p['ut'] else '')
+                    + f'<span class="when">{esc(nice(p["d"]))}</span></header><div class="message">{clean(p["h"])}</div></article>'
+                    for p in t['posts'][(cur - 1) * PER_PAGE:cur * PER_PAGE])
+    posts = pager(key, n, cur) + posts + pager(key, n, cur)
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(t["title"])} - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">'
+            f'{FONTS}<link rel="stylesheet" href="../site.css"></head><body class="capsule">'
+            f'<header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a>'
+            f'<span>/</span><a href="../index.html">Timeline</a>' + (f'<span>/</span>{vs}' if vs else '') + '</p>'
+            f'<h1>{esc(t["title"])}</h1><p class="why">{meta}</p></div></header><main class="wrap thread">{posts}</main></body></html>')
+
+# ---------- the threads, by version ----------
+slugs = {}
+for l in open(os.path.join(harvest, 'funcom_presort.tsv'), encoding='utf-8'):
+    if not l.startswith('#'):
+        r = l.rstrip('\n').split('\t')
+        if len(r) > 8: slugs[r[0]] = r[8]
+out_t = os.path.join(site, 't')
+os.makedirs(out_t, exist_ok=True)
+for _f in os.listdir(out_t):       # its own thread pages (F, N) are rebuilt; the A pages (news here, letters from dev_letters.py) are rewritten in place
+    if _f[0] in 'FN': os.remove(os.path.join(out_t, _f))
+links, counts = collections.defaultdict(list), collections.Counter()
+version_pages = {f[:-5] for f in os.listdir(os.path.join(site, 'v'))} if os.path.isdir(os.path.join(site, 'v')) else set()
+for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t'):
+    if r['bin'] not in ('keep', 'funcom'): continue
+    vs = list(dict.fromkeys(norm(x)[0] for x in r['versions'].split()))
+    if r['source'] == 'legacy':
+        u, posts = f'https://anarchaeology.github.io/forums/thread/{r["id"]}.html', int(r['posts'] or 0)
+        counts['linked to the forum archive'] += 1
+    else:
+        t = later_thread(r['id']) if r['source'] == 'later' else funcom_thread(r['id'], slugs.get(r['id']))
+        if not t['posts']: counts['no saved posts'] += 1; continue
+        t['title'] = t['title'] or r['title']
+        key = ('F' if r['source'] == 'later' else 'N') + r['id']
+        n = max(1, (len(t['posts']) + PER_PAGE - 1) // PER_PAGE)
+        total = int(r['posts'] or 0)
+        if total > len(t['posts']): counts['saved in part'] += 1
+        for i in range(1, n + 1):
+            open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
+                capsule(t, [v for v in vs if v in version_pages], key, i, n, total))
+        u, posts = f'../t/{key}.html', max(total, len(t['posts']))
+        counts['hosted as capsules'] += 1
+    # the sort's titles were read the lossy way (23 have U+FFFD); the page's own title, read right, replaces those
+    title = t['title'] if r['source'] != 'legacy' and chr(0xfffd) in r['title'] else r['title']
+    for v in vs: links[v].append([title, u, posts, r['started']])
+# Every saved thread about the 18.7 rebalance (HARVEST/inventory/rebalance_candidates.tsv) is on 18.7's own list,
+# whichever the event shows (owner, 1 Dec 2026: the event's list is the curated view; 18.7's page has them all)
+_rc = os.path.join(harvest, 'inventory', 'rebalance_candidates.tsv')
+for r in csv.DictReader(open(_rc, encoding='utf-8'), delimiter='\t') if os.path.exists(_rc) else []:
+    key = 'F' + r['thread']
+    if any(x[1] == f'../t/{key}.html' for x in links['18.7']): continue
+    t = later_thread(r['thread'])
+    if not t['posts']: continue
+    total = int(r['posts_listed'] or 0)
+    if not os.path.exists(os.path.join(out_t, key + '.html')):
+        n = max(1, (len(t['posts']) + PER_PAGE - 1) // PER_PAGE)
+        for i in range(1, n + 1):
+            open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
+                capsule(t, ['18.7'] if '18.7' in version_pages else [], key, i, n, total))
+        counts['hosted as capsules'] += 1
+    links['18.7'].append([t['title'] or r['title_if_unsaved'], f'../t/{key}.html', max(total, len(t['posts'])), t['posts'][0]['d'][:10]])
+    counts['rebalance threads on 18.7'] += 1
+for v in links: links[v].sort(key=lambda x: -x[2])
+os.makedirs(os.path.join(site, 'data'), exist_ok=True)
+json.dump(links, open(os.path.join(site, 'data', 'forum_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+print(dict(counts), '- versions with threads:', len(links))
+
+# ---------- a single text of Funcom's as a page of its own (developer letters, news stories) ----------
+def standalone_page(title, meta, who, role, date, body):
+    crumbs = ('<p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" '
+              'alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a></p>')
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(title)} - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">'
+            f'{FONTS}<link rel="stylesheet" href="../site.css"></head><body class="capsule">'
+            f'<header class="bar"><div class="wrap">{crumbs}<h1>{esc(title)}</h1><p class="why">{meta}</p></div></header>'
+            f'<main class="wrap thread"><article class="post"><header><b>{esc(who)}</b>' + (f' <span class="why">{esc(role)}</span>' if role else '')
+            + f'<span class="when">{esc(nice(date))}</span></header><div class="message">{body}</div></article></main></body></html>')
+def site_relative(body, ts, host):
+    """Pictures and links relative to Funcom's old site, pointed at the Wayback copy of the day the page was saved."""
+    base = f'https://web.archive.org/web/{ts}'
+    body = re.sub(r'src="(/[^"]*)"', lambda m: f'src="{base}im_/http://{host}{m.group(1)}"', body)
+    body = re.sub(r'href="(/[^"]*)"', lambda m: f'href="{base}/http://{host}{m.group(1)}"', body)
+    body = re.sub(r'href="(frontend\.cgi\?[^"]*)"', lambda m: f'href="{base}/http://{host}/wsp/anarchy/{m.group(1)}"', body)   # relative to /wsp/anarchy/
+    # and the same site written out in full (its pictures, mostly): the site is gone, its Wayback copy isn't
+    body = re.sub(r'src="(https?://(?:www\.)?anarchy-?online\.com/[^"]*)"', lambda m: f'src="{base}im_/{m.group(1)}"', body)
+    return re.sub(r'href="(https?://(?:www\.)?anarchy-?online\.com/(?!forums)[^"]*)"', lambda m: f'href="{base}/{m.group(1)}"', body)
+# Funcom news stories an event links (owner, 1 Dec 2026): the 2004 site's article between its CONTENT markers
+NEWS = [('7346L', os.path.join(harvest, 'events', 'wayback', 'art_7346L.html'),
+         'https://web.archive.org/web/20041224034924/http://www.anarchy-online.com/content/news/articles/7346L/')]
+for nid, path, wb in NEWS:
+    if not os.path.exists(path): continue
+    s_ = read_page(path)
+    c = s_[s_.find('<!-- CONTENT BEGIN -->'):s_.find('<!-- CONTENT END -->')]
+    title = plain(re.search(r'<h2>(.*?)</h2>', c, re.S).group(1))
+    d = re.search(r'<p><i>\s*(\d{1,2} \w+, \d{4})', c)
+    date = datetime.strptime(d.group(1), '%d %B, %Y').strftime('%Y-%m-%d') if d else ''
+    body = re.sub(r'(?s)^.*?</i></p>', '', c.split('</h2>', 1)[1], count=1).strip()
+    body = clean(site_relative(body, re.search(r'/web/(\d+)/', wb).group(1), 'www.anarchy-online.com'))
+    open(os.path.join(out_t, f'A{nid}.html'), 'w', encoding='utf-8', newline='\n').write(
+        standalone_page(title, f"Funcom's website · {esc(nice(date))} · <a href=\"{esc(wb)}\">the original</a>", 'Funcom', '', date, body))
+
+# ---------- the threads about an event (HARVEST/inventory/event_threads.tsv), the same way ----------
+# SITE/data/event_links.json: {event: [[title, url, posts, label], ...]}; label is the profession for the rebalance's
+# threads (one per profession), else ''. A thread known only from a board listing (no saved copy) is left out.
+from aoprof import PROF
+ev, ev_counts = collections.defaultdict(list), collections.Counter()
+for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t'):
+    if not r['saved copy']: ev_counts['no saved copy'] += 1; continue
+    tid, label = r['thread'], (r['note'].split(';')[0].strip() if r['note'].split(';')[0].strip() in PROF else '')
+    if r['started'].lstrip('~') < '2004':
+        u, posts = f'https://anarchaeology.github.io/forums/thread/{tid}.html', int(r['posts'] or 0)
+    else:
+        funcom = 'forums.funcom.com' in r['saved copy']          # a forums.funcom.com topic (2018 on): its saved JSON
+        key = ('N' if funcom else 'F') + tid
+        t = funcom_thread(tid, None) if funcom else later_thread(tid)
+        if not t['posts']: ev_counts['no saved posts'] += 1; continue
+        t['title'] = t['title'] or r['title']
+        n = max(1, (len(t['posts']) + PER_PAGE - 1) // PER_PAGE)
+        total = int(r['posts'] or 0)                # the forum's own count: often only page 1 was saved
+        if not os.path.exists(os.path.join(out_t, key + '.html')):
+            for i in range(1, n + 1):
+                open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
+                    capsule(t, [], key, i, n, total))
+        u, posts = f't/{key}.html', max(total, len(t['posts']))
+    ev[r['event']].append([r['title'], u, posts, label])
+    ev_counts['linked'] += 1
+for k in ev: ev[k].sort(key=lambda x: (x[3] != '', x[3], -x[2]))     # a general thread first, then by profession
+json.dump(ev, open(os.path.join(site, 'data', 'event_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+print('event threads:', dict(ev_counts), '- events with threads:', len(ev))
+
+# ---------- links between threads (owner, 1 Dec 2026: as the forum archive does) ----------
+# A link in a post to a forum thread or post goes to our own copy where we have one: a hosted post (every post keeps its
+# forum id as an anchor, p<id>), a hosted thread, or a 2001-03 thread in the forum archive; anything else goes to the
+# Wayback Machine (the forum's own addresses no longer answer). The forum's relative "view post" links in quotes
+# (showthread.php?p=N) pointed at nothing here before this.
+THREAD_LINK = re.compile(r'(?:showthread|printthread|showpost)\.php\?(?:(?:[^#]*?[&;])?(?:threadid|t)=(\d+)|(\d+)(?=-|&|$|#)|(?:[^#]*?[&;])?p(?:ostid)?=(\d+))', re.I)
+FORUM_HOST = re.compile(r'^(?:https?://(?:www\.)?(?:forums(?:-archive)?\.anarchy-?online\.com|anarchy-?online\.com/forums?)(?::\d+)?)?/?(?=(?:showthread|printthread|showpost)\.php)', re.I)
+archive_threads = {f[:-5] for f in os.listdir(os.path.join(harvest, '..', '..', 'anarchaeology-forums', 'thread'))} \
+    if os.path.isdir(os.path.join(harvest, '..', '..', 'anarchaeology-forums', 'thread')) else set()
+def post_map(folder):
+    pm, tm = {}, {}
+    for f in os.listdir(folder):
+        if not f.endswith('.html'): continue
+        k = f[:-5].split('-')[0]
+        if f[:-5] == k: tm[k[1:]] = f                       # page 1 of thread <id>
+        for pid in re.findall(r'<article class="post" id="p(\d+)"', open(os.path.join(folder, f), encoding='utf-8').read()):
+            pm[pid] = f
+    return pm, tm
+def relink(folder, up=''):
+    pm, tm = post_map(os.path.join(site, 't'))
+    n = collections.Counter()
+    def fix(m):
+        raw = html.unescape(m.group(1))
+        u = re.sub(r'^https?://web\.archive\.org/web/\d+[a-z_]*/', '', raw)
+        if not FORUM_HOST.match(u): return m.group(0)
+        t = THREAD_LINK.search(u)
+        if not t: return m.group(0)
+        tid, pid = t.group(1) or t.group(2), t.group(3) or (re.search(r'#post(\d+)', u) or [None, None])[1]
+        if pid and pid in pm: n['to a post we host'] += 1; new = f'{up}{pm[pid]}#p{pid}'
+        elif tid and tid in tm: n['to a thread we host'] += 1; new = up + tm[tid]
+        elif tid and tid in archive_threads: n['to the forum archive'] += 1; new = f'https://anarchaeology.github.io/forums/thread/{tid}.html'
+        else:
+            n['to the Wayback Machine'] += 1
+            new = raw if raw.startswith('https://web.archive.org/') else \
+                'https://web.archive.org/web/2015/http://forums.anarchy-online.com/' + FORUM_HOST.sub('', u)
+        return f'href="{html.escape(new)}"'
+    for f in os.listdir(folder):
+        if not f.endswith('.html') or f == 'index.html': continue
+        p = os.path.join(folder, f)
+        s = open(p, encoding='utf-8').read()
+        head, sep, body = s.partition('<main')
+        if not sep: continue
+        new = head + sep + re.sub(r'href="([^"]+)"', fix, body)
+        if new != s: open(p, 'w', encoding='utf-8', newline='\n').write(new)
+    return n
+print('links between threads:', dict(relink(out_t)))

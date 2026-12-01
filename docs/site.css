@@ -1,0 +1,255 @@
+/* The patch notes section: the site's own look (the same tokens as the gallery and theory pages). Dark by default,
+   light when the system asks for it. The notes are in this look too: usability first. */
+:root {
+  --bg: #0e1416; --surface: #162024; --raised: #1d292e; --ink: #e3ebe8; --muted: #94a6a1; --line: #26343a;
+  --notum: #5cc3d3; --amber: #e2a35a; --violet: #b49ce8;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7 8.5 3.5' fill='none' stroke='%2394a6a1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");    /* the dropdowns' chevron, in --muted */
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eef2f1; --surface: #ffffff; --raised: #f6f8f7; --ink: #16201e; --muted: #576562; --line: #cfd9d6;
+    --notum: #1d6676; --amber: #9c5a17; --violet: #6a4aa8;
+    --caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7 8.5 3.5' fill='none' stroke='%23576562' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--body); }
+a { color: var(--notum); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.wrap { max-width: 64rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* header */
+.top { padding-block: 1.6rem 1.2rem; }
+.top .wrap { display: grid; gap: 0.6rem; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font: 500 0.8rem var(--mono); letter-spacing: 0.04em; color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--notum); }
+.crumbs .home { display: inline-flex; align-items: center; gap: 0.5rem; }
+.crumbs img { width: 28px; height: 28px; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.08; }
+.lede { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
+h1.lede { font: 400 1.05rem/1.5 var(--body); }
+.landing .top { padding-block: 1rem 0.4rem; }
+
+/* search and filters */
+.controls { position: sticky; top: 0; z-index: 10; display: grid; gap: 0.6rem; padding: 0.8rem 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+#q { width: 100%; padding: 0.65rem 0.8rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+#q::placeholder { color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.9rem; color: var(--muted); }
+/* Era, Year and Tags: one look, the same chevron set in from the right edge (not the browser's own select arrow) */
+.filters select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0.2rem 1.75rem 0.2rem 0.5rem; margin-left: 0.3rem;
+  appearance: none; -webkit-appearance: none; background: var(--surface) var(--caret) no-repeat right 0.55rem center / 0.65rem; cursor: pointer; }
+.check { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+.count { font: 0.8rem var(--mono); color: var(--muted); }
+
+/* the timeline */
+.timeline { list-style: none; margin: 0; padding: 0.4rem 0 3rem; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 0.45rem; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+.timeline > li { position: relative; padding-left: 1.6rem; }
+.year h2 { font-size: 1.3rem; padding: 1rem 0 0.25rem; color: var(--ink); }
+.year::before { content: ""; position: absolute; left: 0.1rem; top: 1.45rem; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.v .row { display: grid; grid-template-columns: 5.2rem 10.5rem 1fr; gap: 0.8rem; align-items: baseline; width: 100%;
+  padding: 0.3rem 0.5rem; margin: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: 4px; }
+button.row { cursor: pointer; }
+button.row:hover { background: var(--surface); }
+.v.is-open > .row { background: var(--surface); }
+.num { font: 500 0.95rem var(--mono); color: var(--notum); }
+.when { font: 500 0.82rem var(--mono); color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
+.snip { color: var(--ink); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line .snip { white-space: normal; }
+/* a version without notes of its own: marked before its line, and its line quieter than notes */
+.badge { display: inline-block; margin-right: 0.35rem; padding: 0 0.4rem; font: 500 0.68rem/1.5 var(--mono); letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; vertical-align: 0.1em; }
+.v[data-has="page"] .snip, .v[data-has="line"] .snip { color: var(--muted); }
+.bar .badge { margin-left: 0.5rem; }
+.event { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; padding: 0.35rem 0.5rem; margin: 0.15rem 0; color: var(--amber); }
+.event .dot, .event-line .dot { position: absolute; left: 0.2rem; top: 0.75rem; width: 0.55rem; height: 0.55rem; transform: rotate(45deg); background: var(--amber); }
+.event .when { color: var(--amber); }
+.event .title { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+/* an event with one link: the pop-out icon after its words; with several, it opens to list them */
+.event .popout { align-self: center; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0 -0.2rem -0.5rem;
+  color: color-mix(in srgb, var(--amber) 70%, var(--muted)); border-radius: 4px; }
+.event .popout:hover { color: var(--amber); background: var(--surface); }
+.event details { flex: 1; }
+.event summary { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; cursor: pointer; list-style: none; }
+.event summary::-webkit-details-marker { display: none; }
+.event summary .why::after { content: " ▸"; }
+.event details[open] summary .why::after { content: " ▾"; }
+.ev-links { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; color: var(--ink); font-size: 0.9rem; }
+.ev-links li { margin: 0.15rem 0; }
+.open { padding: 0.15rem 0 0.7rem 0.5rem; }
+/* the version's own page, at the right end of its row while it is open (the row's text stops short of it) */
+.v > .popout { display: none; position: absolute; right: 0.2rem; top: 0.15rem; place-items: center; width: 2rem; height: 1.85rem;
+  color: var(--muted); border-radius: 4px; }
+.v.is-open > .popout { display: grid; }
+.v.is-open > .row { padding-right: 2.7rem; }
+.v > .popout:hover { color: var(--notum); background: var(--raised); }
+.open .loading { color: var(--muted); font: 0.85rem var(--mono); }
+.foot { padding-block: 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; }
+
+/* a version's page: a modern bar, then the notes in their era's frame */
+.bar { padding-block: 1rem 0.7rem; border-bottom: 1px solid var(--line); background: var(--bg); }
+.bar .wrap { display: grid; gap: 0.5rem; }
+.bar .date { font-size: 1.05rem; }
+.version .title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
+.version .title-line h1 { font: 500 1.5rem var(--mono); color: var(--notum); }
+.why { color: var(--muted); font-size: 0.85rem; }
+.event-line { position: relative; padding-left: 1.2rem; color: var(--amber); }
+.event-line .dot { left: 0.1rem; top: 0.5rem; }
+.prevnext { display: flex; justify-content: space-between; font: 0.85rem var(--mono); }
+.version main.wrap { padding-block: 0.6rem 3rem; }
+
+/* the notes */
+/* Funcom's words in a box; what the site adds (placement, sources, section headings, a version's line) outside it */
+.funcom { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 1rem 0.4rem; margin: 0.35rem 0; line-height: 1.45; }
+.funcom > :first-child { margin-top: 0.45rem; }
+.funcom::after { content: ""; display: block; clear: both; }
+.notes > .none { color: var(--muted); margin: 0.3rem 0; }
+.notes > .src { margin: -0.1rem 0 0.6rem; }
+.notes h2.later { color: var(--muted); font-size: 1rem; margin: 1rem 0 0.1rem; }
+.notes > ul { color: var(--muted); }
+.notes h2 { font-size: 1.1rem; margin: 0.7rem 0 0.25rem; }
+.notes h3 { font-size: 1rem; margin: 0.6rem 0 0.2rem; }
+.notes h4 { margin: 0.5rem 0 0.15rem; }
+.notes p { margin: 0.25rem 0; }
+.notes ul { margin: 0.2rem 0; padding-left: 1.3rem; }
+.notes .src, .notes .match { color: var(--muted); font-size: 0.82rem; }
+
+.notes details { margin: 0.5rem 0; border-left: 3px solid var(--line); padding-left: 0.8rem; }
+.notes summary { cursor: pointer; color: var(--muted); }
+
+/* sources page */
+/* the text starts at the title's left edge (the page's own width), its lines kept to a readable length */
+.prose main.text { padding-bottom: 3rem; }
+.prose main.text > * { max-width: 44rem; }
+.prose main.text h2 { font-size: 1.2rem; margin: 1.4rem 0 0.4rem; }
+.prose main.text p { margin: 0.5rem 0; }
+
+@media (max-width: 640px) {
+  .v .row { grid-template-columns: auto 1fr; gap: 0.1rem 0.7rem; }
+  .v .row .snip { grid-column: 1 / -1; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .open { padding-left: 0; }
+}
+
+/* a version's threads on the timeline forum */
+.forum-links { margin: 1.4rem 0 1rem; }
+.forum-links h2 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+.forum-links ul { margin: 0; padding-left: 1.2rem; }
+.forum-links li { margin: 0.2rem 0; }
+
+/* a forum thread hosted as a single page (a "capsule"), 2004 on */
+.capsule .bar h1 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.thread { padding-block: 1rem 3rem; }
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; margin: 0 0 0.8rem; }
+.post header { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line); }
+.post .when { margin-left: auto; font: 500 0.82rem var(--mono); color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
+.post .message { padding: 0.6rem 0.9rem 0.8rem; overflow-wrap: anywhere; }
+.post .message img { max-width: 100%; height: auto; }
+.post .message blockquote, .post .message .bbcode_quote, .post .message .quote { margin: 0.5rem 0; padding: 0.4rem 0.8rem; border-left: 3px solid var(--line); color: var(--muted); }
+.thread .pages { margin: 0.6rem 0; font: 0.85rem var(--mono); color: var(--muted); }
+.thread .pages a, .thread .pages b { margin: 0 0.15rem; }
+
+/* events about Funcom's AO leadership (directors, lead designers, departures): violet, with a round marker so the
+   difference doesn't rest on colour alone */
+.event.staff, .event.staff .when, .event-line.staff { color: var(--violet); }
+.event.staff .dot, .event-line.staff .dot { background: var(--violet); transform: none; border-radius: 50%; }
+/* the forum's code boxes ([code] blocks, often item lists): grow to fit, wrap long lines, no fixed height */
+.post .message pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0; padding: 0.5rem 0.7rem; font: 0.85rem/1.5 var(--mono);
+  background: var(--raised); border: 1px solid var(--line); border-radius: 4px; }
+.post .message .bbcode_description { font: 0.75rem var(--mono); color: var(--muted); margin-top: 0.4rem; }
+/* event titles start where the versions' text does: the date takes the width of a version row's number and date
+   columns with their gap (5.2rem + 0.8rem + 9.5rem), plus the half-rem a version row has inside its button */
+/* and their dates sit in the versions' date column: past the number column (5.2rem + 0.8rem gap + the row's 0.5rem) */
+.event > .when, .event summary > .when { flex: 0 0 10.5rem; margin-left: 6.5rem; }
+@media (max-width: 640px) { .event > .when, .event summary > .when { flex-basis: auto; margin-left: 0; } }
+/* a video embedded in a post (forums.funcom.com's YouTube boxes): its thumbnail gets a play button and a caption, so it
+   reads as a video, not a picture; the post's own markup is unchanged */
+.post .message .youtube-onebox { margin: 0.6rem 0; }
+.post .message .youtube-onebox a.video-thumbnail { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.post .message .youtube-onebox a.video-thumbnail::after { content: "\25B6"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 4.2rem; height: 2.9rem; display: grid; place-items: center; line-height: 1; font-size: 1.4rem; color: #fff; background: rgba(204, 0, 0, 0.9);
+  border-radius: 0.8rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+.post .message .youtube-onebox a.video-thumbnail:hover::after { background: #e00; }
+.post .message .youtube-onebox::after { content: "YouTube video"; display: block; margin-top: 0.3rem; font: 0.75rem var(--mono); color: var(--muted); }
+/* forums.funcom.com's picture boxes carry a filename-and-size caption meant for its own lightbox: hidden */
+.post .message .lightbox-wrapper .meta { display: none; }
+.post .message .lightbox-wrapper img { max-width: 100%; height: auto; }
+
+/* a date never wraps ("about 19 November 2001" fits the column) */
+.v .row .when, .event .when { white-space: nowrap; }
+@media (max-width: 640px) { .v .row .when { white-space: normal; } }
+/* no markers on event lines (owner, 1 Dec 2026: distracting); events read by their colour and title font */
+.event .dot, .event-line .dot { display: none; }
+.event-line { padding-left: 0; }
+
+/* the Tags picker (owner, 1 Dec 2026): beside Era and Year, a panel of tags by family; the chosen ones as chips under
+   the filters; in an opened version, the lines they point at carry a notum bar */
+/* the panel hangs under the whole filter row (not the Tags button), so it never runs past the window's right edge */
+.filters { position: relative; }
+.tagpick { position: static; }
+.tagpick > summary { list-style: none; cursor: pointer; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 4px; padding: 0.2rem 1.75rem 0.2rem 0.5rem; background: var(--surface) var(--caret) no-repeat right 0.55rem center / 0.65rem; }
+.tagpick > summary::-webkit-details-marker { display: none; }
+.tagpick[open] > summary { border-color: var(--notum); }
+.tagn { color: var(--notum); font-family: var(--mono); }
+.tagpanel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); left: 0; width: min(44rem, 100%); max-height: 70vh;
+  overflow: auto; padding: 0.7rem 0.9rem; background: var(--raised); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); color: var(--ink); }
+.tagpanel .mode { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; margin-bottom: 0.4rem; }
+.tagpanel .mode label { cursor: pointer; }
+.tagpanel fieldset { border: 0; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; }
+.tagpanel legend { padding: 0; margin-bottom: 0.3rem; font: 600 0.78rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.tag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: 999px;
+  cursor: pointer; background: var(--surface); }
+.tag:has(input:checked) { border-color: var(--notum); background: color-mix(in srgb, var(--notum) 16%, var(--surface)); }
+.tag input { margin: 0; accent-color: var(--notum); }
+.tag .n { font: 0.72rem var(--mono); color: var(--muted); }
+.tagfoot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.7rem; }
+.tagfoot button, .chip { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0.15rem 0.6rem; cursor: pointer; }
+.tagfoot button:hover, .chip:hover { border-color: var(--notum); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.85rem; }
+.chip { border-radius: 999px; border-color: var(--notum); background: color-mix(in srgb, var(--notum) 16%, var(--surface)); }
+.chip span { color: var(--muted); margin-left: 0.15rem; }
+.notes .tag-hit { background: color-mix(in srgb, var(--notum) 14%, transparent); box-shadow: -0.5rem 0 0 color-mix(in srgb, var(--notum) 14%, transparent),
+  inset 3px 0 0 var(--notum); margin-left: -0.5rem; padding-left: 0.5rem; border-radius: 0 3px 3px 0; }
+@media (max-width: 640px) { .tagpanel { position: fixed; left: 16px; right: 16px; top: auto; width: auto; } }
+/* search: the searched words marked (amber; the tags' lines are notum), and the bar to step through an opened version's matches */
+mark.hit { background: color-mix(in srgb, var(--amber) 34%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+.findbar { position: sticky; top: var(--ctl, 0); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
+  margin: 0 0 0.4rem; padding: 0.35rem 0; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 0.85rem; }
+.findbar[hidden] { display: none; }
+.fcount { color: var(--muted); font-family: var(--mono); min-width: 11ch; }
+.fstep { width: 2rem; height: 1.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; }
+.fstep:hover { border-color: var(--amber); }
+.findbar label { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); cursor: pointer; }
+.findbar input { margin: 0; accent-color: var(--amber); }
+.notes .nohit { display: none; }
+.notes .cur { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 3px; }
+/* the browser's own scroll anchoring off: opening a row, or switching Matching lines only, leaves everything above
+   where it is by itself, and the anchoring would move the page while the switch puts its bar back */
+html, body { overflow-anchor: none; }
+/* links: a link icon at the end of the line under the pointer, and a note when copied */
+.notes [data-l] { position: relative; padding-right: 1.7rem; }    /* room for the link icon, so it never covers words */
+.notes [data-l] [data-l] { padding-right: 0; }
+.linkline { position: absolute; top: 0.1rem; right: 0; display: grid; place-items: center; width: 1.5rem; height: 1.4rem; padding: 0;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--muted); cursor: pointer; }
+.linkline:hover { color: var(--notum); border-color: var(--notum); }
+.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translate(-50%, 1rem); max-width: calc(100vw - 2rem); z-index: 30;
+  padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink);
+  font-size: 0.85rem; overflow-wrap: anywhere; opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+/* the line a link points to: teal and labelled, apart from the amber outline of the line stepped to with the arrows */
+.notes .linked { outline: 2px solid var(--notum); outline-offset: 3px; border-radius: 3px; margin-top: 1.1rem; }
+.notes .linked::before { content: "Linked line"; position: absolute; left: -2px; bottom: calc(100% + 3px); padding: 0.05rem 0.4rem;
+  font: 500 0.68rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 3px 3px 0 0; white-space: nowrap; }
+.notes .linked.cur { outline-color: var(--amber); }

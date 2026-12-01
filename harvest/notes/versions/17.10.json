@@ -1,0 +1,82 @@
+{
+ "version": "17.10",
+ "date": "2008-09-22",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "17.10 - Release Notes",
+   "date": "",
+   "text": "**Raid Interface**\nThe 17.10 update brings with it a new raid management and instancing system that will allow players to come together like never before and get a much better overview of their raid forces.\nThe new raid interface (control+shift+r) will allow players to manage the teams and individuals within the new raid groups. Players will be able to use the following features:\n- Switch and assign players between teams within the raid.\n- Each profession within the raid can be identified by profession icons next to their names.\n- Manage a maximum of six teams together as one raid. For raid instances the limit on the number of teams will vary playfield to playfield up to a maximum of six.\n- Use a specific raid channel for communication.\n- Move the players health and nano bars to appear anywhere you wish on the screen.\n- See how much health a player has lost both by their bar and through a numerical display over the bar showing how much health they have lost.\n- Assign different loot rules including a leader mode where the raid leader can assign loot rights to anyone in the raid. Anyone not in the raid will never be able to open the corpse.\n**Raid Instances**\nIn addition to the new raid interface and systems, several of the existing playfields will be converted to raid instances. The raid playfields will be tied to a specific raid group allowing you to tackle the content on your own without interruptions or competition. It will also allow you to start the alien playfield raids on your own schedules.\nThe first playfields to get this treatment will be the original alien playfields, Sectors 13, 28 and 35.\nThe Unicorn Gatekeeper has earned his retirement. The old playfield timers will be gone and the raid force will be able to start whenever they like. However, the raids will have timers that lock you to that instance after a key event, but that lock will be specific to the character and doesn’t stop others trying the instance at the same time.\n**Nano Changes**\n- Two profession specific nanos have been added for every profession and are available to the brave defenders of Rubi-Ka.\n- Instant cast nanos should now be truly instant. Players should no longer become stuck in a casting state.\n- AOE nanos now correctly check the nano resist of all targets in range.\n- Pets should now correctly be affected by Area Of Effect Nanos in duels.\n- Fixer Team Grid should now function correctly.\n- New Battlestation-Only Shells for Engineer Widowmaker and Ravening M-60 Pets.\n**Item Changes**\n- Cloak of The Reanimated Gladiator should now buff Cold and Radiation damage correctly.\n- Shadowlands Nano and Health Coils should once again be usable on friendly players.\n**World and NPC Changes**\n- Pet paths should now be calculated in a more efficient manner.\n- Synch issues with monster locations should now be resolved.\n- NPC death animations should once again properly display.\n- Engineer Widowmaker pets should no longer occasionally heal their opponents.\n- Pets falling off the catwalks \"Inside the Machine\" (Second Dust Brigade team instance) will no longer die. Pet pathing has also been improved inside this instance.\n**System Changes**\n- Zoning to new playfields should now be significantly quicker.\n- Alien XP formulae have been altered to better reflect Risk vs. Reward.\n- XP Bonus modifiers now apply to AXP.\n- Client server synch of opposing player position has been improved.\n- A new Time-Stamp option has been added to the chat and is available in the Visual Options of the chat windows.\n- A new option to disable long-tool-tips on the shortcut bars has been added to the Misc section of the F10 options menu.\n- A new raid channel has been added to Chat Options.\n- Tabbing will not select members of your raid or their pets, regardless of side.\n- Scripting system should once again function as before.\n- Fixed several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 42",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=42"
+    },
+    {
+     "source": "forum",
+     "where": "thread 537487 post 5299050 (17.10 Update Forum, means): 17.10 Update Notes",
+     "date": "2008-09-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603104643/https://forums-archive.anarchy-online.com/showthread.php?537487-17-10-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2447: Version 17.10 Update Notes",
+     "date": "2008-09-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080924132401/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2447&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081017",
+     "date": "2008-10-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081017094628/http://launcher.anarchy-online.com:80/patches/patch.html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=42)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200508/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=42)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164039/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=42)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151024/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=42)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080036/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=42)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153533/http://launcher.anarchy-online.com:80/patches?patch_id=42"
+    }
+   ]
+  }
+ ]
+}

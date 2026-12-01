@@ -1,0 +1,103 @@
+{
+ "version": "17.3.1",
+ "date": "2007-05-03",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.3.1",
+   "date": "",
+   "text": "- Streamlined the quest flow in Albtraum\n- You should no longer need to reset the playfield to continue the quest\n- The Yuttos will clear the path to the mini bosses for you somewhat should the zone be fully populated when you activate that stage of the quest\n- Extended possible looting distance back.\n- Corrected the issue where some mobs and objects were not targetable correctly due to small bounding boxes\n- Corrected the issue with flying or floating objects having a bounding box that extended to the ground.\n- The NPC at the plastic surgery clinic will now mention the correct price.\n- Resolved some issues where the camera would drift in 3rd person lock mode.\n- The Show Target's Target option will now save correctly.\n- The Jobe IPR item should now be available in the Jobe Hardware Dimension shop.\n- The Improved and Masterpiece Ancient Manual Aiming Aids should now correctly list Martial Artists as being able to use them.\n- Added the correct Psychic bonus to the Masterpiece Ancient Bracer.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 36",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=36"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070519)",
+     "date": "2007-05-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070519012958/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070531)",
+     "date": "2007-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070531200906/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070531)",
+     "date": "2007-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070531200906/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_3.html (20070702)",
+     "date": "2007-07-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070702234618/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_3.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2082: Version 17.3 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204054036/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2082&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=36)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021247/http://launcher.anarchy-online.com/patches/patch.html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=36)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200426/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=36)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164029/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=36)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206172709/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=36)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075130/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=36)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153523/http://launcher.anarchy-online.com:80/patches?patch_id=36"
+    }
+   ]
+  }
+ ]
+}

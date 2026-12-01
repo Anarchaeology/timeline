@@ -1,0 +1,159 @@
+{
+ "version": "17.1",
+ "date": "2007-02-08",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Its notes were first posted 23 January 2007 (the day of 17.0.5's \"downtime today for the 17.0.5 Client Update\"), then \"Updated with full release notes\" on 8 February, the day of its patch file.",
+ "inventory_notes_in": "forum later, funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.1",
+   "date": "",
+   "text": "- Scheol Quests. Experience new adventures in the Shadowlands as dozens of new quests are added for you to explore the dangerous lands of Scheol\n- Increased time battlestations will wait for additional people to join when it falls below minimum amount of sign-ups\n- It should now be possible to zone into ACG areas when in combat again\n- Bazookas are now available from the Victory Points vendors - pew pew!\n- The shuttle to the Unicorn staging area should come more often\n- Unredeemed Hypnagogic Yutt-Chi Mord will once more give the quest for the key to Mordeth's garden to those of proper faction who wish to have it\n- High level mission rewards should no longer award incorrect research amounts\n- Fixed several visual gaps in Battlestation Geometery\n- Pets should now inherit their masters side on battlestations so they should be targeted by tab correctly\n- Fixer personal research specials Fish in a Barrel and Luck's Calamity should no longer affect the skill view incorrectly\n- Enforcer Type 1 Personal Research actions shouldn't clash with their proc based nanolines PLEASE NOTE: In order for this change to work Type 1 actions for Enforcers only proc on melee attacks\n- Martial Artist Type 1 Personal Research actions shouldn't clash with their proc based nanolines PLEASE NOTE: In order for this change to work Type 1 actions for Martial Artists only proc on melee attacks\n- Adventurer Proc Aesir Absorption should now work correctly\n- Decreased Full Auto Requirement on OFAB Hawk Mk 5\n- Full Auto bonuses added to Fixer OFAB Armor\n- Frenzy of Shells now also adds to Full Auto\n- Improved OFAB Hawk Mk 6\n- Improved OFAB Shark line\n- Aimed Shot added to OFAB Silverback Mk 6. The weapon is now Trader only, PLEASE NOTE: Those with it already equipped will be able to retain the weapon for now however we will be monitoring its use and playshift requirements may be added if it proves unbalancing in PVP\n- Improved the Healing Staff of Alcofribas Nasier\n- New items are available in the Victory Point vendors that allow the purchase of items that can be redeemed for sided tokens\n- Grafts should no longer place a recharge timer on their target when used\n- Any damage that would have been rounded down to 0 previously will now do 1 damage\n- Shields now calculate damage before taking into account the PVP 40% HP cap.\n- Reduced casting time on all composite nanos to two seconds\n- Removed credits and xp from summoned Nanovoiders\n- Players will now get better feedback when trying to rename a pet with an illegal name\n- You will now automatically sit down when using /camp if you are not already sitting\n- Quests should now disappear correctly when they time out\n- Player will now get feedback if evicted from market building due to being on the wrong side\n- Fixed loading of personal land control tower buffs for characters with 32 bit instances\n- You will no longer interrupt your targets nano casting when target does not have enough NCU space for the buff\n- Fixed bug with petduel always saying \"you have not been challenged to a pet duel.\" when accepting pet duels\n- Shadowlevel welcome message should be working again\n- fixed an animation issue related to battlestation teleports\n- adjusted icon for shade shops\n- Resolved issue with Night Vision Goggles in the grid causing visual errors\n- Atroxs should no longer sound like female solitus when struck in combat\n- Fixed issue that will hopefully fix towers that randomly stop healing themselves after fights\n- Improved display of the Personal Research in the GUI\n- The sliders positions in the mission selection window are now persistent\n- Players now have the option to disable EXP gain (F10->Behaviour->Disable XP Gain option)\n- Made an option to toggle the free look with left mouse button\n- The character view distance slider should work correctly again\n- Improved Mech summon animation\n- Added animations to some city buildings\n- Added research window to hotkey options\n- Fixed the hotkey assignment window (accepts Shift/Ctrl/Alt again)\n- The new research technology popup will no longer appear at level 5 for characters without the Lost Eden expansion\n- Changed text in mission descriptions to reflect that it might get capped depending on level - from \"Experience: Y XP (which you get when you receive a token)\" to \"Experience: (Up to) Y XP\"\n- Added missing feedback when trying to create an org with an invalid / illegal org name\n- Added a tool-tip to the new character menu (in the left \"wing\" in the GUI)\n- Shouting now possible when morphed\n- Towers can no longer be placed while flying\n- Added feedback when renaming a shop fails\n- Demolished market houses will now properly hide the items from searches\n- Fixed a bug where items could get visually lost when trading\n- The price column in shops listview now has better formatting for easer reading\n- You can now find leg armors correctly in the global market search terminal\n- Fixed an issue where Seeker Aban Kald-Nuir would some times give bureaucrats the wrong kind of gloves as a quest reward\n- Fixed typo on the Glyph of the Arcana\n- Fixed several typo in Inamorata weapons\n- Fixed typo in Endorphin Factory description\n- Fixed Typo in Adrenaline Factory description\n- Fixed spelling errors in Horatio Campbell's dialog\n- Fixed spelling errors in Leading Blossom's dialog\n- Fixed spelling errors in Number Nine's dialog\n- Fixed spelling errors in the ICC Bio-Inspector's dialog\n- Fixed spelling errors in One With Developing Words dialog\n- Made Eleanor Kiamarli stop repeating her sentences\n- Fixed errors in dialog of IPS npc for Adventurer, Agent, Bureaucrat, Doctor, Enforcer and Engineer professions\n- Fixed feedback from items that add tokens to give the correct message for both sides",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 34",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=34"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070210)",
+     "date": "2007-02-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070210175802/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070212)",
+     "date": "2007-02-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070212024323/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070218)",
+     "date": "2007-02-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070218144008/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20070227)",
+     "date": "2007-02-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070227203505/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070228)",
+     "date": "2007-02-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070228042328/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20070301)",
+     "date": "2007-03-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070301104549/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070308)",
+     "date": "2007-03-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070308004905/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20070216)",
+     "date": "2007-02-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070216055252/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/ (20070228)",
+     "date": "2007-02-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070228022922/http://www.anarchy-online.com:80/content/game/inproduction/live/old/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_1.html (20070327)",
+     "date": "2007-03-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070327210235/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_1.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_1.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070706132219/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_1.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 480239 post 4545983 (Update Notes, silirrion): 17.1.1 Update Notes",
+     "date": "2007-01-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250604131118/https://forums-archive.anarchy-online.com/showthread.php?480239-17-1-1-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1957: Version 17.1 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204014947/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1957&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=34)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021045/http://launcher.anarchy-online.com/patches/patch.html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=34)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200416/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=34)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164024/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=34)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206171833/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=34)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082345/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=34"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=34)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153513/http://launcher.anarchy-online.com:80/patches?patch_id=34"
+    }
+   ]
+  }
+ ]
+}

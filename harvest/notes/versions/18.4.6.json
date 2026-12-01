@@ -1,0 +1,75 @@
+{
+ "version": "18.4.6",
+ "date": "2011-06-22",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot, grey (preliminary)",
+ "notes": [
+  {
+   "heading": "18.4.6 Update Release Notes",
+   "date": "",
+   "text": "**Tenth Anniversary Celebrations!**\n- The 10th Anniversary is here! Join the festivities and watch out for the Desert Nomads!\n- Parts of the Anniversary Sauna building are once again available to the brave.\n**General Changes**\n- Battlestations have updated collision and a new faster transportation system for easier access to Control Points.\n- Being killed by an alien should no longer result in the loss of AXP.\n- Duels can no longer be rejected after the duel begins.\n- Redeemed Gilthar should now have the same drop chances as Unredeemed Dalja\n**Item Changes**\n- It will be possible to level Morphing Memory DOWN as well as up depending on what it is possible for your character to equip.\n- Many original new icons have been added to old items.\n- Thongs should no longer have green pixels around them on some character models.\n- Subdued Flow of Novictum is no longer a Unique item.\n- The Holiday Hovering Lantern may now be tradeskilled to wear in your shoulder slot\n- Bracer of Focused Concentration now adds Defense modifier instead of projectile damage modifier for higher QL of the item.\n- Power of the Mind no longer has an equipment delay and will add max health and nano instead of the nano damage modifier that only affects weapons dealing nano damage.\n- Power of the Muscle no longer has an equipment delay and will now buff max health instead of body development like the other AI bracers.\n- Shadowbreed items (ie: Lighter Side etc) should no longer vanish if used when you not meet criteria to upload the Shadowbreed.\n**Quests & Daily Missions Changes**\n- Elite Daily Mission: Mantis Hive II - will now give the full reward after the fourth step...bonus XP can be received by completing the rest of the mission chain and defeating the Mantis Queen.\n- Elite Daily Mission: Hollow Island - will now give a full daily mission reward for killing 9 of the 10 Brood Champions. (previously required all 10.)\n- Scheol Questline - Knowledge of the Yuttos will now give an appropriate level reward to Shades. Players who have already completed this mission can speak with Vanward Four to get the correct level Necklace (level 150).\n- It should no longer be possible to jump and the wrong time and block the removal of the Prototype Formula required for completing a daily mission.\n- Leveling up should no longer cause mission chains to get stuck in Elysium mission lines.\n- Nascence Key quest should now properly be obtainable only once.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 591130 post 5981972 (18.4 Update Forum, means): 18.4.6 Update Release Notes",
+     "date": "2011-06-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602100438/https://forums-archive.anarchy-online.com/showthread.php?591130-18-4-6-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 591131 post 5981975 (Update Notes, means): 18.4.6 Update Release Notes",
+     "date": "2011-06-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134311/https://forums-archive.anarchy-online.com/showthread.php?591131-18-4-6-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2650: Version 18.4 Release Notes",
+     "date": "2011-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

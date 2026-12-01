@@ -1,0 +1,154 @@
+{
+ "version": "15.2.2",
+ "date": "2003-11-19",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 18 (Shadowlands tweaking): Update Wednesday November 19th 2003, matched by Funcom's patch file of 2003-11-19 (same day).",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Update Wednesday November 19th 2003",
+   "date": "2003-11-19",
+   "text": "Items\n- The key to Orcra's sanctuary will no longer be deleted if attempted used on the Ocra statue.\n- Hold Hell at Bay now applies its bonuses when worn.\nWorld\n- Added some missing Geosurvey Dogs to Pandemonium.\n- The activation button on the portal to Pandemonium has been placed correctly.\n- We've done some playfield tweaking on Pandemonium.\nSound\n- Additional sound added, mainly to Pandemonium.\nTechnical\n- Fixed two bugs that could crash the servers.\n- Fixed a bug that could crash the client.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 18",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=18"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_2_0.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20070514121326/http://anarchy-online.com:80/content/game/inproduction/live/old/15_2_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2074: Version 15.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204021743/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2074&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=18)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028021232/http://launcher.anarchy-online.com/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=18)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200238/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=18)",
+     "date": "2009-04-30",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090430164007/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=18)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206023157/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=18)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727082318/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=18)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217152923/http://launcher.anarchy-online.com:80/patches?patch_id=18"
+    }
+   ]
+  },
+  {
+   "heading": "Server side only update Thursday November 20th 2003",
+   "date": "2003-11-20",
+   "text": "Two bug fixes\n- A client crash bug related to reloading has been corrected.\n- A bug preventing promotions in organization has been fixed.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 18",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=18"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_2_0.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070514121326/http://anarchy-online.com:80/content/game/inproduction/live/old/15_2_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2074: Version 15.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204021743/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2074&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=18)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028021232/http://launcher.anarchy-online.com/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=18)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200238/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=18)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164007/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=18)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206023157/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=18)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727082318/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=18)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217152923/http://launcher.anarchy-online.com:80/patches?patch_id=18"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "version": "12.9",
+ "date": "2001-10-31",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom",
+ "notes": [
+  {
+   "heading": "Changes from 12.82-12.90",
+   "date": "",
+   "text": "**Patcher Changes:**\nBetter handling of patching locked files.\nFixed the bug with an \"unsupported operation\" requester popping up when quitting the patcher. (This was caused by a bad DDX entry)\n**Launcher Changes:**\nIntegrated the progress bar into launcher itself.\nSupport for a full screen launcher! (a maximize option)\nFixed a problem with the preference saving/loading. (This could cause garbled entries in the launcher preferences.)\nTo fix the problem we had to change the preference format; thus you have to re-type your login-name and password, and select the graphics device and resolution before playing.\nAll message boxes should now pop up on top of the launcher.\n**Content Additions:**\nAdded the story dungeon \"Steps of Madness\". This dungeon has its own set of monsters and unique loot, is aimed at characters that are mid 30s to mid 40s, and is a group-orientated dungeon - so don't go in by yourself!\n**Bug Fixes and Balance:**\nThe inventory will no longer re-arrange it self!\nFixed a number of client crashes.\nFixed a bug that caused some delay when moving from one mission dungeon room to another.\nMade some changes to the monsters use of Nano Programs. They should no longer chain heal, etc.\nMade changes to a number of locations in the world where characters could stand and be impossible to target. This was used to gain an advantage in PvP.\nThere was a bug where sometimes team members were dropped from their teams when they shouldn't have. This has now been fixed.\nAll monster-specific nanos have been updated. There was a problem where certain procs from monsters that should have been stunning -- weren't. These now stun correctly.\nAlso, the nanos for one of the boss monsters should now be used during combat.\nThe Blessed With Thunder attack should finally be updated. This special attack has 2 parts - a large initial hit and a small DoT. Unfortunately, the stats from the initial hit were getting incorrectly transferred into the DoT portion, making this special attack much more powerful than it should have been.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+     "date": "2003-01-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "version": "18.8.8",
+ "date": "2015-11-09",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.8.8 Update Release Notes",
+   "date": "",
+   "text": "Patch Date: November 9, 2015\n- Content Updates:\n  - Pyramid of Home\n    - Modified & Improved Awakened Token Boards\n    - The 'Achaean Conqueror,' a new Heavy Weapons gun, can now drop alongside other Corrupted weapons\n    - The second 'Chaos of the Xan' has been correctly renamed (and modified) to be the Corrupted Lord of Chaos\n    - The Maiden will be more generous with cleaning up her flames\n  - The Collector\n    - The Secretary can now only talk to 1 person at a time",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 615213 post 6224026 (Update Notes, michizure): 18.8.8 Update Release Notes",
+     "date": "2015-11-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204414/https://forums-archive.anarchy-online.com/showthread.php?615213-18-8-8-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160725",
+     "date": "2016-07-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160725081424/http://launcher.anarchy-online.com:80/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=51)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082431/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=51)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153216/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20190615",
+     "date": "2019-06-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20190615205308/http://launcher.anarchy-online.com:80/patches/patch"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20191024 (patch_id=51)",
+     "date": "2019-10-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20191024125652/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    }
+   ]
+  }
+ ]
+}

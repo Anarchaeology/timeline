@@ -1,0 +1,224 @@
+{
+ "version": "14.5",
+ "date": "2002-09-18",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)",
+ "notes": [
+  {
+   "heading": "Changes v14.5.0",
+   "date": "",
+   "text": "**Story Changes:**\n- \"The Council Has Fallen!\":/content/story/present/articles/clippings/old/councilfallen.html\n- \"ICC Peacekeepers Make Planetfall\":/content/story/present/articles/clippings/old/iccplanetfall.html\n**Dynacamps:**\nWe have added 150 new camps spread out on 8 playfields all around Rubi-Ka. These are camps where mobs regularly spawn, and once in a while a boss will appear. This boss will drop special loot, and be a much harder fight than the ordinary monsters. The boss monsters here will be worth more experience when killed.\n**Static missions:**\nMore NPCs around the world will now give out static missions (quests). These are assignments given to your character, requiring you to travel around and perform certain services for the NPCs involved. In the end you will receive a reward and experience. While doing these missions, you will encounter new monsters and have the chance to get your hands on new loot.\n**Monster changes:**\n- Some special boss monster camps have been added. The bosses in these camps go up to level 300, and are very tough. They are meant to be multi-group high level encounters. As such they have their own sets of unique loot. They also have some new tricks to keep you on your toes.\n- Boss monsters in the BIOMARE dungeon will have a chance of spawning more often. The unique loot on the boss monster will have a less chance off dropping on each spawn, but the overall drop rate should be the same as before. The bodyguard and neutralizer will have a higher chance of dropping their special loot.\n- Tri-Plumbo in the BIOMARE dungeon will no longer drop Rust-pitted Ring. He will now drop a new type of ring, while the previous ring will drop from a different monster. This change was done because the Rust-Pitted Ring was too powerful for such a low level monster.\n**Item changes:**\n- In a freak worldwide accident, all existing Arul Saba gems have been shattered! These gems are now useless in the creation of Arul Saba bracelets. Their only use now is to sell in shops for money.\n- Bracers of Reflection have been changed to be less effective. You will now only be able to get a maximum of 7% reflection against a particular damage type, not up to 42%.\n- We have removed the \"unique\" flag on all pieces the Living Dragon armor. This is to prevent players losing valuable building parts in the process of assembling this armor.\n- A brand new series of implants have finally arrived from Jobe. This fabled floating city of the skies (featured in Shadowlands - the expansion pack) is producing fine goods even now! These so called Jobe-Implants will feature new skills, but will never be found in an assembled state. They are available at quality level 1-220.\n- All implants are now available from level 201-220! These are so-called \"Refined\" implants and clusters. They will not mix with the old implants or clusters, but is a separate line.\n- There was a problem with the side change form to become Clan. It was not correctly removing any Omni-Tek tokens you may have previously earned. It is now fixed, and will zero out your omni token count when used.\n- General Armor quality level 201-220 is appearing with the new level 200-300 monsters. These have very high wear requirements, so only the specialists can wear them - for now.\n**World changes:**\n- Fixed a lot of minor bugs in various playfields.\n- Suppression gas in the Fixer grid have been changed to 100%\n- The Whom-Pha in Tir have been moved from the Fair Trade area to the south-east corner. This was done to prevent crowding.\n**General changes:**\n- Due to improper registering of certain specialized textures with Direct3D, those textures would forever be stored in graphics memory. As time went by this cache of rarely needed textures would grow, and so would the memory requirement of the game. This has now been fixed. You should see its effect in the game by reduced memory use, particularly if you use high texture resolution and colour quality.\n- The Anarchy Online client will no longer crash when running Windows XP service pack 1.\n- We have added some new petition commands and updated the in-game help. Please have a look at \"/petition help\" for details.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 7",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=7"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20021004)",
+     "date": "2002-10-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021004032953/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20021005)",
+     "date": "2002-10-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021005172828/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021002040817/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_5.html (20021112)",
+     "date": "2002-11-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021112082057/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20021204)",
+     "date": "2002-12-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021204060430/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20061215)",
+     "date": "2006-12-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061215144336/http://anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2067: Version 14.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204034041/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2067&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=7)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153303/http://launcher.anarchy-online.com:80/patches?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=7)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021527/http://launcher.anarchy-online.com/patches/patch.html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=7)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200523/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=7)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154942/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=7)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145741/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=7)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075023/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 20.09.02",
+   "date": "2002-09-20",
+   "text": "- Commander Brock has been moved from Tir City to an outpost close by.\n- Fixed a bug with \"Electro Unique\", causing him to re-spawn way too slow. He will now spawn as he is supposed to.\n- The guards of \"The One\" will now spawn more frequently.\n- The new boss monsters will from now on only drop armor with quality level up to 220. There was a bug causing them to drop higher-level equipment.\n- We had to remove an item called \"MTI Martins Simple AR01\". It was not meant for this patch, and therefore not balanced correctly.\n- The new \"Masked Commando Elites\" will now give more experience when killed.\n- \"Jack Legchopper\" has had his regeneration rate reduced. This also applies for his clones.\n- Fixed a crash bug with the new monsters in Eastern Fouls Plain.\n- \"Tarasque\" has had his hitpoints reduced, and his special attacks are working as they should now. We have also increased the chance of him dropping his special loot.\n- We have increased the chance of special monsters spawning in the Mercenary Camp in Eastern Fouls Plain. Some of these monsters will also give more experience when killed.",
+   "filed": "dated update, 2 days after its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 7",
+     "date": "",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=7"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20021004)",
+     "date": "2002-10-04",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20021004032953/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20021005)",
+     "date": "2002-10-05",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20021005172828/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20021002)",
+     "date": "2002-10-02",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20021002040817/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_5.html (20021112)",
+     "date": "2002-11-12",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20021112082057/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20021204)",
+     "date": "2002-12-04",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20021204060430/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20061215)",
+     "date": "2006-12-15",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20061215144336/http://anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2067: Version 14.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20080204034041/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2067&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=7)",
+     "date": "2007-10-28",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20071028021527/http://launcher.anarchy-online.com/patches/patch.html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=7)",
+     "date": "2008-10-19",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20081019200523/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=7)",
+     "date": "2009-05-01",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20090501154942/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=7)",
+     "date": "2012-02-06",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20120206145741/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=7)",
+     "date": "2016-07-27",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20160727075023/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=7)",
+     "date": "2018-02-17",
+     "filed": "dated update, 2 days after its patch file",
+     "url": "https://web.archive.org/web/20180217153303/http://launcher.anarchy-online.com:80/patches?patch_id=7"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "version": "14.0",
+ "date": "2002-04-11",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)",
+ "notes": [
+  {
+   "heading": "Changes v14.0",
+   "date": "",
+   "text": "**Team Missions:**\nWe are proud to present the new team mission system! In addition to the familiar rooms and layouts with monsters, traps and treasures, team missions contain multiple dungeon and house levels. When you play a team mission, the NPCs are somewhat tougher than what you've become used to, the chance of finding loot and goodies is higher... and there will be more monsters! Also, the monsters tend to help each other out more - they are likely to come streaming through open doors to fry you when their friends get in trouble.\nAnd best of all, at the very end is a boss room with a tough boss! This boss will do whatever he can to stop you from getting the item, killing your target or whatever you set out to do, but the chance of a boss dropping rare loot (i.e. nano crystals or instruction disks not found in shops) is higher!\nThere are some special requirements you need to know about.\nFirst: All players who want to join a team mission have to be present in the same playfield.\nSecond: Only team members who are present when the mission is created will receive a team mission icon, and a reward. If you join the team later, you can get into the mission area using the key duplicator, as with solo missions - but you will get no reward.\nThird: Only team members who are present in the team mission dungeon / house when completing the mission will earn a token, XP reward, or a cash / item reward. If your body is in limbo, being reconstructed after a death or the like, your mission keeper receives it instead.\nAll team members who complete the mission will earn a token, XP reward, and a cash / item reward! However, the same rules apply for earning a token as in single player missions. The more mobs you kill, the greater the chance of receiving one. Be careful - the boss is tough! Even though the system allows two-member teams to get a team mission, the likelihood of completing a mission increases with team size. Aim for 5-6 members in your team, for the greatest reward and amount of fun. And if the going gets too easy, just crank up the difficulty slider for the next mission - that's what it's there for. =)\nGood luck...\n**Patcher Changes:**\n- Better routines for downloading files. The patcher should no longer stop receiving data when downloading the patches.\n**Launcher Changes:**\n- Added the possibility to select skin-file\n- Will now download the patcher if it's missing.\n- Anarchy Online now supports user-created \"skins\". The original skin-files are located in \"cd_image\\textures\\archives\\GUIGFX.UVG*\", and should not be modified. If you want to use another skin than the original, place the (custom) skin-files in another directory (for instance \"cd_image\\textures\\archives\\TerminalSkin\\\") and select the skin-file in the launcher (click \"Settings\" button, and then click \"Select Skin-file\"). If data is missing from the custom skin, AO will read that data from the original skin-file. If you overwrite the original skin-file with a custom skin, the launcher will detect this and download the original skin-file. This means that those of you who have replaced the original skin-files with custom skins will get the \"corrupted files\" message, and the original skin will be downloaded in its place.\n**Playfield Changes:**\n- Moved existing Banks and Cell Scanners in The City of Home, and added some new ones. The Grid entrance and exit has received a new location on one of the piers, and the Tools and Trade-skill shops have been moved a bit as well.\n- Removed a gap where players could get stuck in The Rising Sun.\n- Music is now being played in the bar \"Dancing Atrox\" in Omni-Forest.\n- There have been signs added in the Character Creation room, to explain the basics of starting a new character.\n- Added a mesh so NPCs and players can no longer get stuck in The City of Home.\n- Fixed several floating objects in various playfields.\n- Fixed a spot where you could get stuck in 4 Holes.\n- Players should no longer get stuck in Neleb’s quarter in Steps of Madness.\n- The zone borders between Athen Shire and Aegan have been aligned; you will now end up at the correct spot after zoning.\n- Fixed some re-spawn locations in Newland that where misplaced compared to the placement of the insurance terminals.\n- Removed a black square in front of the entrance to Smugglers’ Den and Camelot.\n- The Grid terminal in Meetmedere has had its Computer Literacy requirement reduced to 90.\n**Chat and Interface Changes:**\n- Pet chat will now show master's name in addition to pet name.\n- A /list command is added to list other players in a playfield. If you wish to bypass this function, you can use the /anon command. Check out /help list for more details.\n- The info view can now be resized. Drag the window from the bottom right corner (Where the mouse changes to a diagonal arrow...)\n- Fixed a text-writing bug that sometimes caused text to be cut off.\n- When doing missions, you will now receive feedback on the chance of earning a token.\n**Item Changes:**\n- Several high quality level weapons did not have their dual wield requirements displayed in the info view. This has now been fixed. No actual changes to the requirements have been done. The only difference is that they are displayed properly.\n**Monster Changes:**\n- A certain large lizard has learnt a few new tricks.\n- The slayerdroid T.I.M. in BIOMARE is now treated as a boss monster, so his corpse won't decay as quickly.\n- Warning: Do not attack Iziris Agathon anymore. She now has a very vicious bite.\n**Combat Changes:**\n- We have made it harder to dodge Special Arrows (fired with Bow Special Attack). The same applies for Cluster Bullets (Fixer Special Attack). The latter has also become a more useful attack. The amount of bullets per stack is increased, the price is reduced, and the recycle time is now 20 seconds instead of 90. In addition, it now locks a different skill than Burst.\n- Critical hits will now generate their own combat messages.\n- Mongo Smash was not adding the correct amount of hate in the area taunt when used (it was wrongly using the Mongo Slam hate). It will now be much more effective.\n- Martial Artist \"fist\" nanos now change the type of damage inflicted (Fist of Fire causes the MA to do fire damage, etc)\n- Fixed a bug with the martial arts attacks using the wrong initiative. It now correctly uses Physical Prowess Initiative.\n**Organisation changes:**\n- Voting is now implemented for organisations. After your organisation leader has started the session, you will be informed in chat. You will not be able to see your alternatives for voting until you use the /org vote info-command.\nExample:\n*/org startvote \"should we have a party?\" 10 1:Yes 2:No 3:Maby*\n*/org vote info (to gain knowledge about current vote in progress, or last finished voting)*\nIf you want more information about voting in organisations, use the /org help-command.\n**Other Changes:**\n- The way texture quality is set has been modified. There is now one setting for texture resolution, common both for ground and other textures. Also, the colour resolution (16- or 32-bit) has been extended with mixed 16/32-bit mode that improves quality of transparent and self illuminated textures.\n- The game is now compatible with full screen antialiasing supported by newer graphics cards.\n- The quality of compressed textures on Geforce cards has been improved\n- It is now possible to alt-tab from AO running in full screen mode. This did not work with all graphics cards earlier.\n- More in-game help added. Access it by using the new HELP button. Click on it twice to get general help, or click it once and then select the view you want more info on.\n- Introduced better text feedback when using the Concealment skill.\n- It should now be easier to see how many charges there are left in items in the hot key bar.\n- Pets will no longer lose their buffs when zoning.\n- Jumping indoors is now limited by the height of the ceiling, and also depends on the height of the character. Still everybody will always be able to jump at least 0.5 meters indoors.\n- Fixed a bug where implants that increased body development did not affect the total amount of hit points.\n- A check box now appears when you use a Form item to change sides. This to prevent players from doing this accidentally and losing their tokens.\n- Added a visual sign to surgery clinics.\n**Trade Skill Changes:**\n- Added a trade skill process for making normal arrows.\n- “Nano wires” are now available in the trade skill departments.\n\"Discuss these notes here\":http://forums.anarchy-online.com/forumdisplay.php?s=5cf070a37084071fe5cad4d242fee614&forumid=202",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 5",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=5"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602101455/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20020604)",
+     "date": "2002-06-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020604055827/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602070841/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_0.html (20020806)",
+     "date": "2002-08-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020806092342/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_0.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516081454/http://anarchy-online.com:80/content/game/inproduction/live/old/14_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2064: Version 14.0 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204034036/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2064&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=5)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153211/http://launcher.anarchy-online.com:80/patches?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=5)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021443/http://launcher.anarchy-online.com/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=5)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200513/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=5)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154925/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=5)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151059/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=5"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=5)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082420/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=5"
+    }
+   ]
+  }
+ ]
+}

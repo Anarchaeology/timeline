@@ -1,0 +1,96 @@
+{
+ "version": "15.5.6",
+ "date": "2004-07-29",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update Thursday July 29th 2004: Version 15.5.6",
+   "date": "2004-07-29",
+   "text": "- The Beast has been tweaked a bit to allow it to use the new tricks it has learned.\n- Modified some in-game posters.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 23",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=23"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20040804)",
+     "date": "2004-08-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040804012429/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040820)",
+     "date": "2004-08-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040820054341/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_5.html (20040803)",
+     "date": "2004-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040803110635/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_5.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2077: Version 15.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204012224/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2077&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=23)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020548/http://launcher.anarchy-online.com/patches/patch.html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=23)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200309/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=23)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430170407/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=23)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206025449/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=23)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075105/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=23)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153443/http://launcher.anarchy-online.com:80/patches?patch_id=23"
+    }
+   ]
+  }
+ ]
+}

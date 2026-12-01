@@ -1,0 +1,61 @@
+{
+ "version": "18.3.3",
+ "date": "2010-05-05",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.3 Update Notes",
+   "date": "",
+   "text": "- Players who have deleted Daily Missions will now be able to speak with Daily Mission Agency Handlers to start their daily mission timers.\n- Corrected /stuck functionality in The Collector and Instanced Pandemonium playfields.\n- Restored missing attack wave from the Collector.\n- Drop rate of Collector Chests adjusted to better reflect challenge vs. reward. Most loot items will still be available but will not be as common.\n- \"More Balls\" added to Belial Forest to support many players on the Charm Brain Dog mission.\n- Targeting the Mysterious Alien Tower will now replace targeting that spawned Dreadloch boss. (Moxy or Deko)\n- Japanese Chat channels are now German chat channels.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 574505 post 5778827 (18.3 Update Forum, means): 18.3.3 Update Notes",
+     "date": "2010-05-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603182207/https://forums-archive.anarchy-online.com/showthread.php?574505-18-3-3-Update-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574506 post 5778831 (Update Notes, means): 18.3.3 Update Release Notes",
+     "date": "2010-05-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134321/https://forums-archive.anarchy-online.com/showthread.php?574506-18-3-3-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

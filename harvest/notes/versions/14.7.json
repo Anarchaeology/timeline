@@ -1,0 +1,9 @@
+{
+ "version": "14.7",
+ "date": "2002-11-22",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: series name",
+ "note": "Live went from 14.6.1 straight to 14.7.1 (AOPatch_v14.6.1-v14.7.1.exe, 22 November 2002); 14.7.0 appears only in a later combined patch (14.7.0 to 14.7.5). 14.7 is the series; its live release was 14.7.1.",
+ "inventory_notes_in": "grey, forum 2001-03 (preliminary)",
+ "notes": []
+}

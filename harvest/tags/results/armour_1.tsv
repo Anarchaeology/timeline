@@ -1,0 +1,231 @@
+id	family	value	confidence	kind	reason
+11.1/1/35	armour	Armour	likely	other	Armour and weapon shops given level ranges
+11.3/1/4	armour	Armour	unsure	rules	Ability increase cap per level; said to match the armour changes
+11.3/1/5	armour	Armour	likely	rules	Players over-raised abilities to wear high-level armour early; armour underpowered
+11.3/1/7	armour	Armour	sure	rules	Armour AC increased by 26%
+11.3/1/49	armour	Armour	sure	utility	Client lost track of available belt slots after zoning
+11.3/1/79	armour	Armour	sure	other	Boots and glows now shown under a trench-coat
+11.3/1/112	armour	Armour	sure	jewellery	Unremovable worn items like the luck ring can be traded or sold
+12.3/1/34	armour	Armour	likely	rules	Worn and equipped items, including worn backpacks, no longer count toward encumbrance
+12.5/1/6	armour	Armour	sure	set	Some armour tweaked; Omni-Tek labelled armour for Omni-Tek employees only
+12.6/1/24	armour	Armour	sure	rules	Armour and weapons disabled when skill requirements are not met
+12.7/1/5	armour	Armour	likely	rules	Visual AC display bug fixed
+12.8/1/75	armour	Armour	sure	jewellery	Arul Saba bracelets added
+12.8/1/76	armour	Armour	sure	utility	Better availability of QL 90+ NCU belts
+12.8/1/83	armour	Armour	sure	jewellery	Ring of Power - Energy fixed for all quality levels
+12.9.2/1/2	armour	Armour	sure	jewellery	Grow/shrink bracers bug fixed
+13.0.3/1/11	armour	Armour	sure	set	Fixers get nanos that summon armour
+13.0.3/1/12	armour	Armour	sure	set	Fixer Summon Grid Armor: social armour set raising evasion
+13.0/1/107	armour	Armour	sure	utility	6-slot NCU belts fixed
+13.0/1/111	armour	Armour	likely	jewellery	Gold rings and some bracers can be melted into gold ingots for jewellery tradeskills
+13.0/1/112	armour	Armour	likely	jewellery	Silver onyx can be cut and set into rings
+13.2/1/23	armour	Armour	sure	set	Battlesuits and Tank Armor descriptions now mention their drawbacks
+13.4/1/4	armour	Armour	sure	utility	Merit boards can be worn with social armour (battle suits, grid armour)
+13.4/1/12	armour	Armour	sure	social	Social armour less common as mission reward
+13.4/1/13	armour	Armour	sure	utility	Pioneer Backpack can be modified to reduce wearer size
+13.6/1/12	armour	Armour	sure	jewellery	Reflect Bracelets now work
+13.6/1/13	armour	Armour	sure	set	Tank armours keep their colours after zoning
+13.6/1/17	armour	Armour	sure	jewellery	Ring of Luck - Defensive now adds to defensive skill
+13.6/1/18	armour	Armour	unsure	utility	More kinds of backpacks
+13.8/1/6	armour	Armour	sure	rules	Implants can be applied while wearing social armour
+13.8/1/23	armour	Armour	sure	piece	Biomech armour cloak fits the correct clothing slot
+13.8/1/28	armour	Armour	sure	other	Armour textures messed up after leaving a vehicle fixed
+13.8/1/60	armour	Armour	sure	set	Fixer-summoned armour goes in the right slots
+14.2.1/1/35	armour	Armour	sure	utility	NCU component equip time lowered; belt component equip time raised
+14.2.1/1/42	armour	Armour	sure	other	Spelling errors in weapons and armour corrected
+14.2.1/1/53	armour	Armour	sure	set	Grid armour duration raised from two to six hours
+14.2.1/1/54	armour	Armour	sure	set	Grid armour gains root/snare resistance, NCU, nano AC, damage, health and more AC
+14.2.1/1/60	armour	Armour	sure	set	Biomech armour first aid/treatment bonuses for all professions; cloak AC raised
+14.2.1/1/61	armour	Armour	sure	set	Assault-class tank armour now generates its Absorb Shield correctly
+14.2.1/1/62	armour	Armour	sure	set	Fixer grid armour gets wear requirements matching summoning requirements
+14.2.1/1/63	armour	Armour	sure	utility	New back items with armour-cloak bonuses but no cloak look
+14.2.1/1/66	armour	Armour	sure	set	Battle suits and tank armour fixed; nano cost penalty and price reduced
+14.2.1/1/68	armour	Armour	sure	piece	Three DeCranum's armour pieces now modify energy AC
+14.2.1/1/71	armour	Armour	unsure	utility	Cloaking device made unique (game data: weapon-window item, likely HUD)
+14.2.1/1/72	armour	Armour	likely	rules	Unwear checks on level/title level removed from items such as the Ring of Luck
+14.4.2/1/19	armour	Armour	sure	other	Minor armour tradeskill processes implemented
+14.4.2/1/25	armour	Armour	sure	utility	Cloaks not showing after leaving polymorph fixed
+14.4.2/1/53	armour	Armour	sure	utility	Descriptions of Clan and Omni merit boards changed
+14.4.2/1/55	armour	Armour	sure	set	Tank armour AC increased slightly
+14.4.2/1/57	armour	Armour	sure	piece	Smelly Butcher Gloves graphics fixed
+14.4.2/1/58	armour	Armour	likely	piece	Gift of the Old Gargantula requirements fixed (game data: armour, Agent)
+14.4.2/1/59	armour	Armour	sure	piece	Frederickson Micro-Kinetic Sleeves stamina requirement lowered
+14.4.2/1/61	armour	Armour	unsure	utility	Cloaking devices inflict damage as described (game data: weapon-window item)
+14.4.2/1/62	armour	Armour	likely	set	NPCs crit less against Grid armour
+14.4.2/1/124	armour	Armour	sure	set	Tank armour can be over-tuned
+14.5/1/11	armour	Armour	sure	jewellery	Tri-Plumbo no longer drops Rust-pitted Ring; drops a new ring
+14.5/1/13	armour	Armour	sure	jewellery	Arul Saba gems shattered; useless for Arul Saba bracelets
+14.5/1/14	armour	Armour	sure	jewellery	Bracers of Reflection capped at 7% reflection
+14.5/1/15	armour	Armour	sure	set	Unique flag removed from Living Dragon armour pieces
+14.5/1/19	armour	Armour	sure	set	General Armor QL 201-220 drops from new level 200-300 monsters
+14.5/2/4	armour	Armour	sure	other	New boss monsters drop armour only up to QL 220
+14.6.1/1/7	armour	Armour	sure	jewellery	Commander of Tir Ring returned after inspection
+14.6/1/23	armour	Armour	sure	utility	NCU Robot Reed and Reinforced NCU Component Belt level requirements fixed
+14.6/1/27	armour	Armour	sure	set	Graft and Organic Armour can be improved through tradeskills
+14.6/1/30	armour	Armour	sure	set	Flak Flowers armour buffed one AC type twice
+14.6/1/31	armour	Armour	sure	utility	Lokas Web Cloak requirements unified; Marcus Divaad Web Cloak for Psychic/Stamina
+14.6/1/34	armour	Armour	unsure	utility	Cloaking Device gets level requirement and Perception bonus (game data: weapon-window item)
+14.6/1/36	armour	Armour	sure	utility	Clan 1000-token merit board feedback and lapels fixed
+14.6/1/39	armour	Armour	sure	piece	Frederickson Micro Kinetic Sleeves wear requirements adjusted
+14.6/1/135	armour	Armour	sure	utility	Removing an NCU belt with full inventory no longer drops deck-slot items
+14.7.1/1/18	armour	Armour	sure	set	Sentinels and Omni-AF armour now available
+14.7.1/1/38	armour	Armour	sure	piece	CAS Symbiotic Armour Helmet requirements match the set
+14.7.1/1/41	armour	Armour	unsure	utility	Cloaking Devices no longer damage you after removal (game data: weapon-window item)
+14.7.1/1/46	armour	Armour	sure	jewellery	Rider Signet Ring applies its bonuses
+14.7.1/1/66	armour	Armour	unsure	other	New NT PvP nanos aimed at Fixers in Grid Armour
+14.7.10/1/17	armour	Armour	sure	other	Training-ground creatures can drop armour pieces
+14.7.10/1/27	armour	Armour	sure	set	Alternative way of making several plate armour types activated
+14.7.2/1/4	armour	Armour	sure	set	Very Light Tank Armour QL 50-100 data corrected
+14.7.2/1/5	armour	Armour	sure	set	Cyborg Death Squad Armour QL 1-100 data corrected
+14.7.3/1/6	armour	Armour	sure	piece	Omni-Armed Forces Helmet now no-drop like the rest of the set
+14.7.4/1/12	armour	Armour	sure	piece	Visual error with sunglasses (and cloaking devices) fixed
+14.7.5/1/8	armour	Armour	likely	social	New hats and sunglasses to wear
+14.7.8/1/13	armour	Armour	sure	other	Supply Master Eel gets more Omni-Engineering armour
+14.7.8/1/19	armour	Armour	sure	set	Omni Armed Forces and Superior Sentinel armour now modify life, not health
+14.7.8/1/20	armour	Armour	sure	utility	New icons for Modernised ICC Cloaks
+14.8.1/1/7	armour	Armour	sure	piece	Withered Flesh bonuses applied when worn
+14.8.1/1/8	armour	Armour	sure	jewellery	Augmented OT Rings can be worn on either finger
+14.8/1/80	armour	Armour	unsure	utility	New NoDrop backpack model sold by Eddie
+14.8/1/83	armour	Armour	sure	piece	Omni-Tek employees no longer benefit from Colonel Kaehler's sleeves
+14.8/1/91	armour	Armour	likely	piece	Truspace XL 900 Visor displays properly
+14.8/1/93	armour	Armour	sure	piece	Albrecht Heavy Tank Armor fitted to Solitus
+14.8/1/94	armour	Armour	sure	piece	Light Notum Tank Armor level requirement lowered
+14.8/1/98	armour	Armour	sure	piece	Boots of Infinite Speed lock Run Speed correctly
+14.8/1/99	armour	Armour	sure	social	Omni-Tek Armor is now social clothing
+14.8/1/100	armour	Armour	sure	piece	Sunglasses of Syncopated Heartbeats look fixed
+14.8/1/103	armour	Armour	sure	set	Barter Armor boosted
+14.8/1/104	armour	Armour	sure	piece	Augmented Cyborg Arm Armor wear requirements fixed
+14.9/1/23	armour	Armour	sure	jewellery	Banded Ring of Hope can be worn when requirements are met
+14.9/1/24	armour	Armour	sure	piece	Gloomfall and Shadowfade helmets get a new look
+14.9/1/26	armour	Armour	sure	jewellery	Bracelet of Amplified Sound gives its bonuses
+14.9/1/28	armour	Armour	sure	utility	Spangled Omni-Tek cloaks no longer wearable by clan
+14.9/1/29	armour	Armour	sure	piece	Globetrotter Helmet and Gunner's Cap check wear properties
+15.0.2/1/16	armour	Armour	sure	piece	Omni Carbonum Plate Helmet reserved for Omni-Tek again
+15.0.4/2/4	armour	Armour	sure	jewellery	Ergo returns the correct ring to level 200 players
+15.0.6/1/26	armour	Armour	sure	jewellery	4-gem Arul Saba bracelet with Infinite Moebius gems fixed
+15.0/1/41	armour	Armour	likely	set	Grid Armor knockout nanos now check whether Grid Armor is worn
+15.0/1/60	armour	Armour	sure	jewellery	Bracer of Pacifism description fixed
+15.0/1/67	armour	Armour	sure	jewellery	Bloodleech and Bloodslave rings heal based on damage inflicted
+15.2.2/1/3	armour	Armour	sure	piece	Hold Hell at Bay applies its bonuses when worn
+15.2/1/29	armour	Armour	sure	jewellery	Celeth-El may improve the Bracer of Jobe
+15.2/1/36	armour	Armour	sure	jewellery	Bracer of Jobe no longer needed to start Nascence quests
+15.2/1/51	armour	Armour	sure	other	Armour looking different on other clients after zoning fixed
+15.2/1/53	armour	Armour	unsure	utility	Notum Threaded Backpack icon fixed
+15.2/1/55	armour	Armour	sure	piece	Gunner's Cap keeps working after zoning
+15.2/1/58	armour	Armour	sure	piece	Pads of Dedication show correct requirements
+15.2/1/65	armour	Armour	sure	jewellery	Weak Arul Saba bracelets no longer need level 300
+15.2/1/85	armour	Armour	sure	utility	Male Opifex cloak visual bug fixed
+15.3/1/43	armour	Armour	sure	jewellery	Filigree Rings equip to the right finger slot
+15.4/1/91	armour	Armour	sure	set	Conscientious Knight and Sworn Knight armour requirements changed
+15.4/1/97	armour	Armour	sure	jewellery	Ring that Turns Rocks usable by Adventurers and Fixers
+15.4/1/98	armour	Armour	sure	jewellery	Scourged Bracer of Jobe gives damage bonus on wear
+15.4/1/101	armour	Armour	sure	set	Visual bugs on Shadowlands armours fixed
+15.4/1/154	armour	Armour	sure	set	Conscientious Knight and Sworn Knight armour requirements changed
+15.4/1/160	armour	Armour	sure	jewellery	Ring that Turns Rocks usable by Adventurers and Fixers
+15.4/1/161	armour	Armour	sure	jewellery	Scourged Bracer of Jobe gives damage bonus on wear
+15.4/1/164	armour	Armour	sure	set	Visual bugs on Shadowlands armours fixed
+15.5.4/1/22	armour	Armour	sure	piece	Obtru Steel-Ribbed Armor Gloves protect against cold, less fire
+15.5.4/1/23	armour	Armour	sure	set	Faithful Adventurer Armor clan-only at all QLs
+15.5.4/1/25	armour	Armour	sure	piece	Control Unit Chest Plate bonus moved to Chemistry
+15.5.4/1/32	armour	Armour	sure	piece	Chosen and Faithful Metaphysicist Body Armors reduce nano cost
+15.5.5/1/6	armour	Armour	sure	utility	Belt-slot items can no longer be deleted
+15.5.5/1/26	armour	Armour	sure	set	Jobe Suit helmet, support system and shoulder pad upgrade info
+15.5.5/1/44	armour	Armour	sure	piece	First Tier Metaphysicist Pants rebalanced
+15.5.5/1/51	armour	Armour	sure	piece	Decus Armor Pants new icons
+15.5.5/1/53	armour	Armour	sure	piece	Chosen Fixer Boots and Pants processes fixed
+15.5/1/24	armour	Armour	likely	set	Improved Cut Red Tape checks for Grid Armor
+15.5/1/76	armour	Armour	sure	set	Unique flag removed from glyphs for profession armour
+15.5/1/79	armour	Armour	sure	set	NoDrop removed from Embryos and Visions for First Tier armours
+15.5/1/84	armour	Armour	sure	piece	Alvin and Dodga's shoulder pads no longer work for the wrong side
+15.5/1/88	armour	Armour	sure	jewellery	Sacrificed Bracelet of Kay modifiers and requirements fixed
+15.6.4/1/14	armour	Armour	likely	utility	Vagabond Cloak mission no longer offered at level 25+
+15.6.4/1/30	armour	Armour	sure	other	Nano Programming Interface works better in armour creation
+15.7.1/1/8	armour	Armour	sure	set	IPS officials hand out basic Jobe armour parts
+15.7/1/45	armour	Armour	sure	utility	Omni-Tek Award ribbon merit board descriptions updated
+15.7/1/47	armour	Armour	sure	set	Enhanced Leather Armor available to QL 200
+15.7/1/48	armour	Armour	sure	jewellery	2-slot Arul Saba bracelets combine with Arbiter Gem correctly
+15.7/1/50	armour	Armour	sure	jewellery	Ringlet of Black Panther Whiskers buffs rifle and aimed shot
+15.7/1/52	armour	Armour	likely	social	Green Tank Top of the Souls of Rubi-Ka usable by all sexes
+15.7/1/53	armour	Armour	sure	set	Tentacle clothing set no longer social armour
+15.7/1/55	armour	Armour	sure	jewellery	Bracer of Striking Force and Killing Intent buff life
+15.7/1/58	armour	Armour	sure	piece	Chosen Metaphysicist Headgear colour fixed
+15.8/1/10	armour	Armour	likely	jewellery	Pulsing Biotech Rod Ring process fixed
+15.8/1/24	armour	Armour	sure	set	Grid Armor gives correct feedback when trying to wear it
+15.8/1/38	armour	Armour	sure	jewellery	Grasping Ring no longer social armour
+15.9/1/14	armour	Armour	sure	piece	Fuzzy Nano Input Hood modifies Matter Metamorphosis
+15.9/1/21	armour	Armour	sure	set	Tier armour quests: trade wills, advents, visions and fruitions in Jobe
+15.9/1/40	armour	Armour	sure	piece	Zealot's Armor Sleeves no longer unique
+15.9/1/66	armour	Armour	sure	jewellery	Platinum Filigree Ring description typo
+16.0/1/60	armour	Armour	sure	utility	Omni-Tek Award - Triple Flag of Humility merit board description
+16.0/1/62	armour	Armour	sure	piece	Second Tier Keeper Greaves display properly
+16.0/1/70	armour	Armour	sure	other	Helmets no longer change colour when the head flashes while talking
+16.0/1/75	armour	Armour	sure	set	Party mixers giving cyber armour quests have varied chat
+16.0/1/78	armour	Armour	likely	jewellery	Failed Ring of Flying spelling fixed
+16.1/1/8	armour	Armour	sure	set	Keeper of IPS keeps money for basic Jobe armour
+16.1/1/16	armour	Armour	sure	piece	Living Cyber Armor Gloves quest location fixed
+16.1/1/30	armour	Armour	sure	other	Helmets becoming transparent fixed
+16.3/1/34	armour	Armour	sure	other	Shoulder pads on Opifex display fixed
+16.3/1/41	armour	Armour	sure	piece	Hacking Enhanced Leather Vest gives Hacked Leather Body Armor
+16.4.2/1/5	armour	Armour	sure	other	Transparency on some shoulder items fixed
+16.4.4/1/15	armour	Armour	sure	piece	Sarah Winter accepts Ring of Hope for Living Cyber Gloves again
+16.4.4/1/24	armour	Armour	sure	set	Carbonrich Rocks interaction for the Cyber Armor quest fixed
+17.0.4/1/13	armour	Armour	sure	piece	Penultimate Metaphysicist Body Armor stamina bonus fixed
+17.0.4/1/14	armour	Armour	sure	piece	Improved OFAB Adventurer Gloves expansion requirements fixed
+17.1/1/15	armour	Armour	sure	set	Full Auto bonuses added to Fixer OFAB armour
+17.1/1/59	armour	Armour	sure	other	Leg armour found correctly in GMI search
+17.1/1/60	armour	Armour	sure	piece	Seeker Aban Kald-Nuir gives Bureaucrats the right gloves
+17.10/1/23	armour	Armour	sure	utility	Cloak of the Reanimated Gladiator buffs cold and radiation damage
+17.2/1/8	armour	Armour	sure	set	New OFAB helmets with defensive proc system
+17.2/1/45	armour	Armour	sure	piece	Ofab Bureaucrat Helmet and Chest stats adjusted
+17.2/1/48	armour	Armour	sure	set	Grid armour face textures no longer show through helmets
+17.3.1/1/12	armour	Armour	sure	jewellery	Masterpiece Ancient Bracer Psychic bonus fixed
+17.3/1/9	armour	Armour	unsure	other	New OFAB vendor items (kind of items not stated)
+17.3/1/10	armour	Armour	sure	jewellery	New profession rings
+17.3/1/53	armour	Armour	sure	rules	Boots worn with social no longer disable social armour on zone
+17.3/1/54	armour	Armour	sure	jewellery	Right-wrist Arul Saba bracelet gives correct health and fire damage
+17.3/1/64	armour	Armour	sure	set	Spelling errors in predator armour fixed
+17.3/1/66	armour	Armour	sure	jewellery	Ring of Nucleus Basalis spelling fixed
+17.4.1/1/2	armour	Armour	sure	piece	OFAB shoulders display on all breeds
+17.4/1/11	armour	Armour	sure	other	New items and armour from alien battles
+17.4/1/12	armour	Armour	sure	utility	New OFAB vendor back armours
+17.4/1/14	armour	Armour	sure	set	Rhinomen have new armours for melee professions
+17.4/1/30	armour	Armour	sure	piece	Sureshot Glasses icon fixed
+17.4/1/37	armour	Armour	sure	jewellery	Drake Rodriguez spawns the bracer of strength only once
+17.4/1/38	armour	Armour	sure	jewellery	Ring of Sister Merciless locks perception instead of intelligence
+17.5.1/1/9	armour	Armour	sure	piece	New upgradeable shoulder pads from mini-bosses and bosses
+17.5.1/1/13	armour	Armour	sure	other	Ground Chief Mikkelsen offers new armour and NCU rewards
+17.5.1/1/14	armour	Armour	sure	set	New Rubi-Ka armours
+17.5.1/1/15	armour	Armour	sure	other	Level 50-200 Rubi-Ka mob loot tables get new armour
+17.5.1/1/17	armour	Armour	sure	set	Five new armour sets from these mobs
+17.5.1/1/18	armour	Armour	sure	jewellery	Some mobs also drop new rings
+17.5.1/1/40	armour	Armour	sure	jewellery	Bracelet of Pacifism no longer restricts fighting
+17.5.1/1/47	armour	Armour	sure	piece	Penultimate OFAB soldier body armour stats fixed
+17.5.1/1/48	armour	Armour	sure	piece	Charred Abaddon Chassis cannot be equipped while polymorphed
+17.5.1/1/51	armour	Armour	sure	piece	OFAB Adventurer Boots modify Adventuring once
+17.5.1/1/54	armour	Armour	sure	jewellery	Neck Eye no longer social armour
+17.5.1/1/57	armour	Armour	sure	piece	OFAB adventurer body armour 1HE amount fixed at low QLs
+17.5.1/1/58	armour	Armour	sure	piece	Sanguisugent Body Armor locks perception
+17.5.1/1/59	armour	Armour	sure	piece	Advanced Salesman's Hat upgrade needs wear requirements
+17.5.1/1/61	armour	Armour	sure	set	Bigot armour loses the social armour flag
+17.5.1/1/86	armour	Armour	sure	piece	Faithful Doctor Helmet displays on male Opifex
+17.5.1/1/87	armour	Armour	sure	other	Older helmets displaying wrongly by breed or sex fixed
+17.5.2/1/8	armour	Armour	likely	piece	Prowler Armor Hood spawns correctly again
+17.5/1/7	armour	Armour	sure	piece	New upgradeable shoulder pads from mini-bosses and bosses
+17.5/1/11	armour	Armour	sure	other	Ground Chief Mikkelsen offers new armour and NCU rewards
+17.5/1/12	armour	Armour	sure	set	New Rubi-Ka armours
+17.5/1/13	armour	Armour	sure	other	Level 50-200 Rubi-Ka mob loot tables get new armour
+17.5/1/14	armour	Armour	likely	other	Mob types given the new armour loot tables
+17.5/1/15	armour	Armour	sure	set	Five new armour sets from these mobs
+17.5/1/16	armour	Armour	sure	jewellery	Some mobs also drop new rings
+17.5/1/38	armour	Armour	sure	jewellery	Bracelet of Pacifism no longer restricts fighting
+17.5/1/45	armour	Armour	sure	piece	Penultimate OFAB soldier body armour stats fixed
+17.5/1/46	armour	Armour	sure	piece	Charred Abaddon Chassis cannot be equipped while polymorphed
+17.5/1/49	armour	Armour	sure	piece	OFAB Adventurer Boots modify Adventuring once
+17.5/1/52	armour	Armour	sure	jewellery	Neck Eye no longer social armour
+17.5/1/54	armour	Armour	unsure	utility	Advanced Scent Sensor modifies Sense (game data: weapon-window item, likely HUD)
+17.5/1/55	armour	Armour	sure	piece	OFAB adventurer body armour 1HE amount fixed at low QLs
+17.5/1/56	armour	Armour	sure	piece	Sanguisugent Body Armor locks perception
+17.5/1/57	armour	Armour	sure	piece	Advanced Salesman's Hat upgrade needs wear requirements
+17.5/1/59	armour	Armour	sure	set	Bigot armour loses the social armour flag
+17.5/1/84	armour	Armour	sure	piece	Faithful Doctor Helmet displays on male Opifex
+17.5/1/85	armour	Armour	sure	other	Older helmets displaying wrongly by breed or sex fixed

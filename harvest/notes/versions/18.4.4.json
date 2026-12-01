@@ -1,0 +1,75 @@
+{
+ "version": "18.4.4",
+ "date": "2011-04-07",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.4.4 Update Release Notes",
+   "date": "",
+   "text": "* Ignored users can no longer invite you to private chat channels.\n* Users should no longer crash when modifying text in an input box (ie: adjusting a price in a player shop.)\n* Over-Equiped items will no longer be indicated in inspect functionality of other player's gear.\n* More Docaholic icon shinyness\n* Removed a serious exploit.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 588867 post 5957714 (Update Notes, means): 18.4.4 Update Release Notes",
+     "date": "2011-04-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607192039/https://forums-archive.anarchy-online.com/showthread.php?588867-18-4-4-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 588870 post 5957729 (18.4 Update Forum, means): 18.4.4 Update Release Notes",
+     "date": "2011-04-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602093444/https://forums-archive.anarchy-online.com/showthread.php?588870-18-4-4-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2650: Version 18.4 Release Notes",
+     "date": "2011-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

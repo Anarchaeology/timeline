@@ -1,0 +1,104 @@
+id	professions	confidence	reason
+15.5.5/1/10	Nano-Technician	sure	names Nano Technicians
+15.5.5/1/11	Nano-Technician	likely	Izgimmer's nukes are NT nano programs
+15.5.5/1/12	Nano-Technician	unsure	Hold Victim root line, best guess NT
+15.5.5/1/13	Adventurer	likely	One With Nature is an Adventurer heal
+15.5.5/1/14	Agent	unsure	Meld with Background concealment buff, best guess Agent
+15.5.5/1/15	Keeper	sure	names Keeper (A Keeper's Physique)
+15.5.5/1/16	Doctor	sure	names Doctor
+15.5.5/1/17	Soldier	sure	names Soldier
+15.5.5/1/18	Keeper	sure	names Keeper
+15.5.5/1/19	Martial Artist	unsure	Fists of Fire line, best guess MA
+15.5.5/1/20	Adventurer	unsure	Beauty of Life heal, best guess Adventurer
+15.5.5/1/21	Doctor	sure	names Doctor
+15.5.5/1/39	Agent	sure	names Agent
+15.5.5/1/43	Adventurer	sure	names Adventurer
+15.5.5/1/44	Meta-Physicist	sure	names Metaphysicist (armour)
+15.5.5/1/47	Keeper;Shade	sure	names Keeper and Shade
+15.5.5/1/53	Fixer	sure	names Fixer (Chosen Fixer armour)
+15.5.5/1/58	Bureaucrat;Engineer;Meta-Physicist	unsure	Channel Rage pet perk, pet professions
+15.5.5/1/60	Doctor	likely	Hale and Hearty is a Doctor perk
+15.5.5/1/61	Doctor	unsure	Bio Regrowth/Energize healing perks, best guess Doctor
+15.5.5/1/62	Soldier	likely	Total Mirror Shield is the Soldier reflect line
+15.5.5/1/63	Soldier	unsure	Jarring Burst perk, best guess Soldier
+15.5.5/1/66	Meta-Physicist	unsure	Mortificant pet, best guess MP
+15.5.5/1/67	Meta-Physicist	sure	names Meta-Physicist
+15.6.1/1/13	Keeper;Shade	sure	names Keeper and Shade
+15.6.1/1/17	Meta-Physicist	unsure	Mortificant pet, best guess MP
+15.6.4/1/3	Doctor	unsure	names Doctor (Complete Healing simile)
+15.6.6/1/4	Doctor	sure	names Doctors
+15.6.6/1/17	Agent	likely	names Agent (MTI 99 Agent Match Pistol)
+15.7/1/11	Agent	sure	names Agents
+15.7/1/12	Nano-Technician	likely	Augmented Cyberdeck nuke, NT only
+15.7/1/13	Nano-Technician	sure	names Nano Technician
+15.7/1/14	Bureaucrat	unsure	Peer Pressure, best guess Bureaucrat
+15.7/1/15	Adventurer	likely	Calia's forms are Adventurer morphs
+15.7/1/17	Trader	likely	Umbral Wrangler is a Trader wrangle
+15.7/1/18	Trader	sure	names Trader
+15.7/1/54	Nano-Technician	likely	cyberdecks are NT-only
+15.7/1/58	Meta-Physicist	sure	names Metaphysicist (armour)
+15.7/1/65	Adventurer	sure	names Adventurers
+15.7/1/67	Bureaucrat	sure	names Bureaucrat
+15.7.1/1/5	Trader	sure	names Trader
+15.7.1/1/11	Adventurer	sure	names adventurers
+15.7.3/1/11	Martial Artist	sure	names Martial Artists
+15.7.3/1/12	Martial Artist	unsure	Red Dusk paired with Red Dawn MA perk
+15.7.3/1/15	Bureaucrat	sure	names Bureaucrat
+15.8/1/17	Engineer	sure	names Engineer
+15.8/1/18	Meta-Physicist	sure	names MP
+15.8/1/24	Fixer	unsure	Grid Armor, best guess Fixer
+15.8.3/1/16	Adventurer	likely	Calia's form is an Adventurer morph
+15.9/1/4	Bureaucrat	sure	names Bureaucrats
+15.9/1/6	Nano-Technician	likely	cyberdeck nukes are NT only
+15.9/1/37	Fixer	sure	names Fixer
+15.9/1/43	Bureaucrat	unsure	Gallant Slave pet line, best guess Bureaucrat
+15.9/1/44	Bureaucrat	unsure	Gallant Slave pet line, best guess Bureaucrat
+15.9/1/45	Bureaucrat	unsure	Gallant Slave pet line, best guess Bureaucrat
+15.9/1/49	Trader	sure	names Trader
+15.9/1/53	Meta-Physicist	likely	Metaphysic Energy Shields are MP items
+15.9/1/58	Engineer	likely	Gladiatorbot is an Engineer robot pet
+16.0/1/11	Nano-Technician	sure	names Nano Technician
+16.0/1/12	Nano-Technician	sure	names Nano Technicians
+16.0/1/13	Bureaucrat	sure	names Bureaucrat
+16.0/1/14	Bureaucrat	sure	names Bureaucrat
+16.0/1/15	Fixer	sure	names Fixer
+16.0/1/16	Fixer	sure	names Fixer
+16.0/1/18	Martial Artist	unsure	Red Dusk perk, best guess MA
+16.0/1/40	Engineer	sure	names Engineer
+16.0/1/51	Enforcer	unsure	Iron Circle strength buff, best guess Enforcer
+16.0/1/52	Engineer	unsure	Slayerdroid pet, best guess Engineer
+16.0/1/53	Trader	sure	names Trader
+16.0/1/55	Trader	sure	names Trader
+16.0/1/62	Keeper	sure	names Keeper (armour)
+16.1/1/8	Fixer	unsure	names fixers (joke)
+16.1/1/21	Adventurer	likely	Sabretooth form is an Adventurer morph
+16.1/1/33	Trader	sure	names trader
+16.1/1/35	Enforcer;Keeper	likely	Prodigious Strength (Enf) and Guardian of Might (Keeper)
+16.1.1/1/4	Fixer	sure	names Fixer
+16.1.2/1/2	Meta-Physicist	sure	names Meta-Physicist
+16.1.3/1/2	Meta-Physicist	sure	names Meta-Physicist
+16.2/1/25	Enforcer	sure	names Enforcers
+16.2/1/34	Engineer	sure	names engineer
+16.2.1/1/6	Adventurer	sure	names adventurers
+16.4.4/1/12	Fixer	sure	names Fixer Grid
+17.0.1/1/5	Martial Artist	sure	names Martial Artists
+17.0.1/1/6	Martial Artist	sure	names Martial Artist
+17.0.3/1/6	Meta-Physicist	sure	names Meta Physicist
+17.0.4/1/2	Bureaucrat	sure	names Bureaucrat
+17.0.4/1/3	Trader	sure	names Trader
+17.0.4/1/4	Nano-Technician	likely	Thermal Reprieve/Layered Amnesty are NT research procs
+17.0.4/1/5	Doctor	likely	Anatomic Blight is a Doctor research proc
+17.0.4/1/6	Doctor	unsure	Muscular Malaise research proc, best guess Doctor
+17.0.4/1/7	Doctor	likely	Astringent is a Doctor research proc
+17.0.4/1/9	Engineer	likely	Splinter Preservation is an Engineer research proc
+17.0.4/1/10	Meta-Physicist	likely	Ego Strike is an MP research proc
+17.0.4/1/11	Nano-Technician	likely	Thermal Reprieve is an NT research proc
+17.0.4/1/12	Meta-Physicist	likely	Regain Focus is an MP research proc
+17.0.4/1/13	Meta-Physicist	sure	names Metaphysicist (armour)
+17.0.4/1/14	Adventurer	sure	names Adventurer
+17.0.5/1/1	Trader	sure	names Trader
+17.0.5/1/2	Meta-Physicist	sure	names MP
+17.0.5/1/3	Agent	sure	names Agent
+17.0.5/1/4	Trader	sure	names Trader
+17.0.5/1/5	Keeper	sure	names Keeper
+17.0.5/1/6	Bureaucrat	sure	names Bureaucrat

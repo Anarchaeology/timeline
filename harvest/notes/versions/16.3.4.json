@@ -1,0 +1,96 @@
+{
+ "version": "16.3.4",
+ "date": "2006-10-18",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 16.3.4 Update",
+   "date": "",
+   "text": "- Added some new items that will be availble when Uncle Pumpkinhead arrives this Halloween!\n**Please Note**: These items will not be available in game until the Halloween events start",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 31",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=31"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/1_6_3_0.html (20070109)",
+     "date": "2007-01-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070109042238/http://www.anarchy-online.com:80/content/game/inproduction/live/old/1_6_3_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/1_6_3_0.html (20070326)",
+     "date": "2007-03-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070326041505/http://www.anarchy-online.com:80/content/game/inproduction/live/old/1_6_3_0.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 465893 post 4384186 (Update Notes, silirrion): 16.3.4 Update Notes",
+     "date": "2006-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134258/https://forums-archive.anarchy-online.com/showthread.php?465893-16-3-4-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=31)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021102/http://launcher.anarchy-online.com/patches/patch.html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=31)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200401/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=31)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161652/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=31)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206171828/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=31)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075120/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=31"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=31)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153458/http://launcher.anarchy-online.com:80/patches?patch_id=31"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1960: Version 16.3 Release Notes",
+     "date": "2006-08-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204025641/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1960&sort=RELDATE+desc&table=CONTENT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "version": "18.3.5",
+ "date": "2010-05-12",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.5 Update Notes",
+   "date": "",
+   "text": "- Removed an issue that would cause sneaking players to rubber-band.\n- Access to the alien ship in the \"Kyr’Ozch Scout Ships\" daily mission should now work for level 150 players.\n- Fixed a serious exploit.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574971 post 5784571 (Update Notes, means): 18.3.5 Update Release Notes",
+     "date": "2010-05-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134318/https://forums-archive.anarchy-online.com/showthread.php?574971-18-3-5-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574972 post 5784574 (18.3 Update Forum, means): 18.3.5 Update Notes",
+     "date": "2010-05-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607181343/https://forums-archive.anarchy-online.com/showthread.php?574972-18-3-5-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

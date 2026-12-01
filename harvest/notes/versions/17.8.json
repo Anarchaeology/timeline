@@ -1,0 +1,75 @@
+{
+ "version": "17.8",
+ "date": "2008-03-12",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "17.8 Release Notes",
+   "date": "",
+   "text": "**New Content and Major additions**\n**New Dust Brigade Quest instance.**\n- High level players can continue their investigations into the recent increased Dust Brigade Activity.\n- The Dust Brigade Security Codes received from the Dust Brigade quest lines can now be used to enter a new single team instance at the dig site.\n**New PVP System**\n- Three new ranking systems added for PVP\n**Solo PVP**ranking records progress from kills achieved while\nengaging in PVP\n- There are seperate solo ranks for each profession as follows:\n- Soldier: Private, Gunner, Lance-Corporal, Corporal, Sergeant, Drill Sergeant, Grenadier, Major, Brigadier, Lieutenant General\n- Martial Artist: Ashigaru, Mudansha, Okuiri, Mokoroku, Menkyo, Kaiden, Dai-Shihan, Shugyosha, Kengo, Kensei\n- Engineer: Vandal, Wrecker, Defacer, Breaker, Sapper, Saboteur, Pyrotechnist, Demolitionist, Deconstructor, Annhilator\n- Fixer: Phreaker, Scripter, Rigger, Hacker, Shifter, Programmer, Operator, Analyst, Security Expert, Guru\n- Agent: Prowler, Marksman, Hunter, Sniper, Killer, Eliminator, Executioner, Liquidator, Eraser, Professional\n- Adventurer: Tracker, Drifter, Poacher, Traveler, Vagabond, Chaser, Explorer, Pioneer, Outrider, Desperado\n- Trader: Hustler, Peddler, Retailer, Entrepreneur, Marketer, Dealer, Wholesaler, Distributor, Magnate, Tycoon\n- Bureaucreat: Receptionist, Assistant, Supervisor, Manager, Leader, Chief, Administrator, Executive, Director, Chancellor\n- Enforcer: Mook, Brute, Cutthroat, Obliterator, Slayer, Slaughterer, Crusher, Pulverizer, Eradicator, Destroyer\n- Doctor: Chiropractor, Pharmacist, Intern, Aide, Resident, M.D., Physician, Toxicologist, Virologist, Archiater\n- Nanotechnician: Theorist, Technician, Illusionist, Catalyst, Accelerant, Elementalist, Kineticist, Thaumaturge, Nanobinder, Arch-Magus\n- Meta-Physcist: Clairvoyant, Mentalist, Psychic, Medium, Diviner, Visionary, Psion, Spiritualist, Summoner, Harbinger\n- Keeper: Ward, Squire, Chevalier, Knight, Banneret, Conqueror, Crusader, Hallowed, Partisan, Templar\n- Shade: Stalker, Butcher, Silencer, Defiler, Mirage, Obfuscator, Hazed, Veiled, Eidolon, Dominus Umbra\n**Team PVP**ranking records progress from kills achieved while engaging in PVP while in a team.\n- All members of the team that are in the vicinity gain credit for the kill.\n- The Team Ranks are: Scout, Suppressor, Captain, Tactician, Leader, Commander, General, Distinguished, Honored, Hero\n**New Duel mode**added with its own progression type. You can use the /duel command to start a duel\n- Once accepted a countdown of 5 seconds will start until the duel commences.\n- Players dueling must stay within 60m of the duel beacon that appears (meaning the duel area has a 120m diameter in total)\n- If you leave the area of the duel you will get a warning and have 5 seconds to return to the duel or it will be counted as losing.\n- When dueling you will not be effected by outside buffs or heals. NOTE: Mobs can still damage you so remember to duel in a safe location!\n- You can end a duel by typing /duel stop. NOTE: This counts as losing the duel.\n- Zoning or otherwise 'evacing' counts as a loss when dueling.\n- You can auto-refuse duels with a new option in the F10 menu\n- The Duel Ranks are: Student, Freshman, Rookie, Apprentice, Novice, Neophyte, Veteran, Experienced, Expert, Champion\n- The following new stats are visible on your character sheet:\n- Solo Kills\n- Team Kills\n- Duel Wins / Losses\n- Profession Duel Wins / losses\n- New PVP stat bars can be selected from the context options (i in the top left of the window) in the stats window.\n- You can choose which rank to show by selecting it in your options menu.\n- The old PVP ranking system has been deactivated, you can however choose to show your old title instead of your new one through options.\n- PVP kills outside of the battlestation are affected by a system of diminishing returns. Kills are remembered for four hours, Accruing more remembered kills on the same target reduces the benefit until reaching more than five remembered kills on the same targte will result in recieving no reward for that target.\n**Other**\n- New Notum Wars Focused nanos for Engineers and Fixers have been added to the OFAB vendor.\n- New Social Clothing Mode\n- There is now an additional tab called 'social' under your wear window.\n- Items in this window do not check requirements (apart from gender, breed, profession and side) but do not give any benefits.\n- If you equip an item in the social weapon slots then combat is disabled.\n- In your F10 options menu you can now choose from new social clothing\nmodes.\n- You can either show only your main gear, only your social gear, or a combined option where it will show the social gear above the normal gear (i.e. if a slot has an item in the social tab it will display that, if the slot is empty in the social tab it will show what is in your wear tab)\n- New Inspect functionality\n- You can now choose to inspect other players equipment with the /inspect command.\n- You can opt out of the inspect functionality with a new option in your F10 menu. If you opt out of inspect you cannot be inspected or inspect others.\n- New options for disabling your helmet visuals available in the F10 menu.\n- New tooltip option added allowing you to see item and icon description on mouseover.\n- XP and AXP bars are now optional in the stats window. These can be toggled on and off from the context menu (i in the top left of the window)\n**Perk Changes**\n- Ignition Flare now lists the correct recharge in its description.\n- Easy Shot should now scale correctly for Engineers at different attack ratings.\n- Perks will now always land on the target selected when firing the Perk, regardless of whether you switch targets before it completes.\n- Changed perk action chains that required several professions perks to chain.\n- The following perks now also work without the chain running, but with a reduced effect when the required chained perk action isnt present.\nNOTE: The effects are as they were and unchanged when used as part of the chain\n- Nano Shakes,Notum Repulsor (L3) No Stun without Big Smash running\n- Blast Nano, Notum Source (L4) No nanoSkill Debuff without Zap Nano running\n- Strip Nano, Notum Repulsor (L6) 75% nano dmg with only Zap Nano running, No NCU removal without Blast Nano running\n- Annihilate Notum Molecules, Notum Repulsor (L8) 75% dmg without Notum Overflow running\n- Bleeding Wounds, Ferocity of Nature (L2) 75% dmg without Disable Natural Healing running\n- Incapacitate, Spiritual Master (L7) 50% init debuffs without Bleeding Wounds running\n- Detonate Stoneworks, Mountaineer (L5) 75% dmg with only Encase in Stone running\n- Shadow Killer, Shadowstalker (L6) 75% dmg without Chemical Blindness running\n- Night Killer, Shadowsneak (L10) 75% dmg without Shadow Killer running\n- Sabotage Quark Field, Tinkerer (L2) 75% dmg and No Nanoskill Debuff without Quark Containment Field running\n- Accelerate Decaying Quarks, Theoretical Research (L6) 75% dmg if only Quark Containment Field running, No Nanoskill Debuff without Sabotage Quark Field running\n- Power Combo, Power Up (L10) 75% dmg and No NCU removal without Accelerate Decaying Quarks running\n- Snipe Shot 2, Sharpshooter (L5) 75% dmg without Triangulate Target running\n- Easy Shot, Shotgun Mastery (L7) 25% dmg without one of Grasp, bearhug or Grip Of C. running\n- Ignition Flare, Tinkerer (L4) 75% dmg and No DoT without Napalm Spray running\n- Flesh Quiver, Spiritual Master (L9) 75% dmg and No AC debuff without Tremor Hand running\n- Resolved an issue that caused certain perks to activate inconsistently. The following perks should all now correctly require you to be in combat to execute\n- Assume Target (Nanomorph (L6))\n- Opening (Opifex Primary Genome (L3))\n- Derivate (Opifex Primary Genome (L10))\n- Dizzying Heights (Opifex Secondary Genome (L10))\n- Grasp (Freaking Strength (1))\n- Silent Plague (Made (L6))\n- The Shot (Made (L10))\n- Ken Si (Ancient Knowledge (L6))\n- Ka Mon (Ancient Knowledge (L10))\n- Triangulate Target (Heavy Ranged (L5))\n**Nano Changes**\n- Updated requirements so the False/Assume/Mimic can be refreshed before they time out. NOTE: You can only refresh with the same profession as you already running. If you wish to switch to a different profession you will have to wait till the end of the nano as before.\n- Resolved an issue with Constant Barrage so that it now fires on only the intended target.\n- Descriptions of nano and crystal for Improved Mongo Crush! are now consistent\n- Fixed head text displayed for Omni version of Keeper wrath nanos.\n- Resolved issue with NCU cost of Sentinel Ward.\n- Fixed NCU usage on the aura part of the Keeper Ambient/Tone heal line.\n**Item Changes**\n- Fixed issue with level requirements of the Silenced Kyrz'Och Rifle Type 3 so that it is back to level 210\n- Fixed several typos and gramatical errors in item descriprions\n**World and NPC Changes**\n- Jon Solare should no longer hold a grudge against you after death if you agrod him during the quest.\n- Fixed some dead ends in the Vanguard Node 19 dialog.\n- Fixed wrong description text in one of the Trash King missions.\n- You should now always get the correct mission for the Bazzit quest line when talking to Deidre Lux.\n- Inventor Bobic should now always give the correct reward for his quest.\n- Pets should now respond faster in situations with a lot of enemy mobs and activity.\n- Hunter Droids v5.3 should now carry liquid coolants with them more often.\n- Resolved issue where players could occasionally not recieve the reward from parts of the Dust Brigade quest line.\n**System Changes**\n- Capped the max beneficial computer literacy skill to 3000 when calculating the bonus for buying and selling from shops.\n- It is no longer possible to use items while in a mech.\n- Friendly buffs are no longer removed on death in the battlestation.\n- lasertags can no longer be placed during grace period.\n- Leaving the battlestation before the end of a session will now result in a debuff that locks you out from re-entering for 10 minutes.\n- Others players runspeed should now sync better with your client resulting in less visual 'popping' of other characters.\n- Resolved a server crash.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 524342 post 5112053 (17.8 Update Forum, famine): 17.8 Release Notes",
+     "date": "2008-03-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250531084723/https://forums-archive.anarchy-online.com/showthread.php?524342-17-8-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 40",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=40"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2415: Version 17.8 Release Notes",
+     "date": "2008-03-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080318201814/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2415&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=40)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200451/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=40)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430170447/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=40)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131427/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=40)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082400/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=40)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152953/http://launcher.anarchy-online.com:80/patches?patch_id=40"
+    }
+   ]
+  }
+ ]
+}

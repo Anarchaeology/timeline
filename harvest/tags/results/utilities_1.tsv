@@ -1,0 +1,159 @@
+id	family	value	confidence	kind	reason
+11.1/1/36	armor	Armor	sure	back	wearing merits (merit boards, back slot)
+11.3/1/27	armor	Armor	likely	back	merits = merit boards (back slot)
+11.3/1/28	armor	Armor	likely	back	merits = merit boards (back slot)
+11.3/1/48	utilities	Utilities	unsure	NCU	maximum NCU count comes from NCU memory items; could also be read as a nano/stat bug
+11.3/1/49	utilities	Utilities	sure	belt	available belt (deck) slots
+11.3/1/49	armor		sure		belt slots are utility, not armour
+12.5.2/1/5	utilities	Utilities	sure	NCU	CPU Upgrade: NCU item (game data)
+12.5/1/7	utilities	Utilities	sure	util	Aggression Enhancer: util/NCU item (game data)
+12.5/1/7	weapons		sure		Weapons only from Aggression Enhancer, a utility
+12.8/1/76	utilities	Utilities	sure	belt	NCU belts
+12.8/1/76	armor		sure		Armor only from NCU belts, a belt item
+12.8/1/78	armor	Armor	likely	back	Mission Merits (merit boards, back slot) named as the example
+12.8/1/84	utilities	Utilities	sure	NCU	64 NCU memory in deck slots (game data: NCU)
+12.8/1/85	utilities	Utilities	sure	NCU	CPU Upgrade: NCU item (game data)
+12.9.2/1/4	armor	Armor	sure	back	merit boards (back slot)
+12.9.2/1/5	armor	Armor	sure	back	merit boards (back slot)
+13.0/1/107	utilities	Utilities	sure	belt	6 slot NCU belts
+13.0/1/107	armor		sure		Armor only from NCU belts, a belt item
+13.4/1/4	armor	Armor	sure	back	merit boards (back slot)
+13.4/1/13	armor	Armor	sure	back	Pioneer Backpack (back slot)
+13.6/1/18	armor	Armor	sure	back	backpacks (back slot)
+14.2.1/1/35	utilities	Utilities	sure	NCU	NCU components and belt component equip times (NCU and belt items)
+14.2.1/1/35	armor		sure		Armor only from NCU/belt components
+14.2.1/1/51	utilities	Utilities	sure	util	The Repressor: util item (game data)
+14.2.1/1/51	weapons		sure		Weapons only from The Repressor, a utility
+14.2.1/1/56	utilities	Utilities	sure	util	Flurry of Blows: util item (game data)
+14.2.1/1/56	weapons		likely		Weapons only from Flurry of Blows; AggDef mention is the item effect
+14.2.1/1/63	armor	Armor	sure	back	back items like armour cloaks
+14.2.1/1/65	utilities	Utilities	sure	HUD	Low Light Targeting Scope: HUD item (game data)
+14.2.1/1/65	weapons		sure		Weapons only from the scope, a HUD utility
+14.2.1/1/71	utilities	Utilities	sure	util	Cloaking Device: util item (game data)
+14.2.1/1/71	weapons		sure		Weapons only from Cloaking Device, a utility
+14.2.1/1/71	armor		sure		Armor only from Cloaking Device, a utility
+14.2.1/1/90	armor	Armor	likely	back	merit board (back slot) kept across undercover side swap; mainly an Agent change
+14.4.2/1/25	armor	Armor	sure	back	cloaks (back slot)
+14.4.2/1/53	armor	Armor	sure	back	Clan merits / Omni merits: merit boards (back slot)
+14.4.2/1/61	utilities	Utilities	sure	util	cloaking devices: util item (game data)
+14.4.2/1/61	weapons		sure		Weapons only from cloaking devices, a utility
+14.4.2/1/61	armor		sure		Armor only from cloaking devices, a utility
+14.4.2/1/117	utilities	Utilities	sure	util	Adventurer deflection shield items and Flurry of Blows look-alike: util items (game data)
+14.4.2/1/117	weapons		sure		Weapons only from util items (deflection shield items are util, not hand shields)
+14.6/1/23	utilities	Utilities	sure	NCU	NCU Robot Reed (NCU) and Reinforced NCU Component Belt (belt)
+14.6/1/23	armor		sure		Armor only from NCU/belt items
+14.6/1/28	armor	Armor	sure	back	merit board (back slot)
+14.6/1/31	armor	Armor	sure	back	Lokas Web Cloak (back slot)
+14.6/1/34	utilities	Utilities	sure	util	Cloaking Device: util item (game data)
+14.6/1/34	weapons		sure		Weapons only from Cloaking Device, a utility
+14.6/1/34	armor		sure		Armor only from Cloaking Device, a utility
+14.6/1/36	armor	Armor	sure	back	merit board (back slot)
+14.6/1/38	utilities	Utilities	sure	util	Wen-Wen: util item (game data)
+14.6/1/38	weapons		sure		Weapons only from Wen-Wen, a utility
+14.6/1/40	utilities	Utilities	sure	util	Flurry of Blows and Eye of the Hunter: util items (game data); Weapons kept for the weapon-speed cap explanation
+14.6/1/135	utilities	Utilities	sure	belt	NCU belt and deck slots
+14.6/1/135	armor		sure		Armor only from NCU belt, a belt item
+14.6/1/152	utilities	Utilities	sure	util	Modified Aggression Enhancer: util/NCU item (game data)
+14.6/1/152	weapons		sure		Weapons only from Aggression Enhancer, a utility
+14.7.1/1/4	utilities	Utilities	sure	HUD	Low Light Targeting Scope: HUD item (game data)
+14.7.1/1/41	utilities	Utilities	sure	util	Cloaking Devices: util item (game data)
+14.7.1/1/41	armor		sure		Armor only from Cloaking Devices, a utility
+14.7.1/1/48	utilities	Utilities	sure	util	Modified Aggression Enhancer: util/NCU item (game data)
+14.7.4/1/12	utilities	Utilities	sure	util	cloaking devices: util item; sunglasses keep the Armor tag
+14.7.5/1/2	armor	Armor	sure	back	merit boards (back slot)
+14.7.8/1/20	armor	Armor	sure	back	ICC cloaks (back slot)
+14.7.8/1/25	utilities	Utilities	sure	util	Wen-Wen: util item (game data)
+14.7.8/1/25	weapons		sure		Weapons only from Wen-Wen, a utility
+14.8/1/80	armor	Armor	sure	back	backpack (back slot)
+14.8/1/95	utilities	Utilities	sure	HUD	The Mid (vehicle): HUD item (game data)
+14.8/1/101	utilities	Utilities	sure	util	Implant Disassembly Clinic: util item (game data)
+14.9/1/28	armor	Armor	sure	back	Omni-Tek cloaks (back slot)
+15.2/1/53	armor	Armor	sure	back	Notum Threaded Backpack (back slot)
+15.2/1/85	armor	Armor	sure	back	cloaks (back slot)
+15.4/1/50	utilities	Utilities	likely	HUD	Key to the Garden of Roch: HUD item (game data); line is about the quest reward
+15.4/1/55	utilities	Utilities	likely	HUD	Key to the Garden of Gilthar: HUD item (game data); line is about the quest
+15.4/1/56	utilities	Utilities	likely	HUD	Key to the Garden of Ocra: HUD item (game data); line is about the quest
+15.5.5/1/6	utilities	Utilities	sure	belt	belt slot items
+15.5.5/1/6	armor		sure		Armor only from the belt slot
+15.5.5/1/42	armor	Armor	sure	back	merit boards (back slot)
+15.5/1/85	utilities	Utilities	sure	NCU	Virgo's Practical Spirit Helper: NCU item (game data), equip slots
+15.6.4/1/14	armor	Armor	sure	back	Vagabond Cloak (back slot)
+15.6.4/1/30	utilities	Utilities	likely	HUD	Nano Programming Interface: HUD/util item (game data) used as a tradeskill tool; Armor stays (armour creation)
+15.7.3/1/8	utilities	Utilities	likely	HUD	Biomare foreman's robot scopes: read as Low Light Targeting Scope (HUD)
+15.7.3/1/8	weapons		likely		scopes read as Low Light Targeting Scope, a HUD utility, not a weapon part
+15.7/1/45	armor	Armor	sure	back	Omni-Tek Award boards: merit boards (back slot)
+15.7/1/46	utilities	Utilities	sure	util	Flurry of Blows: util item (game data)
+15.7/1/46	weapons		sure		Weapons only from Flurry of Blows, a utility
+15.7/1/56	utilities	Utilities	sure	HUD	The Mid, Kodaik Turbo IX, Hydro Vehicle: HUD items (game data)
+15.7/1/62	utilities	Utilities	sure	HUD	The Mid: HUD item (game data)
+15.9/1/67	utilities	Utilities	sure	HUD	NCU Hacker Interface: HUD item (game data)
+16.0/1/60	armor	Armor	sure	back	Omni-Tek Award board: merit board (back slot)
+16.1/1/6	weapons		likely		Rain of Light is a Shadowbreed ability (game data item has no hand slot), not a weapon
+16.1/1/19	utilities	Utilities	sure	util	The Repressor: util item (game data)
+16.1/1/19	weapons		sure		Weapons only from The Repressor, a utility
+16.4.4/1/8	utilities	Utilities	sure	NCU	NCU Coolant Sinks: NCU item (game data)
+17.1/1/37	utilities	Utilities	sure	HUD	Night Vision Goggles: HUD item (game data)
+17.1/1/63	utilities	Utilities	sure	HUD	Endorphin Factory: HUD item (game data)
+17.1/1/64	utilities	Utilities	sure	HUD	Adrenaline Factory: HUD item (game data)
+17.10/1/23	armor	Armor	sure	back	Cloak of the Reanimated Gladiator (back slot)
+17.2.1/1/8	utilities	Utilities	sure	HUD	Dreadloch Sniper's Friend: HUD item (game data), equip slot
+17.2.1/1/8	weapons		sure		Weapons only from Dreadloch Sniper's Friend, a utility
+17.2.1/1/13	utilities	Utilities	sure	HUD	Dreadloch Damage Amplifier: HUD item (game data)
+17.2.1/1/13	weapons		sure		Weapons only from Dreadloch Damage Amplifier, a utility
+17.3.1/1/11	utilities	Utilities	sure	util	Ancient Manual Aiming Aids: util items (game data)
+17.3.1/1/11	weapons		sure		Weapons only from aiming aids, a utility
+17.3/1/63	utilities	Utilities	sure	HUD	Viral Targeting Subunit: HUD item (game data)
+17.3/1/63	weapons		sure		Weapons only from Viral Targeting Subunit, a utility
+17.4/1/12	armor	Armor	sure	back	back armors
+17.5.1/1/13	utilities	Utilities	likely	NCU	NCU rewards read as NCU memory items; Armor stays for the armour rewards
+17.5.1/1/43	utilities	Utilities	sure	util	Alien Reflex Modifier: util item (game data)
+17.5.1/1/43	weapons		sure		Weapons only from Alien Reflex Modifier, a utility
+17.5.1/1/56	utilities	Utilities	sure	HUD	Advanced Scent Sensor: HUD item (game data)
+17.5.1/1/56	weapons		sure		Weapons only from Advanced Scent Sensor, a utility
+17.5/1/11	utilities	Utilities	likely	NCU	NCU rewards read as NCU memory items; Armor stays for the armour rewards
+17.5/1/41	utilities	Utilities	sure	util	Alien Reflex Modifier: util item (game data)
+17.5/1/41	weapons		sure		Weapons only from Alien Reflex Modifier, a utility
+17.5/1/54	utilities	Utilities	sure	HUD	Advanced Scent Sensor: HUD item (game data)
+17.5/1/54	weapons		sure		Weapons only from Advanced Scent Sensor, a utility
+17.5/1/54	armor		sure		Armor only from Advanced Scent Sensor, a utility
+17.6/1/57	armor	Armor	unsure	back	Subspace Storage Device: armour-tab storage item (game data), slot not shown; read as a back container
+17.6/1/71	armor	Armor	sure	back	merit boards (back slot)
+17.6/1/74	armor	Armor	unsure	back	Supporting Carbonan Holster: armour-tab item (game data), slot not shown; read as a back item
+17.6/1/91	utilities	Utilities	sure	HUD	Advanced Scent Sensor: HUD item (game data)
+17.6/1/91	weapons		sure		Weapons only from Advanced Scent Sensor, a utility
+17.7.2/1/4	utilities	Utilities	sure	util	Accurate Wen-Wen: util item (game data); Weapons stays for the Nanodeck (hand item)
+17.7/1/4	utilities	Utilities	sure	HUD	new HUD / UTIL slot item per profession
+17.7/1/4	armor		sure		Armor only from a HUD/util item
+18.0/1/6	utilities	Utilities	likely	NCU	deck items read as NCU (deck slot) items
+18.2/1/13	armor	Armor	sure	back	Xan merit board (back slot)
+18.3.13/1/12	armor	Armor	sure	back	XL backpacks (back slot)
+18.3.2/1/25	utilities	Utilities	sure	HUD	NCU Hacker Interface: HUD item (game data)
+18.4.11/1/8	utilities	Utilities	sure	HUD	Research Attunement Device - Tradeskill: HUD item (game data); stays Research too
+18.4.11/2/10	utilities	Utilities	sure	HUD	Research Attunement Device - Tradeskill: HUD item (game data); stays Research too
+18.4.12/1/13	utilities	Utilities	sure	NCU	Infused Hardcore CPU Upgrade: NCU item (game data)
+18.4.12/2/16	utilities	Utilities	sure	NCU	Infused Hardcore CPU Upgrade: NCU item (game data)
+18.4.5/2/6	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
+18.4.5/2/7	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
+18.4.5/2/8	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
+18.4.6/1/10	utilities	Utilities	sure	NCU	Morphing Memory: NCU item (game data)
+18.5.2/1/42	utilities	Utilities	sure	HUD	Advanced Scent Sensor: HUD item (game data)
+18.5.2/1/46	utilities	Utilities	sure	HUD	Alien Augmentation Devices (HUD) and Finely Refined Notum (util) in the list; Armor stays for the armour items
+18.5.3/1/15	utilities	Utilities	sure	HUD	Alien Augmentation Devices: HUD items (game data)
+18.5.3/1/17	utilities	Utilities	sure	HUD	Advanced Scent Sensor: HUD item (game data)
+18.5/1/38	utilities	Utilities	sure	HUD	Hydro Vehicles, Carrier Vehicles, The Mid: HUD items (game data)
+18.6.10/1/3	utilities	Utilities	sure	NCU	NCU Robot Reed: NCU item (game data)
+18.6.10/1/4	utilities	Utilities	sure	NCU	Bodum-Larga NCU: NCU item (game data)
+18.6.10/1/5	utilities	Utilities	sure	HUD	Carrier Craft: HUD item (game data)
+18.6.10/1/17	utilities	Utilities	sure	util	Hollow Orange Torch: util item (game data)
+18.6.10/1/17	weapons		likely		Weapons only from Hollow Orange Torch, a utility; Shield AC is a defence stat
+18.6.11/1/4	utilities	Utilities	sure	HUD	Carrier Craft: HUD item (game data)
+18.6.11/2/5	utilities	Utilities	sure	HUD	Carrier Craft: HUD item (game data)
+18.6.12/1/9	utilities	Utilities	sure	HUD	Ganimedes Personal Jetpack: HUD item (game data)
+18.6.12/1/10	utilities	Utilities	likely	util	Floating Angel back to its original (util) form
+18.6.19/1/4	armor	Armor	unsure	back	Pre-Universe Storage Device: armour-tab storage item (game data), slot not shown; read as a back container
+18.7.4/1/29	utilities	Utilities	sure	util	The Repressor: util item (game data)
+18.7.4/1/29	weapons		sure		Weapons only from The Repressor, a utility
+18.7/1/101	utilities	Utilities	likely	HUD	Bazzit's Alien Library: HUD item (game data); line is about the sealed item-shop version
+18.7/1/231	utilities	Utilities	sure	util	The Repressor: util item (game data)
+18.7/1/231	weapons		sure		Weapons only from The Repressor, a utility
+18.8.3/1/18	armor	Armor	unsure	back	Subspace Storage Device components; device read as a back container (slot not shown)

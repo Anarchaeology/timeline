@@ -1,0 +1,82 @@
+{
+ "version": "18.8.5",
+ "date": "2015-09-24",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.8.5 Update Release Notes",
+   "date": "",
+   "text": "**PvP Changes**\n- /assist will not return a target if the Target is a Pet\n**Profession Changes**\n- Fixer - Long HoTs will correctly tick for the full duration of the nanos\n  - Gridspace Freedom will be more difficult to override\n- Adventurer - Fixed description of Beckoning\n**General Changes**\n- Ground Chief Aune (The Informant) should be less prone to summon armies of Omega drones\n- Anarchy Online .exe files should be less prone to trigger false positives from certain Anti-Virus programs; will be creating a new pair of Installers soon",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160725",
+     "date": "2016-07-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160725081424/http://launcher.anarchy-online.com:80/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=51)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082431/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=51)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153216/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20190615",
+     "date": "2019-06-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20190615205308/http://launcher.anarchy-online.com:80/patches/patch"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20191024 (patch_id=51)",
+     "date": "2019-10-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20191024125652/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    },
+    {
+     "source": "forum",
+     "where": "thread 614982 post 6221790 (Update Notes, ?): 18.8.5 Update Release Notes",
+     "date": "2015-09-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250815185706/https://forums-archive.anarchy-online.com/showthread.php?614982-18-8-5-Update-Release-Notes"
+    }
+   ]
+  }
+ ]
+}

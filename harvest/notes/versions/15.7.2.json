@@ -1,0 +1,110 @@
+{
+ "version": "15.7.2",
+ "date": "2004-12-02",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.7.2",
+   "date": "",
+   "text": "**Perks**\n- Fixed a bug with self only perks that was causing several problems.\n- Changed perk reset timer to 24 hours instead of 72 hours",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 25",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=25"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20041208)",
+     "date": "2004-12-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041208050131/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20041220)",
+     "date": "2004-12-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041220141132/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050113)",
+     "date": "2005-01-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050113095458/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20041224)",
+     "date": "2004-12-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20041224035115/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_7_0.html (20070515)",
+     "date": "2007-05-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070515194741/http://anarchy-online.com:80/content/game/inproduction/live/old/15_7_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2079: Version 15.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204054031/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2079&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=25)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021152/http://launcher.anarchy-online.com/patches/patch.html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=25)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200319/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=25)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161409/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=25)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132322/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=25)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082328/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=25"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=25)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152933/http://launcher.anarchy-online.com:80/patches?patch_id=25"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+id	family	value	confidence	kind	reason
+11.1/1/27	pets	Pets	sure	pet buff	Trimmers get trade-skill requirements
+11.1/1/33	pets	Pets	sure	pet	Meta-Physicist "Calling of" pet nanos not done yet
+12.2.8/1/1	pets	Pets	sure	pet buff	Trimmers could be used on targets other than pets
+12.3/1/27	pets	Pets	sure	system	PvP: pets turn into monsters when the master dies
+12.6/1/15	pets	Pets	sure	charm	Mind-controlled NPCs refuse /pet rename and /pet chat
+12.6/1/16	pets	Pets	sure	other	Pet changes section heading
+12.6/1/17	pets	Pets	sure	system	Pets get their master's run speed
+12.6/1/18	pets	Pets	sure	system	Pets share their master's affiliation
+12.6/1/19	pets	Pets	sure	system	Pets can attack mission NPCs
+12.8.1/1/1	pets	Pets	sure	system	Zoning enabled for MP and Bureaucrat pets
+12.8.1/1/5	pets	Pets	sure	pet buff	MP pet buffs fixed
+12.8.1/1/6	pets	Pets	sure	charm	Bureaucrat charm nanos adjusted
+12.8/1/27	pets	Pets	sure	pet	MPs can have up to three pets
+12.8/1/28	pets	Pets	sure	pet	MP combat, healing and mind-numb pets
+12.8/1/29	pets	Pets	sure	pet	Lower nano cost of MP pets
+12.8/1/30	pets	Pets	sure	pet	Longer duration of MP pets
+12.8/1/31	pets	Pets	sure	system	Zoning enabled for all pets
+12.8/1/33	pets	Pets	sure	pet buff	MP Chant pet buffs also raise pet aggressiveness
+12.8/1/34	pets	Pets	sure	pet buff	MP Instill pet nano line does more damage
+12.8/1/35	pets	Pets	sure	pet buff	MP pet buffs last as long as the combat pet
+12.8/1/36	pets	Pets	sure	pet	MP healing pets heal more often and better
+12.8/1/38	pets	Pets	sure	pet buff	New MP Anima pet damage buff line
+12.8/1/39	pets	Pets	sure	pet	Bug fixes for MP healing pets
+12.8/1/46	pets	Pets	sure	charm	Bureaucrats limited to one mind-controlled pet
+12.8/1/47	pets	Pets	sure	charm	Psyche check limits the level of charmed pets
+12.8/1/48	pets	Pets	sure	pet buff	Faster Engineer and Bureaucrat pet heals
+12.8/1/49	pets	Pets	sure	pet buff	Stronger Engineer and Bureaucrat pet heals
+12.8/1/52	pets	Pets	sure	pet	Longer lifespan of Bureaucrat and MP pets
+12.8/1/80	pets	Pets	sure	pet	Bureaucrat and Engineer pet shell requirements
+12.8/1/81	pets	Pets	sure	pet buff	Trimmers only work on Bureaucrat and Engineer robots
+12.8/1/82	pets	Pets	sure	pet buff	Android NCU upgrade items for pets
+12.9.1/1/1	pets	Pets	sure	pet	MP heal pets heal correctly alongside other heal nanos
+13.0.2/1/3	pets	Pets	sure	pet buff	Trade-skill pet trimmers fixed
+13.0.3/1/7	pets	Pets	sure	system	Pets do 50% damage in PvP
+13.0/1/95	pets	Pets	sure	pet	False-profession Agents can no longer learn Engineer/Bureaucrat pet nanos
+13.0/1/96	pets	Pets	sure	other	Pet changes section heading
+13.0/1/97	pets	Pets	sure	system	Pet pathfinding in dungeons
+13.0/1/98	pets	Pets	sure	system	/pet report names the pet
+13.2/1/48	pets	Pets	sure	pet	Bureaucrat pets attack faster, more AC and evade
+13.4/1/15	pets	Pets	sure	charm	Charmed monsters treated as pets
+13.4/1/18	pets	Pets	sure	pet	MP third pet, psychosis/mesmerize
+13.4/1/19	pets	Pets	sure	pet	MP healing pets no longer go into a coma
+13.4/1/22	pets	Pets	sure	other	Pet changes section heading
+13.4/1/23	pets	Pets	sure	system	/pet terminate has unlimited range
+13.6/1/7	pets	Pets	sure	pet buff	Trimmer feedback in chat corrected
+13.6/1/69	pets	Pets	sure	system	Brown Cave mission dungeons improve pet pathing
+13.6/1/77	pets	Pets	sure	system	Large pets fit through doorways
+13.8/1/20	pets	Pets	sure	pet	Unique flag: one pet shell of each kind in inventory
+14.0/1/30	pets	Pets	sure	system	Pet chat shows the master's name
+14.0/1/61	pets	Pets	sure	system	Pets keep buffs when zoning
+14.2.1/1/83	pets	Pets	sure	other	Pet changes section heading
+14.2.1/1/84	pets	Pets	sure	system	/pet report shows nano and NCU status
+14.2.1/1/85	pets	Pets	sure	system	Pets go to /pet behind if the master's skills drop
+14.2.1/1/86	pets	Pets	sure	system	Heal pets ignore attack commands
+14.2.1/1/87	pets	Pets	sure	system	Pets get limited NCU
+14.2.1/1/88	pets	Pets	sure	system	Hate removed from pets; /pet guard; mobs treat pets as neutral
+14.2.1/1/93	pets	Pets	sure	pet	Agents lose the higher MP pet summoning nanos
+14.2.2/2/2	pets	Pets	sure	system	All pets start with 8 NCU, plus one per level
+14.2.2/2/3	pets	Pets	sure	pet buff	Android NCU upgrade no longer lost on zoning
+14.4.2/1/23	pets	Pets	sure	charm	Charmed mobs cleared from pet hate lists
+14.4.2/1/28	pets	Pets	sure	system	Pets keep health when zoning
+14.4.2/1/114	pets	Pets	sure	charm	Adventurer leet charm nanos, for fun
+14.6.1/2/1	pets	Pets	sure	other	NPCs using pets: pet level limits and when they summon
+14.6/1/33	pets	Pets	sure	pet	Slayerdroid Sentinel shell no longer times out
+14.6/1/54	pets	Pets	sure	other	Pet-profession monsters now spawn pets when attacked
+14.6/1/129	pets	Pets	sure	pet	Healing pet feedback and heal-target switching
+14.6/1/137	pets	Pets	sure	pet	Bureaucrat and Engineer shells make pets of the shell's level
+14.6/1/142	pets	Pets	sure	system	/pet hunt fixed
+14.6/2/2	pets	Pets	sure	other	NPC pets' levels reduced
+14.7.1/1/8	pets	Pets	sure	system	Pets stop fighting when the master leaves the PvP area
+14.7.1/1/25	pets	Pets	sure	pet buff	Engineer, Bureaucrat and MP pet attack rating buffs
+14.7.1/1/31	pets	Pets	likely	pet buff	Root and snare programs, some for pets only
+14.7.1/1/54	pets	Pets	sure	charm	Released charmed mobs attack their former master
+14.7.1/1/60	pets	Pets	sure	pet buff	Engineer pet snare pulse nano
+14.7.1/1/61	pets	Pets	sure	pet buff	Engineer pet snare/root resist nano
+14.7.10/1/3	pets	Pets	sure	system	Pet and NPC pathing toward targets
+14.7.10/1/4	pets	Pets	sure	system	Pets and NPCs less stuck in geometry
+14.7.10/1/5	pets	Pets	sure	system	Pets and NPCs jump over furniture
+14.7.10/1/6	pets	Pets	sure	system	Pets less likely to fall off bridges and ledges
+14.7.10/1/7	pets	Pets	sure	system	Stuck pets and NPCs choose another path
+14.7.10/1/8	pets	Pets	sure	system	Pets and NPCs teleport less
+14.7.10/1/9	pets	Pets	sure	system	Pets and NPCs move to line of sight before attacking
+14.7.10/1/10	pets	Pets	sure	system	Pet and NPC positions better synchronised
+14.7.10/1/12	pets	Pets	sure	system	Faster movement with pets indoors
+14.7.8/1/33	pets	Pets	sure	system	Land control buff/heal level limits no longer apply to pets
+14.7.8/1/34	pets	Pets	sure	system	Pets attacking towers has consequences for the master
+14.8/1/15	pets	Pets	sure	system	Healing pets use the master's level in land control PvP
+14.8/1/28	pets	Pets	sure	other	Pets section heading
+14.8/1/29	pets	Pets	sure	pet	MP and Bureaucrat temporary pets finish their target before despawning
+14.8/1/49	pets	Pets	sure	pet buff	General nano to summon your pets to you
+14.8/1/70	pets	Pets	sure	charm	Some NPCs no longer charmable
+14.8/1/71	pets	Pets	sure	charm	Condemned Subway NPCs harder to charm
+15.0.2/1/10	pets	Pets	sure	other	Pets section heading
+15.0.2/1/11	pets	Pets	sure	system	Large pets pass through doors
+15.0.2/1/12	pets	Pets	sure	pet	MP mind-clouding pets follow PvP level limits
+15.0/1/22	pets	Pets	sure	other	Pets section heading
+15.0/1/23	pets	Pets	sure	system	Player pets unaffected by fear nanos
+15.0/1/24	pets	Pets	sure	system	Select pets with Shift+F1-F4
+15.0/1/25	pets	Pets	sure	pet	MP mind-clouding pets reworked
+15.0/1/26	pets	Pets	sure	system	Pet damage gets its own chat colour
+15.0/1/47	pets	Pets	sure	pet buff	MP Evocation pet buffs last longer
+15.2/1/4	pets	Pets	sure	charm	Freed charmed creatures hate their enslaver
+15.2/1/27	pets	Pets	sure	charm	Shadowlands vendors can no longer be charmed
+15.2/1/45	pets	Pets	sure	other	Pets section heading
+15.2/1/46	pets	Pets	sure	system	Pets report environmental damage
+15.3/1/57	pets	Pets	sure	system	Help button on the pet info window
+15.4.1/1/13	pets	Pets	sure	pet	MP urns and crystals combine to make pets again
+15.4.1/1/15	pets	Pets	sure	charm	Team empowered Bureaucrat charms check the target's Psychic
+15.4/1/17	pets	Pets	sure	charm	New Bureaucrat charm crystals upload with a charmed pet
+15.4/1/18	pets	Pets	sure	charm	Team empowered Bureaucrat charms show team requirements
+15.4/1/80	pets	Pets	sure	other	Pets section heading
+15.4/1/81	pets	Pets	sure	system	Pets follow the master's tower attack restrictions
+15.4/1/82	pets	Pets	sure	pet	MP heal pet ignores hunt commands
+15.4/1/83	pets	Pets	sure	pet buff	Shadowlands pets take pre-Shadowlands pet buffs
+15.4/1/84	pets	Pets	sure	system	System messages when pets leave range and abort combat
+15.4/1/143	pets	Pets	sure	other	Pets section heading
+15.4/1/144	pets	Pets	sure	system	Pets follow the master's tower attack restrictions
+15.4/1/145	pets	Pets	sure	pet	MP heal pet ignores hunt commands
+15.4/1/146	pets	Pets	sure	pet buff	Shadowlands pets take pre-Shadowlands pet buffs
+15.4/1/147	pets	Pets	sure	system	System messages when pets leave range and abort combat
+15.5.1/1/4	pets	Pets	sure	system	% chat fix also fixes /pet report
+15.5.3/1/17	pets	Pets	sure	system	%t, %f and %m work in pet commands
+15.5.3/1/28	pets	Pets	unsure	system	/CMD help syntax; /pet help is only the example
+15.5.4/1/9	pets	Pets	sure	charm	Bureaucrat team empowered charms last longer
+15.5.4/1/33	pets	Pets	sure	other	Pets section heading
+15.5.4/1/34	pets	Pets	sure	pet	Engineer pet nano crystals spread across gardens and sanctuaries
+15.5.4/1/35	pets	Pets	sure	pet	Shadowlands Engineer pets tougher
+15.5.5/1/58	pets	Pets	sure	pet buff	Channel Rage perk needs a level for the target pet
+15.5.5/1/65	pets	Pets	sure	other	Pets section heading
+15.5.5/1/66	pets	Pets	sure	pet	Mortificant zones with its master
+15.5.5/1/67	pets	Pets	sure	pet	MP pets Urulok, Ettu and Zhok rebalanced
+15.5/1/30	pets	Pets	sure	pet	MP mind-clouding pet nanos no longer fumble
+15.5/1/68	pets	Pets	sure	other	Pets section heading
+15.5/1/69	pets	Pets	sure	pet	Engineer dog pets scale better at top levels
+15.5/1/70	pets	Pets	sure	system	Hunting pets ignore Jobe citizens and training NPCs
+15.5/1/71	pets	Pets	sure	system	Pets can target anyone fighting their master
+15.6.1/1/16	pets	Pets	sure	other	Pets section heading
+15.6.1/1/17	pets	Pets	sure	pet	Mortificant name fixed
+15.6.2/1/9	pets	Pets	sure	other	Pets section heading
+15.6.2/1/10	pets	Pets	likely	cosmetic	Pre-order leet pets' buffs fixed
+15.6.4/1/27	pets	Pets	unsure	cosmetic	Leets-R-Us shop prices; the shop sells leet pet nanos
+15.7/1/4	pets	Pets	sure	system	Monster and pet pathing tweaks
+15.7/1/66	pets	Pets	sure	other	Pets section heading
+15.7/1/67	pets	Pets	sure	pet	New coloration for some Bureaucrat pets
+15.8.3/1/15	pets	Pets	sure	pet buff	Shadowlands pets keep expansion flags so expansion buffs land
+15.8/1/17	pets	Pets	sure	pet	Engineer Widowmaker pet boosted
+15.8/1/18	pets	Pets	sure	pet	MP Shadowlands pets scale better
+15.8/1/33	pets	Pets	sure	system	Pets report what they are doing more often
+15.9/1/4	pets	Pets	sure	pet	New style of Bureaucrat pet at level 220
+15.9/1/50	pets	Pets	sure	system	Pet and mob pathing
+15.9/1/51	pets	Pets	sure	system	Pets register commands better in busy fights
+15.9/1/58	pets	Pets	sure	pet	Patchwork Gladiatorbot requirements match its shell
+16.0.1/1/2	pets	Pets	sure	system	Pets teleport with their masters
+16.0.2/1/1	pets	Pets	sure	system	Pets return to their default behaviour after attacking
+16.0.2/1/2	pets	Pets	sure	system	/pet behind restored after attacking
+16.0.2/1/3	pets	Pets	sure	system	/pet guard restored after attacking
+16.0.2/1/4	pets	Pets	sure	system	Pets default to /pet guard on zoning or creation
+16.0/1/2	pets	Pets	sure	pet buff	Trimmer - Improve Actuators fixed
+16.0/1/13	pets	Pets	sure	charm	Shadowlands Bureaucrat charms requirements and durations
+16.0/1/14	pets	Pets	sure	charm	Inferno mobs' Psychic lowered so Bureaucrats find usable pets
+16.0/1/35	pets	Pets	sure	system	Pet AI changes heading
+16.0/1/36	pets	Pets	sure	system	Pets reconnect after the master's local teleport
+16.0/1/37	pets	Pets	sure	system	Pet command range set to 42 metres
+16.0/1/38	pets	Pets	sure	system	Pets clear hate lists on attack, behind and follow
+16.0/1/39	pets	Pets	sure	system	Pets only go after mobs attacking the team or their pets
+16.0/1/40	pets	Pets	sure	pet	Engineer dog pets give command feedback
+16.0/1/52	pets	Pets	unsure	pet	Engineer nano Slayerdroid Transference blocked while polymorphed; what it does is unclear
+16.0/1/55	pets	Pets	sure	charm	Trader charms break when the trance is shaken
+16.1.2/1/2	pets	Pets	sure	pet	MP heal pet names fixed
+16.1.3/1/2	pets	Pets	sure	pet	MP heal pet names fixed
+16.1/1/13	pets	Pets	sure	system	Pets follow their master after teleporting
+16.2.1/1/1	pets	Pets	sure	system	Pets no longer snare masters when zoning
+16.2.1/1/2	pets	Pets	sure	system	Pets no longer spam vicinity when zoning
+16.2.1/1/3	pets	Pets	sure	system	Pets no longer despawn on /pet wait after zoning
+16.2.2/1/1	pets	Pets	sure	system	Pet changes reverted; pets turning hostile
+16.2.3/1/1	pets	Pets	sure	system	Pets no longer snare masters when zoning
+16.2.3/1/2	pets	Pets	sure	system	Pets no longer spam vicinity when zoning
+16.2.3/1/3	pets	Pets	sure	system	Pets no longer despawn on /pet wait after zoning
+16.2/1/29	pets	Pets	sure	system	Pets no longer spam masters on chat channel change
+16.2/1/34	pets	Pets	sure	pet	Engineer pets' over-equipping based on the shell
+16.4.3/1/2	pets	Pets	sure	system	Pet and NPC rubberbanding
+16.4.4/1/10	pets	Pets	sure	pet buff	Trimmer Casings up to level 300
+17.1/1/9	pets	Pets	sure	system	Pets take their master's side on battlestations
+17.1/1/27	pets	Pets	sure	system	Feedback when renaming a pet with an illegal name
+17.1/1/33	pets	Pets	likely	system	Pet duel acceptance message fixed
+17.10.2/1/11	pets	Pets	sure	system	PvP-flagged pets can't be killed without consequence
+17.10.3/1/1	pets	Pets	likely	cosmetic	Halloween leet pets visible again
+17.10/1/19	pets	Pets	sure	system	Pets affected by area nanos in duels
+17.10/1/21	pets	Pets	sure	pet	Battlestation-only Widowmaker and Ravening M-60 shells
+17.10/1/26	pets	Pets	sure	system	More efficient pet path calculation
+17.10/1/29	pets	Pets	sure	pet	Engineer Widowmaker pets no longer heal opponents
+17.10/1/30	pets	Pets	sure	system	Pets survive falls and path better in Inside the Machine
+17.10/1/39	pets	Pets	sure	system	Tab no longer selects raid members' pets
+17.2/1/46	pets	Pets	sure	system	Pet window attack button for heal pets
+17.3/1/13	pets	Pets	sure	pet buff	New Bureaucrat pet buff nanos
+17.3/1/16	pets	Pets	sure	pet buff	New MP pet buff nanos
+17.3/1/17	pets	Pets	sure	pet buff	New Engineer pet buff nanos
+17.3/1/25	pets	Pets	sure	system	Pets finish their fight before despawning
+17.3/1/27	pets	Pets	sure	pet buff	Engineer Miniaturization nanos shrink pets more
+17.3/1/55	pets	Pets	likely	charm	Level-locked Shadowlands pets get more Psychic to block out-of-range charming
+17.3/1/57	pets	Pets	sure	system	Pet attack/heal buttons update with range
+17.4.1/1/5	pets	Pets	sure	pet buff	Refreshing pet buffs no longer gives NCU errors
+17.5.1/1/22	pets	Pets	sure	pet buff	OFAB nanos to free pets from calms, roots and snares
+17.5.1/1/63	pets	Pets	sure	pet buff	Aggressive-defensive trimmers check nanopoints
+17.5.1/1/88	pets	Pets	sure	pet	Enmity Personification MP pets recoloured
+17.5.2/1/5	pets	Pets	likely	pet buff	Droid Damage Flurry procs on droid attacks
+17.5/1/20	pets	Pets	sure	pet buff	OFAB nanos to free pets from calms, roots and snares
+17.5/1/61	pets	Pets	sure	pet buff	Aggressive-defensive trimmers check nanopoints
+17.5/1/86	pets	Pets	sure	pet	Enmity Personification MP pets recoloured
+17.6/1/24	pets	Pets	unsure	other	Bot Confinement perk description; unclear whether it acts on pets
+17.6/1/25	pets	Pets	sure	pet buff	Ken Fi perk improves heal and attack pets
+17.7/1/30	pets	Pets	sure	pet buff	Top Engineer pet heals scale correctly
+17.7/1/45	pets	Pets	sure	pet	Engineer dog pets' damage at some AR ranges
+17.7/1/56	pets	Pets	sure	charm	Feedback when a pet charmed by another player returns
+17.8.2/1/2	pets	Pets	sure	system	Pets disconnected from masters on the battlestation
+17.8/1/110	pets	Pets	sure	system	Pets respond faster in busy fights
+17.9/1/55	pets	Pets	sure	pet	MP pets disconnected at battlestation teleporters
+17.9/1/56	pets	Pets	sure	system	Phantom pets on the battlestation
+17.9/1/57	pets	Pets	sure	system	Pets follow their master to the decontamination room
+18.0.1/1/8	pets	Pets	sure	system	Pets unaffected by PvP fear nanos
+18.0.2/1/8	pets	Pets	sure	system	Debuffs removed from pets in the decontamination room
+18.0.3/1/2	pets	Pets	sure	charm	Stuns no longer break charmed pets
+18.0/1/9	pets	Pets	sure	pet	MP pets and Carlo Pinnetti last 2 hours
+18.2.2/1/18	pets	Pets	sure	charm	Aliens no longer keep breaking charms
+18.3.1/1/6	pets	Pets	likely	cosmetic	Veteran Leet nano barred from the battlestation
+18.3.1/2/6	pets	Pets	likely	cosmetic	Veteran Leet nano barred from the battlestation
+18.3.10/1/3	pets	Pets	likely	other	Zix NPC pets in Lost Eden alien missions closer to their masters' level
+18.3.12/1/1	pets	Pets	sure	system	Hostile nanos removed from pets when the master dies
+18.3.13/1/11	pets	Pets	sure	charm	Crash with charmed pets
+18.3.2/1/21	pets	Pets	sure	pet	Rihwen MP pet no longer needs Alien Invasion
+18.3.2/1/35	pets	Pets	sure	system	Pet info window "hide buttons" option
+18.3.3/1/5	pets	Pets	unsure	charm	Daily mission to charm a brain dog; a mission, not charm nanos
+18.3.6/1/10	pets	Pets	unsure	charm	Daily mission charm attempt on an Enigma dog; a mission, not charm nanos
+18.3.8/1/4	pets	Pets	likely	cosmetic	New social pet at the Paid Point vendors
+18.3.9/1/3	pets	Pets	likely	other	Zix NPC pets in Lost Eden alien missions closer to their masters' level
+18.4.11/1/9	pets	Pets	sure	pet buff	Engineer trimmers no longer use nanopool
+18.4.11/2/11	pets	Pets	sure	pet buff	Engineer trimmers no longer use nanopool
+18.4.13/1/19	pets	Pets	sure	pet buff	Treatment kits usable on pets out of combat
+18.4/1/23	pets	Pets	sure	system	Fixed Pet Buttons option in the pet window
+18.4/1/24	pets	Pets	sure	system	Automatic renaming of pets on respawn
+18.5.2/1/29	pets	Pets	sure	system	Pets resist Shadowlands spirit DOTs better
+18.5.2/1/34	pets	Pets	sure	system	Frozen Steps no longer affect pets
+18.5.2/1/83	pets	Pets	sure	system	PvP flag no longer lets teammates hurt each other through pets
+18.5.3/1/25	pets	Pets	sure	charm	Info window shows Charmed Pet family
+18.5/1/28	pets	Pets	sure	pet	MP and Bureaucrat robot pets no longer despawn; social and charmed pets stay temporary
+18.5/1/31	pets	Pets	sure	pet buff	Engineer and Bureaucrat auras affect the user's pets
+18.5/1/60	pets	Pets	sure	system	Pet health bar out of range
+18.5/1/67	pets	Pets	sure	system	Attacking with a pet triggers a PvP flag
+18.5/1/70	pets	Pets	sure	system	/pet hunt disabled
+18.6.1/1/4	pets	Pets	sure	system	Pet renaming fixed
+18.6.20/1/5	pets	Pets	likely	other	Mission Guardian Spirits now defend against player pets
+18.6.20/2/7	pets	Pets	likely	other	Mission Guardian Spirits now defend against player pets
+18.6.5/1/10	pets	Pets	likely	cosmetic	Pink silvertail social pet
+18.6.5/1/11	pets	Pets	likely	cosmetic	Balloons! social pet icons
+18.6.8/1/19	pets	Pets	likely	cosmetic	Uncle Pumpkin-head social pet
+18.6.8/1/22	pets	Pets	likely	cosmetic	Enigma companion in the itemshop
+18.7.1/1/43	pets	Pets	likely	cosmetic	Leet pet nanos back in Leets-r-Us
+18.7.2/1/18	pets	Pets	likely	pet	Pet snare procs last a more defined time
+18.7.3/1/8	pets	Pets	likely	pet buff	Bureaucrat Droid Pressure Matrix fixed
+18.7.4/1/42	pets	Pets	likely	pet buff	Reflect auras affect pets and teammates
+18.7.4/1/43	pets	Pets	sure	pet	Widowmaker Battle Drone and Slayerdroids hit harder
+18.7.4/1/44	pets	Pets	sure	pet buff	Siphon Box perk gives Engineer pets their proc
+18.7/1/69	pets	Pets	unsure	cosmetic	AI leet vending machine moved; may sell leet pets
+18.7/1/85	pets	Pets	likely	pet	Bureaucrat Bot Reproduction nano crystal at vendors
+18.7/1/125	pets	Pets	sure	pet buff	Pet Cleanse replaces Improved Pet Attention
+18.7/1/126	pets	Pets	sure	pet buff	Pet Warp gets a local cooldown, no cast time
+18.7/1/240	pets	Pets	sure	pet	Bureaucrat lawyer/secretary pets' cooldown
+18.7/1/249	pets	Pets	sure	pet buff	Droid Damage Matrix lasts 10 minutes
+18.7/1/250	pets	Pets	sure	pet buff	New Droid Pressure Matrix
+18.7/1/278	pets	Pets	sure	pet	QL 150 Engineer dog pet
+18.7/1/280	pets	Pets	sure	pet buff	Master's Repairs heals all pets
+18.7/1/282	pets	Pets	sure	pet buff	Formula 22 makes pets more aggressive
+18.7/1/287	pets	Pets	sure	pet buff	Longer high-end Engineer pet buffs
+18.7/1/332	pets	Pets	sure	pet	Two new tiers of the MP Rihwen
+18.7/1/333	pets	Pets	sure	pet	MP attack pet nanos condensed and scale with skills
+18.7/1/336	pets	Pets	likely	pet buff	Sacrificial Bond sends damage to pets
+18.7/1/337	pets	Pets	likely	pet buff	Sacrificial Shielding sends damage to pets
+18.7/1/342	pets	Pets	sure	pet buff	Chant pet buffs add aggressiveness
+18.7/1/351	pets	Pets	sure	pet	MP combat pets get more health
+18.7/1/352	pets	Pets	sure	pet	MP heal pets heal better
+18.7/1/354	pets	Pets	sure	pet	Summoning of Yidira gives a QL 210 pet
+18.7/1/355	pets	Pets	sure	pet	Calling of Mortificant gives a level 215 pet
+18.7/1/356	pets	Pets	sure	pet	Snare proc for MP combat pets
+18.7/1/357	pets	Pets	likely	pet buff	Damage to Pet nanos hurt pets less
+18.7/1/360	pets	Pets	sure	pet buff	MP pet buffs last 4 hours
+18.7/1/368	pets	Pets	sure	pet	MP heal pets recharge faster
+18.7/1/424	pets	Pets	sure	pet	Decision by Committee spawns pets for 60 seconds
+18.8.1/1/3	pets	Pets	unsure	cosmetic	Mantis Hatchling summon limited to once per character; may be a vanity pet
+18.8.5/1/2	pets	Pets	sure	system	/assist ignores pets

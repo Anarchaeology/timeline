@@ -1,0 +1,103 @@
+{
+ "version": "17.0.4",
+ "date": "2007-01-18",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.0.4",
+   "date": "",
+   "text": "- Type 1 and Type 2 research actions will now run side by side correctly\n- Bureaucrat personal research actions should no longer stun yourself and or your team-mates\n- Trader personal research actions should now function correctly and buff the Trader as appropriate\n- Thermal Reprieve and Layered Amnesty no longer require a hostile target to activate\n- Anatomic Blight will no longer effect the character sheet of the caster incorrectly and time out and stack correctly on it's target\n- Muscular Malaise will no longer effect the character sheet of the caster incorrectly and time out and stack correctly on it's target\n- Astringent will no longer effect the character sheet of the caster incorrectly and time out and stack correctly on it's target\n- Durable Bandages should now heal yourself and not your target\n- Splinter Preservation is now correctly an absorb shield\n- Ego strike should now proc correctly when using melee weapons\n- Thermal Reprieve will no longer overwrite the wrong type of research proc buff when it refreshes\n- Regain Focus now has the correct duration of 60 seconds\n- Penultimate Metaphysicist Body Armor now has an appropriate stamina bonus compared to the lesser versions\n- Improved OFAB Adventurer Gloves now have the correct expansion requirements\n- Resolved several client crashes\n- Fixed various spelling errors in the personal research descriptions",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 33",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=33"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070120)",
+     "date": "2007-01-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070120181718/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070125)",
+     "date": "2007-01-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070125204424/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/losteden.html (20070220)",
+     "date": "2007-02-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070220105433/http://www.anarchy-online.com:80/content/game/inproduction/live/old/losteden.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/losteden.html (20070711)",
+     "date": "2007-07-11",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070711061246/http://www.anarchy-online.com:80/content/game/inproduction/live/old/losteden.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1958: Version 17.0 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204014952/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1958&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=33)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021213/http://launcher.anarchy-online.com/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=33)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200411/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=33)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154905/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=33)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131421/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=33)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082340/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=33)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153508/http://launcher.anarchy-online.com:80/patches?patch_id=33"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "version": "18.7.1",
+ "date": "2015-04-28",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.7.1 Update Release Notes",
+   "date": "",
+   "text": "**NPE Changes**\n- Added a Hacker Tool to the Tech item shop\n- Lolly the Reet will be more willing to stop and chat\n- Surge Baseball Bat will be a little more shocking, as a Melee Energy weapon\n**Profession Changes**\nAdventurer\n- Removed random NPCFamily check from Charring Blow.\n- Renamed \"Relation to Cerbreus\" to \"Form of Cerberus\"\nBureaucrat\n- Improved Cut Red Tape given a higher stacking order than normal Cut Red Tape\n- Nano Crystal (Carlo Pinnetti) is no longer NoDrop\nDoctor\n- Improved effects of \"Instinctive Control\" and \"Improved Instinctive Control\"\nEnforcer\n- New Rage nano effect.\nFixer\n- Lowered cooldowns on meeps\n- Energize RK Tunnel added to Pandemonium nano shops\n- Restock Special Ammo added to Fixer Nano shops\nKeeper:\n- Clarion Call will function, though only against player targets.\n- Honor Restored proc has a corrected description\nMeta-Physicist\n- Increased size of different Rihwen tiers\n- Increased OE requirements for Rihwen's tiers (Tier 3: ~2400 MC/TS, Tier 2: 2000 MC/TS, Tier 1: 1530 MC/TS)\nNano-Technician\n- Renamed \"Nanobot Guard\" to \"Nanobot Aegis\"\n- Lowered AI Level requirement to assemble NT DoTs\nShade\n- Spirit Siphon can be purchased in the Jobe Harbor IPS.\nSoldier\n- Adrenaline Rush/Don't Fear the Reaper will have correct requirements\n**General Changes**\n- Ground Chief Aune will be less prone to going invulnerable when Inside the Machine\n- It will be possible to visit other organizations' cities with guest passes\n- Updated text seen in Battlestations to reflect Red vs. Blue format change\n- Max beneficial skill will matter again\n- Added Runspeed, HealDelta, and NanoDelta back to Composite buffs\n- Composite buffs (available from General Nano shops) given 8 hour duration and higher stacking order than other composites\n- Major Woon & Brigadier Crux will be far less prone to chain-stunning everything forever.\n- Mr. Pointy's \"Not Fake Blood\" and Pumpkin Juice cannot be consumed.\n- Hacked Mediblade & Improved Hacked Mediblade have 2750 MBS\n- Leet Pet nanos re-added to the Leets-r-Us shop\n- Removed bar & Food Provider from Battlestation Sign-up \"Duel Room\" and replaced with some punching bags\n- Increased runspeed modifiers on Yalmahas/Phasefront vehicles\n- Gold Chests of the Collector will produce QL 300 AI Bots\n- Added extra signage to the Phasefront/Item Shop building in ICC\n- Removed more instances of the \"Certificate of Travel\" quest requirement\n- De'Valos Protection Ring has the Hold Hell at Bay modifiers\n- Sister Botanicus can be affected by debuffs\n- Some benches in Borealis have been vandalized",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 50",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=50"
+    },
+    {
+     "source": "forum",
+     "where": "thread 613779 post 6210504 (Update Notes, michizure): 18.7.1 Update Release Notes",
+     "date": "2015-04-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204325/https://forums-archive.anarchy-online.com/showthread.php?613779-18-7-1-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=50)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075141/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=50"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=50)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152847/http://launcher.anarchy-online.com:80/patches?patch_id=50"
+    }
+   ]
+  }
+ ]
+}

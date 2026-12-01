@@ -1,0 +1,110 @@
+{
+ "version": "15.8.2",
+ "date": "2005-02-11",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.8.2",
+   "date": "",
+   "text": "- Changed the way that the gates in the new Alien playfields work. The Unicorn Gatekeeper will now spawn a portal when he opens the gate every seven hours. This portal can then be used to teleport into the playfields.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 26",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=26"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050407)",
+     "date": "2005-04-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050407023643/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20050426)",
+     "date": "2005-04-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050426053814/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20050326)",
+     "date": "2005-03-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050326202520/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_8_0.html (20050428)",
+     "date": "2005-04-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050428184517/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_8_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_8_0.html (20070621)",
+     "date": "2007-06-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070621212748/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_8_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2080: Version 15.8 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204061300/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2080&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=26)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020835/http://launcher.anarchy-online.com/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=26)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200324/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=26)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161424/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=26)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151916/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=26)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074915/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=26)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152938/http://launcher.anarchy-online.com:80/patches?patch_id=26"
+    }
+   ]
+  }
+ ]
+}

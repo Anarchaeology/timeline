@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dark Text in NPC chat GUI: 16.2 GUI File Changes - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/16.2.html">16.2</a> </p><h1>Dark Text in NPC chat GUI: 16.2 GUI File Changes</h1><p class="why">Update Series 16.2.x · started 28 February 2006, 15:39 · 9 posts · <a href="https://web.archive.org/web/20250603052201/https://forums-archive.anarchy-online.com/showthread.php?435396-Dark-Text-in-NPC-chat-GUI-16-2-GUI-File-Changes">the original</a></p></div></header><main class="wrap thread"><article class="post" id="p4014352"><header><b>Darkbane</b> <span class="why">Council of Testers</span><span class="when">28 February 2006, 15:39</span></header><div class="message">
+							If you've edited your text colours, you may want to revert back the original file before you patch... if you don't, or if you don't have it, the following chnages will need to be made to it or you'll have some issues with reading the new NPC chat interface.<br />
+<br />
+So, if after patching your having issues with the NPC chat text being black, find your TextColors.xml file and open it in a text editor then find the lines (should be right at the bottom just before the &lt;/Root&gt;):<br />
+<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">    &lt;HTMLColor name=&quot;CCNPCChatEmote&quot;            color=&quot;0x00dadfba&quot; /&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatSystem&quot;           color=&quot;0x00d60000&quot; /&gt;</pre>
+</div>and replace them with:<br />
+<br />
+<div class="bbcode_container">
+	<div class="bbcode_description">Code:</div>
+	<pre class="bbcode_code">    &lt;!-- NPC chat colours --&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatText&quot;             color=&quot;0x007ce2ec&quot; /&gt;
+    &lt;HTMLColor name=&quot;CCNPCOOCText&quot;              color=&quot;0x00dadfba&quot; /&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatEmote&quot;            color=&quot;0x00dadfba&quot; /&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatSystem&quot;           color=&quot;0x00d60000&quot; /&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatQuestion&quot;         color=&quot;0x004fd553&quot; /&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatDescription&quot;      color=&quot;yellow&quot;     /&gt;
+    &lt;HTMLColor name=&quot;CCNPCChatTrade&quot;            color=&quot;0x00dadfba&quot; /&gt;</pre>
+</div>Then either relog, or press ctrl-shift-F7 and press the reload menus button.
+						</div></article><article class="post" id="p4014568"><header><b>Harios</b> <span class="why">Cookie Monster</span><span class="when">28 February 2006, 16:35</span></header><div class="message">
+							Ive only edited System and Damage colours.. so Im fine not?
+						</div></article><article class="post" id="p4014582"><header><b>Firestorm518</b> <span class="why">PPC&#x27;s Online LRM20 Armed.</span><span class="when">28 February 2006, 16:37</span></header><div class="message">
+							Does this affect chat? If so please say so i mainly use AO crayon for Chat Not for other stuff.
+						</div></article><article class="post" id="p4014619"><header><b>Darkbane</b> <span class="why">Council of Testers</span><span class="when">28 February 2006, 16:46</span></header><div class="message">
+							If you've edited TextColors.xml file at all, doesn't matter what, the patcher will not patch modified files.<br />
+<br />
+If your unsure, wait until you've patched then go find an NPC to talk to, if the text is black, then you'll know you need to edit your TextColors.xml file as shown.
+						</div></article><article class="post" id="p4014631"><header><b>Warhead</b> <span class="why">Game Defector</span><span class="when">28 February 2006, 16:47</span></header><div class="message">
+							Isnt it TextColor<b>s</b>.xml?
+						</div></article><article class="post" id="p4014662"><header><b>Darkbane</b> <span class="why">Council of Testers</span><span class="when">28 February 2006, 16:54</span></header><div class="message">
+							Could be... not having an AO install in front of me right now... someone able to check?
+						</div></article><article class="post" id="p4014690"><header><b>tigerprince</b> <span class="why">ShaoLeeT</span><span class="when">28 February 2006, 17:01</span></header><div class="message">
+							it is Textcolors.xml
+						</div></article><article class="post" id="p4014723"><header><b>Darkbane</b> <span class="why">Council of Testers</span><span class="when">28 February 2006, 17:14</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Decapitator</strong>
+					
+				</div>
+				<div class="message">it is Textcolors.xml</div>
+			
+		</div>
+	</div>
+</div>Thanks <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/smile.gif" border="0" alt="" title="Smilie" class="inlineimg" /> Updated the posts.
+						</div></article><article class="post" id="p4014778"><header><b>Mawerick</b> <span class="why">SCotU(KaU)</span><span class="when">28 February 2006, 17:31</span></header><div class="message">
+							<a href="https://web.archive.org/web/2015/http://forums.anarchy-online.com/showthread.php?t=435419" target="_blank">http://forums.anarchy-online.com/sho...d.php?t=435419</a><br />
+<img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/biggrin.gif" border="0" alt="" title="Big Grin" class="inlineimg" />
+						</div></article></main></body></html>

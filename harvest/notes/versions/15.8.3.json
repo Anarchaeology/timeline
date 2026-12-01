@@ -1,0 +1,110 @@
+{
+ "version": "15.8.3",
+ "date": "2005-02-17",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.8.3",
+   "date": "",
+   "text": "**Alien Invasion Changes**\n- The Unicorn Gatekeeper should now spawn the portals at the correct time outside of the laser gates. NOTE: As the portals should now spawn outside the gates, the gates themselves remain active while the portal is up so don’t get too close to them!\n- The playfield nano on the new alien playfields should now only send you to the staging area if you are in one of the new playfields when it terminates after five hours\n- The Unicorn Healing towers should now be immune to calms\n- The exits from the alien playfields should now have a visible indicator\n- The gates in the Rookie Alien Hunter mission should now open and close correctly\n- Tweaked the level of some of the aliens in the Rookie Alien Hunter mission\n- The new Omni token board should now be awarded by the NPC correctly\n- Fixed an org city location that was in 25% gas\n- The floating Org Markets should now be firmly rooted to the ground\n- Increased the limit on items returned by shop searches to 25\n- Players now enter then Rookie Alien Hunter mission at the far end of the canyon next to the Rookie in order to prevent anyone ‘breaking’ the encounter by triggering his dialogue before the raid force is past all the gates.\n- The Intrusion Countermeasure Electronics Upgrade now works as it should\n**Shadowlands Changes**\n- Shadowlands pets now remember their expansion flags so they can be buffed with expansion buffs.\n- Calia’s form: Parrot should be castable in the Shadowlands again and provide the buffs. NOTE: This nano was previously incorrectly flagging players as a vehicle when cast, this has now been removed so it is a straight buffing nano\n**General / Classic Changes**\n- The Ragebringer nano should now do the correct damage rather then healing on execution\n- Team missions should now update correctly again if the team disbands or changes\n- Taraseque should be spawning on its 9hr cycle again",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 26",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=26"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050407)",
+     "date": "2005-04-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050407023643/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20050426)",
+     "date": "2005-04-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050426053814/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20050326)",
+     "date": "2005-03-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050326202520/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_8_0.html (20050428)",
+     "date": "2005-04-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050428184517/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_8_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_8_0.html (20070621)",
+     "date": "2007-06-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070621212748/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_8_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2080: Version 15.8 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204061300/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2080&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=26)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020835/http://launcher.anarchy-online.com/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=26)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200324/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=26)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161424/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=26)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151916/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=26)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074915/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=26)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152938/http://launcher.anarchy-online.com:80/patches?patch_id=26"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "version": "18.0",
+ "date": "2009-02-19",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.0 Update Notes",
+   "date": "",
+   "text": "Legacy Of The Xan - Booster Pack\nThis update brings the highly anticipated Legacy Of The Xan booster to the live dimensions.\n- Explore two enormous new adventure areas, and discover a new central hub the hidden-away city of the Xan civilization.\n- Throw yourself into three new team instanced encounters.\n- Progress through hundreds of new solo and team missions and seek to uncover the truth in the complex Dust Brigade and Alien Invasion storylines.\n- New powerful symbiants, spirits, and deck items - enabling you to boost your character to new heights.\n**Also included in this update:**\n- New PVP Fear nanos added to the OFAB PVP vendors.\n- MP pets and Carlo Pinnetti pet durations should now be increased to 2 hours.\n- Orbital Strike Mechanics updated - Orbital Strikes will no longer kill players at full health caught in the the strike. Players caught in the affected area will now be knocked away to a significant distance, damaged, and snared for a short amount of time to disperse the crowd...rather than kill it outright.\n- Bow has been added to the Champion of Light Artillery perk line. The two associated perk specials (Collapser + Implode) can now be used with a bow equipped.\n- Cool-Down timers will now display visually on icons on the shortcut bar for nanos and perks. This can be enabled/disabled in the options window.\n- Agents have now been granted FP access to some previously unusable nanos.\n- QL 300 MP-spawned Unpolluted Crytals should now be fillable on QL 255 towers.\n- Form Of Risan should now correctly require SI/PM and no longer has an associated runspeed debuff.\n- Fixed several significant exploits.\n**Not included in this update**\nA serious issue with the booster final 12-man raid was discovered too close to the downtime to release it safely without delaying the update. It will be included in the next available update.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 547729 post 5439987 (18.0 Update Forum, means): 18.0 - Legacy Of The Xan - Update release notes",
+     "date": "2009-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603200509/https://forums-archive.anarchy-online.com/showthread.php?547729-18-0-Legacy-Of-The-Xan-Update-release-notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 43",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=43"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 41",
+     "date": "",
+     "filed": "named, moved from the launcher's \"17.9 Update Series\" page, where it was added later: Legacy of the Xan came with 18.0",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=41"
+    },
+    {
+     "source": "forum",
+     "where": "thread 550050 post 5468224 (Update Notes, means): 18.0 Update Notes (Legacy Of The Xan)",
+     "date": "2009-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134302/https://forums-archive.anarchy-online.com/showthread.php?550050-18-0-Update-Notes-(Legacy-Of-The-Xan)"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2477: 18.0 - Legacy Of The Xan - Update release notes",
+     "date": "2009-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090224054433/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2477&table=CONTENT"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2477: 18.0 - Legacy Of The Xan - Update release notes",
+     "date": "2009-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090224054433/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2477&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=43)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154920/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=43)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145657/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=43)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080446/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=43)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152842/http://launcher.anarchy-online.com:80/patches?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=41)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164034/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=41"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=41)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206183014/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=41"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=41)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082405/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=41"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=41)",
+     "date": "2018-02-17",
+     "filed": "named, moved from the launcher's \"17.9 Update Series\" page, where it was added later: Legacy of the Xan came with 18.0",
+     "url": "https://web.archive.org/web/20180217153402/http://launcher.anarchy-online.com:80/patches?patch_id=41"
+    }
+   ]
+  }
+ ]
+}

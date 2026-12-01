@@ -1,0 +1,9 @@
+{
+ "version": "15.0.5",
+ "date": "2003-09-17",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes not found; content known",
+ "note": "Patch file 17 September 2003; no update listed that week. Funcom listed six client-side updates for seven client versions (15.0.2-15.0.8); 15.0.6 followed two days later, so its 19 September list may cover both. Probably when Shadowlands' symbiants entered the game (owner browsed auno.org's item database at patch 15.0.5, 29 Nov 2026: mostly Shadowlands symbiants): AOItems lists 1,355 new items for 15.0.5 (dated 11 September 2003, the day of Funcom's server-side-only update), and 142 of the 205 on its one saved page are symbiants (\"Active Brain ... Control Unit Aban\"). Funcom's notes for those weeks don't mention symbiants.",
+ "inventory_notes_in": "",
+ "notes": []
+}

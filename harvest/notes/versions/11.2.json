@@ -1,0 +1,40 @@
+{
+ "version": "11.2",
+ "date": "2001-06-25",
+ "date_from": "funcom, saved by",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "fansite, funcom",
+ "notes": [
+  {
+   "heading": "Changes from 11.1 to 11.2",
+   "date": "",
+   "text": "- Improved stability - A bug that made items disappear has been fixed. If you still lose items after upgrading to version 11.2, please file bug reports at once.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20010625)",
+     "date": "2001-06-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010625092144/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "fansite",
+     "where": "aovault.ign.com (20010817) http://aovault.ign.com:80/archive/arc5-2001.shtml",
+     "date": "2001-08-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010817170625/http://aovault.ign.com:80/archive/arc5-2001.shtml"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010821) http://ao.drtwister.com:80/patches/ao-patchsjune.shtml",
+     "date": "2001-08-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010821002249/http://ao.drtwister.com:80/patches/ao-patchsjune.shtml"
+    }
+   ]
+  }
+ ]
+}

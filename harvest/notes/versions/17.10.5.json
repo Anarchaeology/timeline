@@ -1,0 +1,68 @@
+{
+ "version": "17.10.5",
+ "date": "2009-01-08",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, snapshot",
+ "notes": [
+  {
+   "heading": "17.10.5 - Release Notes",
+   "date": "",
+   "text": "- Closed loot windows should now remain correctly locked to the rightful owner for the duration of the loot timer.\n- Fixed a teaming related server crash.\n- Fixed a serious exploit.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 42",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=42"
+    },
+    {
+     "source": "forum",
+     "where": "thread 544809 post 5396734 (17.10 Update Forum, means): 17.10.5 - Release Notes",
+     "date": "2009-01-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250601064135/https://forums-archive.anarchy-online.com/showthread.php?544809-17-10-5-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 550052 post 5468381 (Update Notes, means): 17.10.5 - Update Notes",
+     "date": "2009-01-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134253/https://forums-archive.anarchy-online.com/showthread.php?550052-17-10-5-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=42)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164039/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=42)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151024/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=42)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080036/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=42"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=42)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153533/http://launcher.anarchy-online.com:80/patches?patch_id=42"
+    }
+   ]
+  }
+ ]
+}

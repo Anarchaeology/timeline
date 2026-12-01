@@ -1,0 +1,103 @@
+{
+ "version": "14.7.2",
+ "date": "2002-11-25",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 9 (Build Notes v14.7.1): Changes 25.11.02, matched by Funcom's patch file of 2002-11-25 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 25.11.02",
+   "date": "2002-11-25",
+   "text": "- Apartments will no longer delete all items stored inside them.\n- A server crash bug has been repaired.\n- Looting ammo from chests will now place the stack in your inventory, not in the chest.\n- Very Light Tank Armour of QLs 50 to 100 now has correct data.\n- Cyborg Implants and Cyborg Death Squad Armour of QLs 1 to 100 now have correct data.\n- The correct guards have been placed in Tir. They will now act as proper guards, i.e. give no XP or loot when killed.\n- Some of the new Engineer nano programs now correctly use Matter Metamorphosis, not Biological Metamorphosis.\n- Supply Master Smug and Supply Master Eel will now hand out the rewards for the services you carry out for them.\n- The high level bosses now choose their attacks best suited for the combat situation. This makes them tougher, so beware!",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 9",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=9"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20021207)",
+     "date": "2002-12-07",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20021207125241/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20021204)",
+     "date": "2002-12-04",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20021204044655/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_1.html (20030210)",
+     "date": "2003-02-10",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20030210065645/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_1.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_1.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20070514121250/http://anarchy-online.com:80/content/game/inproduction/live/old/14_7_1.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2069: Version 14.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=9)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028021029/http://launcher.anarchy-online.com/patches/patch.html?patch_id=9"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=9)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200539/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=9"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=9)",
+     "date": "2009-04-30",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090430161723/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=9"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=9)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206131905/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=9"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=9)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727075954/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=9"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=9)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217152857/http://launcher.anarchy-online.com:80/patches?patch_id=9"
+    }
+   ]
+  }
+ ]
+}

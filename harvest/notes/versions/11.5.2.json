@@ -1,0 +1,26 @@
+{
+ "version": "11.5.2",
+ "date": "2001-08-21",
+ "date_from": "fansite, saved by",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 11.5.1 to 11.5.2",
+   "date": "",
+   "text": "- Added more stability\n- Two invalid backyards removed\n- Fixed entrence and exit doors in ACG dungeons",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010821) http://ao.drtwister.com:80/patches/ao-patchsjune.shtml",
+     "date": "2001-08-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010821002249/http://ao.drtwister.com:80/patches/ao-patchsjune.shtml"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+id	professions	confidence	reason
+18.7.1/1/6	Adventurer	sure	Adventurer heading
+18.7.1/1/7	Adventurer	sure	under the Adventurer heading
+18.7.1/1/8	Adventurer	sure	under the Adventurer heading
+18.7.1/1/9	Bureaucrat	sure	Bureaucrat heading
+18.7.1/1/10	Bureaucrat	sure	under the Bureaucrat heading
+18.7.1/1/11	Bureaucrat	sure	under the Bureaucrat heading
+18.7.1/1/12	Doctor	sure	Doctor heading
+18.7.1/1/13	Doctor	sure	under the Doctor heading
+18.7.1/1/14	Enforcer	sure	Enforcer heading
+18.7.1/1/15	Enforcer	sure	under the Enforcer heading
+18.7.1/1/16	Fixer	sure	Fixer heading
+18.7.1/1/17	Fixer	sure	under the Fixer heading
+18.7.1/1/18	Fixer	sure	under the Fixer heading
+18.7.1/1/19	Fixer	sure	names Fixer; under the Fixer heading
+18.7.1/1/20	Keeper	sure	Keeper heading
+18.7.1/1/21	Keeper	sure	under the Keeper heading
+18.7.1/1/22	Keeper	sure	under the Keeper heading
+18.7.1/1/23	Meta-Physicist	sure	Meta-Physicist heading
+18.7.1/1/24	Meta-Physicist	sure	under the Meta-Physicist heading
+18.7.1/1/25	Meta-Physicist	sure	under the Meta-Physicist heading
+18.7.1/1/26	Nano-Technician	sure	Nano-Technician heading
+18.7.1/1/27	Nano-Technician	sure	under the Nano-Technician heading
+18.7.1/1/28	Nano-Technician	sure	names NT; under the Nano-Technician heading
+18.7.1/1/29	Shade	sure	Shade heading
+18.7.1/1/30	Shade	sure	under the Shade heading
+18.7.1/1/31	Soldier	sure	Soldier heading
+18.7.1/1/32	Soldier	sure	under the Soldier heading
+18.7.2/1/13	Nano-Technician	sure	names Nano Technician cyberdecks
+18.7.2/1/16	Agent	likely	Two Left Feet is an Agent nano (listed under Agent in 18.7.4)
+18.7.3/1/6	Bureaucrat	unsure	Induced Apathy: guess Bureaucrat pet snare proc
+18.7.3/1/7	Engineer	unsure	Sedative Injectors: guess Engineer pet proc
+18.7.3/1/8	Engineer	likely	Droid Pressure Matrix: Engineer droid pet proc
+18.7.4/1/14	Fixer	sure	names Fixer Grid
+18.7.4/1/16	Adventurer	sure	Adventurer heading bullet
+18.7.4/1/17	Adventurer	sure	under the Adventurer heading
+18.7.4/1/18	Adventurer	sure	under the Adventurer heading
+18.7.4/1/19	Adventurer	sure	under the Adventurer heading
+18.7.4/1/20	Adventurer	sure	under the Adventurer heading
+18.7.4/1/21	Adventurer	sure	names Adventurer; under the Adventurer heading
+18.7.4/1/22	Adventurer	sure	under the Adventurer heading
+18.7.4/1/23	Agent	sure	Agent heading bullet
+18.7.4/1/24	Agent	sure	under the Agent heading
+18.7.4/1/25	Agent	sure	under the Agent heading
+18.7.4/1/26	Agent	sure	under the Agent heading
+18.7.4/1/27	Agent	sure	under the Agent heading
+18.7.4/1/28	Agent	sure	under the Agent heading
+18.7.4/1/29	Agent	sure	under the Agent heading
+18.7.4/1/30	Agent	sure	names agents; under the Agent heading
+18.7.4/1/31	Bureaucrat	sure	Bureaucrat heading bullet
+18.7.4/1/32	Bureaucrat	sure	under the Bureaucrat heading
+18.7.4/1/33	Bureaucrat	sure	under the Bureaucrat heading
+18.7.4/1/34	Doctor	sure	Doctor heading bullet
+18.7.4/1/35	Doctor	sure	under the Doctor heading
+18.7.4/1/36	Doctor	sure	under the Doctor heading
+18.7.4/1/37	Doctor	sure	under the Doctor heading
+18.7.4/1/38	Enforcer	sure	Enforcer heading bullet
+18.7.4/1/39	Enforcer	sure	under the Enforcer heading
+18.7.4/1/40	Enforcer	sure	under the Enforcer heading
+18.7.4/1/41	Engineer	sure	Engineer heading bullet
+18.7.4/1/42	Engineer	sure	under the Engineer heading
+18.7.4/1/43	Engineer	sure	under the Engineer heading
+18.7.4/1/44	Engineer	sure	names Engineer pets; under the Engineer heading
+18.7.4/1/45	Fixer	sure	Fixer heading bullet
+18.7.4/1/46	Fixer	sure	under the Fixer heading
+18.7.4/1/47	Fixer	sure	under the Fixer heading
+18.7.4/1/48	Fixer	sure	under the Fixer heading
+18.7.4/1/49	Keeper	sure	Keeper heading bullet
+18.7.4/1/50	Keeper	sure	under the Keeper heading
+18.7.4/1/51	Keeper	sure	under the Keeper heading
+18.7.4/1/52	Keeper	sure	under the Keeper heading
+18.7.4/1/53	Keeper	sure	under the Keeper heading
+18.7.4/1/54	Martial Artist	sure	Martial Artist heading bullet
+18.7.4/1/55	Martial Artist	sure	under the Martial Artist heading
+18.7.4/1/56	Martial Artist	sure	under the Martial Artist heading
+18.7.4/1/57	Martial Artist	sure	under the Martial Artist heading
+18.7.4/1/58	Martial Artist	sure	under the Martial Artist heading
+18.7.4/1/59	Martial Artist	sure	under the Martial Artist heading
+18.7.4/1/60	Nano-Technician	sure	Nano-Technician heading bullet
+18.7.4/1/61	Nano-Technician	sure	under the Nano-Technician heading
+18.7.4/1/62	Shade	sure	Shade heading bullet
+18.7.4/1/63	Soldier	sure	Soldier heading bullet
+18.7.4/1/64	Soldier	sure	under the Soldier heading
+18.7.4/1/65	Soldier	sure	under the Soldier heading
+18.7.4/1/66	Soldier	sure	under the Soldier heading
+18.7.4/1/67	Soldier	sure	under the Soldier heading
+18.7.4/1/68	Soldier	sure	under the Soldier heading
+18.7.4/1/69	Soldier	sure	under the Soldier heading
+18.7.4/1/70	Trader	sure	Trader heading bullet
+18.7.4/1/71	Trader	sure	under the Trader heading
+18.7.4/1/72	Trader	sure	under the Trader heading
+18.7.4/1/73	Trader	sure	under the Trader heading
+18.7.4/1/74	Trader	sure	under the Trader heading
+18.8/1/5	Agent	sure	names Agent
+18.8/1/6	Trader	sure	names Trader
+18.8/1/7	Trader	sure	names Trader
+18.8.3/1/1	Agent	sure	Agent heading bullet
+18.8.3/1/2	Agent	sure	names Agent; under the Agent heading
+18.8.3/1/3	Nano-Technician	sure	Nano-Technician heading bullet
+18.8.3/1/4	Nano-Technician	sure	under the Nano-Technician heading
+18.8.3/1/5	Nano-Technician	sure	under the Nano-Technician heading
+18.8.3/1/6	Nano-Technician	sure	under the Nano-Technician heading
+18.8.3/1/7	Nano-Technician	sure	under the Nano-Technician heading
+18.8.3/1/8	Nano-Technician	sure	under the Nano-Technician heading
+18.8.3/1/9	Enforcer	sure	Enforcer heading bullet
+18.8.3/1/10	Enforcer	sure	under the Enforcer heading
+18.8.3/1/24	Meta-Physicist	sure	names MP
+18.8.5/1/4	Fixer	sure	Fixer heading bullet
+18.8.5/1/5	Fixer	sure	under the Fixer heading
+18.8.5/1/6	Adventurer	sure	Adventurer heading bullet
+18.8.10/1/5	Fixer	sure	names Fixer
+18.8.15/1/44	Agent	sure	Agent heading
+18.8.15/1/45	Agent	sure	under the Agent heading
+18.8.15/1/46	Agent	sure	under the Agent heading
+18.8.15/1/47	Meta-Physicist	sure	Meta-Physicist heading
+18.8.15/1/48	Meta-Physicist	sure	under the Meta-Physicist heading
+18.8.15/1/49	Meta-Physicist	sure	under the Meta-Physicist heading
+18.8.15/1/50	Engineer	sure	Engineer heading
+18.8.15/1/51	Engineer	sure	under the Engineer heading
+18.8.15/1/64	Enforcer	unsure	Riot Control: guess Enforcer nano
+18.8.15/1/65	Bureaucrat	likely	Malaise is a Bureaucrat nano line
+18.8.15/1/66	Meta-Physicist	sure	names MP (Ofab MP chest)
+18.8.15/1/67	Engineer	likely	Beacon Warp is an Engineer nano

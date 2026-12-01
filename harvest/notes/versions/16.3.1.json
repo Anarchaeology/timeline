@@ -1,0 +1,9 @@
+{
+ "version": "16.3.1",
+ "date": "2006-08-29",
+ "date_from": "ftp, patch file",
+ "decision": "keep: same-day step",
+ "note": "Patch files 16.2.9 to 16.3.0 and 16.3.0 to 16.3.1 are both dated 29 August 2006; the launcher's 16.3 notes cover 16.3.0 and then 16.3.2. Notes not found; probably covered by 16.3.0's.",
+ "inventory_notes_in": "",
+ "notes": []
+}

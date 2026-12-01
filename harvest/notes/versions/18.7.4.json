@@ -1,0 +1,47 @@
+{
+ "version": "18.7.4",
+ "date": "2015-06-11",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Funcom's \"18.7.4 Update Release Notes\" (Update Notes board, thread 614330): \"Patch Date: June 11, 2015\"; Testlive 18.7.4.8 on 1 June. The inventory had read 18.7.3's post, which only says 18.7.4 \"will contain more Profession balance changes\".",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.7.4 Update Release Notes",
+   "date": "",
+   "text": "**General Changes**\n- Deranged Xan should be more willing to drop certain loot items\n- Grand Armbands/Aban Fala bracers are Neutral-friendly\n- QL 160 JAME rifles can be upgraded\n- Shadow Nano Crystals should resume dropping from Shadowlands dungeons\n- Reaver, Blunt Mastery, Edged Mastery, and Bone Crusher will require the first perk to successfully execute for further perks to be used; these initial perks should land more often.\n- Unstunnable adds 60% resist to Brawl stun\n- Team Warp Time & Space: Capital City will be more reliable\n- Improved Anticipation of Retaliation has an increased stacking order\n- Improved +dmg buffs have had their stacking orders increased\n- Extended \"Ambush\" timer of the \"Emergency Call\" mission\n- The Collector has misplaced his supply of Spiritual bots\n- Increased duration of various nanos to 4 hours\n- Added floor numbers to Fixer Grid\n- Abmouth Supremus should be less prone to getting locked in place, and will pursue foes for longer periods of time\n**Profession Changes**- Adventurer - Single & Team heals are in separate nanolines, allowing for slightly speedier healing\n- Lowered cooldown on AoE tranquillizer debuffs\n- Moved HP component of Pitlizard auras to a separate nano which will not recast if it's already running\n- Lowered requirements for Form of Cerberus and Hide of the Cerberus\n- Removed Specialization requirements from QL 125 morph auras\n- Adventurer Morphs auras will cast more quickly\n- Furry Precision can be purchased in General Stores\n- Agent - Escape nanos cancel on zoning\n  - Perk Soften Up checks AMS instead of Rifle, in line with similar perks\n  - Shortened Cast/Recharge of Concentration buffs\n  - Two Left Feet will act as a snare and a CritResistance debuff\n  - Gan'Kar rifle has increased CritMod\n  - Changed damage/execution time on Armor Piercing Shot, Called Shot, and Find the Flaw\n  - Shortened The Repressor cooldown\n  - Nano Crystal (Frenzy of Fur) can be uploaded by False Profession agents\n- Bureaucrat - Weird Looking Red Tape can now be purchased for 10k Victory Points\n  - Increased duration of Malaise nanos\n  - Slightly lowered defensive check on Special nukes\n- Doctor - Tired Limbs can be put on an attacking foe\n  - Added a lesser stun resistance to Vaccine buffs\n  - Lowered casting time of Shadowlands heals, while also reducing their healing amounts\n  - Perk Close Call will execute more quickly with less restrictive requirements\n- Enforcer - Increased health buffs from large Essence buffs\n  - Rage buffs will add a lesser amount of runspeed\n  - Reduced Charge! stun to 1 second\n- Engineer - Lowered requirements of Mechanized Reflect Shield and renamed to \"Empowered Pre-Nullity Harmonic Cocoon\"\n  - Reflect auras will all affect pets and teammates\n  - The Widowmaker Battle Drone, as well as several higher-level Slayerdroid pets, will peck and poke at enemies with slightly more force\n  - Siphon Box perk action will correctly provide all Engineer pets with the intended offensive proc\n- Fixer - Restock Special Ammo will call down ammo based on the Burst skill of the Fixer\n  - Grid Armor will offer some Nano Resist\n  - NCU Wiping nanos will land more easily, but can only afflict a target once every 90 seconds\n  - Removed line cooldown on \"Vanish into the Digital Void\" and lowered cooldowns on other meep solo/team meeps\n- Keeper - Nano & Heal auras that adapt to nano skills of the keeper will correctly adjust if there is a skill change\n  - Dimach reduced to 5 minute cooldown\n  - Replaced \"Riposte\" requirement of the Perfect Replica of Excalibur with Fast Attack\n  - Added Melee Energy to Knights' Ring of Honour\n  - Clarion Call will use Attack Rating as an offensive check\n- Martial Artist - Lowered a few of the debuffs from Zazen stance; additional stances will be awarded from future content\n  - Lowered requirements for (Team) Matrix of Ka heals\n  - Added nano init to Unnoticed Strike\n  - Aegis buffs will provide additional nano resist\n  - Unstunnable perkline will provide some protection against Brawl Stuns\n  - Four Fists of Kali will additionally buff Dimach\n- Nano Technicians - Cyberdecks will invalidate weapon skills\n  - Increased casting time of Shadowlands nukes, but slightly lowered the casting cap\n- Shade - Soul Capsules will have a higher chance of having a Spirit inside\n- Soldier - Art of War increases Assault Rifle by 200\n  - Total Combat Survival adds 1200 HP and 5% Healing Reactivity\n  - Augmented/Total Mirror Shields will add Healing Reactivity and Root/Snare resistance\n  - Augmented Mirror Shield nanos can reflect back more damage to the target\n  - Removed Remedy Inhibitor from the Complete Healing nanoline\n  - Added nano-based AoE \"grenade\" procs, doing moderate damage with a considerable taunt\n  - Sped up casting speed of Empowered Reflect Shields\n- Trader - Reduced Damage-to-Nano rate for Nanobot Defense\n  - Lower Nano Resist debuff line has its casting cap removed\n  - Divest/Deprive nanos will land more easily\n  - Increased (de)buff amount of Nanite Improved Divest/Plunder nanos\n  - Added \"Subprime Vitality Mortgage\" which provides a powerful initial HoT, with a temporary DoT soon after",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 50",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=50"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=50)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075141/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=50"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=50)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152847/http://launcher.anarchy-online.com:80/patches?patch_id=50"
+    },
+    {
+     "source": "forum",
+     "where": "thread 614330 post 6215460 (Update Notes, ?): 18.7.4 Update Release Notes",
+     "date": "2015-06-11",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250819201650/https://forums-archive.anarchy-online.com/showthread.php?614330-18-7-4-Update-Release-Notes"
+    }
+   ]
+  }
+ ]
+}

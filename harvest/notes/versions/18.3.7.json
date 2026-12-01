@@ -1,0 +1,61 @@
+{
+ "version": "18.3.7",
+ "date": "2010-06-10",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.7 Update Notes",
+   "date": "",
+   "text": "- Players should no longer become stuck in sneak mode.\n- \"Entering City owned by \" messages added to 3 Craters West.\n- Deleting daily missions will now start the timer directly.\n- Increased drop rate on LE Alien Mission Biomaterial and decreased \"level range\" on Boss Drops. ie: a level 250 Boss should always drop Biomaterial close to level 250.\n- LE Alien Mission Aliens reduced in power to make it easier to survive at all levels.\n- Increased drop rate of VP items in Lost Eden Alien missions.\n- Changes to longer version Composite Nanos to make them more accessible to everyone. (Will be available to Free players in the next version.)\n- New composite tradeskill nanos added to RK and SL shops.\n- Fixed collision issues in Agency Buildings and in Neuters R Us.\n- Camo and blue/black type social armor should now drop correctly from the Collector.\n- Biodome Box of Security Passes should once again provide the full number of passes.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 576654 post 5803054 (Update Notes, means): 18.3.7 Update Release Notes",
+     "date": "2010-06-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602083741/https://forums-archive.anarchy-online.com/showthread.php?576654-18-3-7-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 576655 post 5803056 (18.3 Update Forum, means): 18.3.7 Update Release Notes",
+     "date": "2010-06-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603182731/https://forums-archive.anarchy-online.com/showthread.php?576655-18-3-7-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

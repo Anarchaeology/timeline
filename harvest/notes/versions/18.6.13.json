@@ -1,0 +1,68 @@
+{
+ "version": "18.6.13",
+ "date": "2014-06-24",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.13 Update Release Notes",
+   "date": "",
+   "text": "Patch date: June 24th 2014\nQuest Updates\n- Players who have gotten their character broken and can no longer pull new Daily missions will now be able to reset their daily mission tracker bit by talking to the Agency Handler. This will only work if the player removes all missions from the mission window prior to requesting the tracker bit reset.\nItem Updates\n- A new play costume has been made for this year's birthday celebrations.\nNano Program Updates\n- Detonation Matrix has been completely altered and is now called \"Garuk's Improved Viral Assault\". This nano formula can be used without wielding a cyberdeck (However, the nanodeck will still be required) and the damage dealt by this nano formula will scale with the Nano-Technician's Mat. Crea. skill.\nNPC Updates\n- Tarasque will be immortal for 30 minutes after spawning and during that time there will be 3 broadcasted messages. When Tarasque spawns, after 15 minutes and when Tarasque is no longer immortal. This change is made to help players to complete their Tarasque Daily mission.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 611272 post 6183792 (Update Notes, sezmra): 18.6.13 Update Release Notes",
+     "date": "2014-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529130826/https://forums-archive.anarchy-online.com/showthread.php?611272-18-6-13-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20140722 (patch_id=49)",
+     "date": "2014-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20140722175950/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20141003 (patch_id=49)",
+     "date": "2014-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20141003233412/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

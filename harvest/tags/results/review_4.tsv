@@ -1,0 +1,115 @@
+id	family	value	confidence	kind	reason
+17.7/1/9	weapons	Weapons	sure	family	heading: new weapon upgrades for older classic weapons
+17.7/1/10	weapons	Weapons	sure	family	tradeskills to upgrade older classic weapons
+17.7/1/11	weapons	Weapons	sure	family	vendor for the starter weapon upgrades (weapon upgrade section)
+17.7/1/12	weapons	Weapons	sure	family	where the weapon upgrade items drop (weapon upgrade section)
+17.7/1/13	weapons	Weapons	sure	family	upgrade kits used on old weapon types
+17.7/1/14	weapons	Weapons	sure	family	further weapon upgrades add special attacks
+17.7/1/18	professions	Trader	likely		Blunt Defense, Cripple Defense: nano, Trader (game data); the line sits under Perk Changes, so worth a look
+17.7/1/20	professions	Shade	sure		Symbiosis: perk action, needs Sublime Rapport 10: Shade (game data)
+17.7/1/21	professions	Adventurer;Bureaucrat;Doctor;Engineer;Meta-Physicist	likely		Double Shot: perk action, needs Pistol Mastery 5: Adventurer, Bureaucrat, Doctor, Engineer, Meta-Physicist (game data, today)
+17.7/1/21	weapons	Weapons	likely	weapon perk	Double Shot is a Pistol Mastery perk action; the change is about skill scaling
+17.7/1/22	professions	Soldier	sure		Weapon Bash: perk action, needs Heavy Ranged 3: Soldier (game data)
+17.7/1/22	weapons	Weapons	likely	weapon perk	Weapon Bash now uses the Assault Rifle skill for its attack
+17.7/1/23	professions	Enforcer	sure		Arouse Anger: perk action, needs Mutate 1: Enforcer (game data)
+17.7/1/28	professions	Bureaucrat	sure		Puissant Momentary Daze, Puissant Restrict Movement: nano, Bureaucrat (game data)
+17.7/1/31	professions	Martial Artist	sure		Aegis of Notum: nano, Martial Artist (game data)
+17.7/1/34	weapons	Weapons	sure	mechanics	ammo boxes (ammunition)
+17.7/1/37	breeds	Atrox	sure		names the Atrox breed (helmet display)
+17.7/1/43	professions	Agent	sure		Silenced Kyr'Ozch Rifle - Type 3: weapon, Agent (game data)
+17.7/1/43	weapons	Weapons	sure	item	Silenced Kyr'Ozch Rifle - Type 3 proc
+17.7/1/52	weapons	Weapons	likely	mechanics	distance for ranged attacks on NPCs (weapon range)
+17.8.1/1/2	weapons	Weapons	likely	special attack	Martial Arts special attacks
+17.8/1/50	weapons	Weapons	likely	mechanics	items in the social weapon slots disable combat
+17.8/1/61	professions	Engineer;Trader	sure		Ignition Flare: perk action, needs Tinkerer 4: Engineer, Trader (game data)
+17.8/1/62	weapons	Weapons	likely	weapon perk	Easy Shot is a Shotgun Mastery perk action; the change is about scaling
+17.8/1/67	professions	Enforcer;Martial Artist	likely		Nano Shakes (Notum Repulsor 3) is open; the chained Big Smash: perk action, needs Brawler 2: Enforcer, Martial Artist (game data)
+17.8/1/68	professions	Meta-Physicist;Nano-Technician	sure		Blast Nano: perk action, needs Notum Source 4: Meta-Physicist, Nano-Technician (game data); Zap Nano is open
+17.8/1/69	professions	Meta-Physicist;Nano-Technician	likely		Strip Nano and Zap Nano (Notum Repulsor) are open; the chained Blast Nano: Notum Source 4: Meta-Physicist, Nano-Technician (game data)
+17.8/1/71	professions	Adventurer;Enforcer	sure		Bleeding Wounds: needs Ferocity of Nature 2: Adventurer; chained Disable Natural Healing: needs Form of Troll 5: Enforcer (game data)
+17.8/1/72	professions	Adventurer;Martial Artist	likely		Incapacitate: needs Spiritual Master 7: Martial Artist; chained Bleeding Wounds: needs Ferocity of Nature 2: Adventurer (game data)
+17.8/1/73	professions	Adventurer;Agent;Enforcer;Fixer;Keeper;Soldier	sure		Detonate Stoneworks (Mountaineer 5) and Encase in Stone (Mountaineer 3): Adventurer, Agent, Enforcer, Fixer, Keeper, Soldier (game data)
+17.8/1/74	professions	Adventurer;Doctor;Engineer;Trader	likely		Shadow Killer: needs Shadowstalker 6: Adventurer; chained Chemical Blindness: needs Alchemist 2: Doctor, Engineer, Trader (game data)
+17.8/1/75	professions	Adventurer;Agent	sure		Night Killer: needs Shadowsneak 10: Agent; chained Shadow Killer: needs Shadowstalker 6: Adventurer (game data)
+17.8/1/76	professions	Engineer;Meta-Physicist;Nano-Technician;Trader	likely		Sabotage Quark Field: needs Tinkerer 2: Engineer, Trader; chained Quark Containment Field: needs Theoretical Research 3: Meta-Physicist, Nano-Technician (game data)
+17.8/1/77	professions	Engineer;Meta-Physicist;Nano-Technician;Trader	sure		Accelerate Decaying Quarks itself: needs Theoretical Research 6: Meta-Physicist, Nano-Technician (game data), missing before; chained Sabotage Quark Field: Engineer, Trader
+17.8/1/78	professions	Meta-Physicist;Nano-Technician;Soldier	sure		Power Combo: needs Power Up 10: Soldier; chained Accelerate Decaying Quarks: needs Theoretical Research 6: Meta-Physicist, Nano-Technician (game data)
+17.8/1/79	weapons	Weapons	likely	weapon perk	Snipe Shot 2 (Sharpshooter, a rifle perk line) chain change
+17.8/1/80	weapons	Weapons	likely	weapon perk	Easy Shot (Shotgun Mastery) chain change
+17.8/1/81	professions	Engineer;Soldier;Trader	sure		Ignition Flare: needs Tinkerer 4: Engineer, Trader; chained Napalm Spray: needs Heavy Ranged 7: Soldier (game data)
+17.8/1/85	breeds	Opifex	sure		Opening: perk action, needs Opifex Primary Genome 3: Opifex (game data)
+17.8/1/86	breeds	Opifex	sure		Derivate: perk action, needs Opifex Primary Genome 10: Opifex (game data)
+17.8/1/87	breeds	Opifex	sure		Dizzying Heights: perk action, needs Opifex Secondary Genome 10: Opifex (game data)
+17.8/1/89	professions	Agent	sure		Silent Plague: perk action, needs Made 6: Agent (game data)
+17.8/1/90	professions	Agent	sure		The Shot: perk action, needs Made 10: Agent (game data)
+17.8/1/91	professions	Meta-Physicist	sure		Ken Si: perk action, needs Ancient Knowledge 6: Meta-Physicist (game data)
+17.8/1/92	professions	Meta-Physicist	sure		Ka Mon: perk action, needs Ancient Knowledge 10: Meta-Physicist (game data)
+17.8/1/96	professions	Nano-Technician	sure		Constant Barrage: nano, Nano-Technician (game data)
+17.8/1/102	professions	Agent	sure		Silenced Kyr'Ozch Rifle - Type 3: weapon, Agent (game data)
+17.8/1/102	weapons	Weapons	sure	item	Silenced Kyr'Ozch Rifle Type 3 level requirement
+17.9.1/1/4	weapons	Weapons	sure	item	Hacked Medi-Blade attack skill (game data: weapon, open)
+17.9/1/20	weapons	Weapons	likely	weapon perk	Shade Piercing Mastery perk chains (behind-target requirement)
+17.9/1/21	professions	Martial Artist	likely		Incapacitate: perk action, needs Spiritual Master 7: Martial Artist (game data)
+17.9/1/22	professions	Adventurer;Enforcer;Engineer;Keeper	likely		keeps Engineer (Splinter Preservation proc, AOGalaxy); Bio Cocoon: perk action, needs Bio Shielding 3: Adventurer, Enforcer, Engineer, Keeper (game data)
+17.9/1/26	weapons	Weapons	sure	item	Infused Dust Brigade Engineer Pistol (game data: weapon, Engineer)
+17.9/1/27	weapons	Weapons	sure	item	upgrades to the Engineer's master pistol
+18.0/1/9	professions	Bureaucrat;Meta-Physicist	sure		the line names MP pets; Carlo Pinnetti: nano, Bureaucrat (game data)
+18.0/1/11	weapons	Weapons	likely	other	perk line (Champion of Light Artillery, open in game data) can now be used with a bow equipped
+18.1.2/1/16	weapons	Weapons	likely	weapon perk	Devastating Blow, Bring the Pain: Blunt Mastery perk actions
+18.1.2/1/17	weapons	Weapons	likely	weapon perk	Devastating Blow, Bring the Pain: Blunt Mastery perk actions
+18.1.2/1/18	weapons	Weapons	likely	weapon perk	Devastating Blow (Blunt Mastery) description
+18.1.2/1/19	weapons	Weapons	sure	item	heading: procs of named weapons
+18.1.2/1/20	weapons	Weapons	sure	item	Dreadloch Shen Sticks proc (game data: weapon, open)
+18.1.2/1/21	weapons	Weapons	sure	item	Dreadloch Remodulator proc (game data: weapon, open)
+18.1.2/1/22	weapons	Weapons	sure	item	Dreadloch Combat Remodulator proc (game data: weapon, open)
+18.1.2/1/23	weapons	Weapons	sure	item	Dreadloch Modified Shark proc (game data: weapon, open)
+18.1.2/1/24	weapons	Weapons	sure	item	Dreadloch Obliterator proc (game data: weapon, open)
+18.1.2/1/25	weapons	Weapons	sure	item	Dreadloch Rapier proc (game data: weapon, open)
+18.1.2/1/26	professions	Meta-Physicist	sure		Dreadloch Tigress: weapon, Meta-Physicist (game data)
+18.1.2/1/26	weapons	Weapons	sure	item	Dreadloch Tigress proc
+18.1.2/1/27	professions	Soldier	sure		Amplified Kyr'Ozch Carbine - Type 12: weapon, Soldier (game data)
+18.1.2/1/27	weapons	Weapons	sure	item	Amplified Kyr'Ozch Carbine - Type 12 proc
+18.1.2/1/28	professions	Enforcer;Keeper	sure		Honed Edge of Tarasque: weapon, Enforcer, Keeper (some versions Keeper only) (game data)
+18.1.2/1/28	weapons	Weapons	sure	item	Honed Edge of Tarasque proc
+18.1.2/1/29	professions	Trader	sure		Vektor ND Grand Wyrm: weapon, Trader (game data)
+18.1.2/1/29	weapons	Weapons	sure	item	Vektor ND Grand Wyrm proc
+18.1/1/22	weapons	Weapons	likely	special attack	announces coming changes to AS, FA and specials
+18.1/1/25	professions	Adventurer;Bureaucrat;Doctor;Engineer;Meta-Physicist	unsure		Pistol Mastery perk line today: Adventurer, Bureaucrat, Doctor, Engineer, Meta-Physicist (game data); the note says the lines were opened to more professions then, so the 2009 set is unknown
+18.1/1/25	weapons	Weapons	likely	skill buff	pistol perk lines boosted
+18.1/1/26	professions	Enforcer;Meta-Physicist	unsure		"Blunt" perk lines: Blunt Mastery is Enforcer, Meta-Physicist (game data); the note does not name the lines
+18.1/1/26	weapons	Weapons	likely	skill buff	blunt weapon perk lines improved
+18.1/1/28	weapons	Weapons	likely	other	new perk line for ranged-weapon Adventurers (probably Gunslinger, Adventurer-only in game data)
+18.1/1/29	weapons	Weapons	sure	family	tradeskills to improve Xan weapons
+18.2/1/4	weapons	Weapons	sure	family	Xan pistols get a left-handed version
+18.2/1/8	weapons	Weapons	likely	special attack	Full Auto support for Fixers
+18.2/1/9	professions	Fixer	sure		Experienced Survivor: nano, Fixer (game data)
+18.3.1/1/9	weapons	Weapons	sure	mechanics	reload button with two ammo-using guns
+18.3.1/1/44	weapons	Weapons	likely	mechanics	reload issues
+18.3.1/2/9	weapons	Weapons	sure	mechanics	reload button with two ammo-using guns
+18.3/1/25	weapons	Weapons	likely	mechanics	reload issues
+18.3.12/1/1	professions	Doctor	likely		UBT (Uncontrollable Body Tremors): nano, Doctor (game data), not Meta-Physicist; only an example in a general pet-debuff change
+18.3.14/1/1	weapons	Weapons	likely	special attack	Martial Arts special attacks
+18.3.14/2/2	breeds	Atrox	sure		names Atrox (shirt for Atrox PvPers), passing mention
+18.3.6/1/4	weapons	Weapons	likely	special attack	multiple AS (Aimed Shot) attacks in teams and raids
+18.4.10/1/4	professions	Adventurer;Agent;Bureaucrat;Doctor;Engineer;Fixer;Keeper;Martial Artist;Meta-Physicist;Nano-Technician;Shade;Soldier;Trader	likely		Dust Brigade modules (game data): Creator: Bureaucrat, Doctor, Engineer, Meta-Physicist, Nano-Technician, Trader; Escape: Adventurer, Bureaucrat, Fixer, Keeper, Martial Artist, Shade; Assault: Adventurer, Agent, Fixer, Soldier; Assistance: open
+18.4.10/1/4	weapons	Weapons	likely	skill buff	Dust Brigade modules now also modify Bow
+18.4.13/1/16	weapons	Weapons	sure	item	new MA weapon
+18.4.14/1/11	weapons	Weapons	sure	item	Tiny Sword, Leet Spine Sword melee range
+18.4.14/1/16	weapons	Weapons	likely	other	an NPC now carries a weapon
+18.4.15/1/14	professions	Agent;Doctor	sure		the line names Agents; Improved Nano Repulsor, Improved Instinctive Control: nano, Doctor (game data)
+18.4.15/1/15	weapons	Weapons	sure	item	Cerset Zapper Rifle range (game data: weapon, open)
+18.4.2/1/5	weapons	Weapons	likely	other	mission items called weapon parts, not real weapons
+18.4/1/29	weapons	Weapons	likely	other	mission item called Ammunition, not real ammunition
+18.4.8/1/27	breeds	Atrox	sure		names Atroxes (shoulder pad display)
+18.5/1/41	professions	Shade	sure		Nippy John Stiletto: weapon, Shade (game data)
+18.5/1/41	weapons	Weapons	sure	item	Nippy John Stiletto drop rate
+18.5.3/1/14	weapons	Weapons	likely	other	NT cyberdecks (class weapon in game data, wielded for NT nanos)
+18.6.10/1/6	weapons	Weapons	likely	skill buff	Neural Interpreting Nball - Handguns now also buffs ranged energy
+18.6.10/1/7	weapons	Weapons	likely	skill buff	Neural Interpreting Nball - Melee fighting (melee skill buff item) opened to all
+18.6.10/1/13	breeds	Nanomage	sure		Ring of Body Maintenance no longer Nanomage only
+18.6.10/1/15	breeds	Atrox	likely		Reinforced Blackpants: armour, Atrox (game data)
+18.6.10/1/17	weapons	Weapons	likely	item	Hollow Orange Torch: weapon, Adventurer, Enforcer (game data); the change is a shield AC buff
+18.6.10/1/18	weapons	Weapons	likely	skill buff	Agent cloaks now buff Rifle and Aimed Shot
+18.6.12/1/6	breeds	Nanomage	likely		De'Valos Sleeves: armour, Nanomage (game data)
+18.6.12/1/8	breeds	Solitus	sure		names Male Solitus characters
+18.6.13/1/7	weapons	Weapons	likely	other	the nano no longer needs a cyberdeck wielded

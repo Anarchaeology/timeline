@@ -1,0 +1,54 @@
+{
+ "version": "17.4",
+ "date": "2007-06-12",
+ "date_from": "grey, listed",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, grey",
+ "notes": [
+  {
+   "heading": "Update Notes 17.4",
+   "date": "",
+   "text": "**New Adonis Quests**\nAid the ancient Yuttos and the scientists of Jobe to uncover the secrets of Adonis.\nComplete over forty new quests.\nUncover the dark secrets of the ancient Xan and what befell their once great civilisation.\nEarn new rewards and items including new Brain Symbiants / Spirit for the final quests.\n**New Alien Playfield**\nNew playfield for players up to level 150\nPlayfield can be accessed through the Unicorn staging area\nFight new bosses and mini-bosses while exploring the chasms of Sector 10\nComplete new missions and quests inside the playfield\nEarn yourself new items and armor from battle against the alien hordes\nNew OFAB Vendor items in the shape of new back armors\nA host of new veteran items added to the veterans vendor\nThe Rhinomen of Rubi-Ka have acquired some new armors that melee professions might be interested in.\nNew birthday items in time for the sixth anniversary celebrations! NOTE: These items will only be available during the birthday celebrations\nThe damage cap in PVP combat will be lowered from 40% to 30%\nNew options for multiple hotbars.\nYou can add up to 10 hotbars to your GUI through a new option in the F10 menu\nAny visible hotbar can be manually set to be the active one through the toggle on the hotbar\nAlt+number cycles through which is your active hotbar\nUpgrading a buff will now only require the difference in NCU cost to be available, not the whole amount.\nSplit out the rank required to destroy city buildings and drop the City shields. Now only the top two ranks in an organisation can destroy buildings while the top three can drop the shields to start a raid. NOTE: Org types with the three or less ranks (Monarchy, anarchy etc) remain as they are.\nTweaked the area nuke used by some of the bosses in Albtraum.\nAdded a new option so players can choose whether zooming in places them in first person mode or not\nAdded new auto-afk function. Players will now be flagged as afk after three minutes. Going afk in a battlestation will result in you being kicked from the battlestation\nAdded an option to turn off activating the default action when double-clicking a target.\nPVP grace period should now work correctly when leaving the decontamination room in the Battlestations\nCorrected the equip time on Aban garden Key\nResolved the issue with the Security Card Encoder in the Biomare quests\nSureshot Glasses should now have a correct icon\nFixed a visual bug that could cause some skating animations\nFixed an issue where trickle down IP might not be calculated correctly visually in the GUI\nRemoved the psychic requirement from The Voice of Truth nano crystal\nFixed incorrect time descriptions in some engineer snare reduction nanos\nThe Mistreatment perk now requires a fighting target and for you to be in combat to work. This should prevent the perk locking when attempted to be used on an invalid target.\nYou should no longer take Environmental damage in Shadowlands zones when zoning wearing the correct protection gear\nDrake Rodriguez should only spawn you the bracer of strength once now and not spam you with messages about unique items\nRing of Sister Merciless now locks perception rather then intelligence and should no longer interfere with sneaking\nChanged \"You must sit in order to use /lounge.\" to \"You must sit in order to use /lounge or /sleep.\"\nReduced the spawn time of the catacombs bosses required for the Scheol quests to one hour\nSome Food and drink items have been given the fixture flag so that they can be placed on the ground again\nChanged text in demolish buildings tab to the correct delay of 2 minutes before a house disappears",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070703)",
+     "date": "2007-07-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070703012720/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070722)",
+     "date": "2007-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070722141226/http://www.anarchy-online.com/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070807)",
+     "date": "2007-08-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070807210124/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "forum",
+     "where": "thread 497257 post 4761370 (17.4 Update Forum, famine): 17.4 Update Notes",
+     "date": "2007-06-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250604124024/https://forums-archive.anarchy-online.com/showthread.php?497257-17-4-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2059: Version 17.4 Release Notes",
+     "date": "2007-06-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071215090330/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2059&table=CONTENT"
+    }
+   ]
+  }
+ ]
+}

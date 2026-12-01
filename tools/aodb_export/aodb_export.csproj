@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RollForward>Major</RollForward>
+    <!-- TinkerParse's build, in the folder beside this repository; set TinkerParseBin to use another -->
+    <TinkerParseBin Condition="'$(TinkerParseBin)' == ''">$(MSBuildThisFileDirectory)..\..\..\TinkerParse\Parser\bin\Release\net8.0\</TinkerParseBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- perkdump/ is a project of its own inside this folder: not part of this build -->
+    <Compile Remove="perkdump/**" />
+    <None Remove="perkdump/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="AODb.Common"><HintPath>$(TinkerParseBin)AODb.Common.dll</HintPath></Reference>
+    <Reference Include="AODb.Data"><HintPath>$(TinkerParseBin)AODb.Data.dll</HintPath></Reference>
+    <Reference Include="Ardalis.GuardClauses"><HintPath>$(TinkerParseBin)Ardalis.GuardClauses.dll</HintPath></Reference>
+    <Reference Include="LowlandTech.TinyTools"><HintPath>$(TinkerParseBin)LowlandTech.TinyTools.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(TinkerParseBin)Newtonsoft.Json.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

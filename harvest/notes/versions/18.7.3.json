@@ -1,0 +1,47 @@
+{
+ "version": "18.7.3",
+ "date": "2015-05-12",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.7.3 Update Release Notes",
+   "date": "",
+   "text": "Patch Date: May 12, 2015\nThis patch mostly fixes one annoying issue. 18.7.4 is planned to be ready for next week, which will contain more Profession balance changes than these past few bugfix patches.\nThe AO Installer has also been updated, and will start the installation at 18.7.1. It can be found here.\nGeneral Changes\n- Corrected an issue with the following nanos:\n  - Induced Apathy\n  - Sedative Injectors\n  - Droid Pressure Matrix",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 614049 post 6212521 (Update Notes, michizure): 18.7.3 Update Release Notes",
+     "date": "2015-05-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204346/https://forums-archive.anarchy-online.com/showthread.php?614049-18-7-3-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 50",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=50"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=50)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075141/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=50"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=50)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152847/http://launcher.anarchy-online.com:80/patches?patch_id=50"
+    }
+   ]
+  }
+ ]
+}

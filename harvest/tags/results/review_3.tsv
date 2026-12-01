@@ -1,0 +1,202 @@
+id	family	value	confidence	kind	reason
+15.6.8/1/1	weapons	Weapons	likely	mechanics	crash when wielding certain items while morphed
+15.7.3/1/7	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
+15.7.3/1/7	weapons	Weapons	sure	item	Nippy John Stiletto drop rate
+15.7.3/1/8	weapons	Weapons	likely	other	weapon scopes dropped by the Biomare foreman robot
+15.7.3/1/9	weapons	Weapons	sure	item	Ian Warr's weapon drops
+15.7/1/16	professions	Meta-Physicist	likely		Channel Notum Vein: Adonis/Elysium/Scheol: nano crystals Meta-Physicist (game data)
+15.7/1/46	weapons	Weapons	sure	item	Flurry of Blows: weapon (game data); description fix
+15.7/1/49	weapons	Weapons	sure	item	Toothpicker initiative
+15.7/1/50	professions	Agent	likely		Ringlet of Black Panther Whiskers: armour, Agent (game data)
+15.7/1/50	weapons	Weapons	likely	skill buff	ring buffs rifle and aimed shot instead of shotgun and fling shot
+15.7/1/51	weapons	Weapons	sure	family	weapons using the Viral Weapons Upgrade
+15.7/1/54	breeds	Solitus	sure		names the Solitus male version of the cyberdeck
+15.7/1/54	weapons	Weapons	sure	item	Izgimmer-modified Cyberdeck: weapon (game data)
+15.7/1/57	breeds	Nanomage;Solitus	sure		names Nano and Solitus females (looks)
+15.7/1/63	weapons	Weapons	sure	item	IEC Flashpoint Laser Rifle full auto sound
+15.8/1/11	weapons	Weapons	sure	item	Nunchaku mesh and texture
+15.8/1/22	weapons	Weapons	likely	item	Lord of Angst: weapon (game data); inventory icon
+15.8/1/23	professions	Fixer	likely		Power Bolt: perk action, needs Dark Kin 1: Fixer (game data)
+15.8/1/36	breeds	Solitus	likely		names solitus (an NPC's breed)
+15.9.1/1/5	weapons	Weapons	likely	special attack	Backstab damage text
+15.9.3/1/1	weapons	Weapons	sure	mechanics	reloading lock-up
+15.9/1/24	professions	Nano-Technician	likely		cyberdecks (Basic/Augmented/Izgimmer-modified): weapon, Nano-Technician (game data)
+15.9/1/24	weapons	Weapons	sure	item	cyberdecks: weapons (game data); disassembler changing their requirements
+15.9/1/27	professions	Fixer;Soldier	likely		Reinforce Slugs: perk action, needs SMG Mastery 2: Fixer, Soldier (game data)
+15.9/1/27	weapons	Weapons	likely	weapon perk	Reinforce Slugs (needs SMG Mastery) effect duration
+15.9/1/28	weapons	Weapons	sure	item	Nightstick of the Slaughterer/Butcher icons
+15.9/1/29	professions	Enforcer;Keeper	likely		Reaver: perk line 1-10, Enforcer, Keeper (game data)
+15.9/1/30	professions	Trader	sure		Accumulator: perk line 1-10, Trader (game data)
+15.9/1/30	weapons	Weapons	likely	other	Accumulator perk procs only on ranged weapon attacks (description)
+15.9/1/34	professions	Adventurer;Enforcer;Engineer;Shade	likely		Full Frontal: perk action, needs Counterweight 3: Adventurer, Enforcer, Engineer, Shade; Confinement: needs Counterweight 6: Adventurer, Enforcer, Shade (game data)
+15.9/1/35	professions	Doctor	sure		Close Call: perk action, needs Embrace 6: Doctor; Embrace perk line: Doctor (game data)
+15.9/1/36	professions	Soldier	likely		Violence: perk action, needs Special Forces 8: Soldier (game data)
+15.9/1/40	professions	Keeper;Meta-Physicist	likely		Zealot's Armor Sleeve: armour, Keeper, Meta-Physicist (game data)
+15.9/1/41	professions	Shade	likely		Ceremonial Embrace: nano crystal, Shade (game data)
+15.9/1/53	professions		likely		Metaphysic Energy Shield: weapon-class item, open (game data); profession word is only part of the name
+15.9/1/54	weapons	Weapons	sure	item	River Series 6 weapons ammo
+15.9/1/64	professions	Nano-Technician	likely		Shockwave Slash: nano, Nano-Technician (game data)
+16.0.2/1/5	breeds	Nanomage	sure		names the Clan Nanomage Shadowbreed
+16.0/1/2	professions	Engineer	likely		Trimmer - Improve Actuators: item, Engineer (game data)
+16.0/1/23	professions	Enforcer;Keeper;Martial Artist;Shade	likely		Curing Touch: needs Blessing 6: Keeper; Moonmist: needs Xuyun 6: Martial Artist; Chaos Ritual: needs Shadow 10: Shade; Pulverize: needs Bone Crusher 2: Enforcer; Nano Feast: open; Body Tackle: Atrox (breed tag) (game data)
+16.0/1/23	breeds	Atrox	sure		Body Tackle: perk action, needs Atrox Primary Genome 3: Atrox (game data)
+16.0/1/66	weapons	Weapons	sure	mechanics	wielding several weapons in one hand (visual bug)
+16.0/1/67	weapons	Weapons	likely	special attack	hit/miss text for special attacks
+16.0/1/79	weapons	Weapons	sure	item	Long Axe and Whings construction manuals
+16.1.2/1/5	professions	Enforcer;Martial Artist	likely		Blindside Blow: perk action, needs Brawler 6: Enforcer, Martial Artist (game data)
+16.1/1/5	weapons	Weapons	likely	skill buff	Composite Melee Expertise requirements
+16.1/1/6	weapons	Weapons	likely	item	Rain of Light: a weapon and a nano share the name (game data); unclear which
+16.1/1/19	professions	Agent	likely		The Repressor: weapon, Agent (game data)
+16.1/1/19	weapons	Weapons	sure	item	The Repressor drop flags
+16.1/1/22	professions	Adventurer	likely		Reign of Patricia: weapon, Adventurer; Pain of Patricia: weapon, open (game data)
+16.1/1/22	weapons	Weapons	sure	item	Patricia Johnson pistols: Reign and Pain drops
+16.1/1/23	weapons	Weapons	likely	special attack	skill-dependent attack actions grey out together
+16.2.1/1/4	weapons	Weapons	likely	mechanics	attack and reload timers locking up
+16.2.1/1/5	weapons	Weapons	likely	other	reloads interrupting nano timer bars
+16.2/1/26	weapons	Weapons	likely	other	attack bars shown out of combat
+16.2/1/27	weapons	Weapons	likely	other	attack bar client/server synch
+16.3.2/1/4	weapons	Weapons	likely	special attack	Full Auto skill description
+16.3.3/1/5	professions	Shade	likely		replaces Enforcer (Rage nano guess): Ethereal Implant of Berserker Rage: implant, Shade; Ethereal Spirit of Berserker Rage: open (game data)
+16.3/1/34	breeds	Opifex	sure		names Opifex (shoulder-pad looks)
+16.3/1/35	weapons	Weapons	likely	other	tracer effects direction
+16.3/1/43	professions	Bureaucrat	likely		Energized Bolt: nano, Bureaucrat (game data)
+16.4.2/1/3	breeds	Solitus	sure		names solitus (faces with hoods)
+16.4.2/1/6	weapons	Weapons	likely	item	sounds for alien (NPC) grenade launchers and shotguns
+16.4/1/7	weapons	Weapons	likely	item	sounds for alien (NPC) weapons
+17.0.3/1/5	weapons	Weapons	likely	other	research procs no longer tied to ranged/melee/fist weapon type
+17.0.3/1/8	professions	Agent	likely		Pelisse of the Elysian Nymph: armour, Agent (game data)
+17.0.3/1/8	breeds	Solitus	sure		names Solitus males (looks)
+17.0.3/1/10	weapons	Weapons	sure	item	OFAB Shark Mk 6 change
+17.0.3/1/11	weapons	Weapons	sure	item	OFAB Silverback Mk 6 change
+17.0.3/1/12	weapons	Weapons	sure	item	OFAB Hawk Mk 6 change
+17.0.3/1/13	weapons	Weapons	sure	item	OFAB Tiger Mk 6 change
+17.0.4/1/10	weapons	Weapons	likely	other	Ego Strike proc with melee weapons
+17.1.2/1/1	weapons	Weapons	sure	item	Bazooka clip size
+17.1.2/1/2	weapons	Weapons	sure	item	weapon procs on listed weapons
+17.1.2/1/3	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/4	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/5	professions	Meta-Physicist	likely		Asp of Semol: weapon itself open, but made only by the nano Creation: Asp of Semol, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/5	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/6	professions	Meta-Physicist	likely		Viper Staff: weapon itself open, but made only by the nano Creation: Viper Staff, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/6	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/7	professions	Meta-Physicist	likely		Gold Acantophis: weapon itself open, but made only by the nano Creation: Gold Acantophis, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/7	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/8	professions	Meta-Physicist	likely		Coplan's Hand Taipan: weapon itself open, but made only by the nano Creation: Coplan's Hand Taipan, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/8	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/9	professions	Meta-Physicist	likely		Bitis Striker: weapon itself open, but made only by the nano Creation: Bitis Striker, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/9	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/10	professions	Meta-Physicist	likely		Azure Cobra of Orma: weapon itself open, but made only by the nano Creation: Azure Cobra of Orma, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/10	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/11	professions	Meta-Physicist	likely		Wixel's Notum Python: weapon itself open, but made only by the nano Creation: Wixel's Notum Python, Meta-Physicist (game data); MP creation weapon
+17.1.2/1/11	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/12	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/13	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/14	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/15	professions	Soldier	likely		Boosted Hellspinner Shock Cannon: weapon, Soldier (game data; the plain versions are open)
+17.1.2/1/15	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/16	professions	Soldier	likely		Augmented Hellfury Assault Cannon: weapon, Soldier (game data; the plain versions are open)
+17.1.2/1/16	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/17	professions	Soldier	likely		Boosted Hellfury Assault Cannon: weapon, Soldier (game data; the plain versions are open)
+17.1.2/1/17	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/18	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/19	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/20	professions	Soldier	likely		Twice Augmented Hellspinner Shock Cannon: weapon, Soldier (game data; the plain versions are open)
+17.1.2/1/20	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/21	professions	Soldier	likely		Twice Augmented Hellspinner Shock Cannon: weapon, Soldier (game data; the plain versions are open)
+17.1.2/1/21	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/22	professions	Trader	likely		Mudurlurgu Acid Spitter: weapon, Trader (game data)
+17.1.2/1/22	weapons	Weapons	sure	item	listed weapon (weapon procs fix)
+17.1.2/1/23	professions	Engineer	likely		Acid Splash Special: weapon, Engineer (game data)
+17.1.2/1/23	weapons	Weapons	likely	item	Acid Splash Special: weapon (game data); listed with the weapon procs fix
+17.1.2/1/26	breeds	Atrox	sure		Body Tackle: Atrox Primary Genome 3 (game data)
+17.1.2/1/27	breeds	Atrox	sure		Body Tackle: Atrox Primary Genome 3 (game data)
+17.1/1/4	weapons	Weapons	sure	item	Bazookas sold by VP vendors
+17.1/1/14	weapons	Weapons	sure	item	OFAB Hawk Mk 5 Full Auto requirement
+17.1/1/15	weapons	Weapons	likely	skill buff	Full Auto bonuses on Fixer OFAB armour
+17.1/1/16	weapons	Weapons	likely	skill buff	Frenzy of Shells adds Full Auto
+17.1/1/17	weapons	Weapons	sure	item	OFAB Hawk Mk 6 improved
+17.1/1/18	weapons	Weapons	sure	item	OFAB Shark line improved
+17.1/1/19	weapons	Weapons	sure	item	OFAB Silverback Mk 6: Aimed Shot added, Trader only
+17.1/1/20	professions	Meta-Physicist	sure		replaces Doctor: Healing Staff of Alcofribas Nasier: weapon, Meta-Physicist (game data; owner: MP-only creation weapon)
+17.1/1/20	weapons	Weapons	sure	item	Healing Staff of Alcofribas Nasier improved
+17.1/1/38	breeds	Atrox;Solitus	sure		names Atroxs and female solitus (combat sounds)
+17.1/1/62	weapons	Weapons	sure	family	Inamorata weapons typos
+17.10.2/1/2	weapons	Weapons	likely	mechanics	base fumble/miss chance removed
+17.2.1/1/8	weapons	Weapons	sure	item	Dreadloch Sniper's Friend: weapon (game data); equip slot
+17.2.1/1/13	professions	Martial Artist;Soldier	likely		Dreadloch Damage Amplifier: weapon, Martial Artist, Soldier (game data)
+17.2.1/1/13	weapons	Weapons	likely	item	Dreadloch Damage Amplifier: weapon (game data); equipping
+17.2/1/6	weapons	Weapons	sure	family	new Dreadloch weapons
+17.2/1/38	weapons	Weapons	likely	other	research procs no longer depend on initiative (weapon) type
+17.3.1/1/11	weapons	Weapons	likely	item	Ancient Manual Aiming Aid: weapon (game data); who may use it
+17.3/1/26	professions	Fixer	likely		Cripple: perk action, needs Dark Kin 10: Fixer; Numb: needs Dark Kin 6: Fixer (game data)
+17.3/1/40	weapons	Weapons	likely	other	Newland Militia NPCs armed with alien weapons
+17.3/1/42	weapons	Weapons	sure	item	Jagged Claw and the Improve Thrusting Weapon MMR
+17.3/1/44	breeds	Opifex	sure		names Opifex male characters
+17.3/1/46	professions	Agent	likely		Pelisse of the Elysian Nymph: armour, Agent (game data)
+17.3/1/63	weapons	Weapons	likely	item	Viral Targeting Subunit: weapon (game data); description typo
+17.4.1/1/3	weapons	Weapons	likely	mechanics	range and specials failure
+17.4/1/30	professions	Martial Artist;Meta-Physicist	likely		Sureshot Glasses: armour, Martial Artist, Meta-Physicist (game data)
+17.4/1/33	professions	Bureaucrat	likely		The Voice of Truth: nano, Bureaucrat (game data)
+17.4/1/34	professions	Engineer	sure		names engineer (snare reduction nanos)
+17.5.1/1/41	weapons	Weapons	sure	item	Ice of Albtraum special arrows (ammunition)
+17.5.1/1/43	weapons	Weapons	likely	item	Alien Reflex Modifier: weapon (game data); stats
+17.5.1/1/44	weapons	Weapons	sure	item	Splintered Mantis Predator Blade icon
+17.5.1/1/45	weapons	Weapons	sure	item	Enforcer starter weapon requirements
+17.5.1/1/48	professions	Soldier	likely		Charred Abaddon Chassis: armour, Soldier (game data)
+17.5.1/1/49	weapons	Weapons	sure	item	Krys knives requirement
+17.5.1/1/55	weapons	Weapons	sure	family	Shuttleport starter weapons initiatives
+17.5.1/1/56	weapons	Weapons	likely	item	Advanced Scent Sensor: weapon-class item (game data)
+17.5.1/1/57	weapons	Weapons	likely	skill buff	OFAB armour adds 1HE
+17.5.1/1/58	professions	Adventurer;Enforcer	likely		Sanguisugent Body Armor: armour, Adventurer, Enforcer (game data)
+17.5.1/1/59	professions	Trader	likely		Advanced Salesman's Hat: armour, Trader (game data)
+17.5.1/1/69	weapons	Weapons	likely	skill buff	composite ranged expertise adds Grenade, Ranged Energy, Heavy Weapons
+17.5.1/1/77	professions	Doctor;Engineer;Trader	likely		Chemical Blindness: perk action, needs Alchemist 2: Doctor, Engineer, Trader (game data)
+17.5.1/1/85	breeds	Nanomage	sure		names nanomage females (looks)
+17.5.1/1/86	breeds	Opifex	sure		names Opifex male characters (looks)
+17.5/1/39	weapons	Weapons	sure	item	Ice of Albtraum special arrows (ammunition)
+17.5/1/41	weapons	Weapons	likely	item	Alien Reflex Modifier: weapon (game data); stats
+17.5/1/42	weapons	Weapons	sure	item	Splintered Mantis Predator Blade icon
+17.5/1/43	weapons	Weapons	sure	item	Enforcer starter weapon requirements
+17.5/1/46	professions	Soldier	likely		Charred Abaddon Chassis: armour, Soldier (game data)
+17.5/1/47	weapons	Weapons	sure	item	Krys knives requirement
+17.5/1/53	weapons	Weapons	sure	family	Shuttleport starter weapons initiatives
+17.5/1/54	weapons	Weapons	likely	item	Advanced Scent Sensor: weapon-class item (game data)
+17.5/1/55	weapons	Weapons	likely	skill buff	OFAB armour adds 1HE
+17.5/1/56	professions	Adventurer;Enforcer	likely		Sanguisugent Body Armor: armour, Adventurer, Enforcer (game data)
+17.5/1/57	professions	Trader	likely		Advanced Salesman's Hat: armour, Trader (game data)
+17.5/1/67	weapons	Weapons	likely	skill buff	composite ranged expertise adds Grenade, Ranged Energy, Heavy Weapons
+17.5/1/75	professions	Doctor;Engineer;Trader	likely		Chemical Blindness: perk action, needs Alchemist 2: Doctor, Engineer, Trader (game data)
+17.5/1/83	breeds	Nanomage	sure		names nanomage females (looks)
+17.5/1/84	breeds	Opifex	sure		names Opifex male characters (looks)
+17.6.2/1/4	breeds	Nanomage	sure		names Thin Nanomage Female
+17.6.3/1/6	breeds	Opifex	sure		names Opifex hoverboarders
+17.6/1/17	professions	Adventurer;Enforcer;Engineer;Keeper	likely		Bio Shielding: perk line 1-10, Adventurer, Enforcer, Engineer, Keeper; Bio Regrowth needs Bio Shielding 10 (game data)
+17.6/1/19	weapons	Weapons	likely	weapon perk	Bloodletting raises Leg Shot DoT (Leg Shot needs Shotgun Mastery 3)
+17.6/1/20	breeds	Nanomage	sure		Nanobreed Secondary Genome: perk line 1-10, Nanomage (game data)
+17.6/1/23	professions	Doctor	sure		Close Call: perk action, needs Embrace 6: Doctor (game data)
+17.6/1/26	professions	Soldier	likely		Guardian: perk action, needs Special Forces 10: Soldier; Augmented Mirror Shield: nano, Soldier (game data)
+17.6/1/31	professions	Agent;Nano-Technician	sure		adds Agent: line names agents (mimic form, Bail nanoline); Nullity Sphere stays Nano-Technician
+17.6/1/37	professions	Fixer	likely		Energize Rubi-Ka Grid Tunnel: nano, Fixer (game data)
+17.6/1/42	professions	Bureaucrat	likely		Team Empowered Total Mental Domination: nano, Bureaucrat (game data; note drops "Total")
+17.6/1/43	professions	Adventurer	likely		Team Eagle Eye: only its crystal is limited, Adventurer (game data)
+17.6/1/45	professions	Adventurer;Martial Artist	likely		Velocity: nano, Martial Artist; Free Movement: nano, Adventurer (game data)
+17.6/1/46	professions	Martial Artist	likely		Aegis of Notum/Metal/Stone: nanos, Martial Artist (game data)
+17.6/1/51	professions	Engineer	likely		Repairman's Hat: armour, Engineer (game data)
+17.6/1/53	weapons	Weapons	sure	item	cyberdecks attack skill
+17.6/1/56	professions	Adventurer;Enforcer	likely		Sanguisugent Pants: armour, Adventurer, Enforcer (game data)
+17.6/1/56	weapons	Weapons	likely	skill buff	Sanguisugent pants add 1HB instead of 2HE
+17.6/1/58	weapons	Weapons	likely	skill buff	Melee Init modifier on Guardian Conductor of Speed
+17.6/1/59	professions	Enforcer	likely		Mortiig Beater (of Misery/Anguish/...): weapon, Enforcer (game data)
+17.6/1/59	weapons	Weapons	sure	item	Mortiig Beaters tracers
+17.6/1/63	weapons	Weapons	sure	item	Fleshchopper initiative
+17.6/1/65	weapons	Weapons	sure	item	Tango Dirks and Improve Thrusting Weapons
+17.6/1/70	professions	Soldier	likely		Charred Abaddon Chassis: armour, Soldier (game data)
+17.6/1/73	breeds	Opifex	sure		names male opifex (looks)
+17.6/1/74	breeds	Opifex	likely		Supporting Carbonan Holster: armour, Opifex (game data)
+17.6/1/76	weapons	Weapons	likely	item	HSR Hedgehog 23 Throwing Grenade (item, not weapon class, in game data)
+17.6/1/78	weapons	Weapons	sure	item	Polizziotto pistols requirements
+17.6/1/81	weapons	Weapons	sure	item	Sancrosanct Assault Rifle upgrades
+17.6/1/90	weapons	Weapons	sure	item	Hellspinner and Hellfury Cannons drop more often
+17.6/1/91	weapons	Weapons	likely	item	Advanced Scent Sensor: weapon-class item (game data); drop rate
+17.7.2/1/4	weapons	Weapons	sure	item	Accurate Wen-Wen and Agent Nanodeck (both weapons, game data)
+17.7.2/1/6	breeds	Atrox;Opifex	sure		names Opifex Female and Atrox models

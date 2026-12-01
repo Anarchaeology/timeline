@@ -1,0 +1,161 @@
+{
+ "version": "15.0.8",
+ "date": "2003-10-02",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 16 (Post Shadowlands updates): Update Thursday October 2nd 2003, matched by Funcom's patch file of 2003-10-02 (same day).",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Update Thursday October 2nd 2003",
+   "date": "2003-10-02",
+   "text": "Quests\n- The final stage of the Elysium Sanctuary Key quest now works properly.\n- The Soldier of IPS should now recognize Visions of the Tempestuous for what they are, and thus be able to hand out the Yellow Glyph on Enel.\nItems\n- Players were having trouble finding the monsters that drop Omni Shade Tattoos. These will now drop more frequently and off more monsters than before.\n- It is easier and quicker than before to collect blueprint components.\nTechnical\n- When choosing to stick with your affiliation permanently to start earning Shadowknolwedge, the option to turn the question on or off is removed from your options panel.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 16",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=16"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20031004)",
+     "date": "2003-10-04",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20031004161127/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_x.html (20031015)",
+     "date": "2003-10-15",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20031015122011/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_0_x.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_x.html (20061207)",
+     "date": "2006-12-07",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20061207004135/http://anarchy-online.com:80/content/game/inproduction/live/old/15_0_x.html"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=16)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028020957/http://launcher.anarchy-online.com/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=16)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200228/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=16)",
+     "date": "2009-04-30",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090430164002/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=16)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206132731/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=16)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727082313/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=16)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217152831/http://launcher.anarchy-online.com:80/patches?patch_id=16"
+    }
+   ]
+  },
+  {
+   "heading": "Server side only update Wednesday October 8th 2003",
+   "date": "2003-10-08",
+   "text": "Non-Player Characters and monsters\n- Supply Master Eel will give out the correct reward for services rendered.\n- Smokey Willy should finally be helpful again to Fixers looking for access to the Fixer Grid.\n- The Trash King missions handed out by Alvin and Dodga should have a bit more helpful instruction text now.\n- Helpful individuals will show up to assist people who seek to enter Adonis City. (These will have to be spawned by GMs, and may not be present immediately when the servers open up, and might be gone for a while if the server is restarted.)",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 16",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=16"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_x.html (20031015)",
+     "date": "2003-10-15",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20031015122011/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_0_x.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_x.html (20061207)",
+     "date": "2006-12-07",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20061207004135/http://anarchy-online.com:80/content/game/inproduction/live/old/15_0_x.html"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=16)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020957/http://launcher.anarchy-online.com/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=16)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200228/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=16)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430164002/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=16)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206132731/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=16)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727082313/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=16)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217152831/http://launcher.anarchy-online.com:80/patches?patch_id=16"
+    }
+   ]
+  }
+ ]
+}

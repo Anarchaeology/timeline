@@ -1,0 +1,26 @@
+{
+ "version": "11.5.10",
+ "date": "2001-08-03",
+ "date_from": "fansite, saved by",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 11.5.9 to 11.5.10",
+   "date": "",
+   "text": "- increase stability on teleports\n- improved stability\n- Improved NPC behavour (will not get bored fighting with you)",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ]
+  }
+ ]
+}

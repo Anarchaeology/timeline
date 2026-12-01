@@ -1,0 +1,68 @@
+{
+ "version": "17.7.3",
+ "date": "2008-01-30",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "17.7.3 Release Notes",
+   "date": "",
+   "text": "- Fixed a serious exploit.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 39",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=39"
+    },
+    {
+     "source": "forum",
+     "where": "thread 515986 post 5060695 (Update Notes, pharamond): 17.7.3 Update Notes",
+     "date": "2008-01-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607121321/https://forums-archive.anarchy-online.com/showthread.php?515986-17-7-3-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=39)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200441/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=39)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164631/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=39)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206181215/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=39)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082355/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=39)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153528/http://launcher.anarchy-online.com:80/patches?patch_id=39"
+    }
+   ]
+  }
+ ]
+}

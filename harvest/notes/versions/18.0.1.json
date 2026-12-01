@@ -1,0 +1,68 @@
+{
+ "version": "18.0.1",
+ "date": "2009-03-04",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.0.1 Update Notes",
+   "date": "",
+   "text": "- Adding the suggested SK rewards for 220 players to the Dust Brigade and Alien questlines.\n- Increasing the drop rates of components for Spirits that drop from the Technomaster and Vortexx instances.\n- A serious attempt at removing the raid related crash that has been occurring recently.\n- Further work at tightening up client server synch even further.\n- Addressing small issues with several of the new missions.\n- Removing the smoke effect from the new hoverchairs.\n- Adjusting alien snares to reduce training in the Arid Rift alien playfield.\n- Pets and NPCs should no longer be affected by newly introduced PVP fear nanos.\n- Tidying up a few new exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 43",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=43"
+    },
+    {
+     "source": "forum",
+     "where": "thread 548931 post 5454298 (18.0 Update Forum, means): 18.0.1 Update Notes",
+     "date": "2009-03-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602160100/https://forums-archive.anarchy-online.com/showthread.php?548931-18-0-1-Update-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 550051 post 5468295 (Update Notes, means): 18.0.1 Update Notes",
+     "date": "2009-03-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134302/https://forums-archive.anarchy-online.com/showthread.php?550051-18-0-1-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=43)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154920/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=43)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145657/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=43)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080446/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=43)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152842/http://launcher.anarchy-online.com:80/patches?patch_id=43"
+    }
+   ]
+  }
+ ]
+}

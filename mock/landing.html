@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anarchaeology (landing page mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../docs/site.css">
+<style>
+/* A mock of the site's future front page (not published): four sections as cards, in the site's own look. */
+.mock-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 0; font: 0.8rem var(--mono); color: var(--muted); border-bottom: 1px dashed var(--line); }
+.mock-bar button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; }
+.mock-bar button[aria-pressed="true"] { border-color: var(--notum); background: color-mix(in srgb, var(--notum) 18%, var(--surface)); }
+.home-top { padding-block: 2.2rem 1.4rem; display: grid; gap: 0.7rem; }
+.brand { display: flex; align-items: center; gap: 0.8rem; }
+.brand img { width: 48px; height: 48px; }
+.brand h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.home-top .lede { max-width: 60ch; }
+.sections { list-style: none; margin: 0; padding: 0 0 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 52rem; }
+@media (max-width: 560px) { .sections { grid-template-columns: 1fr; } }
+.card { display: grid; gap: 0.45rem; height: 100%; padding: 1.1rem 1.2rem 1.2rem; color: var(--ink); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; transition: border-color .15s, transform .15s; }
+.card:hover { border-color: var(--notum); transform: translateY(-1px); }
+.card .kicker { font: 500 0.72rem var(--mono); letter-spacing: 0.05em; color: var(--amber); }
+.card h2 { font-size: 1.35rem; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card .path { font: 0.78rem var(--mono); color: var(--notum); margin-top: 0.2rem; }
+</style></head>
+<body>
+<div class="wrap mock-bar" role="group" aria-label="Mock options">
+  <span>Mock, not published. Third section's name:</span>
+  <button data-name="timeline" aria-pressed="true">Timeline</button>
+  <button data-name="patches" aria-pressed="false">Patch notes</button>
+</div>
+<header class="wrap home-top">
+  <div class="brand"><img src="https://anarchaeology.github.io/logo.png" alt="" width="48" height="48"><h1>Anarchaeology</h1></div>
+  <p class="lede">Digging up the early days of Anarchy Online: what Funcom and its players left on the web, and how the game actually works.</p>
+</header>
+<main class="wrap">
+  <ul class="sections">
+    <li><a class="card" href="#"><span class="kicker">2000–2003</span><h2>Photos</h2>
+      <p>Images from the early days of Anarchy Online, recovered from the Wayback Machine.</p><span class="path">/photos</span></a></li>
+    <li><a class="card" href="#"><span class="kicker">2000–2003</span><h2>Forums</h2>
+      <p>Funcom's official Anarchy Online forums from before the beta to the end of 2003, the way they looked in 2002.</p><span class="path">/forums</span></a></li>
+    <li><a class="card" href="../docs/index.html" id="third"><span class="kicker">2000–2023</span><h2>Timeline</h2>
+      <p>The history of Anarchy Online told through its patch notes and major events.</p><span class="path">/timeline</span></a></li>
+    <li><a class="card" href="#"><span class="kicker">Measured in game</span><h2>Theory</h2>
+      <p>How Anarchy Online's combat numbers work, measured in game.</p><span class="path">/theory</span></a></li>
+  </ul>
+</main>
+<script>
+const NAMES = {
+  timeline: ['Timeline', 'The history of Anarchy Online told through its patch notes and major events.', '/timeline'],
+  patches: ['Patch notes', 'The history of Anarchy Online told through its patch notes and major events.', '/patch-notes'],
+};
+for (const b of document.querySelectorAll('.mock-bar button')) b.addEventListener('click', () => {
+  for (const x of document.querySelectorAll('.mock-bar button')) x.setAttribute('aria-pressed', x === b);
+  const [name, line, path] = NAMES[b.dataset.name], card = document.getElementById('third');
+  card.querySelector('h2').textContent = name; card.querySelector('p').textContent = line; card.querySelector('.path').textContent = path;
+});
+</script>
+</body></html>

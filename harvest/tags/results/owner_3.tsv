@@ -1,0 +1,10 @@
+id	family	value	confidence	kind	reason
+13.8/1/71	specials	Weapon specials	sure		owner: Area Burst is a Fixer-only special attack
+15.5/1/107	professions	Adventurer;Agent;Enforcer;Fixer;Keeper;Soldier	sure		owner: Encase in Stone is a Mountaineer perk action (Mountaineer professions from game data)
+17.3/1/31	professions	Nano-Technician	sure		owner: Enfraam's Triple is a Nano-Technician nuke
+17.3/1/31	pvp	PvP	sure	balance	owner: NT triple nukes were a PvP topic
+18.7/1/380	pvp	PvP	sure	balance	owner: NT triple nukes were a PvP topic
+18.7/1/381	pvp	PvP	sure	balance	owner: NT triple and double nukes were a PvP topic
+18.8.3/1/3	pvp	PvP	sure	balance	owner: NT triple and double nukes were a PvP topic
+18.8.3/1/4	pvp	PvP	sure	balance	owner: NT triple and double nukes were a PvP topic
+18.8.3/1/7	pvp	PvP	sure	balance	owner: NT triple and double nukes were a PvP topic

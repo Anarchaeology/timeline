@@ -1,0 +1,26 @@
+{
+ "version": "18.8.29",
+ "date": "2018-08-29",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 30 Aug 2018 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: no notes published; AOItems summary. Funcom posted no notes. AOItems (aoitems.com/history/info/18.8.29/, saved 2019) dates it 2018-08-29: 4 items changed: ICC drones and ICC nano programs. Dated by Funcom's patch file.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "18.8.29 Update Release Notes (Aug 30, 2018)",
+   "date": "2018-08-30",
+   "text": "Game Updates:\n- Fixed various exploits™",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2018-08-30",
+     "date": "2018-08-30",
+     "filed": "named",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

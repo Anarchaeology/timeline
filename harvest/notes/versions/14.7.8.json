@@ -1,0 +1,103 @@
+{
+ "version": "14.7.8",
+ "date": "2003-02-05",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Patch Notes v14.7.8",
+   "date": "",
+   "text": "World Changes\n- New dungeon: Temple of Three Winds, aimed at players at level 60 and below. (The high level dungeon Inner Sanctum has been delayed.)\n- Tir Grid Terminal has now been moved to where you exit the grid.\n- Tir County Mission Terminals and Bank Terminals have been removed from the Tir gate area.\n- There are some new mission terminals in Tir County just south of Tir.\n- The Shop of Fortune has been removed from shops.\n- Added bank terminals to several shops.\n- Removed some bank terminals from several cities.\n- Neutrals have hired mercenaries loosely affiliated with Omni-Tek to protect Newland City from the Clans.\nMonster and NPC Changes\n- Many high level monsters (levels 245+) have had their Nano Resist decreased, dramatically in some cases. Nano-Technicians did not do much good against many of these monsters, and that was not the intention.\n- Sirocco now gives part 2 of Fixer Grid mission to players of the required level.\n- Supply Master Eel has received another shipment of armour from Omni-Engineering.\n- The good Dr. Henrik Stevenson has new equipment in stock.\n- A new monster has set up camp in the training grounds.\nItem Changes\n- All health, recharge and first-aid kits (plus virus scanners etc) can now be split and stacked again. You split with ctrl-left click - use ctrl-shift-left click to split many. Note, you can not stack items of different quality levels.\n- The burnt-out armour-effects from the Hellfury and Hellspinner weapons no longer stack with each other. The Hellspinner effect is more powerful, and will replace the Hellfury effect if it is present.\n- Fixed a bug with Omni Armed Forces armour and Superior Sentinel armour. They are now modifying the \"life\" stat instead of the \"health\" stat.\n- Added more suitable icons to the \"Modernised ICC Cloaks\".\n- Removed profession requirements on some Hacked Pills and Blister Packs.\n- Fixed the icon of the Deformed Mantidae Tarsus.\n- Fixed a problem with a couple of the Meta-Physicist's 2-handed Creation weapons that were allowing them to be dual-wieldable.\n- Upon a Wave of Summer now does 1 hp in damage so that the monsters it is used on will aggro. The effects of the buffs will also last longer.\n- The Wen-Wen now has a fixed range. Earlier it had no range set, and could be used to pull monsters from an indefinite distance. That was never the intention.\n- Fixed the inventory icon of the \"Basic Right Hand Implant - Refined\" item (sometimes the \"Right Hand Implant\" icon was used).\n- The May Fly Throwing Grenade is now working as intended.\nNano Changes\n- There was a problem with the Boil Blood nano where the original target was not being affected by the damage-over-time. This has been fixed, and the original target will now be affected (as will other enemies in the area).\n- Beacon Warp and Team Beacon Warp have been placed into their own nano line.\nLand control and tower changes\n- The Feeble Service Tower now obeys your commands as it should.\n- Level restrictions on buffing and healing in land control combat no longer apply to pets.\n- Pets can no longer attack towers without consequences for the master.\n- The towers now reports to the organization tower channel when; they are first attacked, when they hit 75%,50% and 25% health, and when they are destroyed.\nGeneral Changes\n- Cancelling a trade with your main inventory full will open up the overflow window.\n- The shopping, seeking team and OOC chat channels will now be available in shops and dungeons. The channels you will hear in the shops and dungeons will be those from the last outdoor or city playfield you were on before you entered the shop or dungeon.\n- In some situations guild advantages would disappear from the contract view. This problem has been fixed.\n- You can no longer level by trade skills alone. Trade skill processes will still give the same amount of XP, but never give you the last few XPs needed to gain a new level.\n- Customer Service will now perform name changes via /name. Changes will happen while you character is offline and once we have approved the name change. You do not need to wait in the game for a /name request to be approved.\nAll characters can change first and last names, but only those of level 20 or below can change nickname. This name change system is not available on Die Neue Welt. For more information on how this works please type /name help in the game.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 11",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=11"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20030221)",
+     "date": "2003-02-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030221011016/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030210)",
+     "date": "2003-02-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030210224934/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_8.html (20030303)",
+     "date": "2003-03-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030303170405/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_8.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_8.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070514121445/http://anarchy-online.com:80/content/game/inproduction/live/old/14_7_8.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2069: Version 14.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=11)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021142/http://launcher.anarchy-online.com/patches/patch.html?patch_id=11"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=11)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200202/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=11"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=11)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430163957/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=11"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=11)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206133638/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=11"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=11)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075040/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=11"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=11)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153317/http://launcher.anarchy-online.com:80/patches?patch_id=11"
+    }
+   ]
+  }
+ ]
+}

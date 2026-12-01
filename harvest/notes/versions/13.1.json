@@ -1,0 +1,47 @@
+{
+ "version": "13.1",
+ "date": "2001-11-21",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom",
+ "notes": [
+  {
+   "heading": "Changes from 13.04-13.10",
+   "date": "",
+   "text": "Fixed shop restocking.\nFixed the \"Take it easy\" bug.\nFixed a dupe exploit.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+     "date": "2003-01-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    }
+   ]
+  }
+ ]
+}

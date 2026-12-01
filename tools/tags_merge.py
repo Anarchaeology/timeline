@@ -1,0 +1,171 @@
+# The profession tags: the readers' tags (HARVEST/tags/results/batch_*.tsv) with the owner's rulings applied on top.
+#   python -I tags_merge.py HARVEST
+# Writes HARVEST/tags/professions.tsv: id, professions, confidence, reason. Owner's rulings (1 Dec 2026):
+# - Dimach: everyone has it, but it is mainly Martial Artist, Keeper and Shade (the latter two with their own Dimach);
+#   a line naming Dimach is tagged those three (Martial Artist only before Shadowlands, 15.0, when Keepers and Shades came).
+# - "Martial Arts" lines (the skill, its weapons, its attacks) are about Martial Artists when no other profession is named.
+# - A passing or joking mention of a profession counts ("a Complete Healing Doctor"), and so does a profession's name in an
+#   item's or nano's name ("Instant Fixer Grid Conversion"): both stay tagged, as sure.
+# - HARVEST/tags/results/owner_names.tsv (name, professions): a named nano, perk, proc, pet or item belongs to these
+#   professions; every line naming it gets them, as sure. Empty professions: belongs to no single profession (untag
+#   lines tagged only for that name).
+import sys, os, re, csv, glob
+harvest = sys.argv[1]
+T = os.path.join(harvest, 'tags')
+lines = {r['id']: r for r in csv.DictReader(open(os.path.join(T, 'lines.tsv'), encoding='utf-8'), delimiter='\t')}
+tags = {}
+for f in sorted(glob.glob(os.path.join(T, 'results', 'batch_*.tsv'))):
+    for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
+        tags[r['id']] = dict(ps=[p.strip() for p in r['professions'].split(';') if p.strip()], conf=r['confidence'].strip(), reason=r['reason'].strip())
+vkey = lambda v: [int(x) for x in v.split('.')]
+def add(i, ps, reason):
+    t = tags.setdefault(i, dict(ps=[], conf='sure', reason=''))
+    new = [p for p in ps if p not in t['ps']]
+    t['ps'] += new
+    if new or t['conf'] != 'sure': t['conf'], t['reason'] = 'sure', (reason if not t['reason'] else f'{t["reason"]}; {reason}')
+n = {'dimach': 0, 'martial arts': 0, 'passing mentions': 0, 'owner names': 0}
+for i, l in lines.items():
+    t = l['text']
+    if re.search(r'\bdimach\b', t, re.I):
+        add(i, ['Martial Artist'] + (['Keeper', 'Shade'] if vkey(l['version']) >= [15, 0] else []), 'Dimach (owner: MA, Keeper, Shade)'); n['dimach'] += 1
+    if re.search(r'\bmartial arts?\b', t, re.I) and not (tags.get(i) and [p for p in tags[i]['ps'] if p != 'Martial Artist']):
+        add(i, ['Martial Artist'], 'Martial Arts (owner: Martial Artists unless another profession is named)'); n['martial arts'] += 1
+for i, t in tags.items():
+    if t['conf'] != 'sure' and re.search(r'joke|passing|NPC|pension|in passing|item name|nano can|anyone can use', t['reason'], re.I):
+        t['conf'] = 'sure'; t['reason'] += ' (owner: passing mentions and item names count)'; n['passing mentions'] += 1
+# names looked up on AOGalaxy (results/lookup_names.tsv; owner, 1 Dec 2026: "use aogalaxy, responsibly"): a clear answer
+# tags every line naming it; a "shared" answer takes away tags a reader gave only for that name. The owner's own
+# rulings (owner_names.tsv, below) come last and win.
+# A "shared" answer with professions is a perk line a few professions share (owner, 1 Dec 2026: "since it's shared by
+# some profs, it's relevant for those profs"): every line naming one of its perks gets all of them. A "shared" answer
+# without professions (open to everyone: general and breed perks, items with no requirement) tags nobody.
+_lk = os.path.join(T, 'results', 'lookup_names.tsv')
+n['looked up'] = n['untagged as shared'] = 0
+_lkr = list(csv.DictReader(open(_lk, encoding='utf-8'), delimiter='\t')) if os.path.exists(_lk) else []
+for r in _lkr:
+    if len(r['name']) < 4: continue
+    # a longer looked-up name that starts with this one is its own thing: Notum Overflow (perk) is not Notum Overflow Injector
+    longer = [o['name'][len(r['name']):] for o in _lkr if o['name'].lower().startswith(r['name'].lower() + ' ')]
+    # and one that ends with it (tag spot-check, 1 Dec 2026): Channel Rage (Meta-Physicist) is not Rage (Enforcer)
+    before = [o['name'][:-len(r['name'])] for o in _lkr if o['name'].lower().endswith(' ' + r['name'].lower())]
+    rx = re.compile(''.join(f'(?<!{re.escape(x)})' for x in before) + r'\b' + re.escape(r['name']) + r'\b'
+                    + ''.join(f'(?!{re.escape(x)})' for x in longer), re.I)
+    ps = [p.strip() for p in (r.get('professions') or '').split(';') if p.strip()]
+    shared = r['verdict'] == 'shared'
+    for i, l in lines.items():
+        if not rx.search(l['text']): continue
+        if r['verdict'] in ('clear', 'shared') and ps:
+            t = tags.get(i)
+            # a reader's guess for this very name (not sure, its reason naming it) is replaced, not added to: Riot Control
+            # was guessed Enforcer, the database says Soldier
+            if t and t['conf'] != 'sure' and re.search(re.escape(r['name']), t['reason'], re.I):
+                t['ps'], t['reason'] = [], ''
+            add(i, ps, f'{r["name"]}: {", ".join(ps)} (AOGalaxy{", shared perk line" if shared else ""})'); n['looked up'] += 1
+        elif r['verdict'] == 'shared' and i in tags and tags[i]['conf'] != 'sure' and re.search(re.escape(r['name']), tags[i]['reason'], re.I):
+            tags[i]['ps'] = []; n['untagged as shared'] += 1
+# The second reading (results/review_N.tsv, from review_in/BRIEF.md; owner, 1 Dec 2026): every line re-read with the
+# game's own data at hand (tools/aodb_find.py). The patch note comes first ("if the patch note strongly indicates its
+# relevant for a profession, we still have to trust it"); the data settles only what the notes leave open: a profession
+# word in an item's name counts only if the item is limited to it ("MTI 99 Agent Match Pistol isn't restricted to
+# agents"), guesses are checked ("Healing Staff" is a Meta-Physicist creation weapon, not a Doctor's), a breed's perk
+# is a breed tag. A professions row replaces the line's set (empty: none, e.g. Dimach named only as one of the weapon
+# specials in a change for everyone). Breeds and Weapons rows go to their own files.
+# The families beside professions, in the order their readings are applied (owner's rulings, 1 Dec 2026, in each
+# reader's brief under review_in/): breeds and weapons come with the second reading (review_*.tsv); perks (weapon
+# perks moved there); weapon specials; implants & symbiants (spirits included); bosses; pets (charm in, Shadowbreeds
+# out, cosmetic pets likely); tradeskills; game mechanics (doubtful ones only with theorycrafting impact; agg/def
+# counts); PvP, armour, side (Omni, Clan, Neutral) and research (FOUR.md).
+FAMILIES = ['breeds', 'weapons', 'perks', 'specials', 'implants', 'bosses', 'pets', 'tradeskills', 'mechanics', 'pvp', 'armor', 'side', 'research', 'utilities']
+READINGS = ['review'] + FAMILIES[2:-1] + ['armour', 'utilities', 'spotcheck', 'owner']    # utilities: that reading also corrects weapons and armor rows; owner, 1 Dec 2026: "Armor", not "Armour" (the armour readings use the British spelling)
+# spotcheck_N.tsv: corrections from the tag spot-check (1 Dec 2026), each by an existing ruling; then
+# owner_N.tsv, read last: the owner's rulings on the review's patterns (1 Dec 2026), as rows that add or take away tags
+other = {f: {} for f in FAMILIES}
+n['second reading'] = 0
+for f in [x for r in READINGS for x in sorted(glob.glob(os.path.join(T, 'results', f'{r}_*.tsv')))]:
+    for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
+        i, fam = (r.get('id') or '').strip(), (r.get('family') or '').strip().lower()
+        if fam == 'armour': fam = 'armor'; r['value'] = 'Armor'
+        if i not in lines: continue
+        ps = [p.strip() for p in (r.get('value') or '').split(';') if p.strip()]
+        row = dict(ps=ps, conf=(r.get('confidence') or '').strip() or 'likely', reason=(r.get('reason') or '').strip(), kind=(r.get('kind') or '').strip())
+        if fam == 'professions':
+            tags[i] = dict(ps=ps, conf=row['conf'], reason=row['reason'] + ' (second reading)'); n['second reading'] += 1
+        elif fam in other and not ps:
+            # a later reading taking a tag away (the utilities reading: owner, 1 Dec 2026, items in HUD, util, belt and
+            # NCU slots are utilities, "not armor, not weapons, not implants")
+            if other[fam].pop(i, None) is not None: n[f'{fam} removed by a later reading'] = n.get(f'{fam} removed by a later reading', 0) + 1
+        elif fam in other and ps:
+            # owner, 1 Dec 2026: "weapon perks don't count as weapons. they'd be tagged as Perks (along with other perks)"
+            if fam == 'weapons' and row['kind'] == 'weapon perk':
+                if i not in other['perks']: other['perks'][i] = dict(row, ps=['Perks'], conf='sure', kind='action', reason=row['reason'] + ' (read as a weapon perk)')
+                continue
+            # owner, 1 Dec 2026: "special attacks and skill buffs count as weapons"
+            if fam == 'weapons' and row['kind'] in ('special attack', 'skill buff') and row['conf'] == 'likely':
+                row['conf'], row['reason'] = 'sure', row['reason'] + ' (owner: special attacks and skill buffs count)'
+            other[fam][i] = row     # perks_*.tsv is read after review_*.tsv, so the perks reading wins over a carried-over weapon perk
+# Weapon specials (owner, 1 Dec 2026): Full Auto, Burst, Fling Shot, Aimed Shot, Fast Attack, Brawl, Dimach, Sneak
+# Attack, Backstab - their own tag; "these wouldn't be tagged as weapons anymore, unless they also talk about a weapon".
+WEAPON_WORDS = re.compile(r'weapon|pistol|rifle|shotgun|\bsmg|sub-?machine|carbine|\bbows?\b|crossbow|sword|blade|\baxe|hammer|'
+                          r'\bclub|\bmace|\bstaff|knife|dagger|launcher|cannon|\bguns?\b|arrows?\b|ammo|stiletto|excalibur|tonfa', re.I)
+n['weapons kept beside specials'] = n['weapons dropped for specials'] = 0
+for i in other['specials']:
+    w = other['weapons'].get(i)
+    if not w: continue
+    if other['specials'][i]['kind'] != 'only specials' and (w['kind'] in ('item', 'family', 'mechanics') or WEAPON_WORDS.search(lines[i]['text'])): n['weapons kept beside specials'] += 1
+    else: del other['weapons'][i]; n['weapons dropped for specials'] += 1
+# A bare section heading ("Perks", "**Pet changes:**", "**Weapon Changes**") carries no tag (owner, 1 Dec 2026: "drop
+# them"): the lines under it carry their own, so it only inflated the counts.
+# A sub-heading written as a list item (tag spot-check, 1 Dec 2026: "- Atrox Primary Genome", "- Agent:", "- The
+# Collector", "- PvP Changes:"): a short item with no closing punctuation that ends in a colon or has more-indented
+# items under it. The line list keeps no indentation, so it is read from the notes; a plain item (a weapon's name in a
+# list) has neither and keeps its tags.
+import json
+RAW = {}
+for f in glob.glob(os.path.join(harvest, 'notes', 'versions', '*.json')):
+    j = json.load(open(f, encoding='utf-8'))
+    for si, nn in enumerate(j['notes'], 1):
+        RAW[(j['version'], si)] = nn['text'].split('\n')
+def bullet_heading(i):
+    v, si, li = i.rsplit('/', 2)
+    ls = RAW.get((v, int(si)), [])
+    if not 0 < int(li) <= len(ls): return False
+    l = ls[int(li) - 1]
+    m = re.match(r'(\s*)(?:-|o)\s+(.*)$', l)
+    if not m: return False
+    body = re.sub(r'\*\*', '', m.group(2)).strip()
+    # ("- Agent - Escape nanos cancel on zoning": a heading with a change after it, kept)
+    if len(body.rstrip(':')) > 45 or re.search(r'[.!?)]$', body) or ' - ' in body: return False
+    if body.endswith(':'): return True
+    nxt = next((x for x in ls[int(li):] if x.strip()), '')
+    return len(nxt) - len(nxt.lstrip(' ')) > len(m.group(1))
+def bare_heading(t):
+    t = t.strip(); s = re.sub(r'\*\*', '', t).strip().rstrip(':').strip()
+    if re.match(r'(-|o\s|•|/)', t) or len(s) > 45 or re.search(r'[.!?)]$', s): return False
+    # and it looks like a heading: bold, ending in a colon, in title case, or naming a section ("Trade skill changes");
+    # not a short note ("No loss of items until level 10", "Fixed an exploit related to implants")
+    words = [w for w in re.findall(r"[A-Za-z][\w'-]*", s) if len(w) > 3]
+    return (t.startswith('**') or t.endswith(':') or all(w[0].isupper() for w in words)
+            or bool(re.search(r'\b(changes|updates|perks|pets|trade ?skills?|land control|player versus player)$', s, re.I)))
+n['bare headings untagged'] = 0
+for fam in other:
+    for i in [i for i in other[fam] if bare_heading(lines[i]['text']) or bullet_heading(i)]: del other[fam][i]; n['bare headings untagged'] += 1
+for fam, rows in other.items():
+    with open(os.path.join(T, f'{fam}.tsv'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('id\t' + {'breeds': 'breeds', 'side': 'sides'}.get(fam, 'tag') + '\tconfidence\tkind\treason\n')
+        for i in sorted(rows, key=lambda i: (vkey(i.split('/')[0]), int(i.split('/')[1]), int(i.split('/')[2]))):
+            fh.write(f"{i}\t{';'.join(rows[i]['ps'])}\t{rows[i]['conf']}\t{rows[i]['kind']}\t{rows[i]['reason']}\n")
+    n[fam] = len(rows)
+_on = os.path.join(T, 'results', 'owner_names.tsv')
+for r in csv.DictReader(open(_on, encoding='utf-8'), delimiter='\t') if os.path.exists(_on) else []:
+    rx = re.compile(r'\b' + re.escape(r['name']) + r'\b', re.I)
+    ps = [p.strip() for p in (r.get('professions') or '').split(';') if p.strip()]
+    for i, l in lines.items():
+        if not rx.search(l['text']): continue
+        if ps: add(i, ps, f'{r["name"]} (owner: {", ".join(ps)})'); n['owner names'] += 1
+for i in [i for i in tags if tags[i]['ps'] and (bare_heading(lines[i]['text']) or bullet_heading(i))]: tags[i]['ps'] = []; n['bare headings untagged'] += 1
+with open(os.path.join(T, 'professions.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('id\tprofessions\tconfidence\treason\n')
+    for i in sorted(tags, key=lambda i: (vkey(i.split('/')[0]), int(i.split('/')[1]), int(i.split('/')[2]))):
+        if tags[i]['ps']: f.write(f"{i}\t{';'.join(tags[i]['ps'])}\t{tags[i]['conf']}\t{tags[i]['reason']}\n")
+import collections
+print(len([t for t in tags.values() if t['ps']]), 'tagged lines;', dict(collections.Counter(t['conf'] for t in tags.values() if t['ps'])), '| rulings applied:', n)

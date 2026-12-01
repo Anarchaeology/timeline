@@ -1,0 +1,68 @@
+{
+ "version": "18.8.19",
+ "date": "2017-01-11",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.8.19 Update Release Notes",
+   "date": "",
+   "text": "Patch Date: January 11, 2017\nGame Updates:\n- Final preparations for Steam launch\n- It is now possible to create a new account from the login page of a client launched via Steam\n- Resolved a stacking issue with nanos cast via certain Nano Cans",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 616600 post 6236179 (Update Notes, michizure): 18.8.19 Update Release Notes",
+     "date": "2017-01-11",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250528174545/https://forums-archive.anarchy-online.com/showthread.php?616600-18-8-19-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=51)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153216/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20190615",
+     "date": "2019-06-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20190615205308/http://launcher.anarchy-online.com:80/patches/patch"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20191024 (patch_id=51)",
+     "date": "2019-10-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20191024125652/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    }
+   ]
+  }
+ ]
+}

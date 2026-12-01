@@ -1,0 +1,12 @@
+name	id	what the line says about it
+CAS Symbiotic Armour Helmet	14.7.1/1/38	now uses Stamina and Strength requirements like the rest of the set
+Flags of Glory and Redemption (Omni-Tek Award Boards)	14.7.6/1/2	now correctly add 950 to max health and nano pool
+Modernised ICC Cloaks	14.7.8/1/20	more suitable icons
+Truspace XL 900 Visor	14.8/1/91	now displays properly on your character
+Globetrotter Helmet	14.9/1/29	fixed, now checks for wear properties (with Gunner's Cap, which is Soldier-only)
+Omni Shade Tattoo	15.0.8/1/5	drops more often, from more monsters (Shade in the name: check whether Shade-only)
+Bracer of Pacifism	15.0/1/60	description fixed (misleading element)
+Poliziotto (pistol)	15.2/1/60	bonus appeared gone after zoning; fixed
+Flurry of Feathers	15.4/1/99	no longer gives an incorrect error message when used (item list)
+Flurry of Feathers	15.4/1/162	same line, repeated copy of the notes
+Encased in Stone	15.5/1/107	now properly roots the user (perk special; likely Adventurer Stoneworks family)

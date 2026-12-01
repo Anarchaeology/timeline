@@ -1,0 +1,26 @@
+{
+ "version": "18.8.59",
+ "date": "2021-06-23",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 23 Jun 2021 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found; announced. Funcom's announcement (forums.funcom.com, AO Announcements): \"Hotfix: June 23, 2021\". Its patch file was put up 22 June 2021.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "June 23, 2021",
+   "date": "2021-06-23",
+   "text": "- Atma (Event World Boss) loot chest now has a chance to contain different items\n- Preserved Colonist Leggings (2021 offer set) now have their intended appearance",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2021-06-23",
+     "date": "2021-06-23",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

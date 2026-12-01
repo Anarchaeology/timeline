@@ -1,0 +1,177 @@
+id	family	value	confidence	kind	reason
+14.7.1/1/19	weapons	Weapons	sure	family	merchant selling special melee weapons
+14.7.1/1/23	weapons	Weapons	sure	item	HSR Hedgehog 23 Throwing Grenades (thrown weapon) added to shops
+14.7.1/1/37	weapons	Weapons	sure	item	May Fly Grenades keep their QL when primed
+14.7.1/1/40	professions	Soldier	likely		Boosted Hellfury Assault Cannon: weapon, Soldier (game data)
+14.7.1/1/40	weapons	Weapons	sure	item	Boosted Hellfury Assault Cannon Burst requirement fixed
+14.7.1/1/46	professions	Adventurer	likely		Rider Signet Ring: armour/perk, Adventurer (game data)
+14.7.1/1/48	breeds	Solitus	likely		Modified Aggression Enhancer: Solitus only (game data)
+14.7.1/1/62	weapons	Weapons	likely	other	Engineer nano protecting against weapon special attacks
+14.7.1/1/64	weapons	Weapons	likely	other	new Martial Arts special attack (Upon a Wave of Summer, an MA-only item)
+14.7.1/1/68	professions	Soldier;Doctor;Adventurer	sure		under the Soldier heading; Complete Healing: nano, Doctor; Invocation of the Phoenix: nano, Adventurer (game data)
+14.7.2/1/3	weapons	Weapons	likely	mechanics	looting ammo from chests
+14.7.2/1/5	professions	Fixer	likely		Cyborg Death Squad armour: armour/perk, Fixer (game data)
+14.7.3/1/1	weapons	Weapons	likely	other	Upon a Wave of Summer Martial Arts attack buff increased
+14.7.3/1/8	professions	Agent	likely		Longshot: weapon, Agent (game data; today's data)
+14.7.3/1/8	weapons	Weapons	sure	item	Longshot rifle attacks against the proper defence skill
+14.7.4/1/1	weapons	Weapons	sure	mechanics	notice when running out of ammo while fighting
+14.7.4/1/5	weapons	Weapons	likely	other	Engineer team special-attack absorber nanos
+14.7.4/1/7	professions	Doctor;Adventurer	sure		Complete Healing: nano, Doctor; Invocation of the Phoenix: nano, Adventurer (game data)
+14.7.8/1/18	weapons	Weapons	sure	item	Hellfury and Hellspinner weapons' burnt-out armour effects
+14.7.8/1/23	weapons	Weapons	sure	family	Meta-Physicist 2-handed creation weapons no longer dual-wieldable
+14.7.8/1/24	weapons	Weapons	likely	other	Upon a Wave of Summer Martial Arts attack now does 1 hp damage
+14.7.8/1/25	weapons	Weapons	sure	item	Wen-Wen given a fixed range
+14.7.8/1/27	weapons	Weapons	sure	item	May Fly Throwing Grenade fixed
+14.8/1/16	weapons	Weapons	sure	mechanics	barehanded crit chance in PvP, incl. martial arts attacks while also wielding a weapon
+14.8/1/47	weapons	Weapons	sure	item	Jobe-Made Bladestaff Construction Manual (weapon build) fixed
+14.8/1/85	weapons	Weapons	sure	item	Manex Catastrophe (weapon) removed from missions
+14.8/1/88	weapons	Weapons	sure	item	O.E.T. Co. Jess gun side effect removed
+14.8/1/92	weapons	Weapons	sure	item	Boosted Hellfury Assault Cannon dispel proc
+14.8/1/93	breeds	Solitus	sure		names the solitus breed (armour fitted visually)
+14.8/1/96	weapons	Weapons	sure	item	Eradicator XCI-52 assault rifle remodelled
+14.8/1/112	weapons	Weapons	sure	mechanics	message when multi-wielding a weapon fails
+14.9/1/10	weapons	Weapons	sure	item	Improved Solar-Powered Pistol can be built
+14.9/1/23	professions	Fixer	likely		Banded Ring of Hope: armour/perk, Fixer (game data)
+14.9/1/24	professions	Agent	likely		Gloomfall and Shadowfade armor: armour/perk, Agent (game data)
+14.9/1/27	professions	Meta-Physicist	sure		Lien's Crystalizer: nano, Meta-Physicist (game data)
+14.9/1/29	professions	Soldier	likely		Gunner's Cap: armour/perk, Soldier (game data); Globetrotter Helmet not in game data
+15.0.2/1/17	weapons	Weapons	likely	family	new Agents' start-up package includes their starter rifle
+15.0.2/1/18	professions	Fixer	likely		Cluster Bullets: item, Fixer (game data)
+15.0.2/1/18	weapons	Weapons	sure	item	Cluster Bullets (ammunition) work again
+15.0.3/1/4	professions	Fixer	sure		Hack Grid Data Stream: nano, Fixer (game data)
+15.0.6/1/10	professions	Adventurer	sure		Outdoorsman: perk line 1-3, Adventurer (game data)
+15.0.6/1/25	professions	Adventurer	sure		names an Adventurer nano crystal
+15.0.6/1/28	professions	Shade	likely		Spirit Siphon: nano, Shade (game data)
+15.0.7/1/3	weapons	Weapons	likely	other	Keeper's Fury program creates a special attack gated by 2-Handed Edged skill
+15.0.7/1/15	professions	Nano-Technician	likely		Jobe-Chipped Cyberdeck: weapon, Nano-Technician (game data)
+15.0.7/1/15	breeds	Nanomage	sure		names male nanomages
+15.0/1/5	weapons	Weapons	sure	mechanics	damage multiplier from weapon skill above 1000 AR differs by profession
+15.0/1/6	weapons	Weapons	likely	mechanics	Martial Arts (barehanded) combat templates above 1000 skill
+15.0/1/7	weapons	Weapons	sure	mechanics	Parry needs a parrying weapon and a parryable incoming weapon
+15.0/1/8	weapons	Weapons	sure	mechanics	Riposte automatic; same weapon requirements as Parry
+15.0/1/9	weapons	Weapons	likely	special attack	new special attack Backstab (Sneak Attack skill)
+15.0/1/10	weapons	Weapons	likely	special attack	Sneak Attack critical rate above 1000 skill
+15.0/1/11	weapons	Weapons	likely	special attack	Dimach power and recycle above 1000 skill
+15.0/1/15	breeds	Nanomage;Solitus;Opifex;Atrox	sure		names each breed's nanopoint-reduction cap
+15.0/1/28	weapons	Weapons	sure	mechanics	while crawling only ranged weapons can attack
+15.0/1/41	professions	Fixer;Nano-Technician	likely		Grid Armor: Fixer (game data); the programs that knock out Grid Armor wearers are the Nano-Technician PvP nukes added in 14.7.1 (14.7.1/1/66)
+15.0/1/54	weapons	Weapons	likely	special attack	mobs use all special attacks their weapons can perform
+15.0/1/61	weapons	Weapons	sure	family	Martial Arts special attacks usable while wielding martial arts weapons
+15.0/1/62	professions	Fixer	likely		Cluster Bullets: item, Fixer (game data)
+15.0/1/62	weapons	Weapons	sure	item	Cluster Bullets require combat and a sub-machine gun
+15.0/1/63	weapons	Weapons	sure	mechanics	minimum attack and recharge periods on weapons
+15.0/1/64	weapons	Weapons	sure	mechanics	new Max Beneficial Skill stat on all weapons
+15.0/1/65	weapons	Weapons	sure	mechanics	parrying depends on attacker's and defender's weapons
+15.0/1/72	weapons	Weapons	likely	other	visual tracer of missed shots from ranged weapons
+15.2/1/13	weapons	Weapons	sure	mechanics	new reload action; reloads the emptier of two wielded firearms
+15.2/1/14	weapons	Weapons	sure	mechanics	automatic reloading faster
+15.2/1/52	weapons	Weapons	sure	family	more throwing weapons (Sharp Objects skill)
+15.2/1/55	professions	Soldier	likely		Gunner's Cap: armour/perk, Soldier (game data)
+15.2/1/57	weapons	Weapons	sure	family	multi-wield requirements on some pistols corrected
+15.2/1/60	weapons	Weapons	sure	item	Poliziotto pistol bonus after zoning
+15.2/1/69	professions	Nano-Technician	likely		Enhanced Nano Damage: perk line 1-6, Nano-Technician (game data)
+15.2/1/71	professions	Adventurer;Fixer;Martial Artist;Shade	likely		Limber: perk action, needs Acrobat 2; Dance of Fools: needs Acrobat 4; both Adventurer, Fixer, Martial Artist, Shade (game data)
+15.2/1/76	professions	Adventurer	sure		Outdoorsman perk line and Stoneworks (needs Outdoorsman 3): Adventurer (game data)
+15.2/1/77	professions	Doctor	likely		Battlegroup Heal 1-4: perk actions, need Assault Force Medic, Doctor (game data; AOGalaxy on 15.4/1/110)
+15.2/1/85	breeds	Opifex	sure		names male Opifex cloaks
+15.3/1/4	professions	Adventurer	likely		Reign of Patricia: weapon, Adventurer; Pain of Patricia: weapon, open (game data)
+15.3/1/4	weapons	Weapons	sure	item	Burst recycle on the pistols Pain of Patricia and Reign of Patricia
+15.3/1/13	professions	Shade	likely		Min-Li Jiu tattoos: armour/perk, Shade (game data)
+15.3/1/14	weapons	Weapons	likely	other	Bane of the Challenger special attack (from a nano) shown in Attack Actions
+15.3/1/16	weapons	Weapons	sure	mechanics	ammo count shown on weapons
+15.3/1/21	weapons	Weapons	sure	mechanics	weapon reload button tweaked
+15.3/1/31	weapons	Weapons	sure	family	Agents allowed to use a list of throwing weapons
+15.3/1/32	weapons	Weapons	sure	item	throwing weapon Capsule of Fulminating Novictum (Agent list)
+15.3/1/33	weapons	Weapons	sure	item	throwing weapon Chunk of Eternal Ice (Agent list)
+15.3/1/34	weapons	Weapons	sure	item	throwing weapon Electric Bolts (Agent list)
+15.3/1/35	weapons	Weapons	sure	item	throwing weapon Everburning Coal (Agent list)
+15.3/1/36	weapons	Weapons	sure	item	throwing weapon Fallen Star (Agent list)
+15.3/1/37	weapons	Weapons	sure	item	throwing weapon Heroes Discus (Agent list)
+15.3/1/38	weapons	Weapons	sure	item	throwing weapon Koan Shuriken (Agent list)
+15.3/1/39	weapons	Weapons	sure	item	throwing weapon Meteorite Spikes (Agent list)
+15.3/1/40	weapons	Weapons	sure	item	throwing weapon Poison Darts of the Deceptor (Agent list)
+15.3/1/41	weapons	Weapons	sure	item	throwing weapon Tear of Oedipus (Agent list)
+15.4/1/6	weapons	Weapons	sure	mechanics	Parry and Riposte code turned off (weapons able to parry/riposte)
+15.4/1/8	weapons	Weapons	sure	mechanics	40 m maximum combat range cap enforced
+15.4/1/20	weapons	Weapons	likely	other	Keeper Fury program's Righteous Fury attack icon in the new GUI
+15.4/1/41	breeds	Atrox	sure		names an NPC that should look like an Atrox
+15.4/1/89	weapons	Weapons	sure	item	JAME Blaster damage and Max Beneficial Skill changed
+15.4/1/93	weapons	Weapons	sure	item	Immortal Katanas below QL 200 requirements and stats fixed
+15.4/1/94	weapons	Weapons	sure	item	Chimera firearms and Basic Firearm multi-wield rules
+15.4/1/96	breeds	Opifex	likely		Blackpack: armour/perk, Opifex only (game data)
+15.4/1/100	weapons	Weapons	sure	item	icon for the Inamorata Tonfa and its variations
+15.4/1/106	professions	Nano-Technician	likely		Enhanced Nano Damage: perk line 1-6, Nano-Technician (game data)
+15.4/1/107	weapons	Weapons	likely	weapon perk	Reaver perk line special attacks scale with 2-Handed Edged skill
+15.4/1/111	professions	Meta-Physicist;Nano-Technician	likely		Access Notum Source: perk action, needs Notum Source 1, Meta-Physicist, Nano-Technician (game data)
+15.4/1/152	weapons	Weapons	sure	item	JAME Blaster damage and Max Beneficial Skill changed
+15.4/1/156	weapons	Weapons	sure	item	Immortal Katanas below QL 200 requirements and stats fixed
+15.4/1/157	weapons	Weapons	sure	item	Chimera firearms and Basic Firearm multi-wield rules
+15.4/1/159	breeds	Opifex	likely		Blackpack: armour/perk, Opifex only (game data)
+15.4/1/163	weapons	Weapons	sure	item	icon for the Inamorata Tonfa and its variations
+15.4/1/169	professions	Nano-Technician	likely		Enhanced Nano Damage: perk line 1-6, Nano-Technician (game data)
+15.4/1/170	weapons	Weapons	likely	weapon perk	Reaver perk line special attacks scale with 2-Handed Edged skill
+15.4/1/174	professions	Meta-Physicist;Nano-Technician	likely		Access Notum Source: perk action, needs Notum Source 1, Meta-Physicist, Nano-Technician (game data)
+15.5.3/1/4	weapons	Weapons	likely	family	some recently introduced weapons more available
+15.5.4/1/4	weapons	Weapons	likely	special attack	Dimach recycle time above 1000 skill
+15.5.4/1/13	weapons	Weapons	likely	skill buff	Composite Physical Expertise programs now boost Martial Arts
+15.5.4/1/14	professions	Trader	sure		Relentless Slayer: nano, Trader (game data)
+15.5.4/1/14	weapons	Weapons	likely	other	nano no longer reduces the target's Ranged Weapons Initiative
+15.5.4/1/24	weapons	Weapons	sure	item	Queen Blade gets the CanBeParried flag
+15.5.4/1/25	professions	Bureaucrat;Engineer;Meta-Physicist;Trader	likely		Control Unit Chest Plate: armour/perk, Bureaucrat, Engineer, Meta-Physicist, Trader (game data)
+15.5.4/1/28	weapons	Weapons	sure	family	Meta-Physicist summoned snake staves (creation weapons) tweaked
+15.5.4/1/30	professions	Shade	sure		Trick Poker and Spike of Menace: weapon, Shade (game data)
+15.5.4/1/30	weapons	Weapons	sure	item	Trick Poker and Spike of Menace changed
+15.5.4/1/31	weapons	Weapons	sure	item	Inamorata Ocra Pistol faction requirement
+15.5.4/1/37	weapons	Weapons	likely	weapon perk	Snipe Shot 1 and Called Shot (rifle perk actions) no longer depend on other effects
+15.5.4/1/39	weapons	Weapons	likely	weapon perk	Weapon Bash, Laser Paint Target, Triangulate Target, Napalm Spray use Assault Rifle as attack skill
+15.5.4/1/40	professions	Soldier	sure		Violence: perk action, needs Special Forces 8, Soldier (game data)
+15.5.4/1/41	professions	Trader	sure		Accumulator: perk line, Trader (game data)
+15.5.4/1/42	professions	Enforcer;Martial Artist	sure		Big Smash, Followup Smash, Blindside Blow: perk actions, need Brawler 2/4/6, Enforcer, Martial Artist (game data)
+15.5.4/1/42	weapons	Weapons	likely	weapon perk	Brawler perk attacks scale with Brawl skill
+15.5.5/1/2	professions		sure		Dimach named only as one of several weapon special attacks in a change for everyone: a general weapons change, not a profession change
+15.5.5/1/2	weapons	Weapons	likely	special attack	special attacks (Brawl, Fast Attack, Backstab, Fling Shot, Burst, Full Auto) check defensive skills
+15.5.5/1/3	weapons	Weapons	sure	mechanics	Fling Shot, Burst, Full Auto and Aimed Shot deduct ammo from the weapon
+15.5.5/1/4	professions		sure		Dimach named only as one of several weapon special attacks in a change for everyone: a general weapons change, not a profession change
+15.5.5/1/4	weapons	Weapons	likely	special attack	SkillLockModifier no longer affects special-attack recycle times
+15.5.5/1/8	weapons	Weapons	likely	special attack	Stunned by Brawl counts as a stun
+15.5.5/1/17	weapons	Weapons	likely	skill buff	Soldier Heavy Weapons skill buffs last longer
+15.5.5/1/19	weapons	Weapons	likely	other	Martial Artist fist damage nanos (Fists of Shocking Touch, Fists of Fire) stacking
+15.5.5/1/38	weapons	Weapons	sure	mechanics	Heavy Weapons and Grenade weapons count as ranged weapons for actions
+15.5.5/1/40	professions	Meta-Physicist	likely		Channel Notum Vein: nano crystals, Meta-Physicist (game data)
+15.5.5/1/41	professions	Bureaucrat	likely		Malaise nano crystals (Malaise of Zeal/Fervor/Emotion/Motivation): Bureaucrat (game data)
+15.5.5/1/45	weapons	Weapons	sure	item	Prohibited Hand-Mortar of Bacam-Xum easier to wield, stats revised
+15.5.5/1/46	professions	Trader	likely		Delayed Health Payment ('health freeloader'): nano crystals, Trader (game data)
+15.5.5/1/57	weapons	Weapons	likely	weapon perk	perk attacks scale properly with attack skill above 1000
+15.5.5/1/59	professions	Engineer;Trader	sure		Ignition Flare: perk action, needs Tinkerer 4, Engineer, Trader (game data)
+15.5.5/1/61	professions	Adventurer;Agent;Doctor;Enforcer;Engineer;Fixer;Keeper;Soldier;Trader	likely		Energize: perk action, needs Power Up 1, Agent, Doctor, Engineer, Fixer, Soldier, Trader; Bio Regrowth: needs Bio Shielding 10, Adventurer, Enforcer, Engineer, Keeper; NCU Booster: needs Grid NCU Extension 1, Fixer (game data)
+15.5.5/1/63	professions	Fixer;Soldier	sure		Jarring Burst: perk action, needs SMG Mastery 5, Fixer, Soldier (game data)
+15.5.5/1/63	weapons	Weapons	likely	weapon perk	Jarring Burst (SMG Mastery perk action) stun visual
+15.5.5/1/64	professions	Enforcer;Martial Artist	sure		Big Smash: perk action, needs Brawler 2, Enforcer, Martial Artist (game data)
+15.5/1/23	professions	Agent	likely		Blast of Avoidance: nano, Agent (game data)
+15.5/1/27	professions	Soldier	sure		Titan Physique: nano, Soldier (game data)
+15.5/1/75	professions	Meta-Physicist;Shade	likely		Ectoplasm, Entophagous and Sombreous tattoos: armour/perk, Meta-Physicist, Shade (game data)
+15.5/1/77	weapons	Weapons	likely	other	a resource used for upgrading weapons sold by Yuttos
+15.5/1/80	weapons	Weapons	sure	item	Caterwaul Rifle made Agent only
+15.5/1/81	weapons	Weapons	sure	mechanics	Ranged Energy weapons count as ranged weapons
+15.5/1/86	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
+15.5/1/86	weapons	Weapons	sure	item	Nippy John Stiletto level requirement and minimum damage
+15.5/1/88	professions	Adventurer;Martial Artist	likely		The Sacrificed Bracelet of Kay: armour/perk, Adventurer, Martial Artist (game data)
+15.5/1/91	breeds	Nanomage	likely		Shades of Lucubration: armour/perk, Nanomage only (game data)
+15.5/1/95	breeds	Nanomage	sure		names the Omni-Tek Nanomage Shadowbreed
+15.5/1/96	breeds	Solitus	sure		names the clan Solitus Shadowbreed
+15.5/1/97	breeds	Solitus	sure		names the clan Solitus Shadowbreed
+15.5/1/98	professions	Adventurer;Bureaucrat;Doctor;Engineer;Meta-Physicist	sure		Pistol Mastery: perk line 1-10, Adventurer, Bureaucrat, Doctor, Engineer, Meta-Physicist (game data)
+15.5/1/98	weapons	Weapons	likely	weapon perk	Pistol Mastery perk attacks scale with pistol skill
+15.5/1/99	professions	Adventurer	sure		Devour: perk action, needs Ferocity of Nature 1, Adventurer (game data)
+15.5/1/100	professions	Enforcer	likely		Taunt: perk action, needs Manners of Mongo 1, Enforcer (game data)
+15.5/1/104	weapons	Weapons	likely	weapon perk	combining the rifle/assault rifle perk attacks Triangulate Target and Called Shot
+15.5/1/105	professions	Bureaucrat;Doctor;Meta-Physicist;Nano-Technician	sure		Dazzle with Lights: perk action, needs Starfall 1, Bureaucrat, Doctor, Meta-Physicist, Nano-Technician (game data)
+15.5/1/106	professions	Adventurer;Agent;Enforcer;Fixer;Keeper;Soldier	likely		Detonate Stoneworks: perk action, needs Mountaineer 5, Adventurer, Agent, Enforcer, Fixer, Keeper, Soldier (game data); Stoneworks itself is Adventurer
+15.5/1/111	professions	Adventurer;Enforcer;Engineer;Keeper	sure		Bio Cocoon: perk action, needs Bio Shielding 3, Adventurer, Enforcer, Engineer, Keeper (game data)
+15.5/1/112	professions	Engineer	sure		Deconstruction: perk action, needs Mechanic 6, Engineer (game data)
+15.5/1/115	professions	Adventurer	sure		Outdoorsman: perk line 1-3, Adventurer (game data)
+15.5/1/118	professions	Bureaucrat	sure		Insurance Agent: perk line 1-5, Bureaucrat (game data); 'Agent' is only part of the perk's name
+15.5/1/119	professions	Fixer	likely		Escape: perk action, needs Thief 3, Fixer (game data)
+15.5/1/120	professions	Enforcer;Martial Artist	sure		Big Smash: perk action, needs Brawler 2, Enforcer, Martial Artist (game data)
+15.6.6/1/17	professions		sure		MTI 99 Agent Match Pistol and MTI 99 Rebel Match Pistol: weapon, open (game data); Agent is only part of the item name (owner)
+15.6.6/1/17	weapons	Weapons	sure	item	stun effect removed from the MTI 99 Agent and Rebel Match Pistols

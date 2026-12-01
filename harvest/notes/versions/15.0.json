@@ -1,0 +1,96 @@
+{
+ "version": "15.0",
+ "date": "2003-09-04",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: expansion release",
+ "note": "Shadowlands' box client. Live players patched from 14.9.1 straight to 15.0.1 on 4 September 2003, the day of the 15.0 notes (launcher 15, Upgrade: Shadowlands); the expansion went on sale 9 September 2003 (delayed from 22 July, then 26 August; rpgfan, worthplaying).",
+ "inventory_notes_in": "funcom, grey",
+ "notes": [
+  {
+   "heading": "Thursday September 4th 2003",
+   "date": "2003-09-04",
+   "text": "Game system changes and additions\nDeath system\n- We have a new system for handling loss of experience points (XP) when dying. XP lost will be placed in a pool, and not lost forever. Each time you get XP, you will get a bonus that is pulled from this pool, until the pool is empty and you have regained all the lost XP. The bonus is given as a percentage of the XP you gain by normal means, and starts at 30%. Thus, if you have lost 30000 XP, and get 1000 XP per monster killed, you will get a 300 XP bonus per kill, and have all the lost XP back after 100 kills. This percentage can be increased, e.g. by Bureaucrat nano programs.\nSkills\n- A change has been made to the way skill is calculated to determine your damage multiplier. This kicks in at 1000 Attack Rating. Each profession now has a different multiplier scale above 1000 AR, so two different professions using the same weapon with the same AR will not necessarily do the same damage.\n- The Martial Arts combat templates (used when you fight with bare hands) have been updated, and now continue to improve when going above 1000 in Martial Arts skill. Martial Artists (the profession) have received a boost to their barehanded attacks compared to other professions.\n- Parry now has a higher chance of success. However, it also requires that you wield a weapon suitable for parrying, and that the incoming attack is performed with a weapon that can be parried.\n- Riposte has become an automatic skill, just like parry. If you succeed in riposting, you will block the incoming attack and perform an attack of opportunity on the attacker. This attack is instant and free, not interrupting any other actions you may be performing. Riposte is checked before Parry, has a lower base chance of success than Parry, and has the same requirements to defender and attacker weapons as Parry.\n- New special attack: Backstab. This is available to Adventurers and Shades only, and only when reaching 340 or 110 in base (non-buffed) Sneak Attack skill, respectively. A backstab can only be performed on a target that's not paying attention to you, and only when located behind the target. A damage multiplier is added at 540 (Adventurer) or 235 (Shade) in skill, and a critical hit modifier will be added at 625 (Adventurer) or 420 (Shade) in skill.\n- The rate of increase for doing a critical with Sneak Attack has been lowered when the Sneak Attack skill goes above 1000. It still goes up, only more slowly than below 1000 in skill.\n- Dimach now increase in power above 1000 in skill. Martial Artists will also notice the attack recycling faster above 1000 in skill.\nNano Technology\n- Nano programs have new rules for stacking (working together) and overwriting (more powerful programs replacing weaker ones).\n- Nano programs belonging to a program line will now have this line displayed in their description.\n- There is now a hard cap on the effect you can achieve with nanopoint reduction items. This cap is based on your breed, and is as follows: nano 55%, solitus and opifex 50%, atrox 45%.\n- You can no longer be teleported when rooted or stunned. This includes evacuation programs.\nCombat\n- The aggression slider (also known as AggDef, or Def / Agg slider) now has a bigger effect on defensive skills.\n- You can now switch combat target without ending combat, by pressing Shift + 'q'.\nTeams\n- When entering playfields that might exist in several copies, all members of the team will end up in the same copy. An exception is when the playfield is already well above its normal population limit, in which case team members will end up in different copies.\nPets\n- Player controlled pets are no longer affected by fear nano programs.\n- You can select you pets (including service tower) with Shift + F1-F4.\n- Modification to the Meta-Physicists' pets whose attacks \"confuses and clouds the mind\". They should now be operating correctly, and work in the following way: When used against a mob, they will prohibit that mob from moving or fighting while the pet's attacks continues to land. When used against a player, they will prohibit the player from moving, but the player can still attack (you are not getting the ability to perma-stun a player).\n- Damages received and dealt by your pets can have their own colour and can be muted separatly from other damage types.\nMiscellaneous\n- It's now possible to crawl. While crawling, you can only attack with ranged weapons (no modifiers though), and the only way to end a crawl is by standing up.\n- You can now relax in style by doing a /lounge command while sitting. Return to sitting by pressing 'x'.\n- The maximum number of missions a character can have at any time has been increased from 3 to 9.\n- A jump limitation has been put in to prevent players from jumping too high.\n- The amount of items an apartment can contain has been increased from 10 to 30.\n- We have reduced the chance of taking damage when falling.\nPerformance\n- We made our Level of Detail (LOD) system a bit more intelligent. Objects in the world will change LOD more correctly.\n- Several improvements have been done to performance in indoor areas, including lighting calculation, visibility checks and objects fading into and out of view.\n- If trying to zone into a playfield whose server is under heavy load, the zoning will fail. When the server frame rate improves, you will be able to zone.\nNano programs\n- All start-up nano crystals have had their requirements to use lowered. You will no longer have to set any skills before uploading and using them. This step is part of our ongoing process to make the game easier to get into for newcomers.\n- Some nano programs might have a minimum execution time. This means that no matter how high initiative skills you gain, the execution time will not go below this value.\n- Programs designed to knock out people in Grid Armor now checks whether Grid Armor is worn, not the value of the target's AddAllDef modifier.\n- Nullity Sphere now checks whether they're already running, not the value of your Field Quantum Physics skill.\n- Several programs performing a nano shutdown effect on the user have had their shutdown values increased, and now debuff all nano skills with 4000 points.\n- Adventurers' direct damage programs (nukes) now check whether the needed polymorph is running, and no longer debuffs the Matter Creation skill.\n- Meta-Physicists' programs for reducing the chance of being interrupted while executing programs now actually do that, instead of increasing the chance.\n- Meta-Physicists' Infuse with Knowledge buffs now last for 50 minutes as they were intended.\n- The Meta-Physicists' Evocation line of pet buffs has been increased in duration somewhat. They start at 2 minutes in duration and scale up to 7 minutes. MPs are seen to need to continually 'pump' their anger into their pets, but this longer duration will mean they only need to do an Evocation at the start of a fight, and not continuously during it.\n- Executing them again will now recharge Fixers’ NCU buffs.\nWorld\n- You are no longer allowed to summon players into Condemned subway.\nMonsters and Non-Player Characters (mobs)\nCombat\n- Mobs see sitting and heavily injured characters as easy kills, and are very likely to attack them.\n- Mobs will use all special attacks their weapons can perform. The amount of damage they can do with these attacks is limited, to prevent them from becoming too tough.\nOther changes\n- Mobs no longer take damage from the environment, e.g. acid pools and lava\nItems\nTweaks and corrections\n- You might find items that buff a stat called \"Skill Lock Modifier\". This is not a new stat - we just haven't used it much before. This stat reduces the time your skill is locked by 1 percent per point. On e.g. a First Aid Kit - Skill Lock Modifier 15 would decrease the First Aid lock time from 20 seconds to 17 seconds. A lock can never be reduced by more than 50% of the original time.\n- We have fixed some misleading element in the description on the Bracer of Pacifism.\n- Martial Arts special attacks can now be used while wielding martial arts weapons (weapons with Martial Arts skill as requirement).\n- Cluster Bullets now require that you are in combat, and that you are using a sub-machine gun.\n- Some weapons might have minimum attack and recharge periods. This means that no matter how high initiative skills you gain, the weapon won't attack more often than the total of these minimum periods.\n- All weapons in the game have now got a new stat. It is called \"Max Beneficial Skill\". You have probably noticed that the higher skill you have with a weapon, the higher damage you do. \"Max Beneficial Skill\" is a cap that we have placed on all weapons for balance purposes - to give us better control with the damage weapons do. We have tried to make sure that this doesn't make many of the old weapons less effective, but there are many hundred weapons in the game (many thousands with all the variations), so glitches might have happened. In a few cases we might also consciously have reduced the effectiveness of certain weapons. The full skill is still used for determining your chance to hit with your weapon.\n- Parrying now depends on the weapons used by the attacker and the defender. Parrying is only possible if the attacker's weapon can be parried, and the defender's weapon is useable for parrying.\n- Forms used to change side to clan or Omni-Tek requires those with the Shadowlands expansion pack to not have a negative faction rating with the side you're attempting to change to. They have also had their description corrected with regards to time between using two forms.\n- A change has been made to the Bloodleech and Bloodslave rings. The amount of health regained when using these rings is now based on the amount of damage inflicted (75% returned for the Bloodleech and 67% for the Bloodslave, as before). If the target of the ring effect lowers (through reflects, for example) the amount of damage inflicted, the amount you are healed will also be lowered.\n- The problem with zoning in a vehicle when you exactly match the requirement and still dropped you out of the vehicle has been fixed.\n- Nano Technicians can now use the Primeval Skull.\nTechnical\n- New Graphical User Interface (GUI)! We have added major parts of the new GUI, which we will continue to expand on in the updates to come. To activate the new GUI, go to Options (F10), open the Misc window and select \"Enable new control panel\". You'll need to exit the game and log in again for it to be activated.\n- When shots fired from ranged weapons miss their target, the visual tracer now takes a more appropriate direction.\n- Some bugs in the Short Transfer Uniform Controlled Kick system (also known as /stuck) have been fixed. The system will now work while swimming, provided you don't move around, and provide better arrival locations. Omni-Trans would like to apologize for any inconvenience the bugs may have caused.\n- Fixed so that using chat refs and %t commands work on the same line of chat.\n- 640 x 480 resolution is no longer supported. The minimum resolution is now 800 x 600.\n- Your character will turn transparent when you move the camera close to him. This can be disabled/tweaked under he Option/Environment panel.",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 15",
+     "date": "",
+     "filed": "dated list, the day it came out",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=15"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20031004)",
+     "date": "2003-10-04",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20031004161127/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_1.html (20040208)",
+     "date": "2004-02-08",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20040208093149/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_0_1.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_1.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20070514121401/http://anarchy-online.com:80/content/game/inproduction/live/old/15_0_1.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2072: Version 15.0 (Upgrade: Shadowlands) Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20080204024722/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2072&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=15)",
+     "date": "2007-10-28",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20071028020703/http://launcher.anarchy-online.com/patches/patch.html?patch_id=15"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=15)",
+     "date": "2008-10-19",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20081019200223/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=15"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=15)",
+     "date": "2009-04-30",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20090430164547/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=15"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=15)",
+     "date": "2012-02-06",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20120206145646/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=15"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=15)",
+     "date": "2016-07-27",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20160727074910/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=15"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=15)",
+     "date": "2018-02-17",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20180217152913/http://launcher.anarchy-online.com:80/patches?patch_id=15"
+    }
+   ]
+  }
+ ]
+}

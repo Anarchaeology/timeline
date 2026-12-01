@@ -1,0 +1,388 @@
+// The patch notes timeline: filters, search across every note (data/search.json, fetched the first time someone
+// types), and versions opened in place (their notes taken from the version's own page, v/<version>.html).
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const list = $('#timeline');
+  const rows = [...list.children];
+  const q = $('#q'), year = $('#year'), era = $('#era'), count = $('#count');
+  const pick = $('#tagpick'), chips = $('#chips'), tagn = $('#tagn');
+  let index = null, lower = null, loading = null, tags = null, tagLoading = null;
+  let onlyHits = false;      // "Matching lines only", shared by every opened version
+
+  // the index holds each version's text as written: lowered once to search, kept as written for the row's snippet
+  function loadIndex() {
+    if (!loading) loading = fetch('data/search.json').then(r => r.json()).then(j => {
+      index = j; lower = {};
+      for (const k in j) lower[k] = j[k].toLowerCase();
+      apply();
+    });
+    return loading;
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const words = () => q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  // one pattern for all the words, longest first so "nano" doesn't cut "nanos" short
+  const wordRe = ts => ts.length ? new RegExp([...ts].sort((a, b) => b.length - a.length)
+    .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi') : null;
+  // text with the words marked, as HTML
+  const markHtml = (s, re) => { let out = '', last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + `<mark class="hit">${esc(m[0])}</mark>`; last = m.index + m[0].length; }
+    return out + esc(s.slice(last)); };
+
+  // while searching, a row shows the words around its first match instead of its first line
+  const snips = new Map();
+  function showSnip(li, ts, re) {
+    const sn = li.querySelector('button.row .snip');
+    if (!sn) return;
+    if (!snips.has(sn)) snips.set(sn, sn.innerHTML);
+    const text = re && index && index[li.dataset.v];
+    re && (re.lastIndex = 0);
+    const m = text && re.exec(text);
+    if (!m) { sn.innerHTML = snips.get(sn); return; }
+    let s = Math.max(0, m.index - 45);
+    if (s > 0) { const sp = text.indexOf(' ', s); s = sp >= 0 && sp < m.index ? sp + 1 : s; }
+    const badge = sn.querySelector('.badge');
+    sn.innerHTML = (badge ? badge.outerHTML + ' ' : '') + (s > 0 ? '…' : '') + markHtml(text.slice(s, m.index + 320), re);
+  }
+  // the tags of every note line (data/tags.json), fetched the first time a tag is picked
+  function loadTags() {
+    if (!tagLoading) tagLoading = fetch('data/tags.json').then(r => r.json()).then(j => { tags = j.lines; apply(); });
+    return tagLoading;
+  }
+  const chosen = () => [...pick.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+  const mode = () => pick.querySelector('input[name=tagmode]:checked').value;
+  // a line matches when it carries any of the chosen tags, or all of them
+  const lineOk = (ts, want, m) => m === 'all' ? want.every(t => ts.includes(t)) : want.some(t => ts.includes(t));
+  const versionOk = (v, want, m) => Object.values((tags && tags[v]) || {}).some(ts => lineOk(ts, want, m));
+
+  // in an opened version, the lines the chosen tags point at
+  function markLines(box, v) {
+    const want = chosen(), m = mode(), lines = (tags && tags[v]) || {};
+    for (const el of box.querySelectorAll('[data-l]'))
+      el.classList.toggle('tag-hit', want.length > 0 && lineOk(lines[el.dataset.l] || [], want, m));
+  }
+
+  // ...and the searched words, wherever they are in its notes
+  function markWords(notes, re) {
+    for (const mk of notes.querySelectorAll('mark.hit')) mk.replaceWith(...mk.childNodes);
+    notes.normalize();
+    if (!re) return;
+    const walk = document.createTreeWalker(notes, NodeFilter.SHOW_TEXT,
+      { acceptNode: n => n.parentElement.closest('.popout') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const found = [];
+    while (walk.nextNode()) { re.lastIndex = 0; if (re.test(walk.currentNode.nodeValue)) found.push(walk.currentNode); }
+    for (const n of found) {
+      const t = n.nodeValue, frag = document.createDocumentFragment();
+      let last = 0, m; re.lastIndex = 0;
+      while ((m = re.exec(t))) {
+        frag.append(t.slice(last, m.index));
+        const mk = document.createElement('mark'); mk.className = 'hit'; mk.textContent = m[0]; frag.append(mk);
+        last = m.index + m[0].length;
+      }
+      frag.append(t.slice(last)); n.replaceWith(frag);
+    }
+  }
+
+  // the matching lines of an opened version, in order: lines the tags point at and lines holding a searched word
+  function hitLines(notes) {
+    const set = new Set();
+    for (const el of notes.querySelectorAll('.tag-hit, mark.hit'))
+      set.add(el.classList.contains('tag-hit') ? el : el.closest('[data-l], li, p, h2, h3, h4, summary') || el);
+    return [...set].sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  }
+
+  // the bar above an opened version's notes: how many lines match, a step to each, and "Matching lines only"
+  function refresh(box, v, re) {
+    const notes = box.querySelector('.notes');
+    if (!notes) return;
+    markLines(box, v); markWords(notes, re);
+    const hits = box._hits = hitLines(notes); box._at = -1;
+    for (const el of notes.querySelectorAll('.cur')) el.classList.remove('cur');
+    let bar = box.querySelector('.findbar');
+    if (!bar) {
+      box.insertAdjacentHTML('afterbegin', '<div class="findbar"><span class="fcount" aria-live="polite"></span>'
+        + '<button type="button" class="fstep" data-d="-1" aria-label="Previous matching line">↑</button>'
+        + '<button type="button" class="fstep" data-d="1" aria-label="Next matching line">↓</button>'
+        + '<label><input type="checkbox" class="fonly"> Matching lines only</label></div>');
+      bar = box.querySelector('.findbar');
+    }
+    bar.hidden = !hits.length;
+    bar.querySelector('.fonly').checked = onlyHits;
+    bar.querySelector('.fcount').textContent = hits.length === 1 ? '1 matching line' : `${hits.length} matching lines`;
+    showOnly(box);
+  }
+  function showOnly(box) {
+    const notes = box.querySelector('.notes'), hits = box._hits || [], on = onlyHits && hits.length > 0;
+    const near = el => hits.some(h => el === h || el.contains(h) || h.contains(el));
+    // a section's heading stays above its matching lines: an h4, or a line followed by a list
+    const heading = el => /^H[2-4]$/.test(el.tagName) || (el.tagName === 'P' && el.nextElementSibling && el.nextElementSibling.tagName === 'UL');
+    const sectionHits = el => { for (let s = el.nextElementSibling; s && !heading(s); s = s.nextElementSibling) if (near(s)) return true; return false; };
+    for (const el of notes.querySelectorAll('[data-l]'))
+      el.classList.toggle('nohit', on && !near(el) && !(heading(el) && sectionHits(el)) && !el.classList.contains('linked'));
+    if (on) for (const d of notes.querySelectorAll('details')) if (hits.some(h => d.contains(h))) d.open = true;
+  }
+  function step(box, d) {
+    const hits = box._hits || [];
+    if (!hits.length) return;
+    if (hits[box._at]) hits[box._at].classList.remove('cur');
+    box._at = box._at < 0 ? (d > 0 ? 0 : hits.length - 1) : (box._at + d + hits.length) % hits.length;
+    const el = hits[box._at], det = el.closest('details');
+    if (det) det.open = true;
+    el.classList.add('cur');
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    box.querySelector('.fcount').textContent = `${box._at + 1} of ${hits.length} matching lines`;
+  }
+
+  // a chip for each filter in use (owner, 1 Dec 2026: an Era or Year is easy to forget once chosen): Era and Year
+  // first, then the tags; removing a chip resets its dropdown or unticks its tag
+  function showChips(want) {
+    const sel = [[era, 'Era'], [year, 'Year']].filter(([s]) => s.value);
+    chips.hidden = !want.length && !sel.length;
+    tagn.textContent = want.length ? `(${want.length})` : '';
+    chips.innerHTML = sel.map(([s, name]) => {
+      const label = `${name}: ${s.options[s.selectedIndex].textContent.trim()}`;
+      return `<button type="button" class="chip" data-clear="${s.id}" aria-label="Remove ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`;
+    }).join('') + want.map(k => {
+      const label = pick.querySelector(`input[value="${k}"]`).dataset.label;
+      return `<button type="button" class="chip" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
+    }).join('') + (want.length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
+  }
+
+  function apply() {
+    const terms = words(), re = index ? wordRe(terms) : null;
+    const y = year.value, er = era.value, want = chosen(), m = mode();
+    showChips(want);
+    const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
+    if (terms.length && !index) { loadIndex(); count.textContent = 'Loading the notes to search…'; }
+    if (want.length && !tags) { loadTags(); count.textContent = 'Loading the tags…'; }
+    const match = v => !terms.length || (lower && terms.every(t => v.startsWith(t) || (lower[v] || '').includes(t)));
+    const tagged = v => !want.length || (tags && versionOk(v, want, m));
+    let shown = 0, total = 0, lastYear = null, yearHas = {};
+    for (const li of rows) {
+      if (li.classList.contains('v')) {
+        total++;
+        const ok = (!y || li.dataset.year === y) && inEra(li)
+          && match(li.dataset.v) && tagged(li.dataset.v);
+        li.hidden = !ok;
+        if (ok) { shown++; yearHas[li.dataset.year] = true; showSnip(li, terms, re); }
+      }
+    }
+    for (const li of rows) {
+      if (li.classList.contains('event')) {
+        const text = (li.querySelector('.title') || li).textContent.toLowerCase();   // not its threads' titles
+        // an event shows in its year; while searching, only if its own words match
+        li.hidden = (y && li.dataset.year !== y) || !inEra(li) || want.length > 0      // events carry no tags
+          || (terms.length > 0 && !terms.every(t => text.includes(t)));
+        if (!li.hidden) yearHas[li.dataset.year] = true;
+      }
+    }
+    // a year's heading shows when anything under it does (2000 has only the beta's events)
+    for (const li of rows) if (li.classList.contains('year')) li.hidden = !yearHas[li.dataset.year];
+    if (!(terms.length && !index) && !(want.length && !tags))
+      count.textContent = shown === total ? `${total} versions` : `${shown} of ${total} versions`;
+    for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, re); }
+    syncUrl();
+  }
+  const searchRe = () => index ? wordRe(words()) : null;
+
+  let timer;
+  q.addEventListener('input', () => { unlink(); clearTimeout(timer); timer = setTimeout(apply, 150); });
+  q.addEventListener('focus', loadIndex, { once: true });
+  // changing what is shown leaves a linked line behind: it belonged to the view the link described
+  year.addEventListener('change', () => { unlink(); apply(); });
+  era.addEventListener('change', () => { unlink(); apply(); });
+  pick.addEventListener('change', () => { unlink(); apply(); });
+  $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; apply(); });
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    unlink();
+    if (b.dataset.clear) $('#' + b.dataset.clear).value = '';
+    else pick.querySelector(`input[value="${b.dataset.k}"]`).checked = false;
+    apply();
+  });
+  // the panel sits in the pinned search area, so the page can't scroll to its end: it stops at the window's bottom
+  // edge and scrolls inside instead
+  pick.addEventListener('toggle', () => {
+    const pnl = pick.querySelector('.tagpanel');
+    if (!pick.open || !pnl) return;
+    pnl.style.maxHeight = '';
+    const r = pnl.getBoundingClientRect();
+    if (r.bottom > innerHeight - 12) pnl.style.maxHeight = Math.max(180, innerHeight - r.top - 16) + 'px';
+  });
+  // the panel closes on a click outside it or Escape
+  document.addEventListener('click', e => { if (pick.open && !pick.contains(e.target)) pick.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); } });
+
+  // the bar's steps and switch
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.fstep');
+    if (b) step(b.closest('.open'), +b.dataset.d);
+  });
+  list.addEventListener('change', e => {
+    if (!e.target.classList.contains('fonly')) return;
+    unlink();
+    // like opening or closing a row: the switch's bar stays where it is on screen, everything above it too, and
+    // only what is below it changes
+    const box = e.target.closest('.open'), bar = e.target.closest('.findbar'), hits = box._hits || [];
+    const barWas = bar.getBoundingClientRect().top, below = bar.getBoundingClientRect().bottom;
+    // the bar pinned under the search while its version's notes scroll by: the notes above it have scrolled out
+    // of sight, so the matching line just under the bar (the one stepped to, else the first in view) holds
+    // still as well, as near as the bar allows
+    const pinned = barWas > box.getBoundingClientRect().top + 4;
+    const anchor = pinned && (box.querySelector('.notes .cur') || hits.find(h => h.getBoundingClientRect().bottom > below));
+    const was = anchor && anchor.getBoundingClientRect().top;
+    onlyHits = e.target.checked;
+    for (const b of list.querySelectorAll('.open[data-loaded]')) { const c = b.querySelector('.fonly'); if (c) c.checked = onlyHits; showOnly(b); }
+    syncUrl();
+    // measured from the version's box, not the bar: a sticky bar reads wrong while its box is off screen
+    const by = top => window.scrollBy({ top, behavior: 'instant' });
+    const barAt = () => box.getBoundingClientRect().top + (parseFloat(getComputedStyle(box).paddingTop) || 0);
+    if (anchor) {
+      by(anchor.getBoundingClientRect().top - Math.min(innerHeight - 60, Math.max(below + 8, was)));
+      if (barAt() > barWas) by(barAt() - barWas);    // not enough above the line to keep the bar pinned
+    } else by(barAt() - barWas);
+  });
+  // the bar stays in view just under the search and filters while its version's notes scroll by
+  const ctl = $('.controls');
+  if (ctl && window.ResizeObserver)
+    new ResizeObserver(() => document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px')).observe(ctl);
+
+  // open a version in place: its notes from its own page
+  async function openVersion(li, open) {
+    const btn = li.querySelector('button.row'), box = li.querySelector('.open'), v = li.dataset.v;
+    btn.setAttribute('aria-expanded', open); li.classList.toggle('is-open', open); box.hidden = !open;
+    // the version's own page: an icon at the right end of its row while it is open (beside the row's button, not in
+    // it - the button opens and closes; the right edge of the notes is left to the line links)
+    if (open && !li.querySelector(':scope > .popout'))
+      btn.insertAdjacentHTML('afterend', `<a class="popout" href="v/${v}.html" title="Open ${v}'s own page" aria-label="Open ${v}'s own page">`
+        + '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>');
+    if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
+    syncUrl();
+    if (!open || box.dataset.loaded) return;
+    box.innerHTML = '<p class="loading">Opening…</p>';
+    try {
+      const page = new DOMParser().parseFromString(await (await fetch(`v/${encodeURIComponent(v)}.html`)).text(), 'text/html');
+      const notes = page.querySelector('#notes');
+      for (const a of notes.querySelectorAll('a[href]')) {
+        const h = a.getAttribute('href');
+        if (!/^(https?:|#|mailto:)/.test(h)) a.setAttribute('href', 'v/' + h);
+      }
+      // in the timeline, straight into the changes: Funcom's preamble (the version and date again) and the sources
+      // stay on the version's own page, which the icon at the row's right end opens
+      for (const el of notes.querySelectorAll('.pre, .src')) el.remove();
+      box.innerHTML = `<div class="notes">${notes.innerHTML}</div>`;
+      box.dataset.loaded = '1';
+      refresh(box, v, searchRe());
+    } catch (err) {
+      box.innerHTML = `<p class="loading">Couldn't open ${v}. <a href="v/${v}.html">Its own page</a></p>`;
+    }
+  }
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('button.row');
+    if (btn) openVersion(btn.parentElement, btn.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // --- links: the address bar always holds the view, so copying it shares it ---
+  // ?q=search&tags=pets,engineer&all=1&era=..&year=..&open=18.7,15.5&only=1#18.7/1/380 (the last part: one line,
+  // version/set/line). A pixel scroll position isn't shared - it means nothing on another screen - but a line is.
+  let linked = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
+  const lineVersion = id => id.split('/')[0];
+  function viewUrl() {
+    const p = [], add = (k, v) => p.push(k + '=' + encodeURIComponent(v).replace(/%2C/g, ','));
+    if (q.value.trim()) add('q', q.value.trim());
+    const want = chosen();
+    if (want.length) { add('tags', want.join(',')); if (mode() === 'all') add('all', '1'); }
+    if (era.value) add('era', era.value);
+    if (year.value) add('year', year.value);
+    const open = [...list.querySelectorAll('.v.is-open')].map(li => li.dataset.v);
+    if (open.length) add('open', open.join(','));
+    if (onlyHits) add('only', '1');
+    if (linked && !open.includes(lineVersion(linked))) linked = '';
+    return location.pathname + (p.length ? '?' + p.join('&') : '') + (linked ? '#' + linked : '');
+  }
+  function syncUrl() { if (!ready) return; try { history.replaceState(history.state, '', viewUrl()); } catch (err) {} }
+  // the view a link describes, put into the search, tags, Era, Year and the switch; returns the versions to open
+  function readUrl() {
+    const p = new URLSearchParams(location.search), h = decodeURIComponent(location.hash.slice(1));
+    q.value = p.get('q') || '';
+    const want = (p.get('tags') || '').split(',').filter(Boolean);
+    for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = want.includes(c.value);
+    pick.querySelector(`input[name=tagmode][value="${p.get('all') ? 'all' : 'any'}"]`).checked = true;
+    for (const [sel, v] of [[era, p.get('era') || ''], [year, p.get('year') || '']])
+      sel.value = [...sel.options].some(o => o.value === v) ? v : '';
+    onlyHits = p.get('only') === '1';
+    linked = /^[\d.]+\/\d+\/\d+$/.test(h) ? h : '';
+    const open = (p.get('open') || '').split(',').filter(Boolean);
+    if (linked && !open.includes(lineVersion(linked))) open.push(lineVersion(linked));
+    return open;
+  }
+  // the linked line: scrolled to and marked (teal, labelled - the amber outline is the line stepped to), shown even
+  // when Matching lines only would hide it
+  function unlink() { linked = ''; for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked'); }
+  function lineEl(id) {
+    const v = lineVersion(id), li = list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
+    return li && li.querySelector(`.notes [data-l="${CSS.escape(id.slice(v.length + 1))}"]`);
+  }
+  function goToLine() {
+    const el = linked && lineEl(linked);
+    if (!el) return;
+    for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked');
+    el.classList.add('linked'); el.classList.remove('nohit');
+    const det = el.closest('details'); if (det) det.open = true;
+    el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+
+  // copying a link to one line (the link icon at a line's end, on hover or tap); the whole view is shared from the
+  // address bar (owner, 1 Dec 2026: no Copy link button - it confused casual readers)
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast);
+  let toastTimer;
+  function copy(url, said) {
+    const full = new URL(url, location.href).href;
+    const done = ok => { toast.textContent = ok ? said : 'Copy this link: ' + full; toast.classList.add('on');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), ok ? 1800 : 6000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(full).then(() => done(true), () => done(false)); else done(false);
+  }
+  const lbtn = document.createElement('button');
+  lbtn.type = 'button'; lbtn.className = 'linkline'; lbtn.title = 'Copy a link to this line'; lbtn.setAttribute('aria-label', 'Copy a link to this line');
+  lbtn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  list.addEventListener('mouseover', e => {
+    const el = e.target.closest('.notes [data-l]');
+    if (el && lbtn.parentElement !== el) el.append(lbtn);
+  });
+  lbtn.addEventListener('click', e => {
+    e.stopPropagation();
+    // the line alone, in its whole note (owner, 1 Dec 2026: "just a direct line link"): not this view's search or
+    // filters, and the address bar goes on holding the view
+    const el = lbtn.parentElement, v = el.closest('li.v').dataset.v;
+    copy(`${location.pathname}#${v}/${el.dataset.l}`, 'Link to this line copied');
+  });
+
+  readUrl();
+  apply();
+
+  // Back, Forward and reload bring the place on the page back too (kept with this page's own history entry); a
+  // shared link opens at its line, or at its first opened version
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';    // the page is too short until the versions reopen
+  function keep() { try { history.replaceState({ ...(history.state || {}), timeline: { y: scrollY } }, ''); } catch (err) {} }
+  window.addEventListener('pagehide', keep);
+  document.addEventListener('click', e => { if (e.target.closest('a[href]')) keep(); }, true);    // before a link leaves
+  async function restore(open, fresh) {
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+    const kept = !fresh && (nav === 'back_forward' || nav === 'reload') && history.state && history.state.timeline;
+    // what the opened versions' heights depend on, before they open
+    await Promise.all([q.value.trim() && loadIndex(), chosen().length && loadTags()].filter(Boolean));
+    apply();
+    for (const v of open) { const li = list.querySelector(`.v[data-v="${CSS.escape(v)}"]`); if (li) await openVersion(li, true); }
+    ready = true; syncUrl();
+    if (kept && kept.y != null) window.scrollTo({ top: kept.y, behavior: 'instant' });
+    else if (linked) goToLine();
+    else if (open.length) { const li = list.querySelector(`.v[data-v="${CSS.escape(open[0])}"]`);
+      if (li) window.scrollTo({ top: li.getBoundingClientRect().top + scrollY - $('.controls').offsetHeight - 8, behavior: 'instant' }); }
+  }
+  // a page the browser kept whole (its back-forward cache) is already as it was left; otherwise the address says
+  // what to show (read again: the browser may put the form back after this script ran)
+  window.addEventListener('pageshow', e => { if (!e.persisted) restore(readUrl()); });
+  // a link pasted over this one that differs only after the # (another line) doesn't reload the page
+  window.addEventListener('hashchange', () => restore(readUrl(), true));
+})();

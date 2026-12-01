@@ -1,0 +1,154 @@
+{
+ "version": "14.6.1",
+ "date": "2002-11-08",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 8 (Build Notes v14.6.0): Changes 08.11.02, matched by Funcom's patch file of 2002-11-08 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 08.11.02",
+   "date": "2002-11-08",
+   "text": "- Selling a Unique item should now properly enable you to pick up a new one of the same type.\n- Inventory shuffling, and resetting of the AGG/DEF bar and other settings, has been removed.\n- Mobs should no longer hit you after they’re dead.\n- A crash related to turning off \"show all names\" has been resolved.\n- A Unique item stored in a bag which is being moved from your bank to your inventory will be returned to the bank if you already have such a Unique item in your inventory. The message explaining this was missing in 14.6.0.\n- Mission keys are no longer Unique.\n- High Commander Brock now correctly returns the Commander of Tir Ring after inspecting it.\n- All map items now give you the correct map when uploaded.\n- Fixed Bird of Prey - somewhat. A bit of history from Gaute:\n- The Martial Art's special attack was broken. You could use a QL 200 bird of prey at around level 50-80, as the use requirements were only 250(!!) at QL 200. This was of course very broken. When we changed BoP, we set the damage up from an average of 350 (at QL 200) to 500 flat. (Remember also this damage now ignores AC - thus becoming even more powerful!)\n- When we added QL 300 BoPs we could NOT have the same broken requirements, because the damage goes up very much! The Bird of Prey also has a 30% chance of stunning the opponent at QL 200 - that is very powerful. All goes in favour of making BoP working in a more predictable manner.\n- Anyways - we have made the QL 200 get 750 and not 950 in Martial Arts use requirements. We are NOT going back to making it 250, though. I am sorry for this inconvenience, but getting a lower level bird of prey should be relatively ok.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 8",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=8"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_6_0.html (20030210)",
+     "date": "2003-02-10",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20030210071233/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_6_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2068: Version 14.6 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204045445/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2068&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=8)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028020624/http://launcher.anarchy-online.com/patches/patch.html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=8)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200528/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=8)",
+     "date": "2009-04-30",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090430161710/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=8)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206182843/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=8)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727080529/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=8)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217152852/http://launcher.anarchy-online.com:80/patches?patch_id=8"
+    }
+   ]
+  },
+  {
+   "heading": "Changes 13.11.02",
+   "date": "2002-11-13",
+   "text": "- NPCs using pets have been further tweaked; the NPC will no longer spawn pets above their own level, and never above level 150. In addition, NPCs will no longer use their pets unless confronted by more than one player character.\n- Fixed a bug with closing the overflow window while it contained a Unique. You will no longer be blocked from obtaining a new Unique of the type that was in the window.\n- You can no longer loot your corpse, but will have to wait for your items to appear in the reclaim booth.\n- A resurrection point in Rome has been moved out of the city wall.\n- A crash related to team mission bosses has been fixed.\n- Fixed a bug making Odis Mady stop talking when asked a specific question.\n- A problem with initiating a conversation with some aggressive \"partners\" in the second Fixer Grid mission has been solved.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 8",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=8"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_6_0.html (20030210)",
+     "date": "2003-02-10",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030210071233/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_6_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2068: Version 14.6 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204045445/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2068&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=8)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020624/http://launcher.anarchy-online.com/patches/patch.html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=8)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200528/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=8)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430161710/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=8)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206182843/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=8)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727080529/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=8"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=8)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217152852/http://launcher.anarchy-online.com:80/patches?patch_id=8"
+    }
+   ]
+  }
+ ]
+}

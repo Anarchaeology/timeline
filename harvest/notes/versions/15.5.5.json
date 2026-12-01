@@ -1,0 +1,96 @@
+{
+ "version": "15.5.5",
+ "date": "2004-07-20",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Tuesday July 20th 2004: Version 15.5.5",
+   "date": "2004-07-20",
+   "text": "Game Mechanics\n- The special attacks Brawl, Fast Attack, Backstab, Fling Shot, Burst and Full Auto now check against defensive skills when calculating the chance to hit. Note that Full Auto always did this, except on the first bullet. Aimed Shot, Sneak Attack and Dimach works as before, at least for now. We've also corrected some bugs in the special attack code, like reporting misses twice, and we've done some tweaking of the to-hit chances.\n- Fling Shot, Burst, Full Auto and Aimed Shot now deduct ammo from your weapon. If your weapon does not contain enough shots for the special attack, the attack will still be used, but with limited or no effect. Weapons that operate without ammo will not have this limitation.\n- The SkillLockModifier no longer affects the recycle time on Brawl, Dimach, Fast Attack, Sneak Attack, Fling Shot, Burst, Full Auto, Aimed Shot and the various Shadowbreeds.\n- All hostile nano programs used on a PvP (Player versus Player) flagged character should now make the user of the nano program PvP flagged.\n- Items equipped in the Belt slot can no longer be deleted.\n- A bug with corpse decay has been fixed. Normal corpses will now stay for exactly 3 minutes, while the corpses of boss creatures will stay for 30 minutes.\n- All versions of Stunned by Brawl now count as stuns and can be stopped by stun resistance or immunity.\nNano Programs\n- Nano Technicians have received a new nano program line for debuffing their opponent's range.\n- Izgimmer's Celestial Implosion has had its damage corrected.\n- Greater Hold Victim and Hold Victim have been corrected. Their data were switched.\n- One With Nature has had its description updated to reflect the amount it actually heals for.\n- Meld with Background now correctly gives the user's team a Concealment buff.\n- Guardian of Might and A Keeper's Physique no longer get overwritten by Iron Circle.\n- The Doctor team health buff programs have had their non-working instant heal effect removed to avoid confusion.\n- The Soldier's Heavy Weapons skill buff programs have had their duration extended.\n- Three of the Keeper's Vengeance programs had the same name. Two of these have been corrected to Vengeance of the Blessed and Vengeance of the Holy.\n- Fists of Shocking Touch is now only overwritten by Fists of Fire and better nano programs.\n- Beauty of Life no longer requires the target to have the Shadowlands expansion.\n- Doctor Shadowlands heals and Chaotic Modulation have had some unnecessary feedback messages removed.\n- Exhaust Defense has had its duration corrected to 100 seconds instead of 10.\n- Abolish Tin has had its execution time corrected to be the same as the other programs in the same line.\n- Contemplation has had its nano resist value decreased from 103% to 100%.\nMonsters and Non-Player Characters (NPCs)\n- IPS representatives now release additional information on how to improve the helmet, support system, and shoulder pad items of the Jobe Suit.\n- Some Blueprint bosses have become less timid and will no longer try run away if facing powerful enemies.\n- Calmed creatures now heal faster, as they don't consider themselves as \"in combat\" and thus can stress down a lot.\n- Tarasque and The Beast seem to have found that shirt with that sleeve where they hid the aces. Watch out for some sneaky combat tricks.\nWorld\n- We've done some tweaks to the creatures around the Abandoned Facilities introduced in the previous version.\n- The portal that appears after killing The Beast now lasts longer.\n- The first island of Pandemonium has been split in two, and a new adversary awaits explorers of this unfriendly realm.\nQuests\n- Sirocco will now give out his quest to those above level 201 as well.\nItems\n- Turn Spirit Flesh Pouches now contain random Turn Spirits as originally intended. This ensures equal opportunity to get hold of each type of Turn Spirit.\n- Weapons using Heavy Weapons or Grenade as main attack skill now count as ranged weapons for the purpose of using actions depending on wielding ranged weapons.\n- Nano Crystal (Shadow Veil) has been added to the Agent start-up equipment.\n- The Channel Notum Vein nano crystals description (not the nano program description) now includes a comment about the garden key being required to upload the program.\n- The Malaise nano crystals can now be bought in different Gardens and Sanctuaries.\n- The basic merit boards that are given to all members of the Clans or Omni-Tek are no longer Unique. This includes all merit boards that the basic merit boards can be upgraded to.\n- The Adventurer's Shadowlands service towers now works as intended in Shadowlands.\n- First Tier Metaphysicist Pants have had their statistics revised to bring them into balance with the other First Tier armour.\n- Prohibited Hand-Mortar of Bacam-Xum should be easier to wield now, and has had its statistics revised accordingly.\n- The nano crystals that contain Average Delayed Health freeloader now have the correct names.\n- Keeper and Shade nano crystals are now available as mission rewards.\n- Expensive Gift from Earth now has varying content.\n- Spirit Shroud of the Exterminator now adds to direct nano damage.\n- Advanced Restoration Kit now properly locks the First Aid skill of the user.\n- Decus Armor Pants have had new icons applied to them.\nTrade Skills\n- The process for creating Chosen Fixer Boots and Chosen Fixer Pants now works properly.\n- A bug resulting in several trade skill processes being broken has been fixed. Among other things, hacking Portable Surgery Clinics is now possible again.\nPerks\n- Perks that always affect your fighting target no longer requires you to have your fighting target actually targeted to be used.\n- Perks attacks now scale their effect properly. The scaling was faulty under specific conditions, one of those being the attack skill being higher than 1000.\n- Channel Rage now has level requirement for the target pet.\n- Ignition Flare now works properly.\n- Team Hale and Hearty now executes properly even if you have a hostile target selected.\n- Energize, Bio Regrowth and NCU Booster have all had their descriptions corrected.\n- Guardian now correctly requires the user to have Total Mirror Shield running.\n- Jarring Burst now has a visual effect connected to its stun effect.\n- Big Smash now affects your current fighting target, not your currently selected target.\nPets\n- All versions of Mortificant can now zone with its master.\n- Some of the Meta-Physicist pets have been revised to make them scale correctly in power. Urulok the Rotten has had its health decreased. Ettu the Cursed has had its attack skill (and thus its damage) decreased. Zhok the Abomination has had its damage decreased but its health increased by a large amount.\nTechnical\n- Two chat system bugs causing client crashes have been fixed.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 23",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=23"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20040804)",
+     "date": "2004-08-04",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040804012429/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040820)",
+     "date": "2004-08-20",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040820054341/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_5.html (20040803)",
+     "date": "2004-08-03",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040803110635/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_5.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2077: Version 15.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204012224/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2077&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=23)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020548/http://launcher.anarchy-online.com/patches/patch.html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=23)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200309/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=23)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430170407/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=23)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206025449/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=23)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075105/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=23"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=23)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153443/http://launcher.anarchy-online.com:80/patches?patch_id=23"
+    }
+   ]
+  }
+ ]
+}

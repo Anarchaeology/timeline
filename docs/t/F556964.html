@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Collected pet problems in 18.1 - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap"><link rel="stylesheet" href="../site.css"></head><body class="capsule"><header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a><span>/</span><a href="../v/18.1.html">18.1</a> </p><h1>Collected pet problems in 18.1</h1><p class="why">18.1 Update Forum · started 4 July 2009, 20:52 · 7 posts · <a href="https://web.archive.org/web/20250603063346/https://forums-archive.anarchy-online.com/showthread.php?556964-Collected-pet-problems-in-18-1">the original</a></p></div></header><main class="wrap thread"><article class="post" id="p5561215"><header><b>Sterva</b> <span class="why">Grumpy Old Crat</span><span class="when">4 July 2009, 20:52</span></header><div class="message">
+							1) /pet attack will sometimes make pets stop attacking, this is especially a problem when it tells one pet to attack and the other to stop attacking.<br />
+<br />
+2) /pet wait tells charms to go ahead and stop attacking the current mob and switch to the next mob on its hatelist.<br />
+<br />
+Any others that I've missed?
+						</div></article><article class="post" id="p5561217"><header><b>Graftmage</b> <span class="why">Shade Professional</span><span class="when">4 July 2009, 20:59</span></header><div class="message">
+							Thats 17.10 issues, not 18.1 <img loading="lazy" src="http://forums.anarchy-online.com/images/smilies/tongue.gif" border="0" alt="" title="Stick Out Tongue" class="inlineimg" />
+						</div></article><article class="post" id="p5561225"><header><b>Engymacadam</b> <span class="why">Phear Leet</span><span class="when">4 July 2009, 21:19</span></header><div class="message">
+							<div class="bbcode_container">
+	<div class="bbcode_quote">
+		<div class="quote_container">
+			<div class="bbcode_quote_container"></div>
+			
+				<div class="bbcode_postedby">
+					 Originally Posted by <strong>Sterva</strong>
+					<a href="F556964.html#p5561215" rel="nofollow"></a>
+				</div>
+				<div class="message">1) /pet attack will sometimes make pets stop attacking, this is especially a problem when it tells one pet to attack and the other to stop attacking.<br />
+<br />
+2) /pet wait tells charms to go ahead and stop attacking the current mob and switch to the next mob on its hatelist.<br />
+<br />
+Any others that I've missed?</div>
+			
+		</div>
+	</div>
+</div>Workaround for the first issue (not saying we should have to work around it, but it helps)<br />
+<br />
+attack.txt:<br />
+/pet behind<br />
+/delay 300<br />
+/pet attack<br />
+<br />
+/macro Kill /attack.txt<br />
+<br />
+<br />
+Second issue... ewwwwwww
+						</div></article><article class="post" id="p5561232"><header><b>Solstiare</b> <span class="why">Fail and You</span><span class="when">4 July 2009, 21:34</span></header><div class="message">
+							+ the same general pathing issues since...forever.
+						</div></article><article class="post" id="p5561233"><header><b>Shonta</b> <span class="why">Typo Lord</span><span class="when">4 July 2009, 21:35</span></header><div class="message">
+							Ive noticed that telling a pet to attack on my MP couses it to charge up to the target and then just sit there. It never once attacks the mob but it does draw agro and its in attack mode but it will sit there while said mob beats it to death. But that might be a sync issue.
+						</div></article><article class="post" id="p5561253"><header><b>Honorbound</b> <span class="why">Noleet</span><span class="when">4 July 2009, 22:19</span></header><div class="message">
+							Just noticed something on my crat that I don't think have happened before.<br />
+<br />
+When a short charm runs out while all 3 pets are fighting, at the time the short charmed pet turns against me the droid also stops fighting and returns to me as if I ordered it to follow, while the long charmed pet keeps fighting as it should.<br />
+The droid does not attack the mob that just got un-charmed as if it was on guard and responding to a new attack, it simply stops fighting its current target and returns to me. It doesn't always happen, but noticeably often.<br />
+<br />
+Also, an old issue that has been around for a long time: when pets somehow end up in guard mode even after repeatedly bashing wait+follow for good measure and I calm something, they will attack it. This is not the problem since they are on guard (tho they shouldn't be) and calming something results in the target attacking me for a moment before the calm takes effect, so I order them back and re-calm.<br />
+However, after this when I move on to some other target having left this calmed mob behind, after the new target had been killed, charmed pets will often run off to attack that calmed mob again which was left behind. They will do this even from great distances; they can flawlessly navigate from one end of an indoors instance to the other to get back to that specific mob.<br />
+I think I've only seen charmed pets do this, but not the droid.
+						</div></article><article class="post" id="p5561707"><header><b>harkness</b> <span class="why">Enforcer Professional</span><span class="when">5 July 2009, 16:27</span></header><div class="message">
+							Also, in the Beast room, unless the pet owner goes to stand on the Beast platform, the pet won't attack Beast. Once adds pop, it can take 10-15 seconds between when you tell the pet to attack an add and when the pet actually stops attacking Beast and starts on the add.<br />
+<br />
+Happens with engie pets, crat pets, and crat charms.  (I haven't tried or seen MP pets)
+						</div></article></main></body></html>
