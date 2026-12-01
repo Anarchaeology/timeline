@@ -41,3 +41,5 @@ id	family	value	confidence	kind	reason
 16.1.1/1/2	pets	Pets	sure	pet	owner (review fixes): Ken Fi, a Meta-Physicist pet perk action
 18.6.13/1/7	utilities	Utilities	sure	HUD	owner (review fixes): nanodecks are HUD/util items
 18.8.6/1/10	utilities	Utilities	sure	HUD	owner (review fixes): nanodecks are HUD/util items
+15.0/1/53	mechanics	Game mechanics	sure	combat	owner (review fixes): mobs see sitting and injured characters as easy kills - an interesting game mechanic
+15.0/1/56	mechanics	Game mechanics	sure	combat	owner (review fixes): mobs no longer take environment damage, same section
