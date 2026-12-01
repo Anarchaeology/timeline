@@ -155,6 +155,7 @@
     const terms = words(), re = index ? wordRe(terms) : null;
     const y = year.value, er = era.value, want = chosen(), m = mode();
     const lt = want.filter(k => k !== EV), evOn = want.includes(EV);
+    list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
     const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
     if (terms.length && !index) { loadIndex(); count.textContent = 'Loading the notes to search…'; }

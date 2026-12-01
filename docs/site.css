@@ -171,7 +171,10 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
    columns with their gap (5.2rem + 0.8rem + 9.5rem), plus the half-rem a version row has inside its button */
 /* and their dates sit in the versions' date column: past the number column (5.2rem + 0.8rem gap + the row's 0.5rem) */
 .event > .when, .event summary > .when { flex: 0 0 10.5rem; }
-/* the version an event came with, in the versions' number column, muted (owner, 1 Dec 2026) */
+/* the version an event came with, in the versions' number column, muted, and only while the Events tag is picked
+   (owner, 1 Dec 2026); otherwise the column stays empty, as before */
+.timeline:not(.ev-on) .event .num { visibility: hidden; }
+@media (max-width: 640px) { .timeline:not(.ev-on) .event .num { display: none; } }
 .event .num { flex: 0 0 5.7rem; font: 500 0.95rem var(--mono); color: color-mix(in srgb, var(--amber) 60%, var(--muted)); text-decoration: none; }
 .event a.num:hover { color: var(--amber); text-decoration: underline; }
 .event.staff .num { color: color-mix(in srgb, var(--violet) 60%, var(--muted)); }
