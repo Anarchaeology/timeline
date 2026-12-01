@@ -275,13 +275,16 @@ for fam, lab in TOPICS:
         v, sl = r['id'].split('/', 1); TAGS[v].setdefault(sl, set()).add(k)
 _shown_set = set(shown)
 TAG_VERSIONS = collections.Counter(k for v in TAGS if v in _shown_set for k in set().union(*TAGS[v].values()))
+# Events, first among the topics (owner, 1 Dec 2026: "a way to browse only the events"), in the events' amber: not a
+# tag on lines but a switch for the event rows (site.js); its number is how many events there are
+LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['events'] = len(events)
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in TAGS[v].items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Tags <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
-                  f'<label class="tag"><input type="checkbox" value="{k}" data-label="{esc(LABEL[k])}"> {esc(LABEL[k])} <span class="n">{TAG_VERSIONS[k]}</span></label>'
+                  f'<label class="tag{" ev" if k == "events" else ""}"><input type="checkbox" value="{k}" data-label="{esc(LABEL[k])}"> {esc(LABEL[k])} <span class="n">{TAG_VERSIONS[k]}</span></label>'
                   for k in ks if TAG_VERSIONS[k]) + '</fieldset>' for g, ks in GROUP.items())
               + '<p class="tagfoot"><span class="why">The number is how many versions have a line matching the tag.</span> '
               '<button type="button" id="tagclear">Clear</button></p></div></details>')

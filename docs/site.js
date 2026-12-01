@@ -49,6 +49,10 @@
     return tagLoading;
   }
   const chosen = () => [...pick.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+  // "Events" (owner, 1 Dec 2026) is not a tag on lines but a switch for the event rows: alone it shows only the events;
+  // with other tags, the versions those match plus the events (events carry no tags, so "all" can't apply to them)
+  const EV = 'events';
+  const lineTags = () => chosen().filter(k => k !== EV);
   const mode = () => pick.querySelector('input[name=tagmode]:checked').value;
   // a line matches when it carries any of the chosen tags, or all of them
   const lineOk = (ts, want, m) => m === 'all' ? want.every(t => ts.includes(t)) : want.some(t => ts.includes(t));
@@ -56,7 +60,7 @@
 
   // in an opened version, the lines the chosen tags point at
   function markLines(box, v) {
-    const want = chosen(), m = mode(), lines = (tags && tags[v]) || {};
+    const want = lineTags(), m = mode(), lines = (tags && tags[v]) || {};
     for (const el of box.querySelectorAll('[data-l]'))
       el.classList.toggle('tag-hit', want.length > 0 && lineOk(lines[el.dataset.l] || [], want, m));
   }
@@ -143,20 +147,21 @@
       return `<button type="button" class="chip" data-clear="${s.id}" aria-label="Remove ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`;
     }).join('') + want.map(k => {
       const label = pick.querySelector(`input[value="${k}"]`).dataset.label;
-      return `<button type="button" class="chip" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
-    }).join('') + (want.length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
+      return `<button type="button" class="chip${k === EV ? ' ev' : ''}" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
+    }).join('') + (want.filter(k => k !== EV).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
   }
 
   function apply() {
     const terms = words(), re = index ? wordRe(terms) : null;
     const y = year.value, er = era.value, want = chosen(), m = mode();
+    const lt = want.filter(k => k !== EV), evOn = want.includes(EV);
     showChips(want);
     const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
     if (terms.length && !index) { loadIndex(); count.textContent = 'Loading the notes to search…'; }
-    if (want.length && !tags) { loadTags(); count.textContent = 'Loading the tags…'; }
+    if (lt.length && !tags) { loadTags(); count.textContent = 'Loading the tags…'; }
     const match = v => !terms.length || (lower && terms.every(t => v.startsWith(t) || (lower[v] || '').includes(t)));
-    const tagged = v => !want.length || (tags && versionOk(v, want, m));
-    let shown = 0, total = 0, lastYear = null, yearHas = {};
+    const tagged = v => !want.length || (lt.length > 0 && tags && versionOk(v, lt, m));   // Events alone: no versions
+    let shown = 0, total = 0, evShown = 0, lastYear = null, yearHas = {};
     for (const li of rows) {
       if (li.classList.contains('v')) {
         total++;
@@ -170,15 +175,17 @@
       if (li.classList.contains('event')) {
         const text = (li.querySelector('.title') || li).textContent.toLowerCase();   // not its threads' titles
         // an event shows in its year; while searching, only if its own words match
-        li.hidden = (y && li.dataset.year !== y) || !inEra(li) || want.length > 0      // events carry no tags
+        li.hidden = (y && li.dataset.year !== y) || !inEra(li) || (want.length > 0 && !evOn)   // events carry no tags
           || (terms.length > 0 && !terms.every(t => text.includes(t)));
-        if (!li.hidden) yearHas[li.dataset.year] = true;
+        if (!li.hidden) { yearHas[li.dataset.year] = true; evShown++; }
       }
     }
     // a year's heading shows when anything under it does (2000 has only the beta's events)
     for (const li of rows) if (li.classList.contains('year')) li.hidden = !yearHas[li.dataset.year];
-    if (!(terms.length && !index) && !(want.length && !tags))
-      count.textContent = shown === total ? `${total} versions` : `${shown} of ${total} versions`;
+    const evText = `${evShown} event${evShown === 1 ? '' : 's'}`;
+    if (!(terms.length && !index) && !(lt.length && !tags))
+      count.textContent = evOn && !lt.length ? evText
+        : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn ? ` · ${evText}` : '');
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, re); }
     syncUrl();
   }
@@ -371,7 +378,7 @@
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
     const kept = !fresh && (nav === 'back_forward' || nav === 'reload') && history.state && history.state.timeline;
     // what the opened versions' heights depend on, before they open
-    await Promise.all([q.value.trim() && loadIndex(), chosen().length && loadTags()].filter(Boolean));
+    await Promise.all([q.value.trim() && loadIndex(), lineTags().length && loadTags()].filter(Boolean));
     apply();
     for (const v of open) { const li = list.querySelector(`.v[data-v="${CSS.escape(v)}"]`); if (li) await openVersion(li, true); }
     ready = true; syncUrl();

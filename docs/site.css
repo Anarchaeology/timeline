@@ -259,3 +259,8 @@ html, body { overflow-anchor: none; }
 .prose main.text .ev-src h2 { text-wrap: wrap; font-size: 1.08rem; }   /* an entry's title: runs on, not balanced; a little smaller */
 .ev-src .when { font: 400 0.8rem var(--mono); color: var(--muted); margin-right: 0.6rem; white-space: nowrap; }
 .ev-src p { margin: 0 0 0.3rem; }
+/* Events among the topics, in the events' amber (owner, 1 Dec 2026: "to draw the eye") */
+.tag.ev { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.tag.ev:has(input:checked) { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--surface)); }
+.tag.ev input { accent-color: var(--amber); }
+.chip.ev { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--surface)); }
