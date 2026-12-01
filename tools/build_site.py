@@ -46,9 +46,10 @@ def date_short(v):
     return fmt.format(d=nice(j['date']))
 
 events = list(csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t'))
-def event_date(e):
+def event_date(e, column=False):
     if e['certainty'].startswith('month'): return nice(e['date']).split(' ', 1)[1]          # "November 2013"
-    if e['certainty'].startswith('by'): return 'by ' + nice(e['date'])                     # known from a later report
+    # known from a later report: "by" in prose, a tilde in the timeline's date column like the versions' (owner, 1 Dec 2026)
+    if e['certainty'].startswith('by'): return ('~' if column else 'by ') + nice(e['date'])
     return nice(e['date'])
 shown = [v for v in P.order if P.LINES.get(v, {}).get('show', 'page') in ('page', 'list') or v in P.PAGE]
 shown = [v for v in shown if P.LINES.get(v, {}).get('show') != 'hidden' and not P.LINES.get(v, {}).get('show', '').startswith('under:')]
@@ -173,7 +174,7 @@ POPOUT = ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><p
           '1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], []) + ([['', e['link'], 0, '']] if e.get('link') else [])
-    when, title = f'<span class="when">{esc(event_date(e))}</span>', esc(e['marker'])
+    when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's AO leadership: its own colour and a round marker
     li = f'<li class="event{kind}" data-year="{e["date"][:4]}"><span class="dot"></span>'
     if len(ls) == 1:       # the same pop-out icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
