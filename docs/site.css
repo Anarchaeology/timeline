@@ -253,3 +253,8 @@ html, body { overflow-anchor: none; }
 .notes .linked::before { content: "Linked line"; position: absolute; left: -2px; bottom: calc(100% + 3px); padding: 0.05rem 0.4rem;
   font: 500 0.68rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 3px 3px 0 0; white-space: nowrap; }
 .notes .linked.cur { outline-color: var(--amber); }
+/* the foot: two links side by side; where the events come from: one short entry per event */
+.foot .sep { color: var(--line); }
+.ev-src h2 { font: 600 1rem var(--body); margin: 1.2rem 0 0.2rem; color: var(--ink); }
+.ev-src .when { font: 400 0.8rem var(--mono); color: var(--muted); margin-right: 0.6rem; white-space: nowrap; }
+.ev-src p { margin: 0 0 0.3rem; }

@@ -294,7 +294,9 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '</div><div id="chips" class="chips" hidden></div>'
          '<p id="count" class="count" aria-live="polite"></p></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
-         '<footer class="wrap foot"><a href="sources.html">How these notes were found</a></footer>'
+         # the two pages on where it all comes from, side by side at the foot (owner, 1 Dec 2026: unobtrusive)
+         '<footer class="wrap foot"><a href="sources.html">How these notes were found</a><span class="sep" aria-hidden="true"> · </span>'
+         '<a href="events.html">Where the events come from</a></footer>'
          '<script src="site.js" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
 
@@ -305,6 +307,27 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
     head('How these notes were found - Timeline - Anarchaeology', 0) + '<body class="prose">'
     f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="")}<h1>How these notes were found</h1></div></header>'
     f'<main class="wrap text">{src}</main></body></html>')
+
+# --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
+# HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a
+# version's page ("v/12.9"), or a page hosted here ("t/...") ---
+EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_sources.tsv'),
+                                                                    encoding='utf-8'), delimiter='\t')}
+for e in events:
+    if e['marker'] not in EV_SRC: print('event with no sources entry:', e['marker'])
+def ev_link(m):
+    label, target = m.group(1), html.unescape(m.group(2))
+    if target.startswith('v/') and not target.endswith('.html'): target += '.html'
+    return f'<a href="{esc(target)}">{label}</a>'
+ev_html = ''.join(
+    f'<section class="ev-src" id="e{k}"><h2><span class="when">{esc(event_date(e))}</span>{esc(e["marker"])}</h2>'
+    f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link, esc(EV_SRC.get(e["marker"], "")))}</p></section>'
+    for k, e in enumerate(sorted(events, key=lambda e: e['date']), 1))
+open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('Where the events come from - Timeline - Anarchaeology', 0) + '<body class="prose">'
+    f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="")}<h1>Where the events come from</h1></div></header>'
+    '<main class="wrap text"><p>Every event on the timeline, in date order, with where it comes from and how its date is known.</p>'
+    f'{ev_html}</main></body></html>')
 
 # --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
 search = {}
