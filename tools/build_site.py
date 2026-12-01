@@ -176,6 +176,11 @@ POPOUT = ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><p
 def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], []) + ([['', e['link'], 0, '']] if e.get('link') else [])
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
+    # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
+    # patch), linking that version's page; empty for events no one patch brought
+    pg = e['page'].strip()
+    when = (f'<a class="num" href="v/{esc(pg)}.html" title="Open {esc(pg)}\'s own page">{esc(pg)}</a>' if pg
+            else '<span class="num"></span>') + when
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's AO leadership: its own colour and a round marker
     li = f'<li class="event{kind}" data-year="{e["date"][:4]}"><span class="dot"></span>'
     if len(ls) == 1:       # the same pop-out icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
