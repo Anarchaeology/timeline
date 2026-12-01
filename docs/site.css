@@ -294,3 +294,8 @@ html, body { overflow-anchor: none; }
   .event .title { grid-column: 1 / -1; grid-row: 2; }
   .event > .popout, .event summary .why { grid-column: 3; grid-row: 1; }
 }
+/* a note the site added to a hosted thread, after the post it belongs to: set apart from the players' posts */
+.added { margin: 0.4rem 0 1rem; padding: 0.7rem 0.9rem; border: 1px dashed var(--notum); border-radius: 6px; background: color-mix(in srgb, var(--notum) 7%, var(--surface)); }
+.added .by { margin: 0 0 0.3rem; font: 600 0.72rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--notum); }
+.added p { margin: 0.25rem 0; }
+.added img { display: block; max-width: 100%; height: auto; margin: 0.5rem 0; border-radius: 4px; }

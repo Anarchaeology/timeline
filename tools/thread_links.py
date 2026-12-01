@@ -218,6 +218,17 @@ def pager(key, n, cur):
 # Wayback Machine's capture listing
 _to = os.path.join(harvest, 'inventory', 'thread_originals.tsv')
 ORIGINALS = {r['thread']: r['saved copy'] for r in csv.DictReader(open(_to, encoding='utf-8'), delimiter='	')} if os.path.exists(_to) else {}
+# notes the site adds after a post (owner, 1 Dec 2026: the surviving screenshot of the first Beast kill, after the post
+# that linked its gallery): HARVEST/inventory/thread_notes.tsv, by post id; marked as added, never part of the post
+_tn = os.path.join(harvest, 'inventory', 'thread_notes.tsv')
+THREAD_NOTES = {r['post']: r for r in csv.DictReader(open(_tn, encoding='utf-8'), delimiter='\t')} if os.path.exists(_tn) else {}
+def added_note(pid):
+    r = THREAD_NOTES.get(str(pid or ''))
+    if not r: return ''
+    img = (f'<a href="{esc(r["link"])}"><img src="{esc(r["image"])}" alt="{esc(r["image_alt"])}" loading="lazy"></a>'
+           if r.get('image') else '')
+    more = f'<p><a href="{esc(r["link"])}">{esc(r["link_text"])}</a></p>' if r.get('link') else ''
+    return f'<aside class="added"><p class="by">Added by Anarchaeology</p><p>{esc(r["note"])}</p>{img}{more}</aside>'
 def capsule(t, versions, key, cur=1, n=1, total=0):
     t = dict(t, original=t['original'] or ORIGINALS.get(key[1:], ''))
     vs = ''.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a> ' for v in versions)
@@ -230,7 +241,7 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
             + (f' · <a href="{esc(t["original"])}">the original</a>' if t['original'] else ''))
     # each post keeps its forum id as an anchor (p<id>), so an event can point at one post: t/F610384-5.html#p6177530
     posts = ''.join(f'<article class="post"' + (f' id="p{p["pid"]}"' if p.get('pid') else '') + f'><header><b>{esc(p["a"])}</b>' + (f' <span class="why">{esc(p["ut"])}</span>' if p['ut'] else '')
-                    + f'<span class="when">{esc(nice(p["d"]))}</span></header><div class="message">{clean(p["h"])}</div></article>'
+                    + f'<span class="when">{esc(nice(p["d"]))}</span></header><div class="message">{clean(p["h"])}</div></article>' + added_note(p.get('pid'))
                     for p in t['posts'][(cur - 1) * PER_PAGE:cur * PER_PAGE])
     posts = pager(key, n, cur) + posts + pager(key, n, cur)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
