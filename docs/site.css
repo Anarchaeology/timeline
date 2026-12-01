@@ -256,6 +256,6 @@ html, body { overflow-anchor: none; }
 /* the foot: two links side by side; where the events come from: one short entry per event */
 .foot .sep { color: var(--line); }
 .ev-src h2 { margin: 1.2rem 0 0.2rem; color: var(--ink); }
-.prose main.text .ev-src h2 { text-wrap: wrap; }   /* an entry's title runs on, not balanced */
+.prose main.text .ev-src h2 { text-wrap: wrap; font-size: 1.08rem; }   /* an entry's title: runs on, not balanced; a little smaller */
 .ev-src .when { font: 400 0.8rem var(--mono); color: var(--muted); margin-right: 0.6rem; white-space: nowrap; }
 .ev-src p { margin: 0 0 0.3rem; }
