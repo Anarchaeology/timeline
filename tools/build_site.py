@@ -39,9 +39,9 @@ def date_short(v):
     if not j['date']: return ''
     r = P.LINES.get(v, {})
     fmt = 'about {d}' if (r.get('date_note') or '').startswith('estimate') else P.DATE_SHORT.get(j['date_from'].split(', ')[-1], '{d}')
-    # no "by" on the timeline's rows (owner, 1 Dec 2026): it broke the column of dates; the version's own page says
-    # how the date is known ("the day the oldest saved copy was made" and so on)
-    if fmt.startswith('by '): fmt = '{d}'
+    # no "by" on the timeline's rows (owner, 1 Dec 2026): it broke the column of dates. A tilde instead: on the rows it
+    # marks any date that isn't an exact day, "by" or "about" (owner, 1 Dec 2026); the version's own page says which
+    if fmt.startswith('by '): fmt = '~{d}'
     fmt = fmt.replace('about {d}', '~{d}')          # a tilde, not "about", in the date column (owner, 1 Dec 2026)
     return fmt.format(d=nice(j['date']))
 
