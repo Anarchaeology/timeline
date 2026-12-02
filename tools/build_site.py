@@ -213,7 +213,7 @@ def event_row(e):
     when = (f'<a class="num" href="v/{esc(pg)}.html" title="Open {esc(pg)}\'s own page">{esc(pg)}</a>' if pg
             else '<span class="num"></span>') + when
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's AO leadership: its own colour and a round marker
-    # an id from its name, so a page can link to it on the timeline: index.html#ev-the-beast-is-killed-on-atlantean
+    # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
     if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
