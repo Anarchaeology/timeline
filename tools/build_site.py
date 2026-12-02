@@ -184,6 +184,7 @@ for _k in EVENT_LINKS:
     if not any(e['marker'] == _k for e in events): print('event threads for an unknown event:', _k)
 POPOUT = ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 '
           '1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], []) + ([['', e['link'], 0, '']] if e.get('link') else [])
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
@@ -193,7 +194,8 @@ def event_row(e):
     when = (f'<a class="num" href="v/{esc(pg)}.html" title="Open {esc(pg)}\'s own page">{esc(pg)}</a>' if pg
             else '<span class="num"></span>') + when
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's AO leadership: its own colour and a round marker
-    li = f'<li class="event{kind}" data-year="{e["date"][:4]}"><span class="dot"></span>'
+    # an id from its name, so a page can link to it on the timeline: index.html#ev-the-beast-is-killed-on-atlantean
+    li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
     if len(ls) == 1:       # the same pop-out icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
         what = ('the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
@@ -337,7 +339,8 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
          # the two pages on where it all comes from, side by side at the foot (owner, 1 Dec 2026: unobtrusive)
          '<footer class="wrap foot"><a href="sources.html">How these notes were found</a><span class="sep" aria-hidden="true"> · </span>'
-         '<a href="events.html">Where the events come from</a></footer>'
+         '<a href="events.html">Where the events come from</a><span class="sep" aria-hidden="true"> · </span>'
+         '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
          '<script src="site.js" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
 

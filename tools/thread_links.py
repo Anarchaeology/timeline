@@ -12,6 +12,7 @@ import sys, os, re, csv, json, html, shutil, collections, urllib.parse
 from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aover import norm
+import forum_skin as S
 
 harvest, site = sys.argv[1:3]
 esc = html.escape
@@ -99,8 +100,12 @@ def old_posts(s):
         b = re.search(r'valign="top">\s*<font[^>]*>\s*<b>.*?</b></font>(.*?)(?:<p><p><font[^>]*>__________________|<p align="right">)', p, re.S)
         dd = re.search(r'alt="Old Post">\s*(.*?)<font color="#FFFFFF">(.*?)</font>', p, re.S)
         if b: out.append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
-                             d=when(plain(dd.group(1)) + ' ' + plain(dd.group(2))) if dd else '', h=b.group(1).strip(), pid=pid))
+                             d=when(plain(dd.group(1)) + ' ' + plain(dd.group(2))) if dd else '', h=b.group(1).strip(), pid=pid, av=avatar_of(p)))
     return out
+# a poster's avatar, by its file name in the forum's images/avatars/ (the same file names from 2001 to the 2025 archive)
+def avatar_of(p):
+    m = re.search(r'<img[^>]*src="[^"]*?/images/avatars/([\w.-]+)"[^>]*alt="[^"]*Avatar"', p) or re.search(r'src="[^"]*?/images/avatars/([\w.-]+)"', p)
+    return m.group(1).lower() if m else ''
 def mid_posts(s):
     """Posts from a page in the forum's 2008-2014 layout (copies saved then): <!-- post #<id> --> blocks, the author in
     "bigusername", the title in the first smallfont, the date after the post anchor, the message in post_message_<id>."""
@@ -113,7 +118,7 @@ def mid_posts(s):
         b = (re.search(r'<div id="post_message_\d+">(.*?)</div>\s*<!-- / message -->', p, re.S)
              or re.search(r'<!-- message -->\s*<div>(.*?)</div>\s*<!-- / message -->', p, re.S))  # 2005: no id on the message
         if b: out.append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
-                             d=when(plain(dd.group(1))) if dd else '', h=b.group(1).strip(), pid=pid))
+                             d=when(plain(dd.group(1))) if dd else '', h=b.group(1).strip(), pid=pid, av=avatar_of(p)))
     return out
 def later_thread(tid):
     t = dict(title='', board='', original='', posts=[])
@@ -148,7 +153,7 @@ def later_thread(tid):
             dd = re.search(r'class="date"[^>]*>(.*?)</span>\s*</span>', p, re.S) or re.search(r'class="date"[^>]*>(.*?)</span>', p, re.S)
             b = re.search(r'<blockquote class="postcontent restore[^"]*">(.*?)</blockquote>', p, re.S)
             if b: t['posts'].append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
-                                         d=when(plain(dd.group(1))) if dd else '', h=b.group(1), pid=pid))
+                                         d=when(plain(dd.group(1))) if dd else '', h=b.group(1), pid=pid, av=avatar_of(p)))
     return t
 def funcom_thread(tid, slug):
     t = dict(title='', board='forums.funcom.com', original=f'https://forums.funcom.com/t/{slug or "-"}/{tid}', posts=[])
@@ -205,7 +210,7 @@ def _safe_url(u, tag, attr):
     u = re.sub(r'[\x00-\x20]+', '', html.unescape(u)).lower()
     if tag == 'use': return u.startswith('#')
     if tag == 'iframe': return re.match(r'(https?:)?//(www\.)?youtube(-nocookie)?\.com/embed/', u) is not None
-    if attr == 'src': return re.match(r'(https?:)?//', u) is not None
+    if attr == 'src': return re.match(r'(https?:)?//|\.\./forum/img/', u) is not None     # (or the forum's own smilies)
     return re.match(r'(https?:|mailto:|ftp:|#|/|\?)', u) is not None or not re.match(r'[a-z][a-z0-9+.-]*:', u)
 def allow(h):
     h = re.sub(r'(?is)<(script|style|noscript|template|object|embed|applet)\b.*?</\1\s*>', '', h)
@@ -233,9 +238,13 @@ def allow(h):
     return _TOKEN.sub(tag, h)
 def clean(h):
     h = h.replace('href="email:', 'href="mailto:')             # Funcom's 2004 pages wrote their e-mail links as "email:"
+    # the forum's smilies, from the forum's own copies (SITE/forum/img/smilies; forum_skin.install)
+    h = re.sub(r'src="[^"]*?/images/smilies/([\w-]+\.gif)"',
+               lambda m: f'src="../forum/img/smilies/{m.group(1)}"' if os.path.exists(os.path.join(site, 'forum', 'img', 'smilies', m.group(1)))
+               else (f'src="../forum/img/archive/smilies/{m.group(1)}"' if os.path.exists(os.path.join(site, 'forum', 'img', 'archive', 'smilies', m.group(1))) else m.group(0)), h)
     h = allow(h)
     h = re.sub(r'(?is)<script\b.*?</script>', '', h)
-    h = re.sub(r'<img\b[^>]*\bsrc="(?!https?://)[^"]*"[^>]*>', '', h)      # the 2025 archive's own icons and smilies
+    h = re.sub(r'<img\b[^>]*\bsrc="(?!https?://|\.\./forum/img/)[^"]*"[^>]*>', '', h)      # the 2025 archive's own icons (not our smilies)
     h = re.sub(r'<img\b', '<img loading="lazy"', h)
     h = re.sub(r'\son\w+="[^"]*"', '', h)
     # code boxes came with a fixed height and the forum's scrollbar; here they grow to fit, or they spill over the posts below
@@ -274,28 +283,107 @@ def added_note(pid):
            if r.get('image') else '')
     more = f'<p><a href="{esc(r["link"])}">{esc(r["link_text"])}</a></p>' if r.get('link') else ''
     return f'<aside class="added"><p class="by">Added by Anarchaeology</p><p>{esc(r["note"])}</p>{img}{more}</aside>'
+# the events each thread is about (HARVEST/inventory/event_threads.tsv), by its page key, for the bar above its first post
+def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')        # as build_site.py
+EVENT_OF = collections.defaultdict(list)
+for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='	'):
+    _k = ('O' if _r['started'].lstrip('~') < '2004' else 'N' if 'forums.funcom.com' in _r['saved copy'] else 'F') + _r['thread']
+    if _r['event'] not in EVENT_OF[_k]: EVENT_OF[_k].append(_r['event'])
+# The Timeline forum's two boards (owner, 2 Dec 2026): the forum threads the timeline links, and Funcom's own articles
+BOARDS = {'threads': ('Patch and event threads', "The forum threads the timeline links, from Funcom's forums of 2001 to 2023."),
+          'articles': ("Funcom's letters and articles", "Funcom's own columns and news: letters from the game director, Friday with Means, monthly updates and more.")}
+def board_of(key): return 'articles' if key[:1] in 'AL' else 'threads'
+def info(key, board, title, by, started, posts, versions, pages_n):
+    """What the thread lists read from a thread's page (forum_lists.py), and Pagefind's filters for search."""
+    j = json.dumps(dict(key=key, board=board, title=title, by=by, started=started, posts=posts, versions=versions, pages=pages_n), ensure_ascii=False)
+    return f'<script type="application/json" id="tf-info">{j.replace("</", "<\\/")}</script>'
+def filters(board, started):
+    return (f'<span data-pagefind-filter="board:{esc(BOARDS[board][0])}" hidden></span>'
+            + (f'<span data-pagefind-filter="year:{esc(started[:4])}" hidden></span>' if started[:4].isdigit() else ''))
+def crumbs(board, title):
+    return [('Timeline forum', '../forum/index.html'), (BOARDS[board][0], f'../forum/{board}.html'), (title, None)]
 def capsule(t, versions, key, cur=1, n=1, total=0):
     t = dict(t, original=t['original'] or ORIGINALS.get(key[1:], ''))
-    vs = ''.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a> ' for v in versions)
+    board = board_of(key)
+    vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in versions)
     # a thread saved only in part says so: "113 posts, the first 20 saved"
     n_ = len(t['posts']); posts_word = lambda k: f'{k} post' + ('' if k == 1 else 's')
     saved_pages = len({x[0] for x in pages.get(key[1:], [])}) if key.startswith('F') else 0
     count = (f'{total} posts, the first {n_} saved' if total > n_ else
              f'{posts_word(n_)} saved, page 1 of {t["pages_total"]}' if t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1 else posts_word(n_))
-    meta = (f'{esc(t["board"])} · started {esc(nice(t["posts"][0]["d"]))} · {count}'
-            + (f' · <a href="{esc(t["original"])}">the original</a>' if t['original'] else ''))
+    started = t['posts'][0]['d']
+    # No line under the title (owner, 2 Dec 2026: "super distracting"): the date is the first post's, the count is in the
+    # list. Where it came from goes under the posts, in the forum archive's words ("The saved copy (Funcom's forum
+    # archive, saved by the Wayback Machine in 2025)"), with the part saved if not all was, and its versions.
+    o = t['original']
+    ts = re.search(r'web\.archive\.org/web/(\d{4})', o or '')
+    where = ("Funcom's forum archive" if 'forums-archive.' in (o or '') else "Funcom's forum")
+    src = (f'<a href="{esc(o)}">The saved copy</a> ({where}, saved by the Wayback Machine in {ts.group(1)})' if ts else
+           f'<a href="{esc(o)}">The original</a> ({where})' if o else '')
+    part = (f'Only the first {n_} of its {total} posts were saved. ' if total > n_ else
+            f'Only page 1 of its {t["pages_total"]} was saved. ' if t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1 else '')
+    foot = part + src
+    # the bar above the first post, where the forum had "Thread Tools · Display Modes": the versions it is about on
+    # the timeline (owner, 2 Dec 2026); the title only in the breadcrumbs and in the posts' own titles, as on the forum
+    # and the events it is about, linked to their place on the timeline (owner, 2 Dec 2026)
+    evs = ' · '.join(f'<a href="../index.html#ev-{ev_slug(m)}">{esc(m)}</a>' for m in EVENT_OF.get(key, []))
+    on = ' · '.join(x for x in (vs, evs) if x)
+    bar = f'<div class="thead smallfont tf-bar">On the timeline: {on}</div>' if on else ''
+    foot = f'<p class="smallfont tf-source">{foot}</p>' if foot else ''
+    first = (cur - 1) * PER_PAGE
     # each post keeps its forum id as an anchor (p<id>), so an event can point at one post: t/F610384-5.html#p6177530
-    posts = ''.join(f'<article class="post"' + (f' id="p{p["pid"]}"' if p.get('pid') else '') + f'><header><b>{esc(p["a"])}</b>' + (f' <span class="why">{esc(p["ut"])}</span>' if p['ut'] else '')
-                    + f'<span class="when">{esc(nice(p["d"]))}</span></header><div class="message">{clean(p["h"])}</div></article>' + added_note(p.get('pid'))
-                    for p in t['posts'][(cur - 1) * PER_PAGE:cur * PER_PAGE])
-    posts = pager(key, n, cur) + posts + pager(key, n, cur)
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(t["title"])} - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">'
-            f'{FONTS}<link rel="stylesheet" href="../site.css"></head><body class="capsule">'
-            f'<header class="bar"><div class="wrap"><p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" alt="" width="28" height="28">Anarchaeology</a>'
-            f'<span>/</span><a href="../index.html">Timeline</a>' + (f'<span>/</span>{vs}' if vs else '') + '</p>'
-            f'<h1>{esc(t["title"])}</h1><p class="why">{meta}</p></div></header><main class="wrap thread">{posts}</main></body></html>')
+    posts = ''.join(S.post(first + i + 1, p['a'], p['ut'], nice(p['d']), clean(p['h']), p.get('pid', ''),
+                           p.get('av', '') if S.has_avatar(site, p.get('av', '')) else '', '../', p.get('t', ''))
+                    + added_note(p.get('pid'))
+                    for i, p in enumerate(t['posts'][first:first + PER_PAGE]))
+    body = (S.pager(key, n, cur) + f'<div data-pagefind-body>{filters(board, started)}'
+            f'<h2 hidden data-pagefind-meta="title">{esc(t["title"])}</h2>{bar}{posts}</div>' + S.pager(key, n, cur) + foot)
+    return S.page(t['title'], '../', crumbs(board, t['title']), body,
+                  info(key, board, t['title'], t['posts'][0]['a'], started, max(total, n_), versions, n))
 
+# ---------- the 2001-03 threads, copied from the forum archive (owner, 2 Dec 2026: the Timeline forum holds them too) ----------
+# The archive's build input (ao_forum_harvest/threads.jsonl.gz, read back from the published archive) has each thread's
+# posts with its own placeholders: "@img/" (the archive's images), "@t:<key>" (a thread), "@p:<id>" (a post). Here a
+# thread or post we copy links to our copy, one only the archive has links there, one neither has loses the link.
+import gzip
+ARCHIVE_POSTS_PER_PAGE = 20          # the archive's own pages (BuildForum.cs PostsPerPage), for its post anchors
+_tj = os.path.join(harvest, '..', '..', 'ao_forum_harvest', 'threads.jsonl.gz')
+ARCHIVE, ARCHIVE_POST = {}, {}
+_ad = os.path.join(harvest, '..', '..', 'anarchaeology-forums', 'thread')
+archive_threads = {f[:-5] for f in os.listdir(_ad) if f.endswith('.html') and '-' not in f} if os.path.isdir(_ad) else set()
+def load_archive(want):
+    if not os.path.exists(_tj): return
+    with gzip.open(_tj, 'rt', encoding='utf-8') as f:
+        for l in f:
+            j = json.loads(l)
+            k = j['key']
+            if not k.startswith('l'):
+                for i, p_ in enumerate(j['posts']):
+                    if p_.get('pid'): ARCHIVE_POST[str(p_['pid'])] = (k, i // ARCHIVE_POSTS_PER_PAGE + 1)
+            if k in want: ARCHIVE[k] = j
+def archive_file(k, page): return f'{k}.html' if page <= 1 else f'{k}-{page}.html'
+def archive_thread(k, hosted):
+    """A 2001-03 thread from the archive's data, as later_thread gives a thread."""
+    j = ARCHIVE[k]
+    def res(m):
+        attr, what = m.group(1), m.group(2)
+        if what == 'img/': return f'{attr}="../forum/img/archive/'
+        if what.startswith('t:'):
+            t_ = what[2:]
+            if t_ in hosted: return f'{attr}="O{t_}.html'
+            if t_ in archive_threads: return f'{attr}="https://anarchaeology.github.io/forums/thread/{t_}.html'
+            return f'{attr}="@gone'
+        pid = what[2:]
+        at = ARCHIVE_POST.get(pid)
+        if at and at[0] in hosted: return f'{attr}="O{at[0]}.html#p{pid}'
+        if at: return f'{attr}="https://anarchaeology.github.io/forums/thread/{archive_file(*at)}#post{pid}'
+        return f'{attr}="@gone'
+    def body(h):
+        h = re.sub(r'(href|src)="@(img/|t:[^"]+|p:\d+)', res, h)
+        return re.sub(r'<a href="@gone[^"]*">(.*?)</a>', r'\1', h, flags=re.S)
+    posts = [dict(a=p_.get('a', '?'), ut=p_.get('ut', ''), d=p_.get('d', ''), h=body(p_.get('h', '')), pid=str(p_.get('pid') or ''),
+                  av=(p_.get('av') or '').lower(), t=p_.get('t', '')) for p_ in j['posts']]
+    return dict(title=j.get('title', ''), board=j.get('board', ''), original=j.get('saved', ''), posts=posts)
 # ---------- the threads, by version ----------
 slugs = {}
 for l in open(os.path.join(harvest, 'funcom_presort.tsv'), encoding='utf-8'):
@@ -304,14 +392,35 @@ for l in open(os.path.join(harvest, 'funcom_presort.tsv'), encoding='utf-8'):
         if len(r) > 8: slugs[r[0]] = r[8]
 out_t = os.path.join(site, 't')
 os.makedirs(out_t, exist_ok=True)
-for _f in os.listdir(out_t):       # its own thread pages (F, N) are rebuilt; the A pages (news here, letters from dev_letters.py) are rewritten in place
-    if _f[0] in 'FN': os.remove(os.path.join(out_t, _f))
+print('Timeline forum: graphics and', S.install(harvest, site), 'avatars')
+for _f in os.listdir(out_t):       # its own thread pages (F, N, O) are rebuilt; the A pages (news here, letters from dev_letters.py) are rewritten in place
+    if _f[0] in 'FNO': os.remove(os.path.join(out_t, _f))
 links, counts = collections.defaultdict(list), collections.Counter()
+_want = {r['id'] for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t')
+         if r['bin'] in ('keep', 'funcom') and r['source'] == 'legacy'}
+_want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t')
+          if r['saved copy'] and r['started'].lstrip('~') < '2004'}
+load_archive(_want)
+HOSTED_OLD = set(ARCHIVE)
+def host_old(k, vs):
+    """Writes a 2001-03 thread's pages, SITE/t/O<key>.html; returns its link and post count."""
+    t = archive_thread(k, HOSTED_OLD)
+    key = 'O' + k
+    n = max(1, (len(t['posts']) + PER_PAGE - 1) // PER_PAGE)
+    if not os.path.exists(os.path.join(out_t, key + '.html')):
+        for i in range(1, n + 1):
+            open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
+                capsule(t, vs, key, i, n, len(t['posts'])))
+    return key, len(t['posts'])
 version_pages = {f[:-5] for f in os.listdir(os.path.join(site, 'v'))} if os.path.isdir(os.path.join(site, 'v')) else set()
 for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t'):
     if r['bin'] not in ('keep', 'funcom'): continue
     vs = list(dict.fromkeys(norm(x)[0] for x in r['versions'].split()))
-    if r['source'] == 'legacy':
+    if r['source'] == 'legacy' and r['id'] in HOSTED_OLD:
+        key, posts = host_old(r['id'], [v for v in vs if v in version_pages])
+        u = f'../t/{key}.html'
+        counts['2001-03, copied from the forum archive'] += 1
+    elif r['source'] == 'legacy':
         u, posts = f'https://anarchaeology.github.io/forums/thread/{r["id"]}.html', int(r['posts'] or 0)
         counts['linked to the forum archive'] += 1
     else:
@@ -353,15 +462,13 @@ json.dump(links, open(os.path.join(site, 'data', 'forum_links.json'), 'w', encod
 print(dict(counts), '- versions with threads:', len(links))
 
 # ---------- a single text of Funcom's as a page of its own (developer letters, news stories) ----------
-def standalone_page(title, meta, who, role, date, body):
-    crumbs = ('<p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" '
-              'alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="../index.html">Timeline</a></p>')
-    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)} - Timeline - Anarchaeology</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">'
-            f'{FONTS}<link rel="stylesheet" href="../site.css"></head><body class="capsule">'
-            f'<header class="bar"><div class="wrap">{crumbs}<h1>{esc(title)}</h1><p class="why">{meta}</p></div></header>'
-            f'<main class="wrap thread"><article class="post"><header><b>{esc(who)}</b>' + (f' <span class="why">{esc(role)}</span>' if role else '')
-            + f'<span class="when">{esc(nice(date))}</span></header><div class="message">{body}</div></article></main></body></html>')
+def standalone_page(title, meta, who, role, date, body, key='A'):
+    """A single text of Funcom's (a letter, a news story) as a thread of one post, on the articles board."""
+    post = S.post(1, who, role, nice(date), body, '', '', '../')
+    return S.page(title, '../', crumbs('articles', title),
+                  f'<div data-pagefind-body>{filters("articles", date)}<h2 hidden data-pagefind-meta="title">{esc(title)}</h2>{post}</div>'
+                  + f'<p class="smallfont tf-source">{meta}</p>',
+                  info(key, 'articles', title, who, date, 1, [], 1))
 def site_relative(body, ts, host):
     """Pictures and links relative to Funcom's old site, pointed at the Wayback copy of the day the page was saved."""
     base = f'https://web.archive.org/web/{ts}'
@@ -384,7 +491,7 @@ for nid, path, wb in NEWS:
     body = re.sub(r'(?s)^.*?</i></p>', '', c.split('</h2>', 1)[1], count=1).strip()
     body = clean(site_relative(body, re.search(r'/web/(\d+)/', wb).group(1), 'www.anarchy-online.com'))
     open(os.path.join(out_t, f'A{nid}.html'), 'w', encoding='utf-8', newline='\n').write(
-        standalone_page(title, f"Funcom's website · {esc(nice(date))} · <a href=\"{esc(wb)}\">the original</a>", 'Funcom', '', date, body))
+        standalone_page(title, f"Funcom's website · {esc(nice(date))} · <a href=\"{esc(wb)}\">the original</a>", 'Funcom', '', date, body, f'A{nid}'))
 
 # ---------- the threads about an event (HARVEST/inventory/event_threads.tsv), the same way ----------
 # SITE/data/event_links.json: {event: [[title, url, posts, label], ...]}; label is the profession for the rebalance's
@@ -394,7 +501,10 @@ ev, ev_counts = collections.defaultdict(list), collections.Counter()
 for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t'):
     if not r['saved copy']: ev_counts['no saved copy'] += 1; continue
     tid, label = r['thread'], (r['note'].split(';')[0].strip() if r['note'].split(';')[0].strip() in PROF else '')
-    if r['started'].lstrip('~') < '2004':
+    if r['started'].lstrip('~') < '2004' and tid in HOSTED_OLD:
+        key, posts = host_old(tid, [])
+        u = f't/{key}.html'
+    elif r['started'].lstrip('~') < '2004':
         u, posts = f'https://anarchaeology.github.io/forums/thread/{tid}.html', int(r['posts'] or 0)
     else:
         funcom = 'forums.funcom.com' in r['saved copy']          # a forums.funcom.com topic (2018 on): its saved JSON
@@ -430,7 +540,7 @@ def post_map(folder):
         if not f.endswith('.html'): continue
         k = f[:-5].split('-')[0]
         if f[:-5] == k: tm[k[1:]] = f                       # page 1 of thread <id>
-        for pid in re.findall(r'<article class="post" id="p(\d+)"', open(os.path.join(folder, f), encoding='utf-8').read()):
+        for pid in re.findall(r'<article class="[^"]*post[^"]*" id="p(\d+)"', open(os.path.join(folder, f), encoding='utf-8').read()):
             pm[pid] = f
     return pm, tm
 def relink(folder, up=''):
@@ -455,7 +565,7 @@ def relink(folder, up=''):
         if not f.endswith('.html') or f == 'index.html': continue
         p = os.path.join(folder, f)
         s = open(p, encoding='utf-8').read()
-        head, sep, body = s.partition('<main')
+        head, sep, body = s.partition('<div data-pagefind-body>')       # the posts only: not the thread's own link to its original
         if not sep: continue
         new = head + sep + re.sub(r'href="([^"]+)"', fix, body)
         if new != s: open(p, 'w', encoding='utf-8', newline='\n').write(new)

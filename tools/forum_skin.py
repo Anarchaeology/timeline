@@ -1,0 +1,96 @@
+# The Timeline forum's look: Funcom's official Anarchy Online forum as it looked in 2005-06 (vBulletin 3, "Anarchy Theme":
+# a starfield, the logo and the "Official Bulletin Board" header, dark teal tables, yellow links), rebuilt from the
+# forum's own saved stylesheet and graphics (HARVEST/teal; owner, 2 Dec 2026). Without the forum's members, post counts
+# and profiles: thread lists, threads and search.
+#   used by thread_links.py (thread pages), dev_letters.py (Funcom's articles) and forum_lists.py (lists, search)
+import os, re, shutil, html, urllib.parse
+esc = html.escape
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# the forum's graphics, earliest saved copy of each (none from after the forum was defaced in 2012)
+ASSETS = {
+    'stars.gif': 'images_anarchytheme3_stars.gif', 'top_tile.gif': 'images_anarchytheme3_top_background_tile.gif',
+    'top.gif': 'images_anarchytheme3_top_background.gif', 'logo.gif': 'images_anarchytheme3_ao_logo.gif',
+    'navbits_start.gif': 'images_anarchytheme3_misc_navbits_start.gif',
+    'navbits_finallink.gif': 'images_anarchytheme3_misc_navbits_finallink.gif',
+    'post_old.gif': 'images_anarchytheme3_statusicon_post_old.gif', 'forum_old.gif': 'images_anarchytheme3_statusicon_forum_old.gif',
+    'forum_new.gif': 'images_anarchytheme3_statusicon_forum_new.gif', 'lastpost.gif': 'images_anarchytheme3_buttons_lastpost.gif',
+    'multipage.gif': 'images_anarchytheme3_misc_multipage.gif', 'bullet.gif': 'images_vb_bullet.gif',
+}
+def install(harvest, site):
+    """The graphics into SITE/forum/img, the 2001-03 forum's smilies beside them, the avatars into SITE/forum/avatars."""
+    src = os.path.join(harvest, 'teal', 'assets', 'files')
+    first = {}
+    for f in sorted(os.listdir(src)) if os.path.isdir(src) else []:
+        m = re.match(r'forums\.anarchy-online\.com_(.+?)__(\d{14})\.\w+$', f)
+        if m and m.group(2) < '2012' and m.group(1) not in first: first[m.group(1)] = os.path.join(src, f)
+    img = os.path.join(site, 'forum', 'img'); os.makedirs(os.path.join(img, 'smilies'), exist_ok=True)
+    for name, key in ASSETS.items():
+        if key in first: shutil.copyfile(first[key], os.path.join(img, name))
+    for key, path in first.items():            # the 2005 forum's smilies
+        m = re.fullmatch(r'images_smilies_(\w+\.gif)', key)
+        if m: shutil.copyfile(path, os.path.join(img, 'smilies', m.group(1)))
+    arch = os.path.join(harvest, '..', '..', 'anarchaeology-forums', 'images')
+    for sub in ('smilies', 'icons'):            # the 2001-03 forum's, for the threads copied from the forum archive
+        d = os.path.join(arch, sub)
+        if os.path.isdir(d): shutil.copytree(d, os.path.join(img, 'archive', sub), dirs_exist_ok=True)
+    av = os.path.join(site, 'forum', 'avatars'); os.makedirs(av, exist_ok=True)
+    n = 0
+    for d in (os.path.join(arch, 'avatars'), os.path.join(harvest, 'avatars')):       # the same forum's avatars, by file name
+        for f in os.listdir(d) if os.path.isdir(d) else []:
+            if re.fullmatch(r'[\w.-]+\.(gif|jpe?g|png)', f, re.I):
+                shutil.copyfile(os.path.join(d, f), os.path.join(av, f.lower())); n += 1
+    shutil.copyfile(os.path.join(HERE, 'forum.css'), os.path.join(site, 'forum', 'forum.css'))
+    return n
+def has_avatar(site, f):
+    return bool(f) and os.path.exists(os.path.join(site, 'forum', 'avatars', f.lower()))
+
+def page(title, up, crumbs, body, head_extra='', search=True):
+    """A whole page. up: the path from the page to SITE ('../' for SITE/t and SITE/forum). crumbs: [(label, href)], the
+    last one the page itself (no link)."""
+    nav = ' &gt; '.join(f'<a href="{esc(h)}">{esc(l)}</a>' if h else f'<strong>{esc(l)}</strong>' for l, h in crumbs[:-1])
+    last = crumbs[-1][0]
+    find = (f'<form class="find" action="{up}forum/search.html" role="search"><input type="search" name="q" '
+            f'placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form>') if search else ''
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(title) + " - " if title != "Timeline forum" else ""}Timeline forum - Anarchaeology</title>'
+            f'<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}</head>'
+            f'<body class="tf"><a id="top"></a>'
+            f'<header class="tf-top"><a class="tf-logo" href="{up}forum/index.html"><img src="{up}forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a>'
+            f'<span class="tf-board" aria-hidden="true"></span></header>'
+            f'<div class="tf-frame"><nav class="tborder tf-nav"><div class="tf-crumbs">'
+            f'<img src="{up}forum/img/navbits_start.gif" alt="" width="15" height="15"> <span class="navbar">'
+            f'<a href="https://anarchaeology.github.io/">Anarchaeology</a> &gt; <a href="{up}index.html">Timeline</a>'
+            + (' &gt; ' + nav if nav else '') + f'</span><br><img src="{up}forum/img/navbits_finallink.gif" alt="" width="30" height="15"> '
+            f'<strong class="tf-here">{esc(last)}</strong></div>{find}</nav>'
+            f'<main class="tf-main">{body}</main>'
+            f'<footer class="tfoot tf-foot"><a href="{up}forum/index.html">Timeline forum</a> - <a href="{up}index.html">Timeline</a> - '
+            f'<a href="https://anarchaeology.github.io/">Anarchaeology</a> - <a href="#top">Top</a></footer></div>'
+            f'<p class="tf-credit">Threads from Funcom\'s Anarchy Online forums, rebuilt from copies saved by the Internet Archive\'s Wayback Machine.<br>'
+            f'Not affiliated with Funcom. Anarchy Online is a trademark of Funcom. The posts are their writers\' own.</p></body></html>')
+
+def thread_head(title):
+    """The thread's title row, as the forum's "tcat" bar."""
+    return f'<div class="tborder tf-thread-head"><h1 class="tcat">{esc(title)}</h1></div>'
+
+def post(n, who, role, when, body, pid='', avatar='', up='../', title=''):
+    """One post as the 2005 forum showed it: the poster's column (name, title, avatar) and the message, the date bar
+    under them with the post's number. No join date, post count or profile (owner, 2 Dec 2026)."""
+    av = f'<img class="tf-avatar" src="{up}forum/avatars/{esc(avatar.lower())}" alt="{esc(who)}\'s avatar" loading="lazy">' if avatar else ''
+    anchor = f' id="p{esc(pid)}"' if pid else ''
+    num = f'<a href="#p{esc(pid)}">#{n}</a>' if pid else f'#{n}'
+    t = f'<div class="smallfont tf-ptitle"><strong>{esc(title)}</strong></div><hr>' if title else ''
+    # the name is gold and underlined, as on the forum (its link to a profile beat the theme's white); here it searches
+    # the forum for the name, close to the forum's "Find more posts by" (owner, 2 Dec 2026)
+    name = (f'<a class="bigusername" href="{up}forum/search.html?q={urllib.parse.quote(who)}" title="Search the forum for {esc(who)}">{esc(who)}</a>'
+            if who and who != '?' else f'<span class="bigusername">{esc(who)}</span>')
+    return (f'<article class="tborder post"{anchor}><div class="alt2 tf-who">{name}'
+            + (f'<div class="smallfont">{esc(role)}</div>' if role else '') + av + '</div>'
+            f'<div class="alt1 tf-msg">{t}<div class="message">{body}</div></div>'
+            f'<div class="thead tf-when"><span><img src="{up}forum/img/post_old.gif" alt="" width="15" height="15"> {esc(when)}</span>'
+            f'<span class="tf-num">{num}</span></div></article>')
+
+def pager(key, n, cur, up=''):
+    if n <= 1: return ''
+    links = ' '.join(f'<strong>{i}</strong>' if i == cur else f'<a href="{up}{key}{"" if i == 1 else f"-{i}"}.html">{i}</a>' for i in range(1, n + 1))
+    return f'<nav class="tborder tf-pages smallfont"><span class="alt1">Page {cur} of {n}</span> <span class="alt2">{links}</span></nav>'

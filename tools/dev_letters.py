@@ -131,9 +131,9 @@ def letter_body(s, ts):
     ps = [x for x in ps if not re.match(r'(?is)\s*<h1>', x)]
     c = ''.join(f'<p>{x}</p>' for x in (ps[1:] if len(ps) > 1 else ps))
     return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com'))
-def letter_page(x, body, who):
+def letter_page(x, body, who, key='A'):
     meta = f"Funcom's website · {esc(T['nice'](x['date']))} · <a href=\"{esc(x['wayback'])}\">the original</a>"
-    return T['standalone_page'](x['title'], meta, who[0], who[1], x['date'], body)
+    return T['standalone_page'](x['title'], meta, who[0], who[1], x['date'], body, key)
 hosted = 0
 for x in out:
     if not x['source'].startswith('site article'): continue
@@ -143,7 +143,7 @@ for x in out:
     body = letter_body(read(saved[fid]), ts)
     if not body or len(plain(body)) < 40: continue
     x['wayback'] = x['link']
-    open(os.path.join(site, 't', f'A{fid}.html'), 'w', encoding='utf-8', newline='\n').write(letter_page(x, body, author(x, fid)))
+    open(os.path.join(site, 't', f'A{fid}.html'), 'w', encoding='utf-8', newline='\n').write(letter_page(x, body, author(x, fid), f'A{fid}'))
     x['link'] = f't/A{fid}.html'; hosted += 1
 # --- the letters of 2001-2007 (owner, 1 Dec 2026): HARVEST/inventory/dev_letters_extra.tsv, gathered from the forum dump,
 # Funcom's old news pages and the Wayback Machine. kind: archive-thread (in the 2001-03 forum archive: linked there),
@@ -201,7 +201,7 @@ for r in csv.DictReader(open(_ex, encoding='utf-8'), delimiter='\t') if os.path.
             if body and len(plain(body)) >= 40:
                 x['wayback'] = r['original']
                 who = who_of(r, byline) if r['kind'] != 'wsp-article' else author(x, ref)
-                open(os.path.join(site, 't', f'A{ref}.html'), 'w', encoding='utf-8', newline='\n').write(letter_page(x, body, who))
+                open(os.path.join(site, 't', f'A{ref}.html'), 'w', encoding='utf-8', newline='\n').write(letter_page(x, body, who, f'A{ref}'))
                 x['link'] = f't/A{ref}.html'
         elif r['kind'] == 'old-forum-thread':
             T['pages'][r['ref']] = [(1, local, r['original'])]
