@@ -167,7 +167,12 @@ ITEMDB = re.compile(r'^https?://(?:www\.)?(?:aodb\.info|aomainframe\.(?:info|com
                     r'antiguardians\.org|(?:ao\.)?hackersquest\.(?:org|com)|auno\.org|aoitems\.com|xyphos\.com|aodb\.us)\.?(?::\d+)?/'
                     r'(?:AODB/|ao/)?(?:showitem\.aspx?|search\.aspx?|itemdb\.php|show\.php3?|db\.php|aodb\.php|index\.php)\?(?P<query>[^#]*)', re.I)
 AOITEMS = re.compile(r'^https?://(?:www\.|tl\.)?aoitems\.com/item/(\d+)(?:/|$)', re.I)
+# Characters' pages on Funcom's site go to people.anarchy-online.com, as in the forum archive (ExtractForum.cs): all servers
+# are dimension 5 there. A Wayback copy of one is left alone.
+CHARACTER = re.compile(r'^https?://(?:www\.|community\.|people\.)?anarchy-?online\.com\.?(?::\d+)?/character/bio/d/\d+/name/([^/?#"]+)', re.I)
 def item_link(url):
+    m = CHARACTER.match(url)
+    if m: return f'https://people.anarchy-online.com/character/bio/d/5/name/{m.group(1)}'
     url = re.sub(r'^https?://web\.archive\.org/web/\d+[a-z_]*/', '', url)      # a Wayback copy of the link
     m = AOITEMS.match(url)
     if m: return f'https://auno.org/ao/db.php?id={m.group(1)}'
@@ -259,6 +264,7 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
            f'<a href="{esc(o)}">The original</a> ({where})' if o else '')
     part = (f'Only the first {n_} of its {total} posts were saved. ' if total > n_ else
             f'Only page 1 of its {t["pages_total"]} was saved. ' if t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1 else '')
+    if t.get('notes') and cur == n: part += ' '.join(t['notes']) + ' '
     foot = part + src
     # the bar above the first post, where the forum had "Thread Tools · Display Modes": the versions it is about on
     # the timeline (owner, 2 Dec 2026); the title only in the breadcrumbs and in the posts' own titles, as on the forum
@@ -321,7 +327,11 @@ def archive_thread(k, hosted):
         return re.sub(r'<a href="@gone[^"]*">(.*?)</a>', r'\1', h, flags=re.S)
     posts = [dict(a=p_.get('a', '?'), ut=p_.get('ut', ''), d=p_.get('d', ''), h=body(p_.get('h', '')), pid=str(p_.get('pid') or ''),
                   av=(p_.get('av') or '').lower(), t=p_.get('t', '')) for p_ in j['posts']]
-    return dict(title=j.get('title', ''), board=j.get('board', ''), original=j.get('saved', ''), posts=posts)
+    # what of the thread isn't here, in the archive's words (BuildForum.cs)
+    gap, later, notes = j.get('gapAfter') or 0, j.get('later') or 0, []
+    if gap: notes.append("The last page of this thread wasn't saved." if gap == 1 else f"The last {gap} pages of this thread weren't saved.")
+    if later: notes.append(f"This thread continued after 2003; its {later:,} later {'reply isn' if later == 1 else 'replies aren'}'t part of this archive.")
+    return dict(title=j.get('title', ''), board=j.get('board', ''), original=j.get('saved', ''), posts=posts, notes=notes)
 # ---------- the threads, by version ----------
 slugs = {}
 for l in open(os.path.join(harvest, 'funcom_presort.tsv'), encoding='utf-8'):
