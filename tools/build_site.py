@@ -5,7 +5,7 @@
 #   python -I build_site.py HARVEST OUT
 # Reads what plain_pages.py reads (and builds the plain pages again: it is imported for its text, so the prototype shows
 # exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
-# OUT/v/<version>.html, OUT/data/search.json. OUT/site.css and site.js are written by hand.
+# OUT/v/<version>.html, OUT/data/search.json. OUT/site.css, site.js and version.js are written by hand.
 import sys, os, re, json, html, csv, collections
 harvest, out = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], harvest, os.path.join(harvest, 'plain')]
@@ -137,6 +137,23 @@ def own_notes(v): return any(not n['filed'].startswith('dated update') for n in 
 
 ALL = [v for v in P.order if v in P.PAGE]
 
+# --- one line of a version's notes, named by quoting it (owner, 2 Dec 2026): the line's number is a place and shifts when
+# the notes are edited, so the data holds the words and the build finds the line
+LINES_OF = {}
+def line_list(v):
+    if v not in LINES_OF:
+        LINES_OF[v] = [(m.group(2), norm(plain(m.group(3)))) for m in
+                       re.finditer(r'(?s)<(li|p|h4)[^>]*? data-l="(\d+/\d+)"[^>]*>(.*?)</\1>', notes_html(v))] if v in P.PAGE else []
+    return LINES_OF[v]
+def norm(t): return re.sub(r'[^a-z0-9]+', ' ', html.unescape(t).lower()).strip()
+def line_hits(v, quote): return [(i, t) for i, t in line_list(v) if norm(quote) in t]
+for e in events:        # "v/17.8 additional tab called 'social'": the version's page at that line
+    m = re.fullmatch(r'v/([\d.]+) (.+)', e.get('link') or '')
+    if not m: continue
+    hit = line_hits(*m.groups())
+    if len(hit) != 1: sys.exit(f'{len(hit)} lines of {m.group(1)} match the event "{e["marker"]}": {m.group(2)}')
+    e['link'] = f'v/{m.group(1)}.html#{hit[0][0]}'
+
 # The developers' letters (dev_letters.py: data in HARVEST/inventory/dev_letters.tsv), each on the page of the version
 # live the day it was posted (owner, 1 Dec 2026: by date; a letter often looks ahead to the next patch)
 LETTERS = collections.defaultdict(list)
@@ -174,7 +191,7 @@ for v in ALL:
            # the version number as the heading, the date beside it: no big "Anarchy Online" title (owner, 1 Dec 2026)
            f'<div class="title-line"><h1>{esc(v)}</h1><p class="date">{date}{badge}</p></div>{evs}{nav}</div></header>')
     page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
-            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}</body></html>')
+            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../version.js" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
 # --- the landing page: the timeline, rendered here; site.js filters, searches and opens versions in place ---
@@ -217,7 +234,7 @@ def event_row(e):
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
     if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
-        what = ('the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
+        what = (f'the note in {u[2:].split(".html")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
                 else 'the article' if re.match('t/A', u) else 'the thread' if (u.startswith('t/') or 'forum' in u)
                 else u.split('/')[2].removeprefix('www.'))
         return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what}" '
@@ -382,14 +399,22 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
 
 # --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
 # HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a
-# version's page ("v/12.9"), or a page hosted here ("t/...") ---
+# version's page ("v/12.9"; at the line the entry quotes, when it quotes one), or a page hosted here ("t/...") ---
 EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_sources.tsv'),
                                                                     encoding='utf-8'), delimiter='\t')}
 for e in events:
     if e['marker'] not in EV_SRC: print('event with no sources entry:', e['marker'])
+def quoted_line(v, text):
+    """The line of v's notes an entry quotes: the longest line that one of its quotations names alone ("a ... b" in parts)."""
+    hits = [h for q in re.findall(r'"([^"]+)"', text) for part in q.split('...') if len(norm(part)) > 8
+            for h in [line_hits(v, part)] if len({t for _, t in h}) == 1]        # the same line in two sets: the first
+    return max((h[0] for h in hits), key=lambda x: len(x[1]))[0] if hits else ''
 def ev_link(m):
     label, target = m.group(1), html.unescape(m.group(2))
-    if target.startswith('v/') and not target.endswith('.html'): target += '.html'
+    if target.startswith('v/'):
+        target = target.removesuffix('.html')
+        at = quoted_line(target[2:], html.unescape(m.string))
+        target += '.html' + (f'#{at}' if at else '')
     return f'<a href="{esc(target)}">{label}</a>'
 ev_html = ''.join(
     f'<section class="ev-src" id="e{k}"><h2><span class="when">{esc(event_date(e))}</span>{esc(e["marker"])}</h2>'
