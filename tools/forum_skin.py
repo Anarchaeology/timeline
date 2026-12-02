@@ -94,6 +94,9 @@ def post(n, who, role, when, body, pid='', avatar='', up='../', title=''):
     # the forum for the name (in quotation marks: Pagefind then looks for it as written), close to the forum's "Find more posts by" (owner, 2 Dec 2026)
     name = (f'<a class="bigusername" href="{up}forum/search.html?q={urllib.parse.quote(chr(34) + who + chr(34))}" title="Search the forum for {esc(who)}">{esc(who)}</a>'
             if who and who != '?' else f'<span class="bigusername">{esc(who)}</span>')
+    # the name is a heading with an id of its own, so a search lists a thread's matching posts and opens at them
+    # (Pagefind cuts a page only at headings; search.html turns the h into the post's own p). It weighs as plain text.
+    if pid: name = f'<h3 class="tf-name" id="h{esc(pid)}" data-pagefind-weight="1">{name}</h3>'
     return (f'<article class="tborder post"{anchor}><div class="alt2 tf-who">{name}'
             + (f'<div class="smallfont" data-pagefind-ignore>{esc(role)}</div>' if role else '') + av + '</div>'
             f'<div class="alt1 tf-msg">{t}<div class="message">{body}</div></div>'

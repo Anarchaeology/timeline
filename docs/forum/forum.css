@@ -43,6 +43,7 @@ body.tf { margin: 0; padding: 0 25px 32px; background: #000 url(img/stars.gif) t
 /* a post: the poster's column, the message, the date bar */
 .post { display: grid; grid-template-columns: 175px minmax(0, 1fr); margin: 0 0 6px; gap: 0 1px; }
 .tf-who { padding: 6px; border-right: 1px solid #446168; overflow-wrap: anywhere; }
+.tf-name { margin: 0; font: inherit; display: inline; }
 .bigusername { font-size: 11pt; font-weight: bold; color: #fff; }
 .tf a.bigusername:link, .tf a.bigusername:visited { color: #FFCC66; text-decoration: underline; }
 .tf a.bigusername:hover { color: #FFFF99; }

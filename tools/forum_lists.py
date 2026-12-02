@@ -135,6 +135,8 @@ search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timel
           ' baseUrl: new URL("..", location.href).pathname,'      # the pages are under SITE/t, the index under SITE/forum/pagefind
           # Pagefind takes only straight quotation marks for an exact phrase; phones and word processors type curly ones
           ' processTerm: s => s.replace(/[“”„]/g, String.fromCharCode(34)),'
+          # a post's result opens at the post itself (forum_skin.py: its name is the heading #h..., the post #p...)
+          ' processResult: r => { for (const x of r.sub_results || []) x.url = x.url.replace(/#h(?=[0-9]+$)/, "#p"); return r; },'
           ' translations: { placeholder: "Search posts, titles and names" } });'
           ' const q = new URLSearchParams(location.search).get("q"); if (q) ui.triggerSearch(q);'
           # the address follows what is typed: Back brings the search back, and the address shares it
