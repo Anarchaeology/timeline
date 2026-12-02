@@ -77,7 +77,8 @@ body.tf { margin: 0; padding: 0 25px 32px; background: #000 url(img/stars.gif) t
 .tf-list td.tf-date { white-space: nowrap; }
 .tf-list .tf-title { font-weight: bold; }
 .tf-list .tf-sub { display: block; font: 11px verdana, sans-serif; color: #ddd; margin-top: 2px; }
-.tf-list .tf-v a { margin-right: 4px; }
+.tf-list .tf-v { margin-left: 1.5em; white-space: nowrap; }
+.tf-list .tf-v a { margin-right: 6px; }
 .tf-intro { margin: 0 0 10px; padding: 8px; }
 .tf-intro p { margin: 0 0 6px; }
 .tf-intro p:last-child { margin: 0; }

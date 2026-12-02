@@ -38,7 +38,7 @@ def row(j):
     vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in j['versions'])
     return (f'<tr><td class="tf-icon"><img src="img/post_old.gif" alt="" width="15" height="15"></td>'
             f'<td><a class="tf-title" href="../t/{esc(j["key"])}.html">{esc(j["title"])}</a>{multipage(j)}'
-            + (f'<span class="tf-sub tf-v">About {vs}</span>' if vs else '') + '</td>'
+            + (f'<span class="tf-v smallfont">{vs}</span>' if vs else '') + '</td>'     # beside the title (owner, 2 Dec 2026)
             f'<td class="tf-hide">{esc(j["by"])}</td><td class="tf-date">{esc(nice(j["started"]))}</td>'
             f'<td class="tf-num tf-hide">{j["posts"]:,}</td></tr>')
 def pages_nav(board, n, cur):
