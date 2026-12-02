@@ -194,8 +194,15 @@ _el = os.path.join(out, 'data', 'event_links.json')
 EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
 for _k in EVENT_LINKS:
     if not any(e['marker'] == _k for e in events): print('event threads for an unknown event:', _k)
-POPOUT = ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 '
-          '1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# the icon says where a link goes (owner, 2 Dec 2026): a page of ours, a thread of ours (or our forum archive), another site
+def icon(d): return ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" '
+                     'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
+THREAD_ICON = icon('M2.5 3h11v8H7.5L4.5 13.5V11h-2Z')
+OUTSIDE_ICON = icon('M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5')
+def link_icon(u):
+    if u.startswith('https://anarchaeology.github.io/forums/') or (u.startswith('t/') and not u.startswith('t/A')): return THREAD_ICON
+    return OUTSIDE_ICON if u.startswith('http') else PAGE_ICON
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], []) + ([['', e['link'], 0, '']] if e.get('link') else [])
@@ -208,12 +215,13 @@ def event_row(e):
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's AO leadership: its own colour and a round marker
     # an id from its name, so a page can link to it on the timeline: index.html#ev-the-beast-is-killed-on-atlantean
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
-    if len(ls) == 1:       # the same pop-out icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
+    if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
         what = ('the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
-                else 'the article' if re.match('t/A', u) else 'the thread' if (u.startswith('t/') or 'forum' in u) else 'the site')
+                else 'the article' if re.match('t/A', u) else 'the thread' if (u.startswith('t/') or 'forum' in u)
+                else u.split('/')[2].removeprefix('www.'))
         return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what}" '
-                     f'aria-label="Open {what}: {title}">{POPOUT}</a></li>')
+                     f'aria-label="Open {what}: {title}">{link_icon(u)}</a></li>')
     if not ls:
         return li + f'{when}<span class="title">{title}</span></li>'
     # a list by profession shows every profession, the ones with no thread too (owner, 2 Dec 2026)
@@ -243,7 +251,7 @@ for v in shown:
                     + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
                        f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
                     # beside the row's button, not in it: the button opens and closes the notes
-                    f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{POPOUT}</a>'
+                    f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{PAGE_ICON}</a>'
                     f'<div class="open" hidden></div></li>')
     else:
         rows.append(f'<li class="v line" data-v="{esc(v)}" data-year="{y}" data-has="line">'
