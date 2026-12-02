@@ -107,6 +107,11 @@ out.sort(key=lambda x: x['date'])
 import runpy, io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     T = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thread_links.py'), run_name='thread_links')
+# the articles this writes (A and L pages) are written afresh: last build's go first, so one no longer made isn't left
+# behind on the forum's lists (thread_links.py's own news stories, T['NEWS'], stay)
+_keep = {'A' + nid + '.html' for nid, _, _ in T['NEWS']}
+for _f in os.listdir(os.path.join(site, 't')):
+    if _f[0] in 'AL' and _f not in _keep: os.remove(os.path.join(site, 't', _f))
 esc = html.escape
 def author(x, fid):
     if x['series'] == 'Friday with Means' or fid == '2661': return 'Means', 'Game Director'

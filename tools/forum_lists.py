@@ -89,6 +89,8 @@ def pages_nav(board, n, cur):
     links = ' '.join(f'<strong>{i}</strong>' if i == cur else f'<a href="{board}{"" if i == 1 else f"-{i}"}.html">{i}</a>' for i in range(1, n + 1))
     return f'<nav class="tborder tf-pages smallfont"><span class="alt1">Page {cur} of {n}</span> <span class="alt2">{links}</span></nav>'
 
+for f in os.listdir(out):           # last build's list pages go first, so a list that got shorter leaves none behind
+    if re.fullmatch(r'(?:threads|articles)(?:-\d+)?\.html', f): os.remove(os.path.join(out, f))
 for board, (name, about) in BOARDS.items():
     ts = sorted(items[board], key=lambda j: (j['started'], j['title']))
     n = max(1, (len(ts) + PER - 1) // PER)
