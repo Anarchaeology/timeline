@@ -94,12 +94,12 @@ id	family	value	confidence	kind	reason
 15.0.2/1/10	pets	Pets	sure	other	Pets section heading
 15.0.2/1/11	pets	Pets	sure	system	Large pets pass through doors
 15.0.2/1/12	pets	Pets	sure	pet	MP mind-clouding pets follow PvP level limits
-15.0/1/22	pets	Pets	sure	other	Pets section heading
-15.0/1/23	pets	Pets	sure	system	Player pets unaffected by fear nanos
-15.0/1/24	pets	Pets	sure	system	Select pets with Shift+F1-F4
-15.0/1/25	pets	Pets	sure	pet	MP mind-clouding pets reworked
-15.0/1/26	pets	Pets	sure	system	Pet damage gets its own chat colour
-15.0/1/47	pets	Pets	sure	pet buff	MP Evocation pet buffs last longer
+15.0.1/1/22	pets	Pets	sure	other	Pets section heading
+15.0.1/1/23	pets	Pets	sure	system	Player pets unaffected by fear nanos
+15.0.1/1/24	pets	Pets	sure	system	Select pets with Shift+F1-F4
+15.0.1/1/25	pets	Pets	sure	pet	MP mind-clouding pets reworked
+15.0.1/1/26	pets	Pets	sure	system	Pet damage gets its own chat colour
+15.0.1/1/47	pets	Pets	sure	pet buff	MP Evocation pet buffs last longer
 15.2/1/4	pets	Pets	sure	charm	Freed charmed creatures hate their enslaver
 15.2/1/27	pets	Pets	sure	charm	Shadowlands vendors can no longer be charmed
 15.2/1/45	pets	Pets	sure	other	Pets section heading

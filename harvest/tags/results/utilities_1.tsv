@@ -5,7 +5,7 @@ id	family	value	confidence	kind	reason
 11.3/1/48	utilities	Utilities	unsure	NCU	maximum NCU count comes from NCU memory items; could also be read as a nano/stat bug
 11.3/1/49	utilities	Utilities	sure	belt	available belt (deck) slots
 11.3/1/49	armor		sure		belt slots are utility, not armour
-12.5.2/1/5	utilities	Utilities	sure	NCU	CPU Upgrade: NCU item (game data)
+12.5/4/5	utilities	Utilities	sure	NCU	CPU Upgrade: NCU item (game data)
 12.5/2/7	utilities	Utilities	sure	util	Aggression Enhancer: util/NCU item (game data)
 12.5/2/7	weapons		sure		Weapons only from Aggression Enhancer, a utility
 12.8/1/76	utilities	Utilities	sure	belt	NCU belts

@@ -1,9 +1,9 @@
 {
  "version": "11.0",
- "date": "2001-06-07",
- "date_from": "decisions.tsv, on or before",
+ "date": "2001-06-01",
+ "date_from": "decisions.tsv, decided",
  "decision": "keep: beta start",
- "note": "Timeline marker: the client the 2001 beta started from. The first notes are \"Changes from 11.0 to 11.1\" (11.1 by 11 June 2001), so 11.0 came out on or before that; its exact day isn't known (a 2002 forum thread naming it is not its date). 11.1 went up on 7 June 2001 (ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics)), so on or before that (owner, 2 Dec 2026).",
+ "note": "Timeline marker: the client the 2001 beta started from. The first notes are \"Changes from 11.0 to 11.1\" (11.1 by 11 June 2001), so 11.0 came out on or before that; its exact day isn't known (a 2002 forum thread naming it is not its date). 11.1 went up on 7 June 2001 (ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics)), so on or before that (owner, 2 Dec 2026). ao.stratics.com news archive, 1 June 2001, 7:04 PM EST: \"Anarchy Online Beta IV is out\"; 3 June: \"The new version (known as v11)\". 11.0 was shown at E3 on 17 May (owner, 2 Dec 2026).",
  "inventory_notes_in": "",
  "notes": []
 }

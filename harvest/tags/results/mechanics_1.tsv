@@ -26,7 +26,7 @@ id	family	value	confidence	kind	reason
 12.3/1/24	mechanics	Game mechanics	likely	combat	Line of sight now required for combat, indoors and outdoors, players and monsters
 12.3/1/33	mechanics	Game mechanics	sure	combat	Special attacks only need the right-hand weapon's requirements met
 12.3/1/34	mechanics	Game mechanics	likely	other	Encumbrance: worn and equipped items (and worn backpack contents) no longer count
-12.5.2/2/1	mechanics	Game mechanics	sure	progression	XP from killing monsters increased
+12.5/5/1	mechanics	Game mechanics	sure	progression	XP from killing monsters increased
 12.6/1/7	mechanics	Game mechanics	sure	progression	No XP for killing monsters of your own side (Clan/Omni); neutrals still get it
 12.6/1/17	mechanics	Game mechanics	unsure	other	Pets: run speed now matches the master's
 12.6/1/24	mechanics	Game mechanics	sure	stats	Weapons and armour disabled when skill requirements aren't met (armour gives no effects, weapon can't attack)

@@ -1,9 +1,9 @@
 {
  "version": "12.2.2",
- "date": "2001-07-17",
- "date_from": "fansite, saved by",
- "decision": "",
- "note": "",
+ "date": "2001-07-16",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "ao.stratics.com news archive, 16 July 2001: \"The servers are up again after patching\", with its message (owner, 2 Dec 2026).",
  "inventory_notes_in": "fansite",
  "notes": [
   {

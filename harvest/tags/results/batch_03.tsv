@@ -2,19 +2,19 @@ id	professions	confidence	reason
 14.9/1/12	Nano-Technician	sure	names Nano Technician
 14.9/1/13	Soldier;Doctor	sure	names soldier and doctor; Alpha and Omega is a Doctor team heal
 14.9/1/14	Trader	sure	names trader (Margin Call)
-15.0/1/3	Bureaucrat	sure	names Bureaucrat nano programs
-15.0/1/6	Martial Artist	sure	names Martial Artists
-15.0/1/9	Adventurer;Shade	sure	names Adventurers and Shades (Backstab)
-15.0/1/11	Martial Artist;Keeper;Shade	likely	names Martial Artists; Dimach also used by Keeper and Shade
-15.0/1/25	Meta-Physicist	sure	names Meta-Physicists' pets
-15.0/1/41	Fixer	likely	Grid Armor is a Fixer nano line
-15.0/1/42	Nano-Technician	unsure	Nullity Sphere thought to be an NT shield
-15.0/1/44	Adventurer	sure	names Adventurers
-15.0/1/45	Meta-Physicist	sure	names Meta-Physicists
-15.0/1/46	Meta-Physicist	sure	names Meta-Physicists
-15.0/1/47	Meta-Physicist	sure	names Meta-Physicists and MPs
-15.0/1/48	Fixer	sure	names Fixers
-15.0/1/69	Nano-Technician	sure	names Nano Technicians
+15.0.1/1/3	Bureaucrat	sure	names Bureaucrat nano programs
+15.0.1/1/6	Martial Artist	sure	names Martial Artists
+15.0.1/1/9	Adventurer;Shade	sure	names Adventurers and Shades (Backstab)
+15.0.1/1/11	Martial Artist;Keeper;Shade	likely	names Martial Artists; Dimach also used by Keeper and Shade
+15.0.1/1/25	Meta-Physicist	sure	names Meta-Physicists' pets
+15.0.1/1/41	Fixer	likely	Grid Armor is a Fixer nano line
+15.0.1/1/42	Nano-Technician	unsure	Nullity Sphere thought to be an NT shield
+15.0.1/1/44	Adventurer	sure	names Adventurers
+15.0.1/1/45	Meta-Physicist	sure	names Meta-Physicists
+15.0.1/1/46	Meta-Physicist	sure	names Meta-Physicists
+15.0.1/1/47	Meta-Physicist	sure	names Meta-Physicists and MPs
+15.0.1/1/48	Fixer	sure	names Fixers
+15.0.1/1/69	Nano-Technician	sure	names Nano Technicians
 15.0.2/1/12	Meta-Physicist	sure	names Meta-Physicist pets
 15.0.2/1/17	Agent	sure	names Agents
 15.0.2/1/20	Adventurer;Doctor	sure	names Adventurer and Doctor nano programs

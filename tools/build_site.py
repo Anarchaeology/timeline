@@ -157,6 +157,8 @@ ARROWS = ('<script>addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.meta
           'const t=document.activeElement;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;'
           'const r=e.key==="ArrowLeft"?"prev":e.key==="ArrowRight"?"next":"";const a=r&&document.querySelector("a[rel="+r+"]");'
           'if(a){e.preventDefault();location.href=a.href}})</script>')
+for f in os.listdir(os.path.join(out, 'v')):        # a version folded into another (12.5.1) leaves no page behind
+    if f.endswith('.html') and f[:-5] not in ALL: os.remove(os.path.join(out, 'v', f))
 for v in ALL:
     i = ALL.index(v)
     prev_v, next_v = (ALL[i - 1] if i else None), (ALL[i + 1] if i + 1 < len(ALL) else None)
@@ -274,7 +276,7 @@ if _breaks: sys.exit('The timeline is out of order:\n  ' + '\n  '.join(_breaks))
 # Eras: each begins at its launch event and runs to the next, in the timeline's own order (owner, 1 Dec 2026: an era
 # filter beside the year). Every version and event gets its era; year headings show when anything under them does.
 ERAS = [('beta', 'Beta', None), ('launch', 'Launch', 'Anarchy Online launches in North America and the Nordic countries'),
-        ('nw', 'Notum Wars', 'Notum Wars launches'), ('sl', 'Shadowlands', 'Shadowlands launches (on sale 9 September 2003)'),
+        ('nw', 'Notum Wars', 'Notum Wars launches'), ('sl', 'Shadowlands', 'Shadowlands launches'),
         ('ai', 'Alien Invasion', 'Alien Invasion launches'), ('le', 'Lost Eden', 'Lost Eden launches'),
         ('lox', 'Legacy of the Xan', 'Legacy of the Xan launches'),
         ('rebalance', 'Post-rebalance', 'The profession rebalance goes live with 18.7')]     # owner, 1 Dec 2026: LoX's breakpoint
@@ -286,7 +288,7 @@ for i, r in enumerate(rows):
     for _k, _n, _m in ERAS[1:]:
         if f'<span class="title">{esc(_m)}</span>' in r:
             era = _k
-            # the launch day's own patch (15.0 for Shadowlands) sits just before its event: it opens the new era too
+            # the launch day's own patch sits just before its event: it opens the new era too
             j = i - 1
             while j >= 0 and (_v := re.search(r'data-v="([^"]+)"', rows[j])) and P.J[html.unescape(_v.group(1))]['date'] == _edate[_m]:
                 _era_of[j] = era; j -= 1

@@ -24,6 +24,7 @@ if os.path.exists(_ids):
 tags = {}
 for f in sorted(glob.glob(os.path.join(T, 'results', 'batch_*.tsv'))):
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
+        if r['id'] not in lines: continue              # a reading whose line is gone ("gone:18.4/3/14")
         tags[r['id']] = dict(ps=[p.strip() for p in r['professions'].split(';') if p.strip()], conf=r['confidence'].strip(), reason=r['reason'].strip())
 vkey = lambda v: [int(x) for x in v.split('.')]
 def add(i, ps, reason):

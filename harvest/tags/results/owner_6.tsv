@@ -10,9 +10,9 @@ id	family	value	confidence	kind	reason
 14.2.1/1/56	mechanics	Game mechanics	sure	combat	owner (Game mechanics review): show
 14.7.1/1/54	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
 14.8/1/29	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
-15.0/1/31	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
-15.0/1/33	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
-15.0/1/67	mechanics	Game mechanics	sure	combat	owner (Game mechanics review): show
+15.0.1/1/31	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
+15.0.1/1/33	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
+15.0.1/1/67	mechanics	Game mechanics	sure	combat	owner (Game mechanics review): show
 15.0.2/1/2	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
 15.0.2/1/23	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show
 15.2/1/8	mechanics	Game mechanics	sure	other	owner (Game mechanics review): show

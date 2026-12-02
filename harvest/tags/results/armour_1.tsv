@@ -101,11 +101,11 @@ id	family	value	confidence	kind	reason
 14.9/1/28	armour	Armour	sure	utility	Spangled Omni-Tek cloaks no longer wearable by clan
 14.9/1/29	armour	Armour	sure	piece	Globetrotter Helmet and Gunner's Cap check wear properties
 15.0.2/1/16	armour	Armour	sure	piece	Omni Carbonum Plate Helmet reserved for Omni-Tek again
-15.0.4/2/4	armour	Armour	sure	jewellery	Ergo returns the correct ring to level 200 players
+15.0.4/1/4	armour	Armour	sure	jewellery	Ergo returns the correct ring to level 200 players
 15.0.6/1/26	armour	Armour	sure	jewellery	4-gem Arul Saba bracelet with Infinite Moebius gems fixed
-15.0/1/41	armour	Armour	likely	set	Grid Armor knockout nanos now check whether Grid Armor is worn
-15.0/1/60	armour	Armour	sure	jewellery	Bracer of Pacifism description fixed
-15.0/1/67	armour	Armour	sure	jewellery	Bloodleech and Bloodslave rings heal based on damage inflicted
+15.0.1/1/41	armour	Armour	likely	set	Grid Armor knockout nanos now check whether Grid Armor is worn
+15.0.1/1/60	armour	Armour	sure	jewellery	Bracer of Pacifism description fixed
+15.0.1/1/67	armour	Armour	sure	jewellery	Bloodleech and Bloodslave rings heal based on damage inflicted
 15.2.2/1/3	armour	Armour	sure	piece	Hold Hell at Bay applies its bonuses when worn
 15.2/1/29	armour	Armour	sure	jewellery	Celeth-El may improve the Bracer of Jobe
 15.2/1/36	armour	Armour	sure	jewellery	Bracer of Jobe no longer needed to start Nascence quests

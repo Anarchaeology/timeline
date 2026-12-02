@@ -1,47 +1,9 @@
 {
  "version": "12.5.1",
- "date": "2001-08-23",
- "date_from": "decisions.tsv, on or before",
- "decision": "keep: date fixed",
- "note": "Its changes are in the 12.5 message of 23 August 2001 (ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics)), so it was a step on the way to 12.5 (owner, 2 Dec 2026).",
+ "date": "2001-09-07",
+ "date_from": "funcom, saved by, before 12.5.3",
+ "decision": "test build of 12.5",
+ "note": "Funcom's 12.51, a step of 12.5: its changes are in the message of 23 August 2001, when 12.5 went live (ao.stratics.com news archive); its notes are shown on 12.5's page. A live 12.5.1 may have existed under the same number (12.5.3 replaced 12.5.2 on 7 September), but its notes aren't known (owner, 2 Dec 2026: fold them).",
  "inventory_notes_in": "funcom",
- "notes": [
-  {
-   "heading": "Changes from 12.50-12.51",
-   "date": "",
-   "text": "Fixed the most common client crash reported. It happened due to a bug in the animation system.\nSoldier mirror shields have had their damage returned aspect changed.\nFixed a memory leak that happened whenever other characters enter/leave view range.\nFixed a client crash caused by the higlighting of people's heads when chatting.\nFixed a number of crashes in the rendering engine.\nAI change: Adjusted the behaviour of some monsters.\nBasic clan functionality fixed (invite, promote, kick, info and creating a clan should work better)\nMade a few small tweaks to camera movement.\nFixed a possible exploits involving banks.\nFixed a server crash caused by the faliure to complete a certain type of teleport.\nFixed the runspeed debuff nanos.\nAdded an error message when rendering engine fails to initialize.\nOrganization info gets updated immediately after you're leave/join\nFixed a client crashbug caused by certain visual effects.",
-   "filed": "named",
-   "build": "",
-   "sources": [
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
-     "date": "2003-01-12",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
-     "date": "2007-05-16",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
-     "date": "2001-12-27",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
-     "date": "2002-06-02",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    }
-   ]
-  }
- ]
+ "notes": []
 }

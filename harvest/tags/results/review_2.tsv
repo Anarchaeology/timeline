@@ -45,24 +45,24 @@ id	family	value	confidence	kind	reason
 15.0.7/1/3	weapons	Weapons	likely	other	Keeper's Fury program creates a special attack gated by 2-Handed Edged skill
 15.0.7/1/15	professions	Nano-Technician	likely		Jobe-Chipped Cyberdeck: weapon, Nano-Technician (game data)
 15.0.7/1/15	breeds	Nanomage	sure		names male nanomages
-15.0/1/5	weapons	Weapons	sure	mechanics	damage multiplier from weapon skill above 1000 AR differs by profession
-15.0/1/6	weapons	Weapons	likely	mechanics	Martial Arts (barehanded) combat templates above 1000 skill
-15.0/1/7	weapons	Weapons	sure	mechanics	Parry needs a parrying weapon and a parryable incoming weapon
-15.0/1/8	weapons	Weapons	sure	mechanics	Riposte automatic; same weapon requirements as Parry
-15.0/1/9	weapons	Weapons	likely	special attack	new special attack Backstab (Sneak Attack skill)
-15.0/1/10	weapons	Weapons	likely	special attack	Sneak Attack critical rate above 1000 skill
-15.0/1/11	weapons	Weapons	likely	special attack	Dimach power and recycle above 1000 skill
-15.0/1/15	breeds	Nanomage;Solitus;Opifex;Atrox	sure		names each breed's nanopoint-reduction cap
-15.0/1/28	weapons	Weapons	sure	mechanics	while crawling only ranged weapons can attack
-15.0/1/41	professions	Fixer;Nano-Technician	likely		Grid Armor: Fixer (game data); the programs that knock out Grid Armor wearers are the Nano-Technician PvP nukes added in 14.7.1 (14.7.1/1/66)
-15.0/1/54	weapons	Weapons	likely	special attack	mobs use all special attacks their weapons can perform
-15.0/1/61	weapons	Weapons	sure	family	Martial Arts special attacks usable while wielding martial arts weapons
-15.0/1/62	professions	Fixer	likely		Cluster Bullets: item, Fixer (game data)
-15.0/1/62	weapons	Weapons	sure	item	Cluster Bullets require combat and a sub-machine gun
-15.0/1/63	weapons	Weapons	sure	mechanics	minimum attack and recharge periods on weapons
-15.0/1/64	weapons	Weapons	sure	mechanics	new Max Beneficial Skill stat on all weapons
-15.0/1/65	weapons	Weapons	sure	mechanics	parrying depends on attacker's and defender's weapons
-15.0/1/72	weapons	Weapons	likely	other	visual tracer of missed shots from ranged weapons
+15.0.1/1/5	weapons	Weapons	sure	mechanics	damage multiplier from weapon skill above 1000 AR differs by profession
+15.0.1/1/6	weapons	Weapons	likely	mechanics	Martial Arts (barehanded) combat templates above 1000 skill
+15.0.1/1/7	weapons	Weapons	sure	mechanics	Parry needs a parrying weapon and a parryable incoming weapon
+15.0.1/1/8	weapons	Weapons	sure	mechanics	Riposte automatic; same weapon requirements as Parry
+15.0.1/1/9	weapons	Weapons	likely	special attack	new special attack Backstab (Sneak Attack skill)
+15.0.1/1/10	weapons	Weapons	likely	special attack	Sneak Attack critical rate above 1000 skill
+15.0.1/1/11	weapons	Weapons	likely	special attack	Dimach power and recycle above 1000 skill
+15.0.1/1/15	breeds	Nanomage;Solitus;Opifex;Atrox	sure		names each breed's nanopoint-reduction cap
+15.0.1/1/28	weapons	Weapons	sure	mechanics	while crawling only ranged weapons can attack
+15.0.1/1/41	professions	Fixer;Nano-Technician	likely		Grid Armor: Fixer (game data); the programs that knock out Grid Armor wearers are the Nano-Technician PvP nukes added in 14.7.1 (14.7.1/1/66)
+15.0.1/1/54	weapons	Weapons	likely	special attack	mobs use all special attacks their weapons can perform
+15.0.1/1/61	weapons	Weapons	sure	family	Martial Arts special attacks usable while wielding martial arts weapons
+15.0.1/1/62	professions	Fixer	likely		Cluster Bullets: item, Fixer (game data)
+15.0.1/1/62	weapons	Weapons	sure	item	Cluster Bullets require combat and a sub-machine gun
+15.0.1/1/63	weapons	Weapons	sure	mechanics	minimum attack and recharge periods on weapons
+15.0.1/1/64	weapons	Weapons	sure	mechanics	new Max Beneficial Skill stat on all weapons
+15.0.1/1/65	weapons	Weapons	sure	mechanics	parrying depends on attacker's and defender's weapons
+15.0.1/1/72	weapons	Weapons	likely	other	visual tracer of missed shots from ranged weapons
 15.2/1/13	weapons	Weapons	sure	mechanics	new reload action; reloads the emptier of two wielded firearms
 15.2/1/14	weapons	Weapons	sure	mechanics	automatic reloading faster
 15.2/1/52	weapons	Weapons	sure	family	more throwing weapons (Sharp Objects skill)

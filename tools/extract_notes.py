@@ -524,6 +524,15 @@ MOVES = [('18.8.37', 'March 2019 Subscription Offer rewards', '18.8.36',
          ('12.6.1', 'Optimized server performance', '12.6', 'step: a step of 12.6 on the test server'),
          ('12.6.2', 'prevent rubberbanding', '12.6', 'step: a step of 12.6 on the test server'),
          ('12.6.3', 'Fixed a crash when zoning in Car shape', '12.6', 'step: a step of 12.6 on the test server'),
+         # Shadowlands' notes of 4 September 2003 are 15.0.1's, the live servers' version that day, and those of 12
+         # September a client patch after 15.0.4, which Shadowlands had opened on (AO Stratics; owner, 2 Dec 2026)
+         ('15.0', 'new system for handling loss of experience', '15.0.1', 'dated list, the day it came out'),
+         ('15.0.4', 'tweaked the Shadowknowledge (SK) system', '15.0.5', 'dated list, decided'),
+         # 12.5 likewise: its message on the day it went live (23 August 2001) has the changes of 12.51, 12.52 and 12.52.1
+         # (owner, 2 Dec 2026: fold them)
+         ('12.5.1', 'Soldier mirror shields have had', '12.5', 'step: a step of 12.5 on the test server'),
+         ('12.5.2', 'Removed pills of insurance', '12.5', 'step: a step of 12.5 on the test server'),
+         ('12.5.2', 'amount of experience gained when killing a monster', '12.5', 'step: a step of 12.5 on the test server'),
          # the launcher's list dated "March 6, 2019" (Rubi-Ka 2019 opens) came out while 18.8.35 was live; 18.8.36 is
          # from 7 March (content audit, 1 Dec 2026)
          ('18.8.36', 'Now Available: Rubi-Ka 2019', '18.8.35', 'dated update, while it was the live version')]
@@ -765,10 +774,10 @@ for v in allv:
             f.write('Found in: ' + '; '.join(f"{s['where']}" + (f", {s['date']}" if s['date'] else '') for s in n['sources']) + '\n\n')
             f.write(n['text'] + '\n\n')
     own = [n for n in notes if not later(n['filed'])]
-    # (a series name or the launch version, 14.2 or 15.0.1, has no notes of its own: they are under 14.2.1 and 15.0)
+    # (a series name, 14.2, has no notes of its own: they are under 14.2.1)
     inv_has = ((bool([x for x in r.get('notes in', '').split(', ') if x and 'preliminary' not in x]) or bool(r.get('dated list'))
                 or dec in ('keep: notes in a dated list', 'keep: notes from the forum', "keep: notes from Funcom's Discord"))
-               and dec not in ('keep: series name', 'keep: launch version'))
+               and dec != 'keep: series name')
     check = ('inventory has notes, none pulled' if inv_has and not own else
              'notes pulled, inventory has none' if own and not inv_has and r else
              'not in the inventory' if not r else '')

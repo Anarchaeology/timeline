@@ -140,8 +140,7 @@ def match_line(filed, v):
     if why == 'probably': return LEAD + f"The {v} patch is the closest in date."
     if why == 'possibly': return LEAD + f"The {v} patch is the closest in date, though they could also belong to a neighbouring version."
     if why == 'decided': return LEAD + 'They are placed here from their date and what they describe.'
-    # (15.0 is Shadowlands' box client; the live servers went to 15.0.1 that day: content audit, owner 1 Dec 2026)
-    if why == 'the day it came out': return LEAD + ("That's the day Shadowlands went live, as 15.0.1." if v == '15.0' else f"That's the day {v} came out.")
+    if why == 'the day it came out': return LEAD + f"That's the day {v} came out."
     if why == 'same day as its patch file': return LEAD + f"The {v} patch is from the same day."
     m = re.match(r'(\d+) days? (before|after) its patch file', why)
     if m:

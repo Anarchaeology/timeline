@@ -58,6 +58,117 @@
      "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
     }
    ]
+  },
+  {
+   "heading": "Changes from 12.50-12.51",
+   "date": "",
+   "text": "Fixed the most common client crash reported. It happened due to a bug in the animation system.\nSoldier mirror shields have had their damage returned aspect changed.\nFixed a memory leak that happened whenever other characters enter/leave view range.\nFixed a client crash caused by the higlighting of people's heads when chatting.\nFixed a number of crashes in the rendering engine.\nAI change: Adjusted the behaviour of some monsters.\nBasic clan functionality fixed (invite, promote, kick, info and creating a clan should work better)\nMade a few small tweaks to camera movement.\nFixed a possible exploits involving banks.\nFixed a server crash caused by the faliure to complete a certain type of teleport.\nFixed the runspeed debuff nanos.\nAdded an error message when rendering engine fails to initialize.\nOrganization info gets updated immediately after you're leave/join\nFixed a client crashbug caused by certain visual effects.",
+   "filed": "named, step: a step of 12.5 on the test server",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+     "date": "2003-01-12",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    }
+   ]
+  },
+  {
+   "heading": "Changes from 12.51-12.52",
+   "date": "",
+   "text": "Fixed the broken shops.\nRemoved pills of insurance.\nFixed bugs to improved server stability.\nImproved zoning into dungeons.\nCPU Upgrade item will longer show the \"318Missing 92\"text in the description.\nFixed a bug that allowed people to trade no-drop items.",
+   "filed": "named, step: a step of 12.5 on the test server",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+     "date": "2003-01-12",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    }
+   ]
+  },
+  {
+   "heading": "Changes from 12.52-12.52.1",
+   "date": "",
+   "text": "The amount of experience gained when killing a monster has been increased. This has been done to make killing monsters a valid alternative to mission solving at higher levels.\nFixed the mission item reward system.",
+   "filed": "named, step: a step of 12.5 on the test server",
+   "build": "1",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+     "date": "2003-01-12",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named, step: a step of 12.5 on the test server",
+     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    }
+   ]
   }
  ]
 }

@@ -63,15 +63,15 @@ id	family	value	confidence	kind	reason
 14.9/1/24	side	Omni	likely	items	helmets no longer use the Omni-Pol look, unique to Omni-Tek
 14.9/1/28	side	Omni	sure	items	spangled Omni-Tek cloaks no longer wearable by clan
 15.0.2/1/16	side	Omni	sure	items	Omni Carbonum Plate Helmet reserved for Omni-Tek again
-15.0.4/1/3	side	Omni;Clan	likely	faction	faction system tweaked (sides, or SL Redeemed -> Clan / Unredeemed -> Omni)
-15.0.4/1/10	side	Omni	unsure	faction	Hypnagogic NPC faction check; Hypnagogic NPCs seem Unredeemed -> Omni
+15.0.5/1/3	side	Omni;Clan	likely	faction	faction system tweaked (sides, or SL Redeemed -> Clan / Unredeemed -> Omni)
+15.0.5/1/10	side	Omni	unsure	faction	Hypnagogic NPC faction check; Hypnagogic NPCs seem Unredeemed -> Omni
 15.0.6/1/5	side	Omni;Clan	likely	faction	faction system tweaked (sides or SL factions)
 15.0.6/1/6	side	Omni;Clan;Neutral	likely	other	TAB treats team-mates as friendly regardless of side
 15.0.6/1/15	side	Omni;Clan	unsure	faction	dungeon creatures hostile even to the same faction
 15.0.6/1/16	side	Omni;Clan	unsure	faction	outdoor creatures no longer attack by faction if much lower level
 15.0.6/1/17	side	Omni;Clan	unsure	faction	Brink monsters aggressive regardless of faction (SL Redeemed -> Clan / Unredeemed -> Omni)
 15.0.6/1/18	side	Omni;Clan	likely	other	NPCs had sides mixed up; Omnifiers and Clanalizers
-15.0/1/66	side	Omni;Clan	sure	faction	side change forms need non-negative faction with the new side
+15.0.1/1/66	side	Omni;Clan	sure	faction	side change forms need non-negative faction with the new side
 15.1/1/15	side	Omni	sure	other	Unredeemed followers can complete a quest; Unredeemed -> Omni
 15.2.1/1/3	side	Omni;Clan	likely	faction	team faction gain bug fixed
 15.2/1/29	side	Omni	likely	other	Unredeemed NPC upgrades the Bracer of Jobe; Unredeemed -> Omni

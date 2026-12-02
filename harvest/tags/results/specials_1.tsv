@@ -24,10 +24,10 @@ id	family	value	confidence	kind	reason
 14.7.1/1/40	specials	Weapon specials	sure		names Burst
 14.7.1/1/62	specials	Weapon specials	likely		protection from special attacks
 14.7.4/1/5	specials	Weapon specials	likely		special attack absorbers
-15.0/1/9	specials	Weapon specials	sure		names Backstab, Sneak Attack
-15.0/1/10	specials	Weapon specials	sure		names Sneak Attack
-15.0/1/11	specials	Weapon specials	sure		names Dimach
-15.0/1/54	specials	Weapon specials	sure		mobs use their weapons' special attacks
+15.0.1/1/9	specials	Weapon specials	sure		names Backstab, Sneak Attack
+15.0.1/1/10	specials	Weapon specials	sure		names Sneak Attack
+15.0.1/1/11	specials	Weapon specials	sure		names Dimach
+15.0.1/1/54	specials	Weapon specials	sure		mobs use their weapons' special attacks
 15.3/1/4	specials	Weapon specials	sure		names Burst
 15.5.4/1/4	specials	Weapon specials	sure		names Dimach
 15.5.4/1/42	specials	Weapon specials	likely		perk attacks scaling with the Brawl skill

@@ -1,9 +1,9 @@
 {
  "version": "14.0",
- "date": "2002-04-11",
- "date_from": "ftp, patch file",
- "decision": "",
- "note": "",
+ "date": "2002-04-10",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Players on the forum: \"14.0 which they are patching now\" (10 April 2002, 10:15), patch errors at 16:47, \"14.0 on live\" (11 April, 00:03); ao.stratics.com news archive, 10 April: final notes and download problems. The patch file of 11 April is later (owner, 2 Dec 2026).",
  "inventory_notes_in": "funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)",
  "notes": [
   {

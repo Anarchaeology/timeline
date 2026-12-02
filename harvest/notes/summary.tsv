@@ -17,19 +17,19 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 12.1.2	1	0	182	fansite	fansite	keep: date fixed	
 12.1.3	1	0	196	fansite	fansite		
 12.2	1	0	845	fansite	fansite	keep: notes from a fan site	
-12.2.2	1	0	427	fansite	fansite		
+12.2.2	1	0	427	fansite	fansite	keep: date fixed	
 12.2.5	1	0	141	fansite	fansite		
 12.2.6	1	0	451	fansite	fansite		
-12.2.7	1	0	216	fansite	fansite		
+12.2.7	1	0	216	fansite	fansite	keep: date fixed	
 12.2.8	1	0	82	fansite	fansite, funcom		
 12.2.9	1	0	34	fansite	fansite		
 12.3	2	0	2779	fansite, funcom	fansite, funcom		
 12.3.1	1	0	188	funcom	funcom		
-12.3.2	1	0	179	fansite	fansite		
+12.3.2	1	0	179	fansite	fansite	keep: date fixed	
 12.4	0	0	0			keep: notes not found	
-12.5	2	0	6438	fansite, funcom	fansite, funcom	keep: date fixed	
-12.5.1	1	0	925	funcom	funcom	keep: date fixed	
-12.5.2	2	0	470	funcom	funcom	keep: date fixed	
+12.5	5	0	7833	fansite, funcom	fansite, funcom	keep: date fixed	
+12.5.1	0	0	0		funcom	test build of 12.5	inventory has notes, none pulled
+12.5.2	0	0	0		funcom	test build of 12.5	inventory has notes, none pulled
 12.5.3	2	0	113	fansite, funcom	fansite, funcom	keep: date fixed	
 12.6	4	1	4273	funcom	funcom	keep: date fixed	
 12.6.1	0	0	0		funcom	test build of 12.6	inventory has notes, none pulled
@@ -65,7 +65,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 13.9	1	0	475	funcom, grey, launcher, snapshot		keep: notes in a dated list	
 13.9.1	1	0	239	funcom, grey, launcher, snapshot		keep: notes in a dated list	
 13.9.2	2	0	1244	forum, funcom, grey, launcher, snapshot	forum 2001-03		
-14.0	1	0	8608	funcom, grey, launcher, snapshot	funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)		
+14.0	1	0	8608	funcom, grey, launcher, snapshot	funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)	keep: date fixed	
 14.0.4	0	0	0			test build of 14.0	
 14.0.5	0	0	0			test build of 14.0	
 14.1	1	1	269	funcom, grey, launcher, snapshot		keep: notes in a dated list	
@@ -97,12 +97,12 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 14.9	1	0	3416	funcom, grey, launcher, snapshot	funcom, grey		
 14.9.1	1	0	168	forum		keep: notes from the forum	
 14.21	0	0	0			drop	
-15.0	1	0	11234	funcom, grey, launcher, snapshot	funcom, grey	keep: expansion release	
-15.0.1	0	0	0		funcom	keep: launch version	
+15.0	0	0	0		funcom, grey	keep: expansion release	inventory has notes, none pulled
+15.0.1	1	0	11234	funcom, grey, launcher, snapshot	funcom	keep: date fixed	
 15.0.2	1	0	2399	funcom, launcher, snapshot		keep: notes in a dated list	
 15.0.3	1	0	342	funcom, launcher, snapshot		keep: notes in a dated list	
-15.0.4	1	1	878	funcom, launcher, snapshot		keep: notes in a dated list	
-15.0.5	0	0	0			keep: notes not found; content known	
+15.0.4	0	1	0			keep: notes not found	inventory has notes, none pulled
+15.0.5	1	0	878	funcom, launcher, snapshot		keep: notes in a dated list	
 15.0.6	1	0	3528	funcom, launcher, snapshot		keep: notes in a dated list	
 15.0.7	1	0	1158	funcom, launcher, snapshot		keep: notes in a dated list	
 15.0.8	1	1	633	funcom, launcher, snapshot		keep: notes in a dated list	
