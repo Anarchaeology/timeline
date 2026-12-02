@@ -1,52 +1,52 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>18.5 Known Issues - Timeline forum - Anarchaeology</title><meta name="description" content="The history of Anarchy Online told through its patch notes and major events."><meta property="og:type" content="website"><meta property="og:title" content="18.5 Known Issues"><meta property="og:description" content="The history of Anarchy Online told through its patch notes and major events."><meta property="og:image" content="https://anarchaeology.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/gif" href="../forum/img/bullet.gif"><link rel="stylesheet" href="../forum/forum.css"><script type="application/json" id="tf-info">{"key": "F598279", "board": "threads", "title": "18.5 Known Issues", "by": "Nirvelle", "started": "2012-03-30 00:59", "posts": 1, "versions": ["18.5"], "pages": 1}</script></head><body class="tf"><a id="top"></a><header class="tf-top"><a class="tf-logo" href="../forum/index.html"><img src="../forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a><span class="tf-board" aria-hidden="true"></span></header><div class="tf-frame"><nav class="tborder tf-nav"><div class="tf-crumbs"><img src="../forum/img/navbits_start.gif" alt="" width="15" height="15"> <span class="navbar"><a href="https://anarchaeology.github.io/">Anarchaeology</a> &gt; <a href="../index.html">Timeline</a> &gt; <a href="../forum/index.html">Timeline forum</a> &gt; <a href="../forum/threads.html">Patch and event threads</a></span><br><img src="../forum/img/navbits_finallink.gif" alt="" width="30" height="15"> <strong class="tf-here">18.5 Known Issues</strong></div><form class="find" action="../forum/search.html" role="search"><input type="search" name="q" placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form></nav><main class="tf-main"><div data-pagefind-body><span data-pagefind-filter="board:Patch and event threads" hidden></span><span data-pagefind-filter="year:2012" hidden></span><h2 hidden data-pagefind-meta="title">18.5 Known Issues</h2><div class="thead smallfont tf-bar" data-pagefind-ignore>On the timeline: <a href="../v/18.5.html">18.5</a></div><article class="tborder post" id="p6054987"><div class="alt2 tf-who"><a class="bigusername" href="../forum/search.html?q=Nirvelle" title="Search the forum for Nirvelle">Nirvelle</a><div class="smallfont" data-pagefind-ignore>TSW Gameplay Designer</div></div><div class="alt1 tf-msg"><div class="message">
-							As we become aware of issues and problems with the current 18.5 build on Testlive, we will be posting them here.  Please note that you do not need to report these items!<br />
-<br />
-This list is supplemental to the unintended updates in the <a href="F598173.html" target="_blank">Preliminary Test Live Patch Notes</a>.<br />
-<br />
-<br />
-<ul><li style="">The application file names have changed with this update.  They are no longer &quot;Client.exe&quot; and &quot;Anarchy.exe&quot; and are now respectively &quot;AnarchyOnline.exe&quot; and &quot;AnarchyLauncher.exe&quot;.<br />
-<div style="margin-left:40px">You will need to update any shortcuts/create new ones.  Please start AnarchyLauncher.exe</div><br />
-<br /></li><li style="">Disconnecting and reconnecting to an already-ingame character uses default prefs, not the character's prefs.  For this to occur, the client needs to show the box saying &quot;There is already a character logged in...&quot; with the timer bar, and you must log into that character instead of waiting for the bar to time out.<br />
-<div style="margin-left:40px">Logging out the full way (waiting the 30 seconds), restarting client, and logging back in will present the correct prefs.</div><br />
-<br /></li><li style="">Trading does not properly close the trade window for the recipient of the trade (the person who did <i>not</i> open the trade window).<br />
-<div style="margin-left:40px">The trade still goes through properly; the trade window staying open is a client-side problem.  You may safely close it at any time after both parties click Accept: The [x] button, Esc (if enabled), or moving away from your trade partner.</div><br />
-<br /></li><li style="">By default, the option &quot;Always decline invitations to private groups&quot; will be enabled.  This will prevent joining chat-bots.<br />
-<div style="margin-left:40px">To disable: F10 -&gt; Behaviour -&gt; Behaviour Settings -&gt; Uncheck &quot;Always decline invitations to private groups&quot;<br />
-<br />
-This will be updated to default to off in a future update.</div><br />
-<br /></li><li style="">Every zone change, the connection to the chat server resets.<br />
-<div style="margin-left:40px">This causes the &quot;Welcome to Anarchy Online (Testlive)&quot; message to show after every zone, and ejects players from private groups (aka chat-bots) on each zone.</div><br />
-<br /></li><li style="">Self-cast buffs off target casts (ie Drains) are not properly casting back on the caster.<br />
-<div style="margin-left:40px">This is known to occur with most/all trader nanos, Sneaking Health Drain, Sacrificial Shield and Take the Bullet.  If you encounter this with another profession's nanos, please file a bug report.</div><br />
-<br /></li><li style="">Adventurer wolf auras do not show in NCU or skills window.<br />
-<div style="margin-left:40px">The aura is working properly server-side, however the client does not see the buff nano or the skill increases.  These are still being applied and used for combat/damage calculations.</div><br />
-<br /></li><li style="">Characters in the character select screen will appear naked until you log in to them.<br />
-<div style="margin-left:40px">This is not a bug and is a byproduct of how character data is stored.<br />
-<br />
-Resetting preferences will reset the character select to showing a 'naked' character, but will not affect the character on the server.<br />
-<br />
-Using multiple computers may result in the character select screen showing old gear until that computer has logged in to that character.</div><br />
-<br /></li><li style="">Show Others Effects setting does not update until after changing zones.<br />
-<div style="margin-left:40px">This causes the night vision effect from Night Vision Goggles, Advanced Scent Sensor, etc to not deactivate until after zoning.</div><br />
-<br /></li><li style="">Energy effects (such as from Blades of Boltar or Kyr'Ozch Energy Rapier) do not appear in the character select screen.<br />
-<br />
-<br /></li><li style="">Some research procs are improperly affecting the wrong target or not functioning at all.<br />
-<div style="margin-left:40px">If you encounter a proc not on this list affecting you and not the enemy (when a hostile proc, or vice-versa if friendly), please report it.<br />
-<ul><li style=""><b>Doctor</b>:<br />
-<ul><li style="">Astringent</li><li style="">Atomic Blight</li><li style="">Dangerous Culture</li><li style="">Inflammation</li><li style="">Muscular Malaise</li><li style="">Pathogen</li></ul></li><li style=""><b>Bureaucrat</b>:<br />
-<ul><li style="">Social Services</li><li style="">Wait In That Queue</li></ul></li><li style=""><b>Fixer</b>:<br />
-<ul><li style="">Fish In A Barrel</li><li style="">Luck's Calamity</li></ul></li><li style=""><b>Meta-Physicist</b>:<br />
-<ul><li style="">Diffuse Rage</li><li style="">Nanobot Contingent Arrest</li><li style="">Sow Doubt</li><li style="">Suppress Fury</li></ul></li><li style=""><b>Shade</b>:<br />
-<ul><li style="">Shadowed Gift</li><li style="">Toxic Confusion</li></ul></li><li style=""><b>Trader</b>:<br />
-<ul><li style="">Accumulated Interest</li><li style="">Deplete Assets</li><li style="">Payment Plan</li><li style="">Refinance Loans</li><li style="">Unforgiven Debts</li><li style="">Unopened Letter</li></ul></li></ul></div><br />
-<br /></li><li style="">Damage Over Time nano effects currently benefit from the full effect of +Damage on each tick.<br />
-<div style="margin-left:40px">This is not intended and will be altered at some point in the future.</div><br />
-<br /></li><li style="">Using a beneficial AoE perk, action, or nano near same-sided city guards PvP flags the user.<br />
-<div style="margin-left:40px">Known to occur with:<br />
-<ul><li style="">Bio Rejuvenation</li><li style="">All 4 Battlegroup Heals</li><li style="">Improved Pet Attention</li><li style="">All 4 Bureaucrat vicinity deroots (Corporate Leadership: XXX)</li><li style="">Courage of the Just</li><li style="">Some shadowbreeds:<br />
-<ul><li style="">Misery (Neutral Nanomage 3)</li><li style="">Rain of Light (Clan Opifex 3)</li><li style="">Hope (Clan Nanomage 2)</li><li style="">Life (Clan Nanomage 3)</li><li style="">Tunnel of Light (Clan Solitus 2)</li><li style="">The Choice (Clan Solitus 3)</li><li style="">Shield of Light (Clan Atrox 2)</li><li style="">Fortress of Light (Clan Atrox 3)</li><li style="">Misery (Omni Nanomage 2)</li><li style="">Death (Omni Nanomage 3)</li><li style="">The Choice (Omni Solitus 3)</li></ul></li></ul></div><br />
-<br /></li><li style="">[Testlive Only] The item shop is disabled on Testlive.  This is intentional.</li></ul><br />
-<br />
-<br />
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>18.5 Known Issues - Timeline forum - Anarchaeology</title><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; base-uri 'none'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'"><meta name="description" content="The history of Anarchy Online told through its patch notes and major events."><meta property="og:type" content="website"><meta property="og:title" content="18.5 Known Issues"><meta property="og:description" content="The history of Anarchy Online told through its patch notes and major events."><meta property="og:image" content="https://anarchaeology.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/gif" href="../forum/img/bullet.gif"><link rel="stylesheet" href="../forum/forum.css"><script type="application/json" id="tf-info">{"key": "F598279", "board": "threads", "title": "18.5 Known Issues", "by": "Nirvelle", "started": "2012-03-30 00:59", "posts": 1, "versions": ["18.5"], "pages": 1}</script></head><body class="tf"><a id="top"></a><header class="tf-top"><a class="tf-logo" href="../forum/index.html"><img src="../forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a><span class="tf-board" aria-hidden="true"></span></header><div class="tf-frame"><nav class="tborder tf-nav"><div class="tf-crumbs"><img src="../forum/img/navbits_start.gif" alt="" width="15" height="15"> <span class="navbar"><a href="https://anarchaeology.github.io/">Anarchaeology</a> &gt; <a href="../index.html">Timeline</a> &gt; <a href="../forum/index.html">Timeline forum</a> &gt; <a href="../forum/threads.html">Patch and event threads</a></span><br><img src="../forum/img/navbits_finallink.gif" alt="" width="30" height="15"> <strong class="tf-here">18.5 Known Issues</strong></div><form class="find" action="../forum/search.html" role="search"><input type="search" name="q" placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form></nav><main class="tf-main"><div data-pagefind-body><span data-pagefind-filter="board:Patch and event threads" hidden></span><span data-pagefind-filter="year:2012" hidden></span><h2 hidden data-pagefind-meta="title">18.5 Known Issues</h2><div class="thead smallfont tf-bar" data-pagefind-ignore>On the timeline: <a href="../v/18.5.html">18.5</a></div><article class="tborder post" id="p6054987"><div class="alt2 tf-who"><a class="bigusername" href="../forum/search.html?q=Nirvelle" title="Search the forum for Nirvelle">Nirvelle</a><div class="smallfont" data-pagefind-ignore>TSW Gameplay Designer</div></div><div class="alt1 tf-msg"><div class="message">
+							As we become aware of issues and problems with the current 18.5 build on Testlive, we will be posting them here.  Please note that you do not need to report these items!<br>
+<br>
+This list is supplemental to the unintended updates in the <a href="F598173.html" target="_blank">Preliminary Test Live Patch Notes</a>.<br>
+<br>
+<br>
+<ul><li>The application file names have changed with this update.  They are no longer &quot;Client.exe&quot; and &quot;Anarchy.exe&quot; and are now respectively &quot;AnarchyOnline.exe&quot; and &quot;AnarchyLauncher.exe&quot;.<br>
+<div style="margin-left: 40px">You will need to update any shortcuts/create new ones.  Please start AnarchyLauncher.exe</div><br>
+<br></li><li>Disconnecting and reconnecting to an already-ingame character uses default prefs, not the character's prefs.  For this to occur, the client needs to show the box saying &quot;There is already a character logged in...&quot; with the timer bar, and you must log into that character instead of waiting for the bar to time out.<br>
+<div style="margin-left: 40px">Logging out the full way (waiting the 30 seconds), restarting client, and logging back in will present the correct prefs.</div><br>
+<br></li><li>Trading does not properly close the trade window for the recipient of the trade (the person who did <i>not</i> open the trade window).<br>
+<div style="margin-left: 40px">The trade still goes through properly; the trade window staying open is a client-side problem.  You may safely close it at any time after both parties click Accept: The [x] button, Esc (if enabled), or moving away from your trade partner.</div><br>
+<br></li><li>By default, the option &quot;Always decline invitations to private groups&quot; will be enabled.  This will prevent joining chat-bots.<br>
+<div style="margin-left: 40px">To disable: F10 -&gt; Behaviour -&gt; Behaviour Settings -&gt; Uncheck &quot;Always decline invitations to private groups&quot;<br>
+<br>
+This will be updated to default to off in a future update.</div><br>
+<br></li><li>Every zone change, the connection to the chat server resets.<br>
+<div style="margin-left: 40px">This causes the &quot;Welcome to Anarchy Online (Testlive)&quot; message to show after every zone, and ejects players from private groups (aka chat-bots) on each zone.</div><br>
+<br></li><li>Self-cast buffs off target casts (ie Drains) are not properly casting back on the caster.<br>
+<div style="margin-left: 40px">This is known to occur with most/all trader nanos, Sneaking Health Drain, Sacrificial Shield and Take the Bullet.  If you encounter this with another profession's nanos, please file a bug report.</div><br>
+<br></li><li>Adventurer wolf auras do not show in NCU or skills window.<br>
+<div style="margin-left: 40px">The aura is working properly server-side, however the client does not see the buff nano or the skill increases.  These are still being applied and used for combat/damage calculations.</div><br>
+<br></li><li>Characters in the character select screen will appear naked until you log in to them.<br>
+<div style="margin-left: 40px">This is not a bug and is a byproduct of how character data is stored.<br>
+<br>
+Resetting preferences will reset the character select to showing a 'naked' character, but will not affect the character on the server.<br>
+<br>
+Using multiple computers may result in the character select screen showing old gear until that computer has logged in to that character.</div><br>
+<br></li><li>Show Others Effects setting does not update until after changing zones.<br>
+<div style="margin-left: 40px">This causes the night vision effect from Night Vision Goggles, Advanced Scent Sensor, etc to not deactivate until after zoning.</div><br>
+<br></li><li>Energy effects (such as from Blades of Boltar or Kyr'Ozch Energy Rapier) do not appear in the character select screen.<br>
+<br>
+<br></li><li>Some research procs are improperly affecting the wrong target or not functioning at all.<br>
+<div style="margin-left: 40px">If you encounter a proc not on this list affecting you and not the enemy (when a hostile proc, or vice-versa if friendly), please report it.<br>
+<ul><li><b>Doctor</b>:<br>
+<ul><li>Astringent</li><li>Atomic Blight</li><li>Dangerous Culture</li><li>Inflammation</li><li>Muscular Malaise</li><li>Pathogen</li></ul></li><li><b>Bureaucrat</b>:<br>
+<ul><li>Social Services</li><li>Wait In That Queue</li></ul></li><li><b>Fixer</b>:<br>
+<ul><li>Fish In A Barrel</li><li>Luck's Calamity</li></ul></li><li><b>Meta-Physicist</b>:<br>
+<ul><li>Diffuse Rage</li><li>Nanobot Contingent Arrest</li><li>Sow Doubt</li><li>Suppress Fury</li></ul></li><li><b>Shade</b>:<br>
+<ul><li>Shadowed Gift</li><li>Toxic Confusion</li></ul></li><li><b>Trader</b>:<br>
+<ul><li>Accumulated Interest</li><li>Deplete Assets</li><li>Payment Plan</li><li>Refinance Loans</li><li>Unforgiven Debts</li><li>Unopened Letter</li></ul></li></ul></div><br>
+<br></li><li>Damage Over Time nano effects currently benefit from the full effect of +Damage on each tick.<br>
+<div style="margin-left: 40px">This is not intended and will be altered at some point in the future.</div><br>
+<br></li><li>Using a beneficial AoE perk, action, or nano near same-sided city guards PvP flags the user.<br>
+<div style="margin-left: 40px">Known to occur with:<br>
+<ul><li>Bio Rejuvenation</li><li>All 4 Battlegroup Heals</li><li>Improved Pet Attention</li><li>All 4 Bureaucrat vicinity deroots (Corporate Leadership: XXX)</li><li>Courage of the Just</li><li>Some shadowbreeds:<br>
+<ul><li>Misery (Neutral Nanomage 3)</li><li>Rain of Light (Clan Opifex 3)</li><li>Hope (Clan Nanomage 2)</li><li>Life (Clan Nanomage 3)</li><li>Tunnel of Light (Clan Solitus 2)</li><li>The Choice (Clan Solitus 3)</li><li>Shield of Light (Clan Atrox 2)</li><li>Fortress of Light (Clan Atrox 3)</li><li>Misery (Omni Nanomage 2)</li><li>Death (Omni Nanomage 3)</li><li>The Choice (Omni Solitus 3)</li></ul></li></ul></div><br>
+<br></li><li>[Testlive Only] The item shop is disabled on Testlive.  This is intentional.</li></ul><br>
+<br>
+<br>
 A big thank you to the Council of Testers and all players who report problems as they encounter them.  Without you, we wouldn't have found half of these!
-						</div></div><div class="thead tf-when" data-pagefind-ignore><span><img src="../forum/img/post_old.gif" alt="" width="15" height="15"> 30 March 2012, 00:59</span><span class="tf-num"><a href="#p6054987">#1</a></span></div></article></div><p class="smallfont tf-source"><a href="F598279.html">The saved copy</a> (Funcom's forum archive, saved by the Wayback Machine in 2025)</p></main><footer class="tfoot tf-foot"><a href="../forum/index.html">Timeline forum</a> - <a href="../index.html">Timeline</a> - <a href="https://anarchaeology.github.io/">Anarchaeology</a> - <a href="#top">Top</a></footer></div><p class="tf-credit">Threads from Funcom's Anarchy Online forums, rebuilt from copies saved by the Internet Archive's Wayback Machine.<br>Not affiliated with Funcom. Anarchy Online is a trademark of Funcom. The posts are their writers' own. If you wrote something here and want it taken down, please <a href="https://github.com/Anarchaeology/timeline/issues">open an issue</a>.</p></body></html>
+						</div></div><div class="thead tf-when" data-pagefind-ignore><span><img src="../forum/img/post_old.gif" alt="" width="15" height="15"> 30 March 2012, 00:59</span><span class="tf-num"><a href="#p6054987">#1</a></span></div></article></div><p class="smallfont tf-source"><a href="https://web.archive.org/web/20250530051534/https://forums-archive.anarchy-online.com/showthread.php?598279-18-5-Known-Issues">The saved copy</a> (Funcom's forum archive, saved by the Wayback Machine in 2025)</p></main><footer class="tfoot tf-foot"><a href="../forum/index.html">Timeline forum</a> - <a href="../index.html">Timeline</a> - <a href="https://anarchaeology.github.io/">Anarchaeology</a> - <a href="#top">Top</a></footer></div><p class="tf-credit">Threads from Funcom's Anarchy Online forums, rebuilt from copies saved by the Internet Archive's Wayback Machine.<br>Not affiliated with Funcom. Anarchy Online is a trademark of Funcom. The posts are their writers' own. If you wrote something here and want it taken down, please <a href="https://github.com/Anarchaeology/timeline/issues">open an issue</a>.</p></body></html>

@@ -32,14 +32,8 @@ archive's repository beside this one, so the site can't be rebuilt from this rep
 ## The build
 
 ```
-python -I tools/extract_notes.py harvest ../ao_forum_harvest/threads.jsonl.gz harvest/notes
-python -I tools/note_lines.py harvest
-python -I tools/tags_merge.py harvest
-python -I tools/thread_links.py harvest docs
-python -I tools/dev_letters.py harvest docs
-python -I tools/build_site.py harvest docs
-python -I tools/forum_lists.py docs
-npx pagefind@1.3.0 --site docs --glob "t/*.html" --output-subdir forum/pagefind
+python -I tools/build_all.py harvest docs            # threads, articles, timeline, forum, search index
+python -I tools/build_all.py harvest docs --notes    # the notes, their line ids and tags first
 ```
 
 To look at the pages on your own PC, serve this folder with any static web server:

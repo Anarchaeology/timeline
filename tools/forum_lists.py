@@ -128,13 +128,14 @@ open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write
 # search: Pagefind's interface, as in the forum archive; a search from the box in the header arrives as ?q=
 search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timeline forum</h1></div>'
           '<div class="tborder"><div class="alt1 tf-intro"><link href="pagefind/pagefind-ui.css" rel="stylesheet"><div id="search"></div></div></div>'
-          '<script src="pagefind/pagefind-ui.js"></script><script>'
-          'if (window.PagefindUI) { const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false, pageSize: 10,'
+          '<script src="pagefind/pagefind-ui.js"></script><script type="module">'
+          # the index is tried first, so a failed load says so instead of "Searching for ..." for ever
+          'const box = document.getElementById("search"); try { if (!window.PagefindUI) throw 0; const pf = await import("./pagefind/pagefind.js"); await pf.init();'
+          ' const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false, pageSize: 10,'
           ' baseUrl: new URL("..", location.href).pathname,'      # the pages are under SITE/t, the index under SITE/forum/pagefind
-
           ' translations: { placeholder: "Search posts, titles and names" } });'
-          ' const q = new URLSearchParams(location.search).get("q"); if (q) ui.triggerSearch(q); }'
-          ' else document.getElementById("search").innerHTML = "<p>Search isn\'t available yet: its index hasn\'t been built.</p>";</script>')
+          ' const q = new URLSearchParams(location.search).get("q"); if (q) ui.triggerSearch(q);'
+          ' } catch (e) { box.innerHTML = "<p>Search could not load. Try reloading the page.</p>"; }</script>')
 open(os.path.join(out, 'search.html'), 'w', encoding='utf-8', newline='\n').write(
     S.page('Search', '../', [('Timeline forum', 'index.html'), ('Search', None)], search, search=False)
     .replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))

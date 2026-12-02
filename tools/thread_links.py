@@ -193,67 +193,12 @@ def item_link(url):
     name = q.get('itemname') or q.get('iname') or (q.get('name') if search else None)
     plain_name = urllib.parse.unquote_plus(name).strip() if name else ''
     return 'https://auno.org/ao/db.php?cmd=search&name=' + urllib.parse.quote_plus(plain_name) if plain_name else None
-# Posts are the forum's HTML, so what they may hold is an allow-list (code review, 1 Dec 2026: a deny-list missed
-# single-quoted and unquoted handlers, "javascript:" links, iframes from anywhere): known tags keep known attributes,
-# links and sources keep only web, mail and in-page addresses, a style that could load or run anything goes, an iframe
-# only plays YouTube. Anything else loses the tag and keeps its text; script and style blocks go whole. A tag that
-# passes untouched is kept byte for byte.
-ALLOW_TAGS = set('a abbr acronym address aside b big blockquote br caption center cite code col colgroup dd del dfn div dl dt em '
-                 'font h1 h2 h3 h4 h5 h6 hr i iframe img ins kbd li ol p pre q s samp small span strike strong sub sup svg '
-                 'table tbody td tfoot th thead tr tt u ul use var'.split())
-ALLOW_ATTRS = set('align alt border cellpadding cellspacing class color cols colspan face frameborder height id lang loading name '
-                  'rel rows rowspan size start style summary target title type valign value width'.split())
-_TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9:-]*)((?:\s+[^\s=>/"\']+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+))?)*)\s*(/?)>')
-_TOKEN = re.compile(r'(?P<cm><!--.*?-->)|' + _TAG.pattern + r'|(?P<lt><(?=[a-zA-Z/?!]))', re.S)
-_ATTR = re.compile(r'([^\s=>/"\']+)(?:\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+))?')
-def _safe_url(u, tag, attr):
-    u = re.sub(r'[\x00-\x20]+', '', html.unescape(u)).lower()
-    if tag == 'use': return u.startswith('#')
-    if tag == 'iframe': return re.match(r'(https?:)?//(www\.)?youtube(-nocookie)?\.com/embed/', u) is not None
-    if attr == 'src': return re.match(r'(https?:)?//|\.\./forum/img/', u) is not None     # (or the forum's own smilies)
-    return re.match(r'(https?:|mailto:|ftp:|#|/|\?)', u) is not None or not re.match(r'[a-z][a-z0-9+.-]*:', u)
-def allow(h):
-    h = re.sub(r'(?is)<(script|style|noscript|template|object|embed|applet)\b.*?</\1\s*>', '', h)
-    def tag(m):
-        if m.group('cm'): return m.group(0)                 # a comment
-        if m.group('lt'): return '&lt;'                     # a "<" that starts no tag this reads ("<img/src=x ...>")
-        close, raw_name, attrs, slash = m.group(2), m.group(3), m.group(4), m.group(5)    # (_TAG's groups, after "cm")
-        name = raw_name.lower()
-        if name not in ALLOW_TAGS: return ''
-        if close: return m.group(0)
-        keep, dropped = [], False
-        for a in _ATTR.finditer(attrs):
-            an, raw = a.group(1).lower(), a.group(2) or ''
-            val = raw[1:-1] if raw[:1] in '"\'' else raw
-            ok = (an in ALLOW_ATTRS or re.fullmatch(r'(data|aria)-[a-z0-9-]+', an) is not None
-                  or (an in ('href', 'src', 'xlink:href') and _safe_url(val, name, 'src' if an == 'src' else 'href'))
-                  or (an == 'srcset' and all(_safe_url(p.split()[0], name, 'src') for p in val.split(',') if p.strip())))
-            if ok and an == 'style' and re.search(r'url\s*\(|expression|javascript|behavior|@import|-moz-binding', html.unescape(val), re.I):
-                ok = False
-            if ok: keep.append(a.group(0))
-            else: dropped = True
-        # an image or a player whose source was refused goes whole (the 2025 archive's own icons have relative sources)
-        if name in ('iframe', 'img') and not any(re.match(r'src\s*=', k, re.I) for k in keep): return ''
-        return m.group(0) if not dropped else f'<{raw_name}' + ''.join(' ' + k for k in keep) + (' /' if slash else '') + '>'
-    return _TOKEN.sub(tag, h)
-def clean(h):
-    h = h.replace('href="email:', 'href="mailto:')             # Funcom's 2004 pages wrote their e-mail links as "email:"
-    # the forum's smilies, from the forum's own copies (SITE/forum/img/smilies; forum_skin.install)
-    h = re.sub(r'src="[^"]*?/images/smilies/([\w-]+\.gif)"',
-               lambda m: f'src="../forum/img/smilies/{m.group(1)}"' if os.path.exists(os.path.join(site, 'forum', 'img', 'smilies', m.group(1)))
-               else (f'src="../forum/img/archive/smilies/{m.group(1)}"' if os.path.exists(os.path.join(site, 'forum', 'img', 'archive', 'smilies', m.group(1))) else m.group(0)), h)
-    h = allow(h)
-    h = re.sub(r'(?is)<script\b.*?</script>', '', h)
-    h = re.sub(r'<img\b[^>]*\bsrc="(?!https?://|\.\./forum/img/)[^"]*"[^>]*>', '', h)      # the 2025 archive's own icons (not our smilies)
-    h = re.sub(r'<img\b', '<img loading="lazy"', h)
-    h = re.sub(r'\son\w+="[^"]*"', '', h)
-    # code boxes came with a fixed height and the forum's scrollbar; here they grow to fit, or they spill over the posts below
-    h = re.sub(r'(<pre\b[^>]*?)\s+style="[^"]*"', r'\1', h)
-    h = h.replace('href="email:', 'href="mailto:')             # Funcom's 2004 pages wrote their e-mail links as "email:"
-    def link(m):
-        u = item_link(html.unescape(m.group(1)))
-        return f'href="{html.escape(u)}"' if u else m.group(0)
-    return re.sub(r'href="([^"]+)"', link, h)
+# What a post may hold: post_html.py, which reads it as a browser would and writes every allowed tag again
+import post_html
+def smiley(f):          # the forum's smilies, from its own copies (forum_skin.install)
+    for d in ('smilies', 'archive/smilies'):
+        if os.path.exists(os.path.join(site, 'forum', 'img', *d.split('/'), f)): return f'../forum/img/{d}/{f}'
+def clean(h): return post_html.sanitize(h, smiley, item_link)
 def nice(d):
     for f, o in (('%Y-%m-%d %H:%M', '%#d %B %Y, %H:%M' if os.name == 'nt' else '%-d %B %Y, %H:%M'), ('%Y-%m-%d', '%#d %B %Y' if os.name == 'nt' else '%-d %B %Y')):
         try: return datetime.strptime(d[:len(datetime.now().strftime(f))], f).strftime(o)
@@ -296,7 +241,7 @@ def board_of(key): return 'articles' if key[:1] in 'AL' else 'threads'
 def info(key, board, title, by, started, posts, versions, pages_n):
     """What the thread lists read from a thread's page (forum_lists.py), and Pagefind's filters for search."""
     j = json.dumps(dict(key=key, board=board, title=title, by=by, started=started, posts=posts, versions=versions, pages=pages_n), ensure_ascii=False)
-    return f'<script type="application/json" id="tf-info">{j.replace("</", "<\\/")}</script>'
+    return f'<script type="application/json" id="tf-info">{j.replace("<", "\\u003c")}</script>'
 def filters(board, started):
     return (f'<span data-pagefind-filter="board:{esc(BOARDS[board][0])}" hidden></span>'
             + (f'<span data-pagefind-filter="year:{esc(started[:4])}" hidden></span>' if started[:4].isdigit() else ''))
@@ -359,7 +304,7 @@ def load_archive(want):
             k = j['key']
             if not k.startswith('l'):
                 for i, p_ in enumerate(j['posts']):
-                    if p_.get('pid'): ARCHIVE_POST[str(p_['pid'])] = (k, i // ARCHIVE_POSTS_PER_PAGE + 1)
+                    if p_.get('pid'): ARCHIVE_POST[str(p_['pid'])] = (k, i)
             if k in want: ARCHIVE[k] = j
 def archive_file(k, page): return f'{k}.html' if page <= 1 else f'{k}-{page}.html'
 def archive_thread(k, hosted):
@@ -375,8 +320,8 @@ def archive_thread(k, hosted):
             return f'{attr}="@gone'
         pid = what[2:]
         at = ARCHIVE_POST.get(pid)
-        if at and at[0] in hosted: return f'{attr}="O{at[0]}.html#p{pid}'
-        if at: return f'{attr}="https://anarchaeology.github.io/forums/thread/{archive_file(*at)}#post{pid}'
+        if at and at[0] in hosted: return f'{attr}="O{archive_file(at[0], at[1] // PER_PAGE + 1)}#p{pid}'
+        if at: return f'{attr}="https://anarchaeology.github.io/forums/thread/{archive_file(at[0], at[1] // ARCHIVE_POSTS_PER_PAGE + 1)}#post{pid}'
         return f'{attr}="@gone'
     def body(h):
         h = re.sub(r'(href|src)="@(img/|t:[^"]+|p:\d+)', res, h)
@@ -396,6 +341,7 @@ print('Timeline forum: graphics and', S.install(harvest, site), 'avatars')
 for _f in os.listdir(out_t):       # its own thread pages (F, N, O) are rebuilt; the A pages (news here, letters from dev_letters.py) are rewritten in place
     if _f[0] in 'FNO': os.remove(os.path.join(out_t, _f))
 version_pages = {f[:-5] for f in os.listdir(os.path.join(site, 'v'))} if os.path.isdir(os.path.join(site, 'v')) else set()
+if not version_pages: sys.exit('thread_links.py: no version pages in SITE/v to place threads on; run build_site.py first (or build_all.py)')
 links, counts = collections.defaultdict(list), collections.Counter()
 # the numbers with no page that build_site.py moves to the page covering them (a series name to its live release, a test
 # build to its version), from inventory/public_lines.tsv as it reads them
@@ -596,7 +542,8 @@ def relink(folder, up=''):
         s = open(p, encoding='utf-8').read()
         head, sep, body = s.partition('<div data-pagefind-body>')       # the posts only: not the thread's own link to its original
         if not sep: continue
-        new = head + sep + re.sub(r'href="([^"]+)"', fix, body)
+        posts, src, rest = body.partition('<p class="smallfont tf-source">')       # (nor the line under them)
+        new = head + sep + re.sub(r'href="([^"]+)"', fix, posts) + src + rest
         if new != s: open(p, 'w', encoding='utf-8', newline='\n').write(new)
     return n
 print('links between threads:', dict(relink(out_t)))
