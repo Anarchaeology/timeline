@@ -415,7 +415,9 @@ for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='
         u, posts = f'../t/{key}.html', max(total, len(t['posts']))
         counts['hosted as capsules'] += 1
     # the sort's titles were read the lossy way (23 have U+FFFD); the page's own title, read right, replaces those
-    title = t['title'] if r['source'] != 'legacy' and chr(0xfffd) in r['title'] else r['title']
+    # (a copied thread's is the archive's: the sort's lost some quote marks and two other characters)
+    title = (ARCHIVE[r['id']]['title'].strip() if r['source'] == 'legacy' and r['id'] in ARCHIVE else
+             t['title'] if r['source'] != 'legacy' and chr(0xfffd) in r['title'] else r['title'])
     for v in vs: links[v].append([title, u, posts, r['started']])
 # Every saved thread about the 18.7 rebalance (HARVEST/inventory/rebalance_candidates.tsv) is on 18.7's own list,
 # whichever the event shows (owner, 1 Dec 2026: the event's list is the curated view; 18.7's page has them all)
