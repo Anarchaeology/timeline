@@ -416,6 +416,8 @@ for r in vrows:
     r['decision'], r['dnote'], dd = decisions.get(r['v'], ('', '', ''))
     if dd.startswith('<'):    # "<2001-06-11": only a bound is known (11.0 came before 11.1)
         r['d'], r['how'], r['fullhow'], r['where'] = dd[1:], 'saved by', 'decisions.tsv, on or before', 'decisions.tsv'
+    elif dd == 'unknown':     # no date is known (12.0: owner, 1 Dec 2026)
+        r['d'], r['how'], r['fullhow'], r['where'] = '', 'unknown', 'decisions.tsv, unknown', 'decisions.tsv'
     elif dd: r['d'], r['how'], r['fullhow'], r['where'] = dd, 'decided', 'decisions.tsv, decided', 'decisions.tsv'
 
 # --- the order of versions: each came out after the one before it and before the one after it ---
@@ -540,7 +542,7 @@ HOW = {'in the notes': ('exact', 'stated in the notes'), 'listed': ('exact', "Fu
        'notes posted': ('exact', "Funcom's Update Notes post"),
        'named with date': ('good', "dated on Funcom's site"), 'first post': ('good', 'first forum thread'),
        'saved by': ('bound', 'no later than (saved)'), 'test thread': ('bound', 'no earlier than (test thread)'),
-       '': ('none', 'no date')}
+       'unknown': ('none', 'no date known (see the note)'), '': ('none', 'no date')}
 def esc(s): return html.escape(str(s))
 series_rows = collections.OrderedDict()
 for r in vrows: series_rows.setdefault(r['series'], []).append(r)

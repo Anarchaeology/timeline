@@ -375,7 +375,7 @@ for r in rows(os.path.join(harvest, 'inventory', 'evidence.tsv'))[1:]:
     if len(r) > 6 and r[6] == 'patch file' and r[5] and (r[0] not in release or r[5] < release[r[0]]): release[r[0]] = r[5]
 PATCH_DAY = dict(release)       # the patch files' own days, before the owner's decided dates replace some of them
 for v, (dec, note, dd) in decisions.items():
-    if dd and not dd.startswith('<'): release[v] = dd
+    if dd and not dd.startswith('<') and dd != 'unknown': release[v] = dd
 def patch_match(d, series):
     if not series or d.startswith('?'): return None
     def gap(v): return (_dt.strptime(release[v], '%Y-%m-%d') - _dt.strptime(d, '%Y-%m-%d')).days
@@ -703,7 +703,8 @@ DATE, DATE_FROM = {}, {}
 for v in allv:
     r = inv.get(v, {})
     dd = decisions.get(v, ('', '', ''))[2]
-    DATE[v], DATE_FROM[v] = (dd, 'decisions.tsv, decided') if dd and not dd.startswith('<') else (r.get('best date', ''), r.get('date from', ''))
+    DATE[v], DATE_FROM[v] = (('', 'decisions.tsv, unknown') if dd == 'unknown' else (dd, 'decisions.tsv, decided')
+                             if dd and not dd.startswith('<') else (r.get('best date', ''), r.get('date from', '')))
 for k in range(len(allv) - 1, -1, -1):
     v = allv[k]
     if not DATE_FROM[v].endswith('saved by') or not DATE[v]: continue

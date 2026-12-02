@@ -232,12 +232,7 @@ for v in shown:
 # The timeline must be a line (owner, 1 Dec 2026, after the content audit found 13.2.1-13.2.4 dated 2007 among 2001's
 # rows): version numbers rise row by row, and no row is dated before a row above it. The build stops on a break,
 # naming it. ORDER_OK: the known exceptions, each with its reason.
-ORDER_OK = {
-    # the box client at launch, numbered after the 11.5 builds, whose dates are only "no later than 12.1" (10 July 2001);
-    # beta players patched from 11.5 straight to 12.1, live players from 12.0 (decisions.tsv)
-    '12.0': 'the launch client, among the 11.5 builds by number',
-    'Anarchy Online launches in North America and the Nordic countries': 'with 12.0',
-}
+ORDER_OK = {}
 def _vk(v): return [int(x) for x in v.split('.')]
 _seq = [('event', e['marker'], e['date'], None) for e in EV_AFTER.get('', [])]
 for v in shown:
