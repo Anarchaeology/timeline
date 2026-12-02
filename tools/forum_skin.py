@@ -40,7 +40,7 @@ def install(harvest, site):
         for f in os.listdir(d) if os.path.isdir(d) else []:
             if re.fullmatch(r'[\w.-]+\.(gif|jpe?g|png)', f, re.I):
                 shutil.copyfile(os.path.join(d, f), os.path.join(av, f.lower())); n += 1
-    shutil.copyfile(os.path.join(HERE, 'forum.css'), os.path.join(site, 'forum', 'forum.css'))
+    for f in ('forum.css', 'mark.js', 'search.js'): shutil.copyfile(os.path.join(HERE, f), os.path.join(site, 'forum', f))
     return n
 def has_avatar(site, f):
     return bool(f) and os.path.exists(os.path.join(site, 'forum', 'avatars', f.lower()))
@@ -51,19 +51,22 @@ def preview(title):
     return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
             f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
             '<meta name="twitter:card" content="summary">')
-# every page but search.html runs no script: the browser is told to run none, whatever a post held (code review)
+# a post can run no script, whatever it held (code review): every page but search.html tells the browser to run none,
+# and a thread's page only this site's own files (mark.js, which marks what a search found; owner, 2 Dec 2026)
 POLICY = ('<meta http-equiv="Content-Security-Policy" content="script-src \'none\'; object-src \'none\'; base-uri \'none\'; '
           'frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action \'self\'">')
-def page(title, up, crumbs, body, head_extra='', search=True):
+def page(title, up, crumbs, body, head_extra='', search=True, thread=False):
     """A whole page. up: the path from the page to SITE ('../' for SITE/t and SITE/forum). crumbs: [(label, href)], the
     last one the page itself (no link)."""
     nav = ' &gt; '.join(f'<a href="{esc(h)}">{esc(l)}</a>' if h else f'<strong>{esc(l)}</strong>' for l, h in crumbs[:-1])
     last = crumbs[-1][0]
     find = (f'<form class="find" action="{up}forum/search.html" role="search"><input type="search" name="q" '
             f'placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form>') if search else ''
+    policy = POLICY.replace("script-src 'none'", "script-src 'self'") if thread else POLICY
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title) + " - " if title != "Timeline forum" else ""}Timeline forum - Anarchaeology</title>'
-            f'{POLICY if search else ""}{preview(title)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}</head>'
+            f'{policy if search else ""}{preview(title)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}'
+            + (f'<script src="{up}forum/mark.js" defer></script>' if thread else '') + f'</head>'
             f'<body class="tf"><a id="top"></a>'
             f'<header class="tf-top"><a class="tf-logo" href="{up}forum/index.html"><img src="{up}forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a>'
             f'<span class="tf-board" aria-hidden="true"></span></header>'

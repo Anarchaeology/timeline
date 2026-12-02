@@ -115,6 +115,7 @@ body.tf { margin: 0; padding: 0 25px 32px; background: #000 url(img/stars.gif) t
 #search .pagefind-ui__result-link:hover { color: #FFFF99; }
 #search .pagefind-ui__result-excerpt { font: 11px/1.45 verdana, sans-serif; color: #eee; margin: 0; }
 #search .pagefind-ui__result-nested .pagefind-ui__result-link { font-weight: normal; font-size: 11px; }
+.post mark { background: #FFCC66; color: #02262c; }
 #search mark { background: none; color: #FFFF99; font-weight: bold; }
 #search .pagefind-ui__button { font: 11px verdana, sans-serif; background: #1F424A; color: #fff; border: 1px solid #446168; }
 

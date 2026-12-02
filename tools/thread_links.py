@@ -281,8 +281,8 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
                     for i, p in enumerate(t['posts'][first:first + PER_PAGE]))
     posts = post_html.repair(posts)        # a quoted emoji lost here and whole in another saved page's post
     body = (S.pager(key, n, cur) + f'<div data-pagefind-body>{filters(board, started)}'
-            f'<h2 hidden data-pagefind-meta="title">{esc(t["title"])}</h2>{bar}{posts}</div>' + S.pager(key, n, cur) + foot)
-    return S.page(t['title'], '../', crumbs(board, t['title']), body,
+            f'<h2 hidden data-pagefind-meta="title">{esc(t["title"])}{f" (page {cur})" if cur > 1 else ""}</h2>{bar}{posts}</div>' + S.pager(key, n, cur) + foot)
+    return S.page(t["title"], "../", crumbs(board, t["title"]), body, thread=True, head_extra=
                   info(key, board, t['title'], t['posts'][0]['a'], started, max(total, n_), versions, n))
 
 # ---------- the 2001-03 threads, copied from the forum archive (owner, 2 Dec 2026: the Timeline forum holds them too) ----------
@@ -448,7 +448,7 @@ def standalone_page(title, meta, who, role, date, body, key='A'):
     return S.page(title, '../', crumbs('articles', title),
                   f'<div data-pagefind-body>{filters("articles", date)}<h2 hidden data-pagefind-meta="title">{esc(title)}</h2>{post}</div>'
                   + f'<p class="smallfont tf-source">{meta}</p>',
-                  info(key, 'articles', title, who, date, 1, [], 1))
+                  info(key, 'articles', title, who, date, 1, [], 1), thread=True)
 def site_relative(body, ts, host):
     """Pictures and links relative to Funcom's old site, pointed at the Wayback copy of the day the page was saved."""
     base = f'https://web.archive.org/web/{ts}'
