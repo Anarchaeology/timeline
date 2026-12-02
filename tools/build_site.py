@@ -85,10 +85,16 @@ for e in events: EV_PAGE.setdefault(e['page'], []).append(e)
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
+TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
+def preview(title):
+    """What a shared link shows (owner, 2 Dec 2026), as the other sections' pages have."""
+    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
+            f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
+            '<meta name="twitter:card" content="summary">')
 def head(title, depth, extra=''):
     up = '../' * depth
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title><link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
+            f'<title>{esc(title)}</title>{preview(title)}<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
             f'<link rel="stylesheet" href="{up}site.css">{extra}</head>')
 CRUMBS = ('<p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" '
           'alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="{up}index.html">Timeline</a>{more}</p>')
@@ -384,4 +390,10 @@ json.dump(search, open(os.path.join(out, 'data', 'search.json'), 'w', encoding='
 # the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)
 import shutil
 shutil.copyfile(os.path.join(harvest, 'plain', 'copies.csv'), os.path.join(out, 'copies.csv'))
+# the page for an address that isn't there. GitHub Pages serves it at whatever address was asked for, so its links are
+# absolute: the section lives at /timeline/
+open(os.path.join(out, '404.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('Page not found - Timeline - Anarchaeology', 0).replace('href="site.css"', 'href="/timeline/site.css"')
+    + f'<body class="prose"><header class="top"><div class="wrap">{CRUMBS.format(up="/timeline/", more="")}<h1>Page not found</h1></div></header>'
+    '<main class="wrap"><p>There is no page at this address. <a href="/timeline/">Back to the Timeline</a></p></main></body></html>')
 print('wrote', len(ALL), 'version pages and a timeline of', len(shown), 'versions and', len(events), 'events to', out)

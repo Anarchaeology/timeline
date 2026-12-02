@@ -45,6 +45,12 @@ def install(harvest, site):
 def has_avatar(site, f):
     return bool(f) and os.path.exists(os.path.join(site, 'forum', 'avatars', f.lower()))
 
+TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
+def preview(title):
+    """What a shared link shows (owner, 2 Dec 2026), as the timeline's own pages (build_site.py)."""
+    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
+            f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
+            '<meta name="twitter:card" content="summary">')
 def page(title, up, crumbs, body, head_extra='', search=True):
     """A whole page. up: the path from the page to SITE ('../' for SITE/t and SITE/forum). crumbs: [(label, href)], the
     last one the page itself (no link)."""
@@ -54,7 +60,7 @@ def page(title, up, crumbs, body, head_extra='', search=True):
             f'placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form>') if search else ''
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title) + " - " if title != "Timeline forum" else ""}Timeline forum - Anarchaeology</title>'
-            f'<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}</head>'
+            f'{preview(title)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}</head>'
             f'<body class="tf"><a id="top"></a>'
             f'<header class="tf-top"><a class="tf-logo" href="{up}forum/index.html"><img src="{up}forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a>'
             f'<span class="tf-board" aria-hidden="true"></span></header>'
@@ -67,7 +73,8 @@ def page(title, up, crumbs, body, head_extra='', search=True):
             f'<footer class="tfoot tf-foot"><a href="{up}forum/index.html">Timeline forum</a> - <a href="{up}index.html">Timeline</a> - '
             f'<a href="https://anarchaeology.github.io/">Anarchaeology</a> - <a href="#top">Top</a></footer></div>'
             f'<p class="tf-credit">Threads from Funcom\'s Anarchy Online forums, rebuilt from copies saved by the Internet Archive\'s Wayback Machine.<br>'
-            f'Not affiliated with Funcom. Anarchy Online is a trademark of Funcom. The posts are their writers\' own.</p></body></html>')
+            f'Not affiliated with Funcom. Anarchy Online is a trademark of Funcom. The posts are their writers\' own. If you wrote something here '
+            f'and want it taken down, please <a href="https://github.com/Anarchaeology/timeline/issues">open an issue</a>.</p></body></html>')
 
 def thread_head(title):
     """The thread's title row, as the forum's "tcat" bar."""
