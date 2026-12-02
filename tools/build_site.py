@@ -209,7 +209,7 @@ def event_row(e):
     if len(ls) == 1:       # the same pop-out icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
         what = ('the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
-                else 'the thread' if (u.startswith('t/') or 'forum' in u) else 'the site')
+                else 'the article' if re.match('t/A', u) else 'the thread' if (u.startswith('t/') or 'forum' in u) else 'the site')
         return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what}" '
                      f'aria-label="Open {what}: {title}">{POPOUT}</a></li>')
     if not ls:
