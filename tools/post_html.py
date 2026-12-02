@@ -4,8 +4,9 @@
 # through byte for byte let script in wherever the reading here and a browser's differed).
 #   - allowed tags and attributes only; anything else loses the tag and keeps its text; script, style and the like go
 #     whole; comments go; every other "<" is text
-#   - links: web, mail, ftp, in-page and relative addresses; pictures: web addresses and the forum's own smilies; players:
-#     YouTube only; styles: a list of text properties with plain values
+#   - links: web, mail, ftp, in-page and relative addresses; pictures: only this site's own (the forum's smilies); one on
+#     another site is a link to it (owner, 2 Dec 2026: 186 loaded from about 40 sites, most old); players: YouTube only;
+#     styles: a list of text properties with plain values
 #   - a post can't reach out of its box: a closing tag is written only for an element a browser still has open, and
 #     what is left open is closed at the end (one post's unclosed black text ran into the next five)
 #   - personal e-mail addresses are masked (owner, 2 Dec 2026); Funcom's own stay
@@ -205,9 +206,6 @@ def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
                     if re.match(r'\s*mailto:', v, re.I) and mask(v) != v: continue          # a person's: the text is masked too
                     a.append(('href', item_link(v) or mask_query(v)))
                 continue
-            if an == 'srcset' and name == 'img':
-                if all(_pic_ok(p.split()[0]) for p in v.split(',') if p.split()): a.append((an, v))
-                continue
             if an == 'name' and name == 'a' and re.fullmatch(r'[\w.:-]+', v): a.append((an, v)); continue
             if an == 'style':
                 st = '' if name == 'pre' else _style(v)        # code boxes came with a fixed height and a scrollbar
@@ -221,6 +219,9 @@ def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
         if name in ('img', 'iframe'):
             if not src: continue
             a.insert(0, ('src', src))
+        if name == 'img' and not src.startswith('../'):
+            out.append(outside(src, dict(a), find('a') >= 0))
+            continue
         text = ''.join(f' {an}="{html.escape(v)}"' for an, v in a)
         if name == 'iframe': out.append(f'<iframe{text}></iframe>'); continue
         if name == 'img': out.append(f'<img loading="lazy"{text}>'); continue
@@ -250,6 +251,16 @@ def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
         stack.append(name)
     while stack: out.append(f'</{stack.pop()}>')
     return ''.join(out)
+def outside(src, a, linked):
+    """A picture on another site: a link to it, or inside a link just its words. Emoji give their name; Discourse's small
+    portraits beside quotes and the forum's own icons go."""
+    cls, alt = a.get('class', '').split(), a.get('alt', '').strip()
+    text = html.escape(alt)
+    if 'avatar' in cls: return ''
+    if 'emoji' in cls: return text
+    if 'inlineimg' in cls or '/images/attach/' in src: return text if linked else ''
+    words = f'[picture: {text}]' if alt and not re.match(r'https?:|\S+\.\w{3,4}$', alt, re.I) else '[picture]'
+    return words if linked else f'<a href="{html.escape(mask_query(src))}" rel="nofollow">{words}</a>'
 def mask_query(u):
     """A link's address with a person's e-mail address in it (a search, a form): masked too."""
     return EMAIL.sub(lambda m: m.group(0) if own_mail(m.group(0)) else 'removed', u) if '@' in u and not re.match(r'\s*mailto:', u, re.I) else u
