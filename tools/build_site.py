@@ -219,7 +219,7 @@ def event_row(e):
                       + f' <span class="why">· {x[2]} posts</span></li>')
     rows_ = [item(x) for x in ls]
     if all(x[3] in PROF for x in ls):
-        rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: none</span></li>')
+        rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
                                          for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
     return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{len(ls)} threads</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
