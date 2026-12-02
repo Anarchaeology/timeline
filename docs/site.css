@@ -169,6 +169,8 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 /* events about Funcom's AO leadership (directors, lead designers, departures): violet, with a round marker so the
    difference doesn't rest on colour alone */
 .event.staff, .event.staff .when, .event-line.staff { color: var(--violet); }
+.event.staff .popout { color: color-mix(in srgb, var(--violet) 70%, var(--muted)); }
+.event.staff .popout:hover { color: var(--violet); }
 .event.staff .dot, .event-line.staff .dot { background: var(--violet); transform: none; border-radius: 50%; }
 /* the forum's code boxes ([code] blocks, often item lists): grow to fit, wrap long lines, no fixed height */
 .post .message pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.4rem 0; padding: 0.5rem 0.7rem; font: 0.85rem/1.5 var(--mono);
