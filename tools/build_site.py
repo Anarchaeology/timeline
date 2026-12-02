@@ -224,7 +224,7 @@ def event_row(e):
     return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{len(ls)} threads</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
-# events before the first version (the beta, 2000-2001: no "after"), at the top under their own years
+# events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
 for e in EV_AFTER.get('', []):
     if e['date'][:4] != year:
         year = e['date'][:4]; rows.append(f'<li class="year" data-year="{year}"><h2 id="y{year}">{year}</h2></li>')
