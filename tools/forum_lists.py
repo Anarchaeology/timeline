@@ -19,6 +19,41 @@ def nice(d):
         except ValueError: pass
     return d
 t_dir = os.path.join(site, 't')
+
+# Each thread's bar above its first post says where the timeline links it, read from the built timeline (owner, 2 Dec
+# 2026): the version pages that link it (their forum threads, their developers' letters; a thread about 14.2 is on
+# 14.2.1's page) and the events that do (data/event_links.json). So run this after build_site.py.
+def vkey(v): return [int(x) for x in v.split('.')]
+def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')        # as build_site.py
+ON_V, ON_E = collections.defaultdict(set), collections.defaultdict(list)
+for f in os.listdir(os.path.join(site, 'v')):
+    s = open(os.path.join(site, 'v', f), encoding='utf-8').read()
+    for k in re.findall(r'href="\.\./t/([A-Z]\w+?)(?:-\d+)?\.html', s): ON_V[k].add(f[:-5])
+_el = os.path.join(site, 'data', 'event_links.json')
+for ev, ls in (json.load(open(_el, encoding='utf-8')).items() if os.path.exists(_el) else []):
+    for x in ls:
+        m = re.match(r't/([A-Z]\w+?)(?:-\d+)?\.html', x[1])
+        if m and ev not in ON_E[m.group(1)]: ON_E[m.group(1)].append(ev)
+BAR = re.compile(r'<div class="thead smallfont tf-bar">.*?</div>(?=<article)', re.S)
+n_bars = 0
+for f in os.listdir(t_dir):
+    m = re.match(r'([A-Z]\w+?)(?:-\d+)?\.html$', f)
+    if not m: continue
+    k = m.group(1)
+    vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in sorted(ON_V.get(k, ()), key=vkey))
+    evs = ' · '.join(f'<a href="../index.html#ev-{ev_slug(e)}">{esc(e)}</a>' for e in ON_E.get(k, []))
+    on = ' · '.join(x for x in (vs, evs) if x)
+    bar = f'<div class="thead smallfont tf-bar">On the timeline: {on}</div>' if on else ''
+    p = os.path.join(t_dir, f)
+    s = open(p, encoding='utf-8').read()
+    new = BAR.sub('', s)
+    if bar: new = new.replace('<article class="tborder post"', bar + '<article class="tborder post"', 1)
+    # the lists show the same versions
+    new = re.sub(r'("versions": )\[[^\]]*\]', lambda mm: mm.group(1) + json.dumps(sorted(ON_V.get(k, ()), key=vkey)), new, count=1)
+    if new != s: open(p, 'w', encoding='utf-8', newline='\n').write(new)
+    n_bars += bool(bar)
+print('bars:', n_bars, 'pages')
+
 items = collections.defaultdict(list)
 for f in sorted(os.listdir(t_dir)):
     if not f.endswith('.html') or re.search(r'-\d+\.html$', f): continue

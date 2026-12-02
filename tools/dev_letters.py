@@ -172,7 +172,8 @@ def news_body(s, ts):
         c = c[m.end():]
     c = re.sub(r'(?is)</div>\s*$', '', c.strip())
     if not byline:      # the community pages sign off: "<em>Thomas <code>Cz</code> Johnsen</em> - Community Manager"
-        sig = re.findall(r'(?is)<em>(.*?)</em>\s*-\s*([^<]{3,60}?)\s*</p>', c)
+        # (one <em> only: a match ran from an earlier <em> in the text to the sign-off, June 2004's "corrected ) is ...")
+        sig = re.findall(r'(?is)<em>((?:(?!<em\b|</em>).){1,80})</em>\s*-\s*([^<]{3,60}?)\s*</p>', c)
         if sig: byline = f'{plain(sig[-1][0])}, {plain(sig[-1][1])}'
     return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com')), byline
 WHO = {'Game Director (Godager)': ('Gaute Godager', 'Game Director'), 'Community News': ('Funcom', 'Community News'),
