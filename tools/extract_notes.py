@@ -724,7 +724,10 @@ for k in range(len(allv) - 1, -1, -1):
     if nxt: cands.append((DATE[nxt], nxt))
     na = inv.get(v, {}).get('not after', '')
     if na:
-        by = next((x for x in allv[k + 1:] if DATE.get(x) == na), None)
+        # (named after a version whose date is firm where one shares the day: 11.5.12 "before 12.1", not "before 12.0")
+        same = [x for x in allv[k + 1:] if DATE.get(x) == na]
+        by = next((x for x in same if not DATE_FROM[x].endswith(('saved by', 'on or before', 'test thread', 'first post'))),
+                  same[0] if same else None)
         if by: cands.append((na, by))
     if cands and min(cands)[0] < DATE[v]:
         d, by = min(cands)
