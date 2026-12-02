@@ -87,12 +87,33 @@ body.tf { margin: 0; padding: 0 25px 32px; background: #000 url(img/stars.gif) t
 .tf-foot { text-align: right; padding: 6px; font-size: 11px; font-weight: bold; margin-top: 10px; }
 .tf-credit { text-align: center; font-size: 11px; color: #ccc; margin: 10px 0 0; }
 
-/* search: Pagefind's own interface, in the forum's colours */
-.tf .pagefind-ui { --pagefind-ui-text: #fff; --pagefind-ui-background: #062C36; --pagefind-ui-border: #446168;
-  --pagefind-ui-tag: #1F424A; --pagefind-ui-primary: #FFCC66; --pagefind-ui-font: verdana, geneva, arial, sans-serif; }
-.tf .pagefind-ui__result-link { color: #FFCC66; }
-.tf .pagefind-ui__search-input { color: #000; background: #fff; }
-.tf mark { background: #FFCC66; color: #000; }
+/* search: Pagefind's own interface, made to look like the forum's (its stylesheet loads after this one, so the rules
+   below go through #search): square, verdana, a white box to type in, gold result links, the match in bold */
+#search .pagefind-ui { --pagefind-ui-scale: .72; --pagefind-ui-text: #fff; --pagefind-ui-background: #062C36;
+  --pagefind-ui-border: #446168; --pagefind-ui-tag: #1F424A; --pagefind-ui-primary: #FFCC66; --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 0; --pagefind-ui-font: verdana, geneva, lucida, arial, helvetica, sans-serif; }
+#search .pagefind-ui__form::before { opacity: .55; background-color: #000; }
+#search .pagefind-ui__search-input { background: #fff; color: #000; font-weight: normal; border: 1px solid #446168; }
+#search .pagefind-ui__search-input::placeholder { color: #666; opacity: 1; }
+/* Clear: plain text at the right end of the white box, as in Pagefind's own look (not a raised grey button) */
+#search .pagefind-ui__search-clear { background: none; color: #444; border: 0; box-shadow: none; font: 11px verdana, sans-serif;
+  height: calc(64px * var(--pagefind-ui-scale) - 4px); top: 2px; right: 2px; padding: 0 10px; cursor: pointer; }
+#search .pagefind-ui__search-clear:hover { color: #000; text-decoration: underline; }
+#search .pagefind-ui__drawer { gap: 12px 24px; }
+#search .pagefind-ui__results-area { margin-top: 10px; }
+#search fieldset.pagefind-ui__filter-panel, #search .pagefind-ui__filter-panel { border: 0; padding: 0; margin: 0; }
+#search .pagefind-ui__filter-block { border-bottom: 1px solid #446168; }
+#search .pagefind-ui__filter-name { font: bold 11px verdana, sans-serif; color: #fff; }
+#search .pagefind-ui__filter-label { font: 11px verdana, sans-serif; }
+#search .pagefind-ui__message { font: bold 11px verdana, sans-serif; color: #fff; padding: 0; height: auto; margin: 4px 0 8px; }
+#search .pagefind-ui__result { border-top: 1px solid #446168; padding: 7px 0; }
+#search .pagefind-ui__result-title { font: bold 10pt verdana, sans-serif; margin: 0 0 3px; }
+#search .pagefind-ui__result-link, #search .pagefind-ui__result-link:visited { color: #FFCC66; text-decoration: underline; }
+#search .pagefind-ui__result-link:hover { color: #FFFF99; }
+#search .pagefind-ui__result-excerpt { font: 11px/1.45 verdana, sans-serif; color: #eee; margin: 0; }
+#search .pagefind-ui__result-nested .pagefind-ui__result-link { font-weight: normal; font-size: 11px; }
+#search mark { background: none; color: #FFFF99; font-weight: bold; }
+#search .pagefind-ui__button { font: 11px verdana, sans-serif; background: #1F424A; color: #fff; border: 1px solid #446168; }
 
 @media (max-width: 700px) {
   body.tf { padding: 0 6px 20px; }

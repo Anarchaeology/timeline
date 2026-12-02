@@ -42,7 +42,7 @@ if os.path.exists(_ev):
         ev = html.unescape(re.sub(r'<[^>]+>', '', h.group(1))).strip() if h else ''
         for k in re.findall(r'href="t/([A-Z]\w+?)(?:-\d+)?\.html', sec):
             if ev and ev not in ON_E[k]: ON_E[k].append(ev)
-BAR = re.compile(r'<div class="thead smallfont tf-bar">.*?</div>(?=<article)', re.S)
+BAR = re.compile(r'<div class="thead smallfont tf-bar"[^>]*>.*?</div>(?=<article)', re.S)
 n_bars = 0
 for f in os.listdir(t_dir):
     m = re.match(r'([A-Z]\w+?)(?:-\d+)?\.html$', f)
@@ -51,7 +51,7 @@ for f in os.listdir(t_dir):
     vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in sorted(ON_V.get(k, ()), key=vkey))
     evs = ' · '.join(f'<a href="../index.html#ev-{ev_slug(e)}">{esc(e)}</a>' for e in ON_E.get(k, []))
     on = ' · '.join(x for x in (vs, evs) if x)
-    bar = f'<div class="thead smallfont tf-bar">On the timeline: {on}</div>' if on else ''
+    bar = f'<div class="thead smallfont tf-bar" data-pagefind-ignore>On the timeline: {on}</div>' if on else ''
     p = os.path.join(t_dir, f)
     s = open(p, encoding='utf-8').read()
     new = BAR.sub('', s)
@@ -128,6 +128,8 @@ search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timel
           '<div class="tborder"><div class="alt1 tf-intro"><link href="pagefind/pagefind-ui.css" rel="stylesheet"><div id="search"></div></div></div>'
           '<script src="pagefind/pagefind-ui.js"></script><script>'
           'if (window.PagefindUI) { const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false, pageSize: 10,'
+          ' baseUrl: new URL("..", location.href).pathname,'      # the pages are under SITE/t, the index under SITE/forum/pagefind
+
           ' translations: { placeholder: "Search posts, titles and names" } });'
           ' const q = new URLSearchParams(location.search).get("q"); if (q) ui.triggerSearch(q); }'
           ' else document.getElementById("search").innerHTML = "<p>Search isn\'t available yet: its index hasn\'t been built.</p>";</script>')

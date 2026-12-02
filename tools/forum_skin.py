@@ -85,9 +85,9 @@ def post(n, who, role, when, body, pid='', avatar='', up='../', title=''):
     name = (f'<a class="bigusername" href="{up}forum/search.html?q={urllib.parse.quote(who)}" title="Search the forum for {esc(who)}">{esc(who)}</a>'
             if who and who != '?' else f'<span class="bigusername">{esc(who)}</span>')
     return (f'<article class="tborder post"{anchor}><div class="alt2 tf-who">{name}'
-            + (f'<div class="smallfont">{esc(role)}</div>' if role else '') + av + '</div>'
+            + (f'<div class="smallfont" data-pagefind-ignore>{esc(role)}</div>' if role else '') + av + '</div>'
             f'<div class="alt1 tf-msg">{t}<div class="message">{body}</div></div>'
-            f'<div class="thead tf-when"><span><img src="{up}forum/img/post_old.gif" alt="" width="15" height="15"> {esc(when)}</span>'
+            f'<div class="thead tf-when" data-pagefind-ignore><span><img src="{up}forum/img/post_old.gif" alt="" width="15" height="15"> {esc(when)}</span>'
             f'<span class="tf-num">{num}</span></div></article>')
 
 def pager(key, n, cur, up=''):
