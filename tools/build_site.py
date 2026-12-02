@@ -11,6 +11,7 @@ harvest, out = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], harvest, os.path.join(harvest, 'plain')]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plain_pages as P
+from aoprof import PROF
 
 esc, nice = P.esc, P.nice
 os.makedirs(os.path.join(out, 'v'), exist_ok=True)
@@ -213,10 +214,15 @@ def event_row(e):
                      f'aria-label="Open {what}: {title}">{POPOUT}</a></li>')
     if not ls:
         return li + f'{when}<span class="title">{title}</span></li>'
+    # a list by profession shows every profession, the ones with no thread too (owner, 2 Dec 2026)
     item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '') + f'<a href="{esc(x[1])}">{esc(x[0])}</a>'
                       + f' <span class="why">· {x[2]} posts</span></li>')
+    rows_ = [item(x) for x in ls]
+    if all(x[3] in PROF for x in ls):
+        rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: none</span></li>')
+                                         for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
     return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{len(ls)} threads</span></summary>'
-            f'<ul class="ev-links">{"".join(item(x) for x in ls)}</ul></details></li>')
+            f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
 # events before the first version (the beta, 2000-2001: no "after"), at the top under their own years
 for e in EV_AFTER.get('', []):
