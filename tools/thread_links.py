@@ -12,21 +12,13 @@ import sys, os, re, csv, json, html, shutil, collections, urllib.parse
 from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aover import norm
+from post_html import read_page
 import forum_skin as S
 
 harvest, site = sys.argv[1:3]
 esc = html.escape
 def plain(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
 
-# Saved forum pages are ISO-8859-1 / Windows-1252 (the forum's own charset), not UTF-8: read as UTF-8 their curly quotes and
-# dashes came out as U+FFFD ("Monthly Development Update – 2nd July"). UTF-8 if the bytes are, else Windows-1252, with
-# the five bytes it leaves undefined taken as Latin-1.
-import codecs
-codecs.register_error('latin1_fallback', lambda e: (e.object[e.start:e.end].decode('latin-1'), e.end))
-def read_page(path):
-    b = open(path, 'rb').read()
-    try: return b.decode('utf-8')
-    except UnicodeDecodeError: return b.decode('cp1252', errors='latin1_fallback')
 
 # ---------- where the saved copies are ----------
 pages = collections.defaultdict(list)             # thread id -> [(page, path, wayback url)]
@@ -281,6 +273,7 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
                            p.get('av', '') if S.has_avatar(site, p.get('av', '')) else '', '../', p.get('t', ''))
                     + added_note(p.get('pid'))
                     for i, p in enumerate(t['posts'][first:first + PER_PAGE]))
+    posts = post_html.repair(posts)        # a quoted emoji lost here and whole in another saved page's post
     body = (S.pager(key, n, cur) + f'<div data-pagefind-body>{filters(board, started)}'
             f'<h2 hidden data-pagefind-meta="title">{esc(t["title"])}</h2>{bar}{posts}</div>' + S.pager(key, n, cur) + foot)
     return S.page(t['title'], '../', crumbs(board, t['title']), body,

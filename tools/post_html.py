@@ -9,7 +9,31 @@
 #   - a post can't reach out of its box: a closing tag is written only for an element a browser still has open, and
 #     what is left open is closed at the end (one post's unclosed black text ran into the next five)
 #   - personal e-mail addresses are masked (owner, 2 Dec 2026); Funcom's own stay
-import re, html
+import re, html, codecs
+# Saved forum pages are ISO-8859-1 / Windows-1252 (the forum's own charset), not UTF-8: read as UTF-8 their curly quotes and
+# dashes came out as U+FFFD. UTF-8 if the bytes are, else Windows-1252, with the five bytes it leaves undefined taken as
+# Latin-1.
+codecs.register_error('latin1_fallback', lambda e: (e.object[e.start:e.end].decode('latin-1'), e.end))
+def read_page(path):
+    b = open(path, 'rb').read()
+    try: s = b.decode('utf-8')
+    except UnicodeDecodeError: s = b.decode('cp1252', errors='latin1_fallback')
+    return repair(s)
+PAIR = re.compile(r'&#(5[56]\d{3});&#(5[67]\d{3});')
+def _pair(m):
+    hi, lo = int(m.group(1)), int(m.group(2))
+    return chr(0x10000 + (hi - 0xD800 << 10) + lo - 0xDC00) if hi < 0xDC00 <= lo < 0xE000 else m.group(0)
+def _win(m): return bytes([ord(m.group(0)) | 0x80]).decode('cp1252', errors='latin1_fallback')
+def repair(s):
+    """Text Funcom's pages hold malformed (forum review B7, 2 Dec 2026): an emoji as two half-characters; the same emoji as
+    two U+FFFD where the post was quoted (the page's one emoji, if it has just one); Windows punctuation with its top bit
+    lost (0x12 for 0x92, the 2001 news pages) or as U+0080-009F; stray control characters."""
+    s = PAIR.sub(_pair, s)
+    if '&#65533;&#65533;' in s:
+        e = set(re.findall('[\U00010000-\U0010ffff]', s))
+        if len(e) == 1: s = s.replace('&#65533;&#65533;', e.pop())
+    s = re.sub('[\x05\x11-\x14\x16\x17\x80-\x9f]', _win, s)
+    return re.sub('[\x00-\x08\x0b\x0e-\x1f]', '', s)
 WS = ' \t\n\f\r'
 VOID = {'br', 'hr', 'img', 'col'}
 ALLOW_TAGS = set('a abbr acronym address aside b big blockquote br caption center cite code col colgroup dd del dfn div dl dt em '
@@ -125,7 +149,7 @@ def _style(v):
 def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
     """smiley(file name) gives the address of the forum's own copy of a smiley, or None; item_link(address) an address to
     use instead, or None."""
-    h = h.replace('\x00', '').replace('\r\n', '\n')
+    h = repair(h).replace('\r\n', '\n')
     out, stack = [], []                                    # stack: the elements written and not closed
     def find(name, stop=()):
         for k in range(len(stack) - 1, -1, -1):

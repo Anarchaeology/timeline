@@ -7,6 +7,8 @@
 # site and the forum is listed once, by its forum thread when we host it (players' replies included), else its site copy.
 # Run after thread_links.py. Funcom's site pages are not rehosted: they link to their Wayback copy.
 import sys, os, re, csv, html, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from post_html import read_page as read, repair
 from datetime import datetime
 harvest, site = sys.argv[1:3]
 sys.stdout.reconfigure(encoding='utf-8')
@@ -32,10 +34,6 @@ def title_date(t):
         mon, day = (a, b) if a[0].isalpha() else (b, a)
         return datetime.strptime(f'{mon} {day} {y}', '%B %d %Y').strftime('%Y-%m-%d'), 'title'
     return None, None
-def read(path):
-    b = open(path, 'rb').read()
-    try: return b.decode('utf-8')
-    except UnicodeDecodeError: return b.decode('cp1252', errors='replace')
 def plain(h): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
 
 letters = []
@@ -48,6 +46,7 @@ _lf = os.path.join(harvest, 'later', 'articles', 'letters')            # fetched
 for f in os.listdir(_lf) if os.path.isdir(_lf) else []:
     if f.endswith('.html'): saved.setdefault(f.split('_')[0], os.path.join(_lf, f))
 for r in csv.DictReader(open(os.path.join(harvest, 'later', 'grey_articles.tsv'), encoding='utf-8'), delimiter='\t'):
+    r['title'] = repair(r['title'])
     s = series(r['title'])
     if not s: continue
     d, how = title_date(r['title'])
