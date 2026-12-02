@@ -113,7 +113,7 @@ for _v, _r in P.LINES.items():
         FORUM[_to] = sorted(FORUM.get(_to, []) + [x for x in FORUM[_v] if x[1] not in _have], key=lambda x: -x[2])
 FORUM_SHOWN = 8
 def forum_html(v):
-    ts = FORUM.get(v, [])
+    ts = sorted(FORUM.get(v, []), key=lambda x: (x[3], -x[2]))        # oldest first (owner, 2 Dec 2026), as the letters
     if not ts: return ''
     # with the day it was started (owner, 2 Dec 2026): some are far from the patch, and a reader after the talk of the time
     # can tell, as in the letters' list
