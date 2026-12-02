@@ -92,7 +92,8 @@ for t in sorted(threads.values(), key=lambda x: x['date']):
 for a in sorted(letters, key=lambda x: x['date']):
     da = datetime.strptime(a['date'], '%Y-%m-%d')
     twin = next((t for t in threads.values() if t['series'] == a['series'] and (abs((datetime.strptime(t['date'], '%Y-%m-%d') - da).days) <= 4
-                 or (month_of(a['title']) and month_of(a['title']) == month_of(t['title'])))), None)
+                 # a monthly update by its month; not a letter whose title names its day (October 1st, 2010 was dropped for the 22nd's)
+                 or (not title_date(a['title'])[0] and month_of(a['title']) and month_of(a['title']) == month_of(t['title'])))), None)
     if twin and twin['link'].startswith('t/'): continue          # we host the forum thread: that one, with its replies
     if twin: out.remove(twin)                                    # neither hosted: Funcom's own site copy
     out.append(a)
@@ -161,7 +162,7 @@ def news_body(s, ts):
         c = s[m.end():end if end > 0 else None]
         by = [x.strip() for x in re.sub(r'^\s*by\s+', '', plain(m.group(1))).split(' - ')]
         c = re.sub(r'(?is)(</div>\s*)+$', '', c.strip())
-        return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com')), ', '.join(x for x in by[:2] if x and x != 'Anarchy Online' and not re.search(r'\d\d:\d\d:\d\d', x))      # "by Editor - Wed, 10 Oct 2001 23:00:00 Universal": no job named, the date is the post's
+        return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com')), ', '.join(x for x in by[:2] if x and x != 'Anarchy Online' and not re.search(r'\d\d:\d\d:\d\d|^\w{3}, \d+ \w+, \d{4}$', x))      # "by Editor - Wed, 10 Oct 2001 23:00:00 Universal": no job named, the date is the post's
     if '<!-- CONTENT BEGIN -->' in s: c = s[s.find('<!-- CONTENT BEGIN -->'):s.find('<!-- CONTENT END -->')]
     else:
         i = s.find('<div id="content">'); j = s.find('<div id="barWrap">', i)
@@ -180,6 +181,17 @@ def news_body(s, ts):
         sig = re.findall(r'(?is)<em>((?:(?!<em\b|</em>).){1,80})</em>\s*-\s*([^<]{3,60}?)\s*</p>', c)
         if sig: byline = f'{plain(sig[-1][0])}, {plain(sig[-1][1])}'
     return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com')), byline
+def press_body(s, ts, title):
+    # Funcom's press releases, 1999-2001: the text between its page template's markers, "back to news" left out
+    m = re.search(r'(?s)<!-- #BeginEditable "(?:body|content)" -->(.*?)<!-- #EndEditable', s)
+    if not m: return None
+    c = re.sub(r'(?is)<p[^>]*>(?:\s|&nbsp;)*(?:<a [^>]*>\s*\[back to news\]\s*</a>)?(?:\s|&nbsp;)*</p>', '', m.group(1))
+    m = re.match(r'(?is)\s*<p[^>]*>(.*?)</p>', c)                                 # 1999's opens with its title again
+    if m and plain(m.group(1)).lower() == title.lower(): c = c[m.end():]
+    c = re.sub(r'(?is)^\s*<h1\b.*?</h1>', '', c)                                 # the title is the page's own heading
+    c = re.sub(r'(?is)<h2[^>]*>(?:\s|&nbsp;)*</h2>', '', c)
+    c = re.sub(r'(?is)<h2[^>]*>(.*?)</h2>', r'<p>\1</p>', c)
+    return T['clean'](T['site_relative'](c.strip(), ts, 'www.funcom.com'))
 WHO = {'Game Director (Godager)': ('Gaute Godager', 'Game Director'), 'Community News': ('Funcom', 'Community News'),
        'Community Update': ('Funcom', 'Community Update')}
 def who_of(r, byline):
@@ -200,8 +212,9 @@ for r in csv.DictReader(open(_ex, encoding='utf-8'), delimiter='\t') if os.path.
         x['link'] = f'https://anarchaeology.github.io/forums/thread/{r["ref"]}.html'
     elif local and os.path.exists(local):
         ref = re.sub(r'[^A-Za-z0-9_]+', '_', r['ref'])
-        if r['kind'] in ('news-2001', 'news-2004', 'wsp-article'):
+        if r['kind'] in ('news-2001', 'news-2004', 'wsp-article', 'press'):
             if r['kind'] == 'wsp-article': body, byline = letter_body(read(local), ts), ''
+            elif r['kind'] == 'press': body, byline = press_body(read(local), ts, r['title']), ''
             else: body, byline = news_body(read(local), ts)
             if body and len(plain(body)) >= 40:
                 x['wayback'] = r['original']
@@ -212,7 +225,7 @@ for r in csv.DictReader(open(_ex, encoding='utf-8'), delimiter='\t') if os.path.
             T['pages'][r['ref']] = [(1, local, r['original'])]
             t = T['later_thread'](r['ref'])
             if t['posts']:
-                t['title'] = t['title'] or x['title']
+                t['title'] = re.sub(r'^Anarchy Online Bulletin Board - ', '', t['title'] or x['title'])
                 n = max(1, (len(t['posts']) + T['PER_PAGE'] - 1) // T['PER_PAGE'])
                 for i in range(1, n + 1):
                     open(os.path.join(site, 't', f'L{r["ref"]}' + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
