@@ -231,6 +231,8 @@ for v in shown:
                     f'<button class="row" aria-expanded="false"><span class="num">{esc(v)}</span><span class="when">{esc(date_short(v))}</span>'
                     + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
                        f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
+                    # beside the row's button, not in it: the button opens and closes the notes
+                    f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{POPOUT}</a>'
                     f'<div class="open" hidden></div></li>')
     else:
         rows.append(f'<li class="v line" data-v="{esc(v)}" data-year="{y}" data-has="line">'

@@ -87,11 +87,10 @@ button.row:hover { background: var(--surface); }
 .ev-links { margin: 0.3rem 0 0.2rem; padding-left: 1.2rem; color: var(--ink); font-size: 0.9rem; }
 .ev-links li { margin: 0.15rem 0; }
 .open { padding: 0.15rem 0 0.7rem 0.5rem; }
-/* the version's own page, at the right end of its row while it is open (the row's text stops short of it) */
-.v > .popout { display: none; position: absolute; right: 0.2rem; top: 0.15rem; place-items: center; width: 2rem; height: 1.85rem;
+/* the version's own page, at the right end of its row as on the event rows (the row's text stops short of it) */
+.v > .popout { display: grid; position: absolute; right: 0.3rem; top: 0.15rem; place-items: center; width: 2rem; height: 1.85rem;
   color: var(--muted); border-radius: 4px; }
-.v.is-open > .popout { display: grid; }
-.v.is-open > .row { padding-right: 2.7rem; }
+.v > button.row { padding-right: 2.7rem; }
 .v > .popout:hover { color: var(--notum); background: var(--raised); }
 .open .loading { color: var(--muted); font: 0.85rem var(--mono); }
 .foot { padding-block: 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }

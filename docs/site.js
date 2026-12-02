@@ -266,11 +266,6 @@
   async function openVersion(li, open) {
     const btn = li.querySelector('button.row'), box = li.querySelector('.open'), v = li.dataset.v;
     btn.setAttribute('aria-expanded', open); li.classList.toggle('is-open', open); box.hidden = !open;
-    // the version's own page: an icon at the right end of its row while it is open (beside the row's button, not in
-    // it - the button opens and closes; the right edge of the notes is left to the line links)
-    if (open && !li.querySelector(':scope > .popout'))
-      btn.insertAdjacentHTML('afterend', `<a class="popout" href="v/${v}.html" title="Open ${v}'s own page" aria-label="Open ${v}'s own page">`
-        + '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>');
     if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
     syncUrl();
     if (!open || box.dataset.loaded) return;
