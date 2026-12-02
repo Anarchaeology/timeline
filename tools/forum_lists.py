@@ -11,7 +11,7 @@ from datetime import datetime
 site = sys.argv[1]
 esc = html.escape
 PER = 50                                         # threads per list page, as the forum's own lists
-BOARDS = {'threads': ('Patch and event threads', "The forum threads the timeline links, from Funcom's forums of 2001 to 2023."),
+BOARDS = {'threads': ('Patch and event threads', "The forum threads linked by the timeline, from Funcom's forums of 2001 to 2023."),
           'articles': ("Funcom's letters and articles", "Funcom's own columns and news: letters from the game director, Friday with Means, monthly updates and more.")}
 def nice(d):
     for f, o in (('%Y-%m-%d', '%#d %b %Y' if os.name == 'nt' else '%-d %b %Y'),):
@@ -34,6 +34,14 @@ for ev, ls in (json.load(open(_el, encoding='utf-8')).items() if os.path.exists(
     for x in ls:
         m = re.match(r't/([A-Z]\w+?)(?:-\d+)?\.html', x[1])
         if m and ev not in ON_E[m.group(1)]: ON_E[m.group(1)].append(ev)
+# and the events whose sources link it (events.html: Funcom's 2004 news story of the first level 220)
+_ev = os.path.join(site, 'events.html')
+if os.path.exists(_ev):
+    for sec in re.findall(r'<section class="ev-src"[^>]*>(.*?)</section>', open(_ev, encoding='utf-8').read(), re.S):
+        h = re.search(r'<h2><span class="when">.*?</span>(.*?)</h2>', sec, re.S)
+        ev = html.unescape(re.sub(r'<[^>]+>', '', h.group(1))).strip() if h else ''
+        for k in re.findall(r'href="t/([A-Z]\w+?)(?:-\d+)?\.html', sec):
+            if ev and ev not in ON_E[k]: ON_E[k].append(ev)
 BAR = re.compile(r'<div class="thead smallfont tf-bar">.*?</div>(?=<article)', re.S)
 n_bars = 0
 for f in os.listdir(t_dir):
@@ -105,7 +113,7 @@ def board_row(board):
             f'<td><a class="tf-title" href="{board}.html">{esc(BOARDS[board][0])}</a><span class="tf-sub">{esc(BOARDS[board][1])}</span></td>'
             f'<td class="tf-hide">{esc(span)}</td><td class="tf-num">{len(ts):,}</td><td class="tf-num tf-hide">{sum(j["posts"] for j in ts):,}</td></tr>')
 intro = ('<div class="tborder"><div class="alt1 tf-intro smallfont">'
-         "<p>The forum threads and Funcom articles the <a href=\"../index.html\">Timeline</a> links, from Funcom's Anarchy Online "
+         "<p>The forum threads and Funcom articles linked by the <a href=\"../index.html\">Timeline</a>, from Funcom's Anarchy Online "
          "forums of 2001 to 2023, shown the way the forum looked in 2005-06. Each links the copy it was rebuilt from.</p>"
          '<p>The threads from 2001-03 are also in the <a href="https://anarchaeology.github.io/forums/">forum archive</a>, '
          'with the rest of those years\' forum.</p></div></div>')

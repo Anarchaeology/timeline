@@ -290,7 +290,7 @@ for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.
     _k = ('O' if _r['started'].lstrip('~') < '2004' else 'N' if 'forums.funcom.com' in _r['saved copy'] else 'F') + _r['thread']
     if _r['event'] not in EVENT_OF[_k]: EVENT_OF[_k].append(_r['event'])
 # The Timeline forum's two boards (owner, 2 Dec 2026): the forum threads the timeline links, and Funcom's own articles
-BOARDS = {'threads': ('Patch and event threads', "The forum threads the timeline links, from Funcom's forums of 2001 to 2023."),
+BOARDS = {'threads': ('Patch and event threads', "The forum threads linked by the timeline, from Funcom's forums of 2001 to 2023."),
           'articles': ("Funcom's letters and articles", "Funcom's own columns and news: letters from the game director, Friday with Means, monthly updates and more.")}
 def board_of(key): return 'articles' if key[:1] in 'AL' else 'threads'
 def info(key, board, title, by, started, posts, versions, pages_n):
@@ -395,7 +395,31 @@ os.makedirs(out_t, exist_ok=True)
 print('Timeline forum: graphics and', S.install(harvest, site), 'avatars')
 for _f in os.listdir(out_t):       # its own thread pages (F, N, O) are rebuilt; the A pages (news here, letters from dev_letters.py) are rewritten in place
     if _f[0] in 'FNO': os.remove(os.path.join(out_t, _f))
+version_pages = {f[:-5] for f in os.listdir(os.path.join(site, 'v'))} if os.path.isdir(os.path.join(site, 'v')) else set()
 links, counts = collections.defaultdict(list), collections.Counter()
+# the numbers with no page that build_site.py moves to the page covering them (a series name to its live release, a test
+# build to its version), from inventory/public_lines.tsv as it reads them
+MOVED = {}
+for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'public_lines.tsv'), encoding='utf-8'), delimiter='\t'):
+    if _r['show'].startswith('under:'): MOVED[_r['version']] = _r['show'][6:]
+    elif _r['show'] == 'list' and _r['kind'] == 'series name':
+        _m = re.search(r'\]\(([\d.]+)\)', _r['text'])
+        if _m: MOVED[_r['version']] = _m.group(1)
+LETTER = re.compile(r'letter from the game director|friday with means|monthly development update', re.I)    # dev_letters.py SERIES
+# the version live on a day: the last one with a page of its own dated on or before it
+_dated = []
+for _f in os.listdir(os.path.join(harvest, 'notes', 'versions')):
+    if _f.endswith('.json') and _f[:-5] in version_pages:
+        _d = json.load(open(os.path.join(harvest, 'notes', 'versions', _f), encoding='utf-8')).get('date', '')
+        if re.fullmatch(r'\d{4}-\d\d-\d\d', _d or ''): _dated.append((_d, [int(n) for n in _f[:-5].split('.')], _f[:-5]))
+_dated.sort()
+def live_at(d):
+    d = (d or '').lstrip('~')[:10]
+    best = None
+    for dd, _, v in _dated:
+        if dd <= d: best = v
+        else: break
+    return best
 _want = {r['id'] for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t')
          if r['bin'] in ('keep', 'funcom') and r['source'] == 'legacy'}
 _want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t')
@@ -412,10 +436,15 @@ def host_old(k, vs):
             open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
                 capsule(t, vs, key, i, n, len(t['posts'])))
     return key, len(t['posts'])
-version_pages = {f[:-5] for f in os.listdir(os.path.join(site, 'v'))} if os.path.isdir(os.path.join(site, 'v')) else set()
 for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t'):
     if r['bin'] not in ('keep', 'funcom'): continue
     vs = list(dict.fromkeys(norm(x)[0] for x in r['versions'].split()))
+    # a thread the sort kept but placed nowhere on the timeline (no version, or only numbers with no page that build_site.py
+    # doesn't move to one) goes on the version live the day it was started (owner, 2 Dec 2026: "go by date")
+    # (not a developers' letter: dev_letters.py puts those on the version page by date, under "From the developers")
+    if not any(v in version_pages or MOVED.get(v) in version_pages for v in vs) and not LETTER.search(r['title'].replace('-', ' ')):
+        lv = live_at(r['started'])
+        if lv: vs = [lv]; counts['placed by date'] += 1
     if r['source'] == 'legacy' and r['id'] in HOSTED_OLD:
         key, posts = host_old(r['id'], [v for v in vs if v in version_pages])
         u = f'../t/{key}.html'
