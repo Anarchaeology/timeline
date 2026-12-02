@@ -1,9 +1,9 @@
 // The search page: Pagefind's own interface, and three things of ours. The address holds the search, so Back brings it
-// back and it can be shared; curly quotation marks work like straight ones (Pagefind takes only straight ones for an
-// exact phrase); and a result opens at its post with the matches marked (mark.js, on the thread pages).
+// back and it can be shared; curly quotation marks and apostrophes work like straight ones (Pagefind takes only
+// straight ones in an exact phrase); and a result opens at its post with the matches marked (mark.js, on the thread pages).
 (async () => {
   const box = document.getElementById('search'), cfg = box.dataset;
-  const straight = s => s.replace(/[“”„]/g, '"');
+  const straight = s => s.replace(/[“”„]/g, '"').replace(/[‘’]/g, "'");
   const typed = () => straight((box.querySelector('input') || {}).value || '').trim();
   const bare = w => w.toLowerCase().replace(/&[lg]t;/g, '').replace(/['’‘`´ʼ]/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
   // a result's addresses, with what it matched: single words, or for a "quoted search" the words that stand together
@@ -16,7 +16,7 @@
       if (!run.every(k => hits.has(k))) continue;
       const m = run.map(k => bare(words[k] || '')).filter(Boolean).join(' ');
       if (m) marks.add(m);
-      if (marks.size > 19) break;
+      if (marks.size > 11) break;
     }
     const q = [...marks].map(m => 'mark=' + encodeURIComponent(m)).join('&');
     const to = u => { const [page, at] = u.split('#');

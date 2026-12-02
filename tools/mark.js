@@ -6,7 +6,7 @@
     .map(m => m.split(/\s+/).map(bare).filter(Boolean)).filter(m => m.length);
   if (!marks.length) return;
   const found = [];
-  for (const el of document.querySelectorAll('.message, .sig, .posttitle, .tf-ptitle, .bigusername, .name')) {
+  for (const el of document.querySelectorAll('.message, .sig, .edited, .posttitle, .tf-ptitle, .bigusername, .name')) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const n = walk.currentNode, words = [...n.nodeValue.matchAll(/\S+/g)].map(m => [m.index, m[0], bare(m[0])]);
