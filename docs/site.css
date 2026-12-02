@@ -166,7 +166,7 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 .thread .pages { margin: 0.6rem 0; font: 0.85rem var(--mono); color: var(--muted); }
 .thread .pages a, .thread .pages b { margin: 0 0.15rem; }
 
-/* events about Funcom's AO leadership (directors, lead designers, departures): violet, with a round marker so the
+/* events about Funcom's people (directors, lead designers, departures, an interview or a note of theirs): violet, with a round marker so the
    difference doesn't rest on colour alone */
 .event.staff, .event.staff .when, .event-line.staff { color: var(--violet); }
 .event.staff .popout { color: color-mix(in srgb, var(--violet) 70%, var(--muted)); }
