@@ -1,9 +1,9 @@
 {
  "version": "18.8.60",
- "date": "2021-08-09",
- "date_from": "ftp, patch file",
+ "date": "2021-08-11",
+ "date_from": "decisions.tsv, decided",
  "decision": "keep: notes from Funcom's Discord",
- "note": "Notes found in Funcom's Discord server, posted 11 Aug 2021 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found. Patch file put up 9 August 2021; no announcement and no notes found.",
+ "note": "Notes found in Funcom's Discord server, posted 11 Aug 2021 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found. Patch file put up 9 August 2021; no announcement and no notes found. Dated 11 August 2021, the day of its Discord notes, as its 2019-2021 siblings are dated by their announcement or Discord day (content audit; owner, 1 Dec 2026).",
  "inventory_notes_in": "",
  "notes": [
   {

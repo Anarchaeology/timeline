@@ -694,6 +694,33 @@ with open(os.path.join(out, 'left_out.tsv'), 'w', encoding='utf-8', newline='\n'
 # --- write ---
 def vkey(v): return [int(x) for x in v.split('.')]
 allv = sorted(set(inv) | set(notes_by_v), key=vkey)
+# Each version's date as shown. A decided date (decisions.tsv) wins. A "saved by" date (the earliest saved copy of its
+# notes) is only "no later than", and can be months late (content audit, 1 Dec 2026: 13.2.1-13.2.4 dated 2007, the
+# 2001 step versions on 27 December, after the versions that followed them): it is brought back to the day of the next
+# version in its series, or to the inventory's "not after" (the next release in order), whichever is earlier, and says
+# which version came after it ("saved by, before 12.6").
+DATE, DATE_FROM = {}, {}
+for v in allv:
+    r = inv.get(v, {})
+    dd = decisions.get(v, ('', '', ''))[2]
+    DATE[v], DATE_FROM[v] = (dd, 'decisions.tsv, decided') if dd and not dd.startswith('<') else (r.get('best date', ''), r.get('date from', ''))
+for k in range(len(allv) - 1, -1, -1):
+    v = allv[k]
+    if not DATE_FROM[v].endswith('saved by') or not DATE[v]: continue
+    cands = []
+    # (not a test-server date, which is "no earlier than", nor a dropped number)
+    nxt = next((x for x in allv[k + 1:] if x.split('.')[:2] == v.split('.')[:2] and DATE.get(x)
+                and not DATE_FROM[x].endswith('test thread') and not decisions.get(x, ('',))[0].startswith('drop')), None)
+    if nxt: cands.append((DATE[nxt], nxt))
+    na = inv.get(v, {}).get('not after', '')
+    if na:
+        by = next((x for x in allv[k + 1:] if DATE.get(x) == na), None)
+        if by: cands.append((na, by))
+    if cands and min(cands)[0] < DATE[v]:
+        d, by = min(cands)
+        # (named after the version whose own date it is: 11.5.2 to 11.5.12 all "before 12.1")
+        if ', before ' in DATE_FROM[by]: by = DATE_FROM[by].rsplit(', before ', 1)[1]
+        DATE[v], DATE_FROM[v] = d, f'{DATE_FROM[v]}, before {by}'
 summary = []
 for v in allv:
     r = inv.get(v, {})
@@ -704,7 +731,7 @@ for v in allv:
     gs.sort(key=lambda g: (later(g['how']), not g['how'].startswith('named'), g['d'] or '9999'))
     notes = [dict(heading=g['head'], date=g['d'], text='\n'.join(g['lines']), filed=g['how'],
                   build=g['build'], sources=g['sources'], **({'extra': True} if g.get('extra') else {})) for g in gs]
-    doc = dict(version=v, date=r.get('best date', ''), date_from=r.get('date from', ''), decision=dec, note=note,
+    doc = dict(version=v, date=DATE[v], date_from=DATE_FROM[v], decision=dec, note=note,
                inventory_notes_in=r.get('notes in', ''), notes=notes)
     json.dump(doc, open(os.path.join(out, 'versions', f'{v}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     with open(os.path.join(out, 'versions', f'{v}.md'), 'w', encoding='utf-8', newline='\n') as f:

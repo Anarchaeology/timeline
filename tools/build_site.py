@@ -229,6 +229,30 @@ for v in shown:
         if e['date'][:4] > year:        # an event in a later year than its version opens that year (2026, after 2023's last patch)
             year = e['date'][:4]; rows.append(f'<li class="year" data-year="{year}"><h2 id="y{year}">{year}</h2></li>')
         rows.append(event_row(e))
+# The timeline must be a line (owner, 1 Dec 2026, after the content audit found 13.2.1-13.2.4 dated 2007 among 2001's
+# rows): version numbers rise row by row, and no row is dated before a row above it. The build stops on a break,
+# naming it. ORDER_OK: the known exceptions, each with its reason.
+ORDER_OK = {
+    # the box client at launch, numbered after the 11.5 builds, whose dates are only "no later than 12.1" (10 July 2001);
+    # beta players patched from 11.5 straight to 12.1, live players from 12.0 (decisions.tsv)
+    '12.0': 'the launch client, among the 11.5 builds by number',
+    'Anarchy Online launches in North America and the Nordic countries': 'with 12.0',
+}
+def _vk(v): return [int(x) for x in v.split('.')]
+_seq = [('event', e['marker'], e['date'], None) for e in EV_AFTER.get('', [])]
+for v in shown:
+    _seq.append(('version', v, P.J[v]['date'] if v in P.PAGE else '', v))     # (a line row shows no date: 13.3, never released)
+    _seq += [('event', e['marker'], e['date'], None) for e in EV_AFTER.get(v, [])]
+_breaks, _latest, _prev_v = [], ('', ''), None
+for kind, name, d, v in _seq:
+    if v:
+        if _prev_v and _vk(v) <= _vk(_prev_v): _breaks.append(f'version {v} comes after {_prev_v}')
+        _prev_v = v
+    if not d: continue
+    if d < _latest[0] and name not in ORDER_OK:
+        _breaks.append(f'{kind} {name} ({d}) is dated before {_latest[1]} ({_latest[0]}), above it')
+    if d > _latest[0]: _latest = (d, name)
+if _breaks: sys.exit('The timeline is out of order:\n  ' + '\n  '.join(_breaks))
 # Eras: each begins at its launch event and runs to the next, in the timeline's own order (owner, 1 Dec 2026: an era
 # filter beside the year). Every version and event gets its era; year headings show when anything under them does.
 ERAS = [('beta', 'Beta', None), ('launch', 'Launch', 'Anarchy Online launches in North America and the Nordic countries'),

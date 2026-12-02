@@ -140,7 +140,8 @@ def match_line(filed, v):
     if why == 'probably': return LEAD + f"The {v} patch is the closest in date."
     if why == 'possibly': return LEAD + f"The {v} patch is the closest in date, though they could also belong to a neighbouring version."
     if why == 'decided': return LEAD + 'They are placed here from their date and what they describe.'
-    if why == 'the day it came out': return LEAD + f"That's the day {v} came out."
+    # (15.0 is Shadowlands' box client; the live servers went to 15.0.1 that day: content audit, owner 1 Dec 2026)
+    if why == 'the day it came out': return LEAD + ("That's the day Shadowlands went live, as 15.0.1." if v == '15.0' else f"That's the day {v} came out.")
     if why == 'same day as its patch file': return LEAD + f"The {v} patch is from the same day."
     m = re.match(r'(\d+) days? (before|after) its patch file', why)
     if m:
@@ -158,13 +159,21 @@ DATE_FROM = {'patch file': 'the day Funcom put the patch on its download server'
              'on or before': 'estimate: it came out on or before this day',
              'first post': 'estimate: the date of the first forum thread about it',
              'test thread': 'estimate: it went live on or after this day, the date of the first test-server thread about it'}
-def date_why(v, how): return (LINES.get(v, {}).get('date_note') or DATE_FROM.get(how, how))
+def date_why(v, how):
+    if LINES.get(v, {}).get('date_note'): return LINES[v]['date_note']
+    # a "saved by" date brought back to the version after it (extract_notes.py: "saved by, before 12.6")
+    if how.startswith('before '): return f'estimate: it came out on or before this day, since {how[7:]} came after it'
+    return DATE_FROM.get(how, how)
 LATER_HEAD = 'Later updates while {v} was live'
 LATER_NOTE = 'Changes Funcom made while this version was live, without a version number of their own, most of them to the game servers only.'
 OTHER_COPY = 'Another copy of these notes, which differs: {place}'
 OTHER_UPDATE = 'Another copy of this update, which differs'
 # changes another copy has that the notes above lack (extract_notes.py: neither copy holds all of the other)
 EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
+# a version whose notes go on to repeat another version's: how many of its own lines come first, and whose notes the
+# rest repeats (content audit; owner, 1 Dec 2026: the launcher lists 17.5's whole content list under 17.5.1's two fixes)
+REPEATS = {'17.5.1': (2, '17.5')}
+REPEAT_NOTE = "The rest of Funcom's list repeats the notes of {v}"
 TEST_HEAD = 'Test builds'
 
 PAGE_TOP = ('<!doctype html><meta charset="utf-8"><title>{title}</title><link rel="stylesheet" href="plain.css">'
@@ -239,7 +248,8 @@ def version_body(v):
         ml = match_line(n['filed'], v)
         if n.get('extra'):
             o.append(f'<p class="match">{esc(EXTRA_LINES)}</p>'); note('lines only in another copy', v, EXTRA_LINES)
-        elif ml:
+        # (not on a folded copy of notes Funcom did number: 13.9.2's dated list beside its "13.92 patch notes" post)
+        elif ml and not (copy and own[0]['filed'].startswith('named')):
             o.append(f'<p class="match">{esc(ml)}</p>')
             note('placed: ' + re.sub(r'\d+ days?', 'N days', n['filed'])[:40], v, ml)
         pre = ' class="pre"' if not copy and preamble(n['heading'], v) else ''
@@ -247,7 +257,16 @@ def version_body(v):
         k = 0 if copy else lead_lines(n['text'], v)
         lines = n['text'].split('\n')
         if k: h += '<div class="pre">' + text_html('\n'.join(lines[:k]), n['date'] or j['date'], (SN[id(n)], 1)) + '</div>'
-        o.append(funcom(h + text_html('\n'.join(lines[k:]), n['date'] or j['date'], (SN[id(n)], k + 1)))); o.append(source_line(n['sources']))
+        rep = REPEATS.get(v) if i == 0 and not copy else None
+        if rep:           # the version's own lines, then the rest of Funcom's list folded away as a repeat
+            m = k + rep[0]
+            o.append(funcom(h + text_html('\n'.join(lines[k:m]), n['date'] or j['date'], (SN[id(n)], k + 1))))
+            summ = REPEAT_NOTE.format(v=rep[1]); note('repeat of another version', v, summ)
+            o.append(f'<details class="other"><summary>{esc(summ)}</summary>'
+                     + funcom(text_html('\n'.join(lines[m:]), n['date'] or j['date'], (SN[id(n)], m + 1))) + '</details>')
+        else:
+            o.append(funcom(h + text_html('\n'.join(lines[k:]), n['date'] or j['date'], (SN[id(n)], k + 1))))
+        o.append(source_line(n['sources']))
         note('source line' + (', also' if ' Also ' in o[-1] else ''), v, re.sub(r'<[^>]+>', '', html.unescape(o[-1])))
         if copy: o.append('</details>')
     for n in builds:

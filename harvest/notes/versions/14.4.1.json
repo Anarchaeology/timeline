@@ -1,7 +1,7 @@
 {
  "version": "14.4.1",
- "date": "2002-06-28",
- "date_from": "ftp, saved by",
+ "date": "2002-06-27",
+ "date_from": "ftp, saved by, before 14.4.2",
  "decision": "test build of 14.4",
  "note": "Probably never live: Funcom's patch AOPatch_v14.2.2-v14.4.2.exe is dated 27 June 2002, so live went from 14.2.2 straight to 14.4.2 at 14.4's launch; AOPatch_v14.4.1-v14.4.2.exe (28 June) was most likely for test-server players. List under 14.4.2 (owner, 1 Dec 2026: 14.4 is shown like 14.2, not released).",
  "inventory_notes_in": "",
