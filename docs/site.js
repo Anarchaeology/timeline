@@ -198,6 +198,8 @@
 
   let timer;
   q.addEventListener('input', () => { unlink(); clearTimeout(timer); timer = setTimeout(apply, 150); });
+  const qclear = $('#qclear');
+  if (qclear) qclear.addEventListener('click', () => { q.value = ''; unlink(); clearTimeout(timer); apply(); q.focus(); });
   q.addEventListener('focus', loadIndex, { once: true });
   // changing what is shown leaves a linked line behind: it belonged to the view the link described
   year.addEventListener('change', () => { unlink(); apply(); });
