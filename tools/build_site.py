@@ -7,6 +7,7 @@
 # exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
 # OUT/v/<version>.html, OUT/data/search.json. OUT/site.css, site.js and version.js are written by hand.
 import sys, os, re, json, html, csv, collections
+from html.parser import HTMLParser
 harvest, out = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], harvest, os.path.join(harvest, 'plain')]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -428,10 +429,35 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
 
 # --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
 search = {}
+class Shown(HTMLParser):
+    """The text an opened version shows: its page's notes without Funcom's preambles and the sources, which the timeline
+    leaves out (so a search finds nothing the reader can't see), a line of the notes on a line."""
+    BLOCK = {'p', 'li', 'ul', 'ol', 'h2', 'h3', 'h4', 'div', 'section', 'summary', 'details', 'br', 'td', 'tr'}
+    VOID = {'br', 'img', 'hr', 'input', 'wbr', 'source', 'link', 'meta'}
+    def __init__(self): super().__init__(); self.out, self.depth, self.skip, self.on = [], 0, 0, 0
+    def handle_starttag(self, tag, at):
+        at = dict(at)
+        if self.on and tag in self.BLOCK: self.out.append('\n')
+        if tag in self.VOID: return
+        self.depth += 1
+        if at.get('id') == 'notes': self.on = self.depth
+        elif self.on and not self.skip and {'pre', 'src'} & set((at.get('class') or '').split()): self.skip = self.depth
+    def handle_endtag(self, tag):
+        if tag in self.VOID: return
+        if self.on and tag in self.BLOCK: self.out.append('\n')
+        if self.depth == self.skip: self.skip = 0
+        if self.depth == self.on: self.on = 0
+        self.depth -= 1
+    def handle_data(self, d):
+        if self.on and not self.skip: self.out.append(re.sub(r'\s+', ' ', d))
 for v in shown:
-    t = ' '.join(n['heading'] + ' ' + n['text'] for n in P.J[v]['notes'])
-    if v in P.LINES: t += ' ' + P.LINES[v]['text']
-    search[v] = re.sub(r'\s+', ' ', md_plain(t)).strip()
+    f, t = os.path.join(out, 'v', f'{v}.html'), ''
+    if os.path.exists(f):
+        p = Shown(); p.feed(open(f, encoding='utf-8').read()); p.close()
+        assert not p.skip and not p.on, (v, 'its page is unbalanced')
+        t = ''.join(p.out)
+    if v in P.LINES: t += '\n' + md_plain(P.LINES[v]['text'])
+    search[v] = '\n'.join(x for x in (re.sub(r'\s+', ' ', l).strip() for l in t.split('\n')) if x)
 for e in events: search['event:' + e['date']] = (e['marker'] + ' ' + e['page_line']).lower()
 json.dump(search, open(os.path.join(out, 'data', 'search.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)

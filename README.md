@@ -4,7 +4,7 @@ The history of Anarchy Online told through its patch notes and major events. Pub
 https://anarchaeology.github.io/timeline/, alongside the [Anarchaeology](https://anarchaeology.github.io/) gallery and
 its [forum archive](https://anarchaeology.github.io/forums/).
 
-Every version since 2001 with the notes found for it, about 90 events, search and filters, and a forum of the threads and
+Every version since 2001 with the notes found for it, over 100 events, search and filters, and a forum of the threads and
 Funcom articles the timeline links, shown the way Funcom's forum looked in 2005-06.
 
 The notes are Funcom's, gathered from its websites, launcher, forums and Discord server and from fan sites, mostly from

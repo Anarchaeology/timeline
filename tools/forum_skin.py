@@ -91,8 +91,8 @@ def post(n, who, role, when, body, pid='', avatar='', up='../', title=''):
     num = f'<a href="#p{esc(pid)}">#{n}</a>' if pid else f'#{n}'
     t = f'<div class="smallfont tf-ptitle"><strong>{esc(title)}</strong></div><hr>' if title else ''
     # the name is gold and underlined, as on the forum (its link to a profile beat the theme's white); here it searches
-    # the forum for the name, close to the forum's "Find more posts by" (owner, 2 Dec 2026)
-    name = (f'<a class="bigusername" href="{up}forum/search.html?q={urllib.parse.quote(who)}" title="Search the forum for {esc(who)}">{esc(who)}</a>'
+    # the forum for the name (in quotation marks: Pagefind then looks for it as written), close to the forum's "Find more posts by" (owner, 2 Dec 2026)
+    name = (f'<a class="bigusername" href="{up}forum/search.html?q={urllib.parse.quote(chr(34) + who + chr(34))}" title="Search the forum for {esc(who)}">{esc(who)}</a>'
             if who and who != '?' else f'<span class="bigusername">{esc(who)}</span>')
     return (f'<article class="tborder post"{anchor}><div class="alt2 tf-who">{name}'
             + (f'<div class="smallfont" data-pagefind-ignore>{esc(role)}</div>' if role else '') + av + '</div>'

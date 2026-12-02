@@ -133,8 +133,15 @@ search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timel
           'const box = document.getElementById("search"); try { if (!window.PagefindUI) throw 0; const pf = await import("./pagefind/pagefind.js"); await pf.init();'
           ' const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false, pageSize: 10,'
           ' baseUrl: new URL("..", location.href).pathname,'      # the pages are under SITE/t, the index under SITE/forum/pagefind
+          # Pagefind takes only straight quotation marks for an exact phrase; phones and word processors type curly ones
+          ' processTerm: s => s.replace(/[“”„]/g, String.fromCharCode(34)),'
           ' translations: { placeholder: "Search posts, titles and names" } });'
           ' const q = new URLSearchParams(location.search).get("q"); if (q) ui.triggerSearch(q);'
+          # the address follows what is typed: Back brings the search back, and the address shares it
+          ' let t; const sync = () => { clearTimeout(t); const v = box.querySelector("input").value.trim();'
+          ' history.replaceState(history.state, "", v ? "?q=" + encodeURIComponent(v) : location.pathname); };'
+          ' for (const e of ["input", "click"]) box.addEventListener(e, () => { clearTimeout(t); t = setTimeout(sync, 300); });'
+          ' window.addEventListener("pagehide", sync);'
           ' } catch (e) { box.innerHTML = "<p>Search could not load. Try reloading the page.</p>"; }</script>')
 open(os.path.join(out, 'search.html'), 'w', encoding='utf-8', newline='\n').write(
     S.page('Search', '../', [('Timeline forum', 'index.html'), ('Search', None)], search, search=False)

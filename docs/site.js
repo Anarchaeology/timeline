@@ -10,39 +10,76 @@
   let onlyHits = false;      // "Matching lines only", shared by every opened version
   let failed = '';           // a data file that couldn't be fetched: 'search' or 'tags' (shown with a retry)
 
-  // the index holds each version's text as written: lowered once to search, kept as written for the row's snippet
+  // apostrophes don't count in a search ("Smuggler's", "Smuggler’s" and "Smugglers" are one word): folded text is
+  // lower case without them, and a pattern allows one between any two letters
+  const APOS = /['’‘`´ʼ]/, LETTER = /[\p{L}\p{N}]/u;
+  const fold = s => s.toLowerCase().replace(/['’‘`´ʼ]/g, '');
+  // the index holds each version's text as written, a line of its notes on a line: folded once to search, kept as
+  // written for the row's snippet
   function loadIndex() {
     if (!loading) loading = fetch('data/search.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       index = j; lower = {};
-      for (const k in j) lower[k] = j[k].toLowerCase();
+      for (const k in j) lower[k] = fold(j[k]);
       apply();
     }).catch(() => { loading = null; failed = 'search'; apply(); });
     return loading;
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const words = () => q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  // one pattern for all the words, longest first so "nano" doesn't cut "nanos" short
-  const wordRe = ts => ts.length ? new RegExp([...ts].sort((a, b) => b.length - a.length)
-    .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi') : null;
-  // text with the words marked, as HTML
-  const markHtml = (s, re) => { let out = '', last = 0, m; re.lastIndex = 0;
-    while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + `<mark class="hit">${esc(m[0])}</mark>`; last = m.index + m[0].length; }
+  // the searched terms: words, found anywhere (also inside longer words), and "quoted words", found whole and in that
+  // order within one line (owner, 2 Dec 2026: respect quotes). A quotation mark not closed yet reaches to the end. A
+  // word typed with an apostrophe is found only at the start of one ("can't" isn't in "significantly").
+  const terms = () => q.value.split(/["“”„]/).flatMap((part, i) => i % 2 ? [{ exact: true, raw: part }]
+      : part.split(/\s+/).map(raw => ({ exact: false, raw })))
+    .map(t => ({ exact: t.exact, start: APOS.test(t.raw), text: fold(t.raw).trim().replace(/\s+/g, ' ') })).filter(t => t.text);
+  // whether a match stands alone: no letter or digit just before or after it (apostrophes passed over)
+  const letterAt = (s, i, d) => { while (s[i] && APOS.test(s[i])) i += d; return !!s[i] && LETTER.test(s[i]); };
+  const whole = (s, a, b) => !letterAt(s, a - 1, -1) && !letterAt(s, b, 1);
+  function has(folded, t) {
+    if (!t.exact && !t.start) return folded.includes(t.text);
+    for (let i = folded.indexOf(t.text); i >= 0; i = folded.indexOf(t.text, i + 1))
+      if (t.exact ? whole(folded, i, i + t.text.length) : !letterAt(folded, i - 1, -1)) return true;
+    return false;
+  }
+  // where the terms stand in a text as written: [start, end, whole word?, term's number], in order, none overlapping
+  const pattern = t => new RegExp([...t.text].map(c => c === ' ' ? '\\s+' : c.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join("['’‘`´ʼ]?"), 'gi');
+  function places(s, ts) {
+    const all = [];
+    ts.forEach((t, k) => {
+      for (const m of s.matchAll(pattern(t))) {
+        const b = m.index + m[0].length, w = whole(s, m.index, b);
+        if (w || !t.exact && !(t.start && letterAt(s, m.index - 1, -1))) all.push([m.index, b, w, k]);
+      }
+    });
+    all.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    let end = 0;
+    return all.filter(p => p[0] >= end && (end = p[1]));
+  }
+  // text with the terms marked, as HTML
+  const markHtml = (s, ts) => { let out = '', last = 0;
+    for (const [a, b] of places(s, ts)) { out += esc(s.slice(last, a)) + `<mark class="hit">${esc(s.slice(a, b))}</mark>`; last = b; }
     return out + esc(s.slice(last)); };
 
-  // while searching, a row shows the words around its first match instead of its first line
+  // while searching, a row shows the words around a match instead of its first line: the place with the most of the
+  // searched terms near each other, whole words before parts of words, the first such place
   const snips = new Map();
-  function showSnip(li, ts, re) {
+  function showSnip(li, ts) {
     const sn = li.querySelector('button.row .snip');
     if (!sn) return;
     if (!snips.has(sn)) snips.set(sn, sn.innerHTML);
-    const text = re && index && index[li.dataset.v];
-    re && (re.lastIndex = 0);
-    const m = text && re.exec(text);
-    if (!m) { sn.innerHTML = snips.get(sn); return; }
-    let s = Math.max(0, m.index - 45);
-    if (s > 0) { const sp = text.indexOf(' ', s); s = sp >= 0 && sp < m.index ? sp + 1 : s; }
+    const text = ts.length && index && index[li.dataset.v];
+    const ps = text ? places(text, ts) : [];
+    if (!ps.length) { sn.innerHTML = snips.get(sn); return; }
+    let best = ps[0], top = 0;
+    ps.forEach((p, i) => {
+      const near = [];
+      for (let j = i; j < ps.length && ps[j][0] - p[0] < 140; j++) near[ps[j][3]] = Math.max(near[ps[j][3]] || 0, ps[j][2] ? 1.5 : 1);
+      const score = near.reduce((a, b) => a + b, 0);
+      if (score > top) { top = score; best = p; }
+    });
+    let s = Math.max(0, best[0] - 45);
+    if (s > 0) { const sp = text.slice(s, best[0]).search(/\s/); if (sp >= 0) s += sp + 1; }
     const badge = sn.querySelector('.badge');
-    sn.innerHTML = (badge ? badge.outerHTML + ' ' : '') + (s > 0 ? '…' : '') + markHtml(text.slice(s, m.index + 320), re);
+    sn.innerHTML = (badge ? badge.outerHTML + ' ' : '') + (s > 0 ? '…' : '') + markHtml(text.slice(s, best[0] + 320), ts);
   }
   // the tags of every note line (data/tags.json), fetched the first time a tag is picked
   function loadTags() {
@@ -68,21 +105,21 @@
   }
 
   // ...and the searched words, wherever they are in its notes
-  function markWords(notes, re) {
+  function markWords(notes, ts) {
     for (const mk of notes.querySelectorAll('mark.hit')) mk.replaceWith(...mk.childNodes);
     notes.normalize();
-    if (!re) return;
+    if (!ts.length) return;
     const walk = document.createTreeWalker(notes, NodeFilter.SHOW_TEXT,
       { acceptNode: n => n.parentElement.closest('.popout') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const found = [];
-    while (walk.nextNode()) { re.lastIndex = 0; if (re.test(walk.currentNode.nodeValue)) found.push(walk.currentNode); }
-    for (const n of found) {
+    while (walk.nextNode()) { const ps = places(walk.currentNode.nodeValue, ts); if (ps.length) found.push([walk.currentNode, ps]); }
+    for (const [n, ps] of found) {
       const t = n.nodeValue, frag = document.createDocumentFragment();
-      let last = 0, m; re.lastIndex = 0;
-      while ((m = re.exec(t))) {
-        frag.append(t.slice(last, m.index));
-        const mk = document.createElement('mark'); mk.className = 'hit'; mk.textContent = m[0]; frag.append(mk);
-        last = m.index + m[0].length;
+      let last = 0;
+      for (const [a, b] of ps) {
+        frag.append(t.slice(last, a));
+        const mk = document.createElement('mark'); mk.className = 'hit'; mk.textContent = t.slice(a, b); frag.append(mk);
+        last = b;
       }
       frag.append(t.slice(last)); n.replaceWith(frag);
     }
@@ -97,10 +134,10 @@
   }
 
   // the bar above an opened version's notes: how many lines match, a step to each, and "Matching lines only"
-  function refresh(box, v, re) {
+  function refresh(box, v, ts) {
     const notes = box.querySelector('.notes');
     if (!notes) return;
-    markLines(box, v); markWords(notes, re);
+    markLines(box, v); markWords(notes, ts);
     const hits = box._hits = hitLines(notes); box._at = -1;
     for (const el of notes.querySelectorAll('.cur')) el.classList.remove('cur');
     let bar = box.querySelector('.findbar');
@@ -134,6 +171,7 @@
     const el = hits[box._at], det = el.closest('details');
     if (det) det.open = true;
     el.classList.add('cur');
+    if (el.matches('[data-l]')) el.append(lbtn);     // the line's link icon, within the keyboard's reach
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     box.querySelector('.fcount').textContent = `${box._at + 1} of ${hits.length} matching lines`;
   }
@@ -154,15 +192,15 @@
   }
 
   function apply() {
-    const terms = words(), re = index ? wordRe(terms) : null;
+    const ts = terms(), marks = index ? ts : [];
     const y = year.value, er = era.value, want = chosen(), m = mode();
     const lt = want.filter(k => k !== EV), evOn = want.includes(EV);
     list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
     const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
-    if (terms.length && !index) { if (failed !== 'search') loadIndex(); count.textContent = 'Loading the notes to search…'; }
+    if (ts.length && !index) { if (failed !== 'search') loadIndex(); count.textContent = 'Loading the notes to search…'; }
     if (lt.length && !tags) { if (failed !== 'tags') loadTags(); count.textContent = 'Loading the tags…'; }
-    const match = v => !terms.length || (lower && terms.every(t => v.startsWith(t) || (lower[v] || '').includes(t)));
+    const match = v => !ts.length || (lower && ts.every(t => v.startsWith(t.text) || has(lower[v] || '', t)));
     const tagged = v => !want.length || (lt.length > 0 && tags && versionOk(v, lt, m));   // Events alone: no versions
     let shown = 0, total = 0, evShown = 0, lastYear = null, yearHas = {};
     for (const li of rows) {
@@ -171,30 +209,30 @@
         const ok = (!y || li.dataset.year === y) && inEra(li)
           && match(li.dataset.v) && tagged(li.dataset.v);
         li.hidden = !ok;
-        if (ok) { shown++; yearHas[li.dataset.year] = true; showSnip(li, terms, re); }
+        if (ok) { shown++; yearHas[li.dataset.year] = true; showSnip(li, marks); }
       }
     }
     for (const li of rows) {
       if (li.classList.contains('event')) {
-        const text = (li.querySelector('.title') || li).textContent.toLowerCase();   // not its threads' titles
+        const text = fold((li.querySelector('.title') || li).textContent);   // not its threads' titles
         // an event shows in its year; while searching, only if its own words match
         li.hidden = (y && li.dataset.year !== y) || !inEra(li) || (want.length > 0 && !evOn)   // events carry no tags
-          || (terms.length > 0 && !terms.every(t => text.includes(t)));
+          || (ts.length > 0 && !ts.every(t => has(text, t)));
         if (!li.hidden) { yearHas[li.dataset.year] = true; evShown++; }
       }
     }
     // a year's heading shows when anything under it does (2000 has only the beta's events)
     for (const li of rows) if (li.classList.contains('year')) li.hidden = !yearHas[li.dataset.year];
     const evText = `${evShown} event${evShown === 1 ? '' : 's'}`;
-    if ((failed === 'search' && terms.length && !index) || (failed === 'tags' && lt.length && !tags))
+    if ((failed === 'search' && ts.length && !index) || (failed === 'tags' && lt.length && !tags))
       count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
-    else if (!(terms.length && !index) && !(lt.length && !tags))
+    else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length ? evText
-        : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn ? ` · ${evText}` : '');
-    for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, re); }
+        : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too
+    for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
     syncUrl();
   }
-  const searchRe = () => index ? wordRe(words()) : null;
+  const searched = () => index ? terms() : [];
 
   let timer;
   q.addEventListener('input', () => { unlink(); clearTimeout(timer); timer = setTimeout(apply, 150); });
@@ -225,7 +263,8 @@
     const r = pnl.getBoundingClientRect();
     if (r.bottom > innerHeight - 12) pnl.style.maxHeight = Math.max(180, innerHeight - r.top - 16) + 'px';
   });
-  // the panel closes on a click outside it or Escape
+  // the panel closes on a click outside it, on Escape, and when the keyboard moves on past it
+  pick.addEventListener('focusout', e => { if (pick.open && e.relatedTarget && !pick.contains(e.relatedTarget)) pick.open = false; });
   document.addEventListener('click', e => { if (pick.open && !pick.contains(e.target)) pick.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); } });
 
@@ -267,6 +306,7 @@
   // open a version in place: its notes from its own page
   async function openVersion(li, open) {
     const btn = li.querySelector('button.row'), box = li.querySelector('.open'), v = li.dataset.v;
+    if (!btn) return;                          // a version with no notes of its own has nothing to open (a link named it)
     btn.setAttribute('aria-expanded', open); li.classList.toggle('is-open', open); box.hidden = !open;
     if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
     syncUrl();
@@ -291,7 +331,7 @@
       for (const el of notes.querySelectorAll('.pre, .src')) el.remove();
       box.innerHTML = `<div class="notes">${notes.innerHTML}</div>`;
       box.dataset.loaded = '1';
-      refresh(box, v, searchRe());
+      refresh(box, v, searched());
     } catch (err) {
       box.innerHTML = `<p class="loading">Couldn't open ${v}. <a href="v/${v}.html">Its own page</a></p>`;
     }

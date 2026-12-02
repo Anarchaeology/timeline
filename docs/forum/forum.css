@@ -53,6 +53,8 @@ body.tf { margin: 0; padding: 0 25px 32px; background: #000 url(img/stars.gif) t
 .tf-num a:link, .tf-num a:visited { color: #fff; font-weight: bold; }
 .message { overflow-wrap: anywhere; line-height: 1.35; }
 .message img { max-width: 100%; height: auto; }
+/* a letter pasted with tabs (its own style keeps them on one line, wider than a phone) */
+.message .Apple-tab-span { white-space: pre-wrap !important; }
 .message pre, .message code { white-space: pre-wrap; font-family: 'courier new', monospace; }
 .message pre { background: #041f26; border: 1px inset #446168; padding: 6px; overflow-x: auto; }
 /* quotes as each era's forum wrote them: 2001-03 blockquotes, vBulletin 3 tables, vBulletin 4 boxes, Discourse asides */
