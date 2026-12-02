@@ -1,9 +1,9 @@
 {
  "version": "12.1.2",
- "date": "2001-07-13",
- "date_from": "fansite, saved by",
- "decision": "",
- "note": "",
+ "date": "2001-07-12",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Funcom's message \"[07.12.01 - 11.30 GMT] - Servers are UP! All servers are up after the patch\", with the 12.1.1 to 12.1.2 notes, quoted by aodata.net (saved 13 July) (11.5 research; owner, 1 Dec 2026).",
  "inventory_notes_in": "fansite",
  "notes": [
   {

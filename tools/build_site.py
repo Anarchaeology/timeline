@@ -224,7 +224,8 @@ for v in shown:
     else:
         rows.append(f'<li class="v line" data-v="{esc(v)}" data-year="{y}" data-has="line">'
                     f'<div class="row"><span class="num">{esc(v)}</span><span class="when"></span>'
-                    f'<span class="snip"><span class="badge">{BADGE["line"]}</span> {P.line_html(P.LINES[v]["text"]).replace("href=\"", "href=\"v/")}</span></div></li>')
+                    # (only a version's own page gets "v/": an outside link stays as it is; code review, 1 Dec 2026)
+                    f'<span class="snip"><span class="badge">{BADGE["line"]}</span> {re.sub(r"href=\"(?![a-zA-Z][a-zA-Z0-9+.-]*:|/|#)", "href=\"v/", P.line_html(P.LINES[v]["text"]))}</span></div></li>')
     for e in EV_AFTER.get(v, []):
         if e['date'][:4] > year:        # an event in a later year than its version opens that year (2026, after 2023's last patch)
             year = e['date'][:4]; rows.append(f'<li class="year" data-year="{year}"><h2 id="y{year}">{year}</h2></li>')

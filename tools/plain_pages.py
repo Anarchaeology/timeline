@@ -159,8 +159,12 @@ DATE_FROM = {'patch file': 'the day Funcom put the patch on its download server'
              'on or before': 'estimate: it came out on or before this day',
              'first post': 'estimate: the date of the first forum thread about it',
              'test thread': 'estimate: it went live on or after this day, the date of the first test-server thread about it'}
+# how a version's date is known, where the general wording says less (inventory/date_notes.tsv: 11.5.2's June page)
+_dn = os.path.join(harvest, 'inventory', 'date_notes.tsv')
+DATE_NOTES = {r['version']: r['date_note'] for r in csv.DictReader(open(_dn, encoding='utf-8'), delimiter='\t')} if os.path.exists(_dn) else {}
 def date_why(v, how):
     if LINES.get(v, {}).get('date_note'): return LINES[v]['date_note']
+    if DATE_NOTES.get(v): return DATE_NOTES[v]
     # a "saved by" date brought back to the version after it (extract_notes.py: "saved by, before 12.6")
     if how.startswith('before '): return f'estimate: it came out on or before this day, since {how[7:]} came after it'
     return DATE_FROM.get(how, how)

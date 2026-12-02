@@ -657,7 +657,16 @@ def near_copy(a, b):
     def extra(x):          # a "Patch date:" line, a written-out link or stray characters: not counted as changed words
         return re.fullmatch(r'(?:patch date [a-z0-9 ]{0,30}|http [a-z0-9 ]+)', ' '.join(x)) is not None or set(x) <= TRIVIAL_WORDS
     small = sum(max(len(x), len(y)) for x, y in ops if not (extra(x) and extra(y)))
-    return all(trivial_op(x) and trivial_op(y) for x, y in ops) and small <= 0.1 * max(len(a), 1) + 3
+    # a number or a negation changed is never small (code review, 1 Dec 2026: "10 to 5" and "10 to 8", "now" and "no
+    # longer" would have merged as one copy)
+    NEG = {'not', 'no', 'never', 'longer', 'cannot', 'none', 'nor', 'without', 't'}
+    def meaning(x, y):
+        if extra(x) and extra(y): return False
+        # (not the "<" and ">" left as "060"/"062" by escaped tags: 15.5.4's "&#060;groupname&#062;")
+        def nums(z): return {w for w in (re.sub(r'^0?6[02]', '', v) for v in z) if re.search(r'\d', w)}
+        return nums(x) != nums(y) or bool((set(x) ^ set(y)) & NEG)
+    return (all(trivial_op(x) and trivial_op(y) and not meaning(x, y) for x, y in ops)
+            and small <= 0.1 * max(len(a), 1) + 3)
 # The owner's call (30 Nov 2026, "fold them"): forum copies with the same changes plus a sentence of Funcom's chat
 # ("This is another fix patch...", "(e.g. Mongo's troll)") are the same copy too
 FOLD = {'18.7.4', '18.8.3', '18.8.5'}

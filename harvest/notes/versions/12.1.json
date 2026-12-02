@@ -1,9 +1,9 @@
 {
  "version": "12.1",
- "date": "2001-07-10",
+ "date": "2001-07-06",
  "date_from": "decisions.tsv, decided",
  "decision": "keep: notes from a fan site",
- "note": "Funcom's notes \"Changes from 11.5.12 to 12.1\" copied on ao.drtwister.com, aoforge.com and aovault.ign.com: the build renumbered to 12.1 for the new gold-master CD. AOForge (saved 11 July 2001): \"a new client-side patch last night\"; the Vault, 11 July: \"patched today\". Its patch file's date (26 September 2001) is a later re-upload.",
+ "note": "Funcom's notes \"Changes from 11.5.12 to 12.1\" copied on ao.drtwister.com, aoforge.com and aovault.ign.com: the build renumbered to 12.1 for the new gold-master CD. AOForge (saved 11 July 2001): \"a new client-side patch last night\"; the Vault, 11 July: \"patched today\". Its patch file's date (26 September 2001) is a later re-upload. Re-dated 6 July 2001: the posts were dated from the day their pages were saved. The Vault, Friday 6 July: \"The game was patched today\"; aodata.net, 6 July: \"from version 11.5 to version 12.1 today\"; AOForge, 6 July: \"a new client-side patch last night\" (11.5 research; owner, 1 Dec 2026).",
  "inventory_notes_in": "fansite",
  "notes": [
   {

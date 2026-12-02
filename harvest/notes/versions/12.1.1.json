@@ -1,9 +1,9 @@
 {
  "version": "12.1.1",
- "date": "2001-07-11",
- "date_from": "fansite, saved by",
- "decision": "",
- "note": "",
+ "date": "2001-07-09",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "AOForge's \"Patch Message\" of 9 July 2001, 18:52, gives the 12.1 to 12.1.1 notes, after the servers came back from a server-side patch that afternoon (aoforge.com, saved 11 July) (11.5 research; owner, 1 Dec 2026).",
  "inventory_notes_in": "fansite",
  "notes": [
   {

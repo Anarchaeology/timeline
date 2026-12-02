@@ -188,7 +188,52 @@ def item_link(url):
     name = q.get('itemname') or q.get('iname') or (q.get('name') if search else None)
     plain_name = urllib.parse.unquote_plus(name).strip() if name else ''
     return 'https://auno.org/ao/db.php?cmd=search&name=' + urllib.parse.quote_plus(plain_name) if plain_name else None
+# Posts are the forum's HTML, so what they may hold is an allow-list (code review, 1 Dec 2026: a deny-list missed
+# single-quoted and unquoted handlers, "javascript:" links, iframes from anywhere): known tags keep known attributes,
+# links and sources keep only web, mail and in-page addresses, a style that could load or run anything goes, an iframe
+# only plays YouTube. Anything else loses the tag and keeps its text; script and style blocks go whole. A tag that
+# passes untouched is kept byte for byte.
+ALLOW_TAGS = set('a abbr acronym address aside b big blockquote br caption center cite code col colgroup dd del dfn div dl dt em '
+                 'font h1 h2 h3 h4 h5 h6 hr i iframe img ins kbd li ol p pre q s samp small span strike strong sub sup svg '
+                 'table tbody td tfoot th thead tr tt u ul use var'.split())
+ALLOW_ATTRS = set('align alt border cellpadding cellspacing class color cols colspan face frameborder height id lang loading name '
+                  'rel rows rowspan size start style summary target title type valign value width'.split())
+_TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9:-]*)((?:\s+[^\s=>/"\']+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+))?)*)\s*(/?)>')
+_TOKEN = re.compile(r'(?P<cm><!--.*?-->)|' + _TAG.pattern + r'|(?P<lt><(?=[a-zA-Z/?!]))', re.S)
+_ATTR = re.compile(r'([^\s=>/"\']+)(?:\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+))?')
+def _safe_url(u, tag, attr):
+    u = re.sub(r'[\x00-\x20]+', '', html.unescape(u)).lower()
+    if tag == 'use': return u.startswith('#')
+    if tag == 'iframe': return re.match(r'(https?:)?//(www\.)?youtube(-nocookie)?\.com/embed/', u) is not None
+    if attr == 'src': return re.match(r'(https?:)?//', u) is not None
+    return re.match(r'(https?:|mailto:|ftp:|#|/|\?)', u) is not None or not re.match(r'[a-z][a-z0-9+.-]*:', u)
+def allow(h):
+    h = re.sub(r'(?is)<(script|style|noscript|template|object|embed|applet)\b.*?</\1\s*>', '', h)
+    def tag(m):
+        if m.group('cm'): return m.group(0)                 # a comment
+        if m.group('lt'): return '&lt;'                     # a "<" that starts no tag this reads ("<img/src=x ...>")
+        close, raw_name, attrs, slash = m.group(2), m.group(3), m.group(4), m.group(5)    # (_TAG's groups, after "cm")
+        name = raw_name.lower()
+        if name not in ALLOW_TAGS: return ''
+        if close: return m.group(0)
+        keep, dropped = [], False
+        for a in _ATTR.finditer(attrs):
+            an, raw = a.group(1).lower(), a.group(2) or ''
+            val = raw[1:-1] if raw[:1] in '"\'' else raw
+            ok = (an in ALLOW_ATTRS or re.fullmatch(r'(data|aria)-[a-z0-9-]+', an) is not None
+                  or (an in ('href', 'src', 'xlink:href') and _safe_url(val, name, 'src' if an == 'src' else 'href'))
+                  or (an == 'srcset' and all(_safe_url(p.split()[0], name, 'src') for p in val.split(',') if p.strip())))
+            if ok and an == 'style' and re.search(r'url\s*\(|expression|javascript|behavior|@import|-moz-binding', html.unescape(val), re.I):
+                ok = False
+            if ok: keep.append(a.group(0))
+            else: dropped = True
+        # an image or a player whose source was refused goes whole (the 2025 archive's own icons have relative sources)
+        if name in ('iframe', 'img') and not any(re.match(r'src\s*=', k, re.I) for k in keep): return ''
+        return m.group(0) if not dropped else f'<{raw_name}' + ''.join(' ' + k for k in keep) + (' /' if slash else '') + '>'
+    return _TOKEN.sub(tag, h)
 def clean(h):
+    h = h.replace('href="email:', 'href="mailto:')             # Funcom's 2004 pages wrote their e-mail links as "email:"
+    h = allow(h)
     h = re.sub(r'(?is)<script\b.*?</script>', '', h)
     h = re.sub(r'<img\b[^>]*\bsrc="(?!https?://)[^"]*"[^>]*>', '', h)      # the 2025 archive's own icons and smilies
     h = re.sub(r'<img\b', '<img loading="lazy"', h)

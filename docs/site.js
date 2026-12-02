@@ -278,9 +278,16 @@
     try {
       const page = new DOMParser().parseFromString(await (await fetch(`v/${encodeURIComponent(v)}.html`)).text(), 'text/html');
       const notes = page.querySelector('#notes');
-      for (const a of notes.querySelectorAll('a[href]')) {
-        const h = a.getAttribute('href');
-        if (!/^(https?:|#|mailto:)/.test(h)) a.setAttribute('href', 'v/' + h);
+      // the version page's own addresses, made for v/: a relative link or image gets "v/"; an in-page "#" link goes to
+      // that page (here it would change the timeline's address); anything with a scheme or from the root stays
+      // (code review, 1 Dec 2026: "//", "ftp:", "data:" and images were missed)
+      for (const el of notes.querySelectorAll('[href], [src]')) {
+        for (const at of ['href', 'src']) {
+          const h = el.getAttribute(at);
+          if (h == null) continue;
+          if (h.startsWith('#')) el.setAttribute(at, `v/${encodeURIComponent(v)}.html${h}`);
+          else if (!/^([a-z][a-z0-9+.-]*:|\/)/i.test(h)) el.setAttribute(at, 'v/' + h);
+        }
       }
       // in the timeline, straight into the changes: Funcom's preamble (the version and date again) and the sources
       // stay on the version's own page, which the icon at the row's right end opens
@@ -383,12 +390,31 @@
   // Back, Forward and reload bring the place on the page back too (kept with this page's own history entry); a
   // shared link opens at its line, or at its first opened version
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';    // the page is too short until the versions reopen
-  function keep() { try { history.replaceState({ ...(history.state || {}), timeline: { y: scrollY } }, ''); } catch (err) {} }
+  // (also in sessionStorage, by address: a reload in some browsers drops a history state set while leaving; code review)
+  const SKEY = () => 'timeline-y:' + location.href;
+  function keep() {
+    try { history.replaceState({ ...(history.state || {}), timeline: { y: scrollY } }, ''); } catch (err) {}
+    try { sessionStorage.setItem(SKEY(), String(scrollY)); } catch (err) {}
+  }
+  function keptY() {
+    if (history.state && history.state.timeline && history.state.timeline.y != null) return history.state.timeline.y;
+    try { const y = sessionStorage.getItem(SKEY()); return y == null ? null : Number(y); } catch (err) { return null; }
+  }
+  // typing or choosing before the page finished loading (fonts, the logo) is the reader's, not overwritten when the
+  // address is read again at pageshow (code review)
+  let touched = false;
+  for (const t of ['input', 'change']) document.addEventListener(t, e => { if (!ready && e.isTrusted) touched = true; }, true);
+  function urlOpen() {
+    const p = new URLSearchParams(location.search), open = (p.get('open') || '').split(',').filter(Boolean);
+    if (linked && !open.includes(lineVersion(linked))) open.push(lineVersion(linked));
+    return open;
+  }
   window.addEventListener('pagehide', keep);
   document.addEventListener('click', e => { if (e.target.closest('a[href]')) keep(); }, true);    // before a link leaves
   async function restore(open, fresh) {
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
-    const kept = !fresh && (nav === 'back_forward' || nav === 'reload') && history.state && history.state.timeline;
+    const ky = !fresh && (nav === 'back_forward' || nav === 'reload') ? keptY() : null;
+    const kept = ky != null && { y: ky };
     // what the opened versions' heights depend on, before they open
     await Promise.all([q.value.trim() && loadIndex(), lineTags().length && loadTags()].filter(Boolean));
     apply();
@@ -406,7 +432,7 @@
   }
   // a page the browser kept whole (its back-forward cache) is already as it was left; otherwise the address says
   // what to show (read again: the browser may put the form back after this script ran)
-  window.addEventListener('pageshow', e => { if (!e.persisted) restore(readUrl()); });
+  window.addEventListener('pageshow', e => { if (!e.persisted) restore(touched ? urlOpen() : readUrl()); });
   // a link pasted over this one that differs only after the # (another line) doesn't reload the page
   window.addEventListener('hashchange', () => restore(readUrl(), true));
 })();
