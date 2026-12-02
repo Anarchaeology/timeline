@@ -161,7 +161,7 @@ def news_body(s, ts):
         c = s[m.end():end if end > 0 else None]
         by = [x.strip() for x in re.sub(r'^\s*by\s+', '', plain(m.group(1))).split(' - ')]
         c = re.sub(r'(?is)(</div>\s*)+$', '', c.strip())
-        return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com')), ', '.join(x for x in by[:2] if x and x != 'Anarchy Online')
+        return T['clean'](T['site_relative'](c, ts, 'www.anarchy-online.com')), ', '.join(x for x in by[:2] if x and x != 'Anarchy Online' and not re.search(r'\d\d:\d\d:\d\d', x))      # "by Editor - Wed, 10 Oct 2001 23:00:00 Universal": no job named, the date is the post's
     if '<!-- CONTENT BEGIN -->' in s: c = s[s.find('<!-- CONTENT BEGIN -->'):s.find('<!-- CONTENT END -->')]
     else:
         i = s.find('<div id="content">'); j = s.find('<div id="barWrap">', i)
