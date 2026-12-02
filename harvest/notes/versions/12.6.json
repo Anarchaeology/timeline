@@ -153,6 +153,22 @@
      "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
     }
    ]
+  },
+  {
+   "heading": "Changes 12.6.1-12.6.2",
+   "date": "2001-09-24",
+   "text": "- A bug in the 12.6 patch made monsters much tougher than intended. This has now been fixed.\n- Fixed a dupe exploit.\n- Fixed a bug that prevented some players from login in under certain circumstances.\n- Fixed a server crash.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.stratics.com (20021114) news of 2001-09-24",
+     "date": "2002-11-14",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml"
+    }
+   ]
   }
  ]
 }

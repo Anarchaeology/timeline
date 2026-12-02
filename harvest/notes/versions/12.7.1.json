@@ -1,0 +1,26 @@
+{
+ "version": "12.7.1",
+ "date": "2001-09-27",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics), 27 September 2001; Funcom's Daily Update of that day describes it (owner, 2 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes 12.7-12.7.1",
+   "date": "2001-09-27",
+   "text": "- Knight Armor, Sentinel Armor and Divaad's Armor have been removed from the game. They have also been deleted from the inventory of all players who had them. This was done because of the extremly good stats on the items. The presence of these items in the world would totally ruin the game balance. These items have been made as part of the upcoming story.\n- Fixed a bug that increased the chance for critical hits on red mobs to much higher values than it should be.\n- It is no longer possible to \"/terminate\" while you are level 1. This was done to fix an exploit in character creation.\n- Area of effect damage spells will no longer work through closed doors.\n- Fixed the sparrow graft nano. It can no longer be used on monsters.\n- Improved contents and restocking for shops. There will now be more variation in what is available.\n- Increased the attack range of Enigma Trees. Please be careful, they are now much more dangerous than they used to be.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.stratics.com (20021114) news of 2001-09-27",
+     "date": "2002-11-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml"
+    }
+   ]
+  }
+ ]
+}

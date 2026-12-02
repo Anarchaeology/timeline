@@ -21,7 +21,7 @@
 #              2018-2020, and the threads decisions.tsv names ("keep: notes from the forum")
 #   grey       Funcom's site 2007-2015 (harvest/later): the release-notes articles
 #   snapshot   later saved copies of the launcher (harvest/later/pages, "launcher patches")
-#   fansite    2001 fan sites' copies of Funcom's notes (harvest/lostnotes/sites2001)
+#   fansite    2001 fan sites' copies of Funcom's notes (harvest/lostnotes/sites2001; harvest/inventory/fan_notes.json)
 #   discord    Funcom's posts in its Discord server 2018-2021, copied by hand by the owner (harvest/discord/patch_notes.tsv):
 #              most carry no version number, so each row names the version its date matches
 import sys, os, re, gzip, json, html, collections
@@ -501,6 +501,14 @@ for (source, where, ddate, page_v, lines, series_v), sets in cut_docs:
             key, build = norm(t)
             entries.append(dict(v=key, build=build, head=s['head'], d=s['d'], lines=s['lines'], source=source, prelim=prelim,
                                 where=where, ddate=ddate, how=how if len(targets) == 1 else 'named, shared'))
+# Funcom's notes as a fan site's news carried them (HARVEST/inventory/fan_notes.json: AO Stratics' news archive, read and
+# picked out by hand, 2 Dec 2026), each with its version and day
+_fn = os.path.join(harvest, 'inventory', 'fan_notes.json')
+for r in json.load(open(_fn, encoding='utf-8')) if os.path.exists(_fn) else []:
+    URL[r['where']] = r['url']
+    key, build = norm(r['version'])
+    entries.append(dict(v=key, build=build, head=r['heading'], d=r['date'], lines=r['lines'], source='fansite', prelim=False,
+                        where=r['where'], ddate=f"{r['saved'][:4]}-{r['saved'][4:6]}-{r['saved'][6:]}", how=r['filed']))
 print(len(entries), 'sets of notes; with no version:', dict(unfiled))
 
 # --- the owner's corrections: notes a source files under the wrong version (version, text it holds, right version,

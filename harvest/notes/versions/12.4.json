@@ -1,9 +1,9 @@
 {
  "version": "12.4",
- "date": "2001-08-10",
- "date_from": "ftp, patch file",
+ "date": "2001-08-09",
+ "date_from": "decisions.tsv, decided",
  "decision": "keep: notes not found",
- "note": "A real patch (Funcom's patch file 12.3 to 12.4, 10 August 2001). Funcom's 2001 archive starts after it (12.30 to 12.31, then 12.50) and the fan-site copies stop at 12.3 (saved 3 August 2001).",
+ "note": "A real patch (Funcom's patch file 12.3 to 12.4, 10 August 2001). Funcom's 2001 archive starts after it (12.30 to 12.31, then 12.50) and the fan-site copies stop at 12.3 (saved 3 August 2001). ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics): Funcom's Daily Update of 9 August 2001, \"the patch we released today\"; of 10 August, \"yesterday's patch is now ready as an .exe file\", which is the patch file of 10 August (owner, 2 Dec 2026).",
  "inventory_notes_in": "",
  "notes": []
 }

@@ -240,6 +240,11 @@ for r in rows(os.path.join(fan, 'done.tsv')):
         host = re.sub(r'^https?://([^/:]+).*', r'\1', r[1])
         add(m.group(2), 'fansite', 'notes', ts_date(r[3]), 'saved by', f'{host} ({r[3][:8]})', m.group(0))
 
+# and AO Stratics' news posts that carry Funcom's notes (inventory/fan_notes.json, picked out by hand, 2 Dec 2026)
+_fn = os.path.join(out, 'fan_notes.json')
+for r in json.load(open(_fn, encoding='utf-8')) if os.path.exists(_fn) else []:
+    if r['filed'] == 'named': add(r['version'], 'fansite', 'notes', r['date'], 'listed', r['where'], r['heading'] or r['lines'][0])
+
 # Forum threads that carry the notes themselves: "patch notes", "update notes" or "release notes" in the title, or
 # Funcom's Update Notes board, with a first post long enough to be notes (120 words or more). Threads from test or
 # "next patch" boards carry preliminary (test) notes, kept apart so they never stand in for the live notes.

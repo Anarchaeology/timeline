@@ -1,7 +1,7 @@
 id	family	value	confidence	kind	reason
 11.3/1/6	tradeskills	Tradeskills	unsure	skill	Ability IP costs; trade skills named only as an example of skill hobbies
 11.5.5/1/3	tradeskills	Tradeskills	sure	process	Implant and weapon tradeskills work as intended
-12.5/1/9	tradeskills	Tradeskills	sure	skill	Seburo weapons no longer need Mechanical Engineering to use
+12.5/2/9	tradeskills	Tradeskills	sure	skill	Seburo weapons no longer need Mechanical Engineering to use
 12.8/1/59	tradeskills	Tradeskills	sure	skill	Trader Computer Literacy buffs made self-only
 12.8/1/64	tradeskills	Tradeskills	sure	process	New nano crystals obtainable through tradeskills
 12.8/1/67	tradeskills	Tradeskills	sure	process	Tradeskill processes for all nano crystals added

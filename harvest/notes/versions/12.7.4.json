@@ -1,0 +1,26 @@
+{
+ "version": "12.7.4",
+ "date": "2001-10-04",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics), 4 October 2001: \"Funcom just made a small patch\" (owner, 2 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes 12.7.3-12.7.4",
+   "date": "2001-10-04",
+   "text": "- Fixed a number of exploits.\n- Fixed Treatment clinics. They should now work as intended.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.stratics.com (20021114) news of 2001-10-04",
+     "date": "2002-11-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021114091219/http://ao.stratics.com:80/content/news/archive/arc9-2001.shtml"
+    }
+   ]
+  }
+ ]
+}

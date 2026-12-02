@@ -1,11 +1,27 @@
 {
  "version": "12.5",
- "date": "2001-08-29",
- "date_from": "ftp, patch file",
- "decision": "",
- "note": "",
- "inventory_notes_in": "funcom",
+ "date": "2001-08-23",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics), 23 August 2001, 11:12 AM EST: \"Client Patch to version 12.5 is now off the test server and currently being patched onto the live servers\", with Funcom's patch message. The patch file of 29 August is later (owner, 2 Dec 2026).",
+ "inventory_notes_in": "fansite, funcom",
  "notes": [
+  {
+   "heading": "",
+   "date": "2001-08-23",
+   "text": "**Exploits:**\n- Fixed a bug that allowed people to trade no-drop items.\n- Fixed a dupe exploit involving banks.\n- Fixed the exploit involving the runspeed debuff nano program.\n**Stability:**\n- Fixed several bugs to improve server stability.\n- Fixed a server crash caused by a failure to complete a certain type of teleport.\n- Fixed the most common client crash reported. It happened due to a bug in the animation-system.\n- Fixed a client crash caused by the highlighting (\"flashing\") of people's heads when chatting.\n- Fixed a number of crashes in the rendering-engine.\n- Fixed a client crash, caused by certain visual effects.\n- Fixed a memory leak that occurred whenever other characters enter/leave view-range.\n- Improved playfield shifting into dungeons. This will be noticeable as an improved probability of your character to shift playfields.\n**RPG Tweaks, Bugs and Changes:**\n- Several broken Insurance Terminals are fixed.\n- A redefinition of the way monsters fight have been implemented:\n1. Ranged combat monsters will no longer attack with close combat attacks when you melee them. The effect of this is that monsters close and far away deal the same amount of damage.\n2. High-level monsters have more hit points.\n3. Monsters lower than you in level, fight slower, and higher than you faster. This should make soloing green monsters more accessible to professions that deal less damage.\n4. The experience points earned when killing a monster have been increased. This has been done to make killing monsters an alternative to doing missions on higher levels.\n5. Monsters have had their Minimum Damage reduced, and Maximum Damage increased. The overall damage output is somewhat lower than before. This change will also make armor more effective.\n- The Martial Arts Skill attack has had its damage output increased somewhat above 200 in skill. Also the damage range is increased, and the critical minimally increased. This was done to fix a problem where people attacking with unarmed skill only did minimum damage.\n- The mystical line of skills locking Martial Arts, like Attack of the Snake, has been remade. They have higher damage output, but all locks the Martial Arts skill. Several bugs have also been fixed.\n- Flurry of Blows no longer locks the Fast Attack skill. It has had its effectiveness somewhat improved and some bugs removed.\n- The Adventurer Ranged Multiple Skill increase cost has been reduced.\n- Some armor has been tweaked. Note: Omni-Tek labeled armor is now for OT employees only. If you're wearing the armor now, you will not be forced to remove it if you are clan / neutral. But if you do, you cannot put it back on.\n- Changed character movement rules: You will now move slower when you are seriously injured.\n- Fixed a bug in the skill locked timer system. This made some special attacks and other items locking your skill recycle too slowly. You should see First Aid and special attacks respond more rapidly.\n- Effect of Aggression Enhancer increased, making it easier to \"taunt\". Please remember that you must allocate points to your Psychology skill to use \"higher quality\" Aggression Enhancers. Do not expect your quality level 4 AE to be good enough when you have reached level 15.\n- Several new valuables should be found in treasure-chests.\n- Trade-skill items for melee weapons are now available.\n- Several new melee weapons and some new distance weapons\n- The Breathing Space weapon-line has been fixed. No more Long Range Energy skill is required there (Energy Melee weapon skill instead).\n- The Seburo weapon-line has been fixed. No more Mechanical Engineering needed for use.\n- Some unique monsters with unique items have been added to some playfields.\n- Rebalanced some weapons. Most quality level 50+, one-handed weapons have had their Multi-Ranged skill requirement increased.\n- Some lower-quality weapons have had their Dual Wield skill somewhat increased.\n**Trader nano-programs:**\n- Added a new \"mind-control\" line of Nano Programs for the Trader.\n- Lowered the credit cost of the nano-drain line.\n- Lowered the execution time of the health-drains a little.\n- Increased the execution time of the skill-drains a little.\n- Changed resist-rates on skill-drains.\n**Doctor, Agent, Nanotechnician nano programs:**\n- Damage Over Time (DOT) nano-programs no longer do a range of damage. The result of this is that the damage output has been slightly increased for some of the programs, while others remain the same.\n**Nanotechnician nano-programs:**\n- Fixed the effects on the humidity extractors.\n**Enforcer nano-programs:**\n- The Rage line of nano-programs now use Material Metamorphoses instead of Time & Space for its criteria check.\n- Extended the duration of the Mongo buff by 2x at the low end, and 3x at the high end.\n- Extended the duration of the Challenger line of nano programs.\n**Martial Artist nano-programs:**\n- Extended the duration of the super damage buffs by approximately 10 seconds each.\n**Adventurer nano-programs:**\n- Added several new nano-programs for the Adventurer, increasing his ability to heal.\n**Soldier nano-programs:**\n- Soldier Mirror Shields have had their \"damage returned\" aspect changed.\n**Grid Access nano-programs:**\n- Added for Fixer, Doctor and Trader",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.stratics.com (20020818) news of 2001-08-23",
+     "date": "2002-08-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020818174620/http://ao.stratics.com:80/content/news/archive/arc7-2001.shtml"
+    }
+   ]
+  },
   {
    "heading": "Changes 12.50",
    "date": "",
