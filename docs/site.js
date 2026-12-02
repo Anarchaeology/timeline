@@ -89,9 +89,11 @@
   }
   const chosen = () => [...pick.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
   // "Events" (owner, 1 Dec 2026) is not a tag on lines but a switch for the event rows: alone it shows only the events;
-  // with other tags, the versions those match plus the events (events carry no tags, so "all" can't apply to them)
-  const EV = 'events';
-  const lineTags = () => chosen().filter(k => k !== EV);
+  // with other tags, the versions those match plus the events (events carry no tags, so "all" can't apply to them).
+  // "Patches" (owner, 2 Dec 2026), beside it, is the same for the versions: alone it shows only the versions; with
+  // Events, both; with other tags it adds nothing, as those pick versions already
+  const EV = 'events', PV = 'patches', SWITCH = [EV, PV];
+  const lineTags = () => chosen().filter(k => !SWITCH.includes(k));
   const mode = () => pick.querySelector('input[name=tagmode]:checked').value;
   // a line matches when it carries any of the chosen tags, or all of them
   const lineOk = (ts, want, m) => m === 'all' ? want.every(t => ts.includes(t)) : want.some(t => ts.includes(t));
@@ -188,20 +190,20 @@
     }).join('') + want.map(k => {
       const label = pick.querySelector(`input[value="${k}"]`).dataset.label;
       return `<button type="button" class="chip${k === EV ? ' ev' : ''}" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
-    }).join('') + (want.filter(k => k !== EV).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
+    }).join('') + (want.filter(k => !SWITCH.includes(k)).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
   }
 
   function apply() {
     const ts = terms(), marks = index ? ts : [];
     const y = year.value, er = era.value, want = chosen(), m = mode();
-    const lt = want.filter(k => k !== EV), evOn = want.includes(EV);
+    const lt = want.filter(k => !SWITCH.includes(k)), evOn = want.includes(EV), pvOn = want.includes(PV);
     list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
     const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
     if (ts.length && !index) { if (failed !== 'search') loadIndex(); count.textContent = 'Loading the notes to search…'; }
     if (lt.length && !tags) { if (failed !== 'tags') loadTags(); count.textContent = 'Loading the tags…'; }
     const match = v => !ts.length || (lower && ts.every(t => v.startsWith(t.text) || has(lower[v] || '', t)));
-    const tagged = v => !want.length || (lt.length > 0 && tags && versionOk(v, lt, m));   // Events alone: no versions
+    const tagged = v => !want.length || (lt.length > 0 ? !!(tags && versionOk(v, lt, m)) : pvOn);   // Events alone: no versions
     let shown = 0, total = 0, evShown = 0, lastYear = null, yearHas = {};
     for (const li of rows) {
       if (li.classList.contains('v')) {
@@ -227,7 +229,7 @@
     if ((failed === 'search' && ts.length && !index) || (failed === 'tags' && lt.length && !tags))
       count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
     else if (!(ts.length && !index) && !(lt.length && !tags))
-      count.textContent = evOn && !lt.length ? evText
+      count.textContent = evOn && !lt.length && !pvOn ? evText
         : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
     syncUrl();

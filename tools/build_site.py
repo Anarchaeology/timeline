@@ -361,6 +361,8 @@ TAG_VERSIONS = collections.Counter(k for v in TAGS if v in _shown_set for k in s
 # Events, first among the topics (owner, 1 Dec 2026: "a way to browse only the events"), in the events' amber: not a
 # tag on lines but a switch for the event rows (site.js); its number is how many events there are
 LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['events'] = len(events)
+# "Patches" beside it (owner, 2 Dec 2026): the same switch for the versions; its number is how many versions there are
+LABEL['patches'] = 'Patches'; GROUP['Topics'].insert(1, 'patches'); TAG_VERSIONS['patches'] = len(shown)
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in TAGS[v].items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Tags <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
