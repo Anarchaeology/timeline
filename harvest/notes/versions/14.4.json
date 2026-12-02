@@ -1,9 +1,9 @@
 {
  "version": "14.4",
  "date": "2002-06-27",
- "date_from": "decisions.tsv, decided",
+ "date_from": "decisions.tsv, on or before",
  "decision": "keep: series name",
- "note": "Live went from 14.2.2 straight to 14.4.2 (AOPatch_v14.2.2-v14.4.2.exe, 27 June 2002); 14.4.0 and 14.4.1 were test numbers. 14.4 is the series; its live release was 14.4.2.",
+ "note": "Live went from 14.2.2 straight to 14.4.2 (AOPatch_v14.2.2-v14.4.2.exe, 27 June 2002); 14.4.0 and 14.4.1 were test numbers. 14.4 is the series; its live release was 14.4.2. Dated on or before 14.4.2's day, the same bound as 12.0: numbered before the version the live servers jumped to (owner, 1 Dec 2026).",
  "inventory_notes_in": "grey, funcom (preliminary)",
  "notes": []
 }

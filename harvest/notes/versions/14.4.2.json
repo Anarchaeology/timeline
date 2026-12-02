@@ -110,98 +110,98 @@
    "heading": "Changes 28.06.02",
    "date": "2002-06-28",
    "text": "- You should no longer take fall damage when using elevators in team missions.\n- Fixed a bug that made it impossible to run nano programs in indoor playfields.\n- Fixed a server crash.\n- We have made two optimisations that will improve server frame rate.",
-   "filed": "dated update, while it was the live version",
+   "filed": "dated update, 1 day after its patch file",
    "build": "",
    "sources": [
     {
      "source": "launcher",
      "where": "launcher 6",
      "date": "",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "http://launcher.anarchy-online.com/patches?patch_id=6"
     },
     {
      "source": "funcom",
      "where": "funcom /community/messages/patch.html (20020804)",
      "date": "2002-08-04",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20020804095719/http://www.anarchy-online.com:80/community/messages/patch.html"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/ (20020802)",
      "date": "2002-08-02",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20020802095226/http://www.anarchy-online.com:80/content/game/inproduction/live/"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live (20020802)",
      "date": "2002-08-02",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20020802174738/http://www.anarchy-online.com:80/content/game/inproduction/live"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/index.html (20020806)",
      "date": "2002-08-06",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20020806090406/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
     },
     {
      "source": "funcom",
      "where": "funcom /content/game/inproduction/live/old/14_4_2.html (20021002)",
      "date": "2002-10-02",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20021002085021/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_4_2.html"
     },
     {
      "source": "grey",
      "where": "grey article 2066: Version 14.4 Release Notes",
      "date": "2007-06-03",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20080204021733/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2066&sort=RELDATE+desc&table=CONTENT"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20071028 (patch_id=6)",
      "date": "2007-10-28",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20071028020639/http://launcher.anarchy-online.com/patches/patch.html?patch_id=6"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20081019 (patch_id=6)",
      "date": "2008-10-19",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20081019200518/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20090430 (patch_id=6)",
      "date": "2009-04-30",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20090430164044/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=6"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20120206 (patch_id=6)",
      "date": "2012-02-06",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20120206145721/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20160727 (patch_id=6)",
      "date": "2016-07-27",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20160727074941/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=6"
     },
     {
      "source": "snapshot",
      "where": "launcher copy 20180217 (patch_id=6)",
      "date": "2018-02-17",
-     "filed": "dated update, while it was the live version",
+     "filed": "dated update, 1 day after its patch file",
      "url": "https://web.archive.org/web/20180217153712/http://launcher.anarchy-online.com:80/patches?patch_id=6"
     }
    ]

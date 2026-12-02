@@ -34,6 +34,9 @@ def snippet(v):
         s = md_plain(later[0]['text'].split('\n')[0]) if later else ''
     return s[:170] + ('…' if len(s) > 170 else '')
 
+# A one-line row shows a date only for a series name the live servers skipped (14.2 went live as 14.2.1: "on or before"
+# that day, as 12.0 before 12.1; owner, 1 Dec 2026), never for a number not shown to exist (13.3, 14.3)
+def dated_line(v): return P.LINES.get(v, {}).get('kind') == 'series name' and bool(P.J[v]['date'])
 def date_short(v):
     j = P.J[v]
     if not j['date']: return ''
@@ -223,7 +226,7 @@ for v in shown:
                     f'<div class="open" hidden></div></li>')
     else:
         rows.append(f'<li class="v line" data-v="{esc(v)}" data-year="{y}" data-has="line">'
-                    f'<div class="row"><span class="num">{esc(v)}</span><span class="when"></span>'
+                    f'<div class="row"><span class="num">{esc(v)}</span><span class="when">{esc(date_short(v)) if dated_line(v) else ""}</span>'
                     # (only a version's own page gets "v/": an outside link stays as it is; code review, 1 Dec 2026)
                     f'<span class="snip"><span class="badge">{BADGE["line"]}</span> {re.sub(r"href=\"(?![a-zA-Z][a-zA-Z0-9+.-]*:|/|#)", "href=\"v/", P.line_html(P.LINES[v]["text"]))}</span></div></li>')
     for e in EV_AFTER.get(v, []):
@@ -237,7 +240,7 @@ ORDER_OK = {}
 def _vk(v): return [int(x) for x in v.split('.')]
 _seq = [('event', e['marker'], e['date'], None) for e in EV_AFTER.get('', [])]
 for v in shown:
-    _seq.append(('version', v, P.J[v]['date'] if v in P.PAGE else '', v))     # (a line row shows no date: 13.3, never released)
+    _seq.append(('version', v, P.J[v]['date'] if v in P.PAGE or dated_line(v) else '', v))     # (13.3, never released, shows none)
     _seq += [('event', e['marker'], e['date'], None) for e in EV_AFTER.get(v, [])]
 _breaks, _latest, _prev_v = [], ('', ''), None
 for kind, name, d, v in _seq:
