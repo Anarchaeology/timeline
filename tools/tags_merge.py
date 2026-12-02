@@ -13,6 +13,14 @@ import sys, os, re, csv, glob
 harvest = sys.argv[1]
 T = os.path.join(harvest, 'tags')
 lines = {r['id']: r for r in csv.DictReader(open(os.path.join(T, 'lines.tsv'), encoding='utf-8'), delimiter='\t')}
+# the readings' ids must be the lines' ids now (note_lines.py moves them with their text and records line_ids.tsv)
+import hashlib
+_ids = os.path.join(T, 'line_ids.tsv')
+if os.path.exists(_ids):
+    _k = dict(l.rstrip('\n').split('\t') for l in list(open(_ids, encoding='utf-8'))[1:] if l.strip())
+    _bad = [i for i, r in lines.items() if _k.get(i) != hashlib.sha1(re.sub(r'[^a-z0-9]+', ' ', r['text'].lower()).strip().encode()).hexdigest()[:12]]
+    if _bad or len(_k) != len(lines):
+        sys.exit(f'lines.tsv and line_ids.tsv disagree ({len(_bad)} ids, e.g. {_bad[:3]}): run note_lines.py first')
 tags = {}
 for f in sorted(glob.glob(os.path.join(T, 'results', 'batch_*.tsv'))):
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):

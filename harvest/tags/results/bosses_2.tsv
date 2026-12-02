@@ -96,7 +96,7 @@ id	family	value	confidence	kind	reason
 18.4.6/1/21	bosses	Bosses	likely	dungeon	Hollow Island daily mission: Brood Champions (AO-Universe: hollow-island)
 18.4.8/1/32	bosses	Bosses	sure	raid	Dust Brigade boss Aune summon behaviour
 18.4.8/1/36	bosses	Bosses	sure	pocket	Scheol Garden quest pocket boss pattern drop
-18.4/2/14	bosses	Bosses	unsure	raid	Pandemonium (raid zone) DoT protection rings
+gone:18.4/3/14	bosses	Bosses	unsure	raid	Pandemonium (raid zone) DoT protection rings
 18.5.1/1/30	bosses	Bosses	likely	other	Ice Golem boss: own reward buff and new abilities; which Ice Golem not settled
 18.5.1/1/36	bosses	Bosses	sure	other	all boss/raid reward buffs in one stacking line
 18.5.2/1/70	bosses	Bosses	likely	other	boss/raid reward buffs given zone validation

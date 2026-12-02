@@ -163,6 +163,8 @@ LATER_HEAD = 'Later updates while {v} was live'
 LATER_NOTE = 'Changes Funcom made while this version was live, without a version number of their own, most of them to the game servers only.'
 OTHER_COPY = 'Another copy of these notes, which differs: {place}'
 OTHER_UPDATE = 'Another copy of this update, which differs'
+# changes another copy has that the notes above lack (extract_notes.py: neither copy holds all of the other)
+EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
 TEST_HEAD = 'Test builds'
 
 PAGE_TOP = ('<!doctype html><meta charset="utf-8"><title>{title}</title><link rel="stylesheet" href="plain.css">'
@@ -229,13 +231,15 @@ def version_body(v):
         src = sorted(n['sources'], key=lambda s: s['date'] or '9999')
         # a later set that is a copy of the first, differing, is folded under it; one with different content (18.8.36's
         # "Now Available: Rubi-Ka 2019", 14.5.1's list of the next day) is a section of its own
-        copy = i and same_notes(own[0]['text'], n['text'],
+        copy = i and not n.get('extra') and same_notes(own[0]['text'], n['text'],
                                 strict=bool(own[0]['heading'] and n['heading'] and own[0]['heading'] != n['heading']))
         if copy:
             summ = OTHER_COPY.format(place=place(src[0])[1])
             o.append(f'<details class="other"><summary>{esc(summ)}</summary>'); note('another copy', v, summ)
         ml = match_line(n['filed'], v)
-        if ml:
+        if n.get('extra'):
+            o.append(f'<p class="match">{esc(EXTRA_LINES)}</p>'); note('lines only in another copy', v, EXTRA_LINES)
+        elif ml:
             o.append(f'<p class="match">{esc(ml)}</p>')
             note('placed: ' + re.sub(r'\d+ days?', 'N days', n['filed'])[:40], v, ml)
         pre = ' class="pre"' if not copy and preamble(n['heading'], v) else ''

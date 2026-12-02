@@ -74,18 +74,47 @@
   {
    "heading": "",
    "date": "",
-   "text": "**Item Store**\n- First version of the Anarchy Online Item Store and preparation for the in-game browser added to the GUI.\n**General Changes**\n- New input system: All keys should now be bindable/customizable. Find the \"Binds\" tab at the top of the F10 menu. (Multiple actions can be bound to one key...this is intentional.)\n- Now able to lock individual items in the Character Wear windows.\n- Nano Icons and NCU icons are now color coded to make it easier to tell what they are at a quick glance.\n- Icons should now be displayed at the correct resolution in the Programs window and on Shortcut bars.\n- Can no longer enable or equip to Social Tab in combat.\n- Should no longer get stuck in Walk-Mode after dying while walking and returning to a SL save area.\n- XP gained with XP gain disabled should now be added to XP pool.\n- Terminating now adds your XP to pool.\n- Backpacks looted from remains should now be usable as Backpacks. (ie: Robust Backpack)\n- The \"You already have this Unique item\" message should now include the name of the unique item.\n- Signet of the Apocalypse Rings/HHAB ring should once again protect against Pandemonium dot if you are in rez sickness.\n- New slider to control the result level of a Tradeskill in the Tradeskill window.\n- Timers are now available for all temporary items (ie: Grid Armor). Tool tip and Shift+click will now display the time remaining.",
+   "text": "- New \"Veteran Nano Regain Laboratory\" added to the Veteran vendor.",
    "filed": "named",
    "build": "",
    "sources": [
     {
-     "source": "forum",
-     "where": "thread 583652 post 5890773 (18.4 Update Forum, kintaii): 18.4 Pre-Update Notes",
-     "date": "2010-11-12",
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
      "filed": "named",
-     "url": "https://web.archive.org/web/20250602095804/https://forums-archive.anarchy-online.com/showthread.php?583652-18-4-Pre-Update-Notes"
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
     }
-   ]
+   ],
+   "extra": true
   }
  ]
 }

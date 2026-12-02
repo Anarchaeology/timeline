@@ -430,9 +430,11 @@ named_vs -= {'18.8.37'}     # its only notes under its number are moved to 18.8.
 # for 17.3, two weeks early): left out where the version has its final notes, kept where they are all there is
 # (owner, 30 Nov 2026). A leftover title on final notes ("Preliminary 18.1 Update Notes" on the release-day post)
 # doesn't make them preliminary.
+# So is a forum post titled "Pre-Update Notes" (owner, 1 Dec 2026: 18.4's, five days early, read as a stray box under
+# its release notes); the only one in the forum harvest.
 PRELIM = re.compile(r'these are preliminary|the preliminary (?:update|release|patch) notes', re.I)
 for (source, where, ddate, page_v, lines, series_v), sets in cut_docs:
-    prelim = any(PRELIM.search(l) for l in lines)
+    prelim = any(PRELIM.search(l) for l in lines) or (source == 'forum' and re.search(r'\bpre-?update notes\b', where, re.I) is not None)
     for i, s in enumerate(sets):
         how = DISCORD_HOW[where] if source == 'discord' else 'named'
         v = s['v']
@@ -531,26 +533,103 @@ for e in entries:
 # (the launcher writes some links as Textile, '"The Council Has Fallen!":/content/story/...')
 def nline(l): return re.sub(r'[^a-z0-9]+', ' ', re.sub(r'"([^"]+)":\S+', r'\1', l).lower()).strip()
 def lineset(lines): return {x for x in (nline(l) for l in lines) if len(x) > 8}
+import difflib as _dl
+def missing(a_set, b_lines):
+    """a's lines that b doesn't hold anywhere: not inside b's text (even split or joined differently), and no line of b
+    nearly the same (a typo fixed, a word changed: "vicinty")"""
+    bl = [x for x in (nline(l) for l in b_lines) if x]
+    t = ' ' + ' '.join(bl) + ' '
+    def near(x): return any(_dl.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.85 for y in bl
+                            if abs(len(x) - len(y)) <= 0.3 * max(len(x), len(y)))
+    # (or the same start, worded a little differently after it: 18.1's city upkeep "will be destroyed" before the update;
+    # or every word of it, in order, inside a longer line that says more: 18.4's launcher "OFAB Armor is no longer
+    # no-drop", the forum's "Basic OFAB Armor is no longer no-drop - Improved/Penultimate OFAB is still no-drop")
+    def inside(x):
+        w = x.split()
+        return any(len(y.split()) > len(w) and sum(m.size for m in _dl.SequenceMatcher(None, w, y.split(), autojunk=False)
+                                                   .get_matching_blocks()) == len(w) for y in bl)
+    return sorted(x for x in a_set if ' ' + x + ' ' not in t and not near(x) and not (len(x) > 80 and ' ' + x[:60] in t)
+                  and not inside(x))
 def covered(a, b):
     """how much of a's text b holds"""
     if not a: return 1.0
     return sum(1 for x in a if x in b) / len(a)
+# A change, as against what surrounds the changes: a bulleted line; in a copy written without bullets (most of 2001's),
+# a sentence of six words or more. Not a change: a "Patch date" line, a heading, a scrap of a few words, an
+# introduction ("Here are the notes for the 17.9 update."), a row of links to other versions' notes.
+BULLETS = ('-', '*', '•', 'o ', '+')
+HEADING = re.compile(r'\s*\*\*[^*]+\*\*:?\s*')
+INTRO = re.compile(r'(here (are|is|you go)|this (is|patch|week)|we (decided|have)|just so|the full list|(additional )?build notes|'
+                   r'release notes for|the [\d ]+ update (was|which))')
+def is_change(l, lines):
+    x = nline(l)
+    if len(x.split()) < 4 or x.startswith(('patch date', 'patched ')) or HEADING.fullmatch(l): return False
+    if l.lstrip().startswith(BULLETS): return True
+    full = [y for y in lines if y.strip()]
+    bulleted = sum(1 for y in full if y.lstrip().startswith(BULLETS)) / max(1, len(full))
+    return bulleted < 0.5 and len(x.split()) >= 6 and not INTRO.match(x) and '|' not in l
+def real_missing(a_lines, b_lines, headings=False):
+    """the changes in a that b lacks (and its headings, if asked)"""
+    m = set(missing(lineset(a_lines), b_lines))
+    return [l for l in a_lines if nline(l) in m and (is_change(l, a_lines) or headings and HEADING.fullmatch(l))]
+MERGE_LOG = []
+_lines_of = {}
 notes_by_v = collections.defaultdict(list)
 e_prelim = {e['where']: e['prelim'] for e in entries}
 for e in sorted(entries, key=lambda e: (RANK[e['source']], -sum(len(l) for l in e['lines']))):
     ls = lineset(e['lines'])
     if not ls: continue
     src = {'source': e['source'], 'where': e['where'], 'date': e['ddate'], 'filed': e['how'], 'url': URL.get(e['where'], '')}
+    _lines_of[id(src)] = e['lines']          # (a page can hold several sets: by the copy, not by its page)
     for g in notes_by_v[e['v']]:
-        if covered(ls, g['set']) >= 0.9:      # a copy, or a part of it
-            g['sources'].append(src); break
-        if covered(g['set'], ls) >= 0.9 and len(ls) > len(g['set']):
-            # a fuller copy: its text replaces the shorter one (which stays listed)
+        part = covered(ls, g['set']) >= 0.9                                  # a copy, or a part of it
+        fuller = not part and covered(g['set'], ls) >= 0.9 and len(ls) > len(g['set'])   # a fuller copy
+        if not (part or fuller): continue
+        # Which text to keep: a fuller copy's, as before; and also a copy's that holds every change of the kept one and
+        # more (code review, 1 Dec 2026: such a copy used to count as a part, and its extra lines were lost; 18.7's
+        # "Weapon Changes", which the live launcher page lacks), unless it lacks a change or a heading of the kept one
+        # (12.3's fan-site copy). Wording, line breaks and "Patch date" lines don't count. Changes the shown text lacks
+        # are shown after it (below).
+        extra, lost = real_missing(e['lines'], g['lines']), real_missing(g['lines'], e['lines'], headings=True)
+        if fuller or (extra and not lost):
             g.update(head=e['head'] or g['head'], lines=e['lines'], set=ls, d=e['d'] or g['d'])
-            g['sources'].insert(0, src); break
+            g['sources'].insert(0, src); MERGE_LOG.append(('fuller', e['v'], e['where'], extra))
+        else:
+            g['sources'].append(src)
+            if extra: MERGE_LOG.append(('left out', e['v'], e['where'], extra))
+        break
     else:
         notes_by_v[e['v']].append(dict(head=e['head'], d=e['d'], lines=e['lines'], set=ls, how=e['how'],
                                        build=e['build'], sources=[src]))
+# Lines another copy has that the shown text lacks, where neither copy holds all of the other (12.3's night vision
+# goggles fix, 18.1's nano AC debuffs, five of 18.4's): shown after the notes as a set of their own, under the copies
+# that have them, with no heading (plain_pages.py says what they are, outside Funcom's words), so nothing is lost and no
+# text is made up from two copies. Not a change of its own (is_change), left out.
+LEFT_OUT = []
+for v in list(notes_by_v):
+    out_gs = []
+    for g in notes_by_v[v]:
+        out_gs.append(g)
+        add, by = [], []
+        for sx in g['sources']:
+            own = _lines_of[id(sx)]
+            miss = set(missing(lineset(own), g['lines'] + add))
+            new = [l for l in own if nline(l) in miss]
+            for l in new:
+                if not is_change(l, own): LEFT_OUT.append((v, sx['where'], nline(l)))
+                else:
+                    add.append(l.strip())
+                    if sx not in by: by.append(sx)
+        if add:
+            # every copy that has one of these lines
+            by = [sx for sx in g['sources'] if any(nline(l) in {nline(m) for m in _lines_of[id(sx)]} for l in add)]
+            out_gs.append(dict(head='', d=g['d'], lines=add, set=lineset(add), how=g['how'],
+                               build=g['build'], sources=[dict(s) for s in by], extra=True))
+    notes_by_v[v] = out_gs
+for m in MERGE_LOG:
+    if m[0] == 'fuller' and m[3]: print('  shown text now a fuller copy:', m[1], m[2][:60], [l[:70] for l in m[3]][:3])
+print('fuller copies chosen:', sum(1 for m in MERGE_LOG if m[0] == 'fuller'), '; lines a listed copy has and the shown text lacks:',
+      len({(v, x) for v, w, x in LEFT_OUT}), 'in', len({v for v, w, x in LEFT_OUT}), 'versions')
 # a preliminary post's sets go where the version has other notes of its own
 for v, gs in notes_by_v.items():
     def pre(g): return all(e_prelim.get(x['where']) for x in g['sources'])
@@ -587,7 +666,7 @@ for v, gs in notes_by_v.items():
     keep = []
     for g in gs:
         w = nwords(g['lines'])
-        k = next((k for k in keep if not k['build'] and not g['build'] and k['how'].startswith('dated update') == g['how'].startswith('dated update')
+        k = next((k for k in keep if not k['build'] and not g['build'] and not k.get('extra') and not g.get('extra') and k['how'].startswith('dated update') == g['how'].startswith('dated update')
                   and (near_copy(nwords(k['lines']), w) or (v in FOLD and k['how'].startswith('named') and g['how'].startswith('named')))), None)
         if k: k['sources'] += g['sources']; merged_near += 1
         else: keep.append(g)
@@ -609,6 +688,10 @@ for v, gs in notes_by_v.items():
 print('pointer and introduction scraps left out:', SCRAP)
 
 # --- write ---
+with open(os.path.join(out, 'left_out.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('version\tcopy\tline (simplified)\n')
+    for r in sorted(set(LEFT_OUT), key=lambda r: ([int(n) for n in r[0].split('.')], r[2], r[1])): f.write('\t'.join(r) + '\n')
+# --- write ---
 def vkey(v): return [int(x) for x in v.split('.')]
 allv = sorted(set(inv) | set(notes_by_v), key=vkey)
 summary = []
@@ -620,7 +703,7 @@ for v in allv:
     def later(how): return how.startswith('dated update')
     gs.sort(key=lambda g: (later(g['how']), not g['how'].startswith('named'), g['d'] or '9999'))
     notes = [dict(heading=g['head'], date=g['d'], text='\n'.join(g['lines']), filed=g['how'],
-                  build=g['build'], sources=g['sources']) for g in gs]
+                  build=g['build'], sources=g['sources'], **({'extra': True} if g.get('extra') else {})) for g in gs]
     doc = dict(version=v, date=r.get('best date', ''), date_from=r.get('date from', ''), decision=dec, note=note,
                inventory_notes_in=r.get('notes in', ''), notes=notes)
     json.dump(doc, open(os.path.join(out, 'versions', f'{v}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

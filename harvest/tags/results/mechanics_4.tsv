@@ -57,8 +57,8 @@ id	family	value	confidence	kind	reason
 18.4.8/1/31	mechanics	Game mechanics	unsure	speed	Many high-level monsters get their intended Initiative skills, so they hit faster and are harder to debuff
 18.4/1/15	mechanics	Game mechanics	likely	progression	XP gained with XP gain disabled now goes to the XP pool
 18.4/1/16	mechanics	Game mechanics	likely	progression	Terminating adds current unsaved XP to the XP pool
-18.4/2/10	mechanics	Game mechanics	likely	progression	XP gained with XP gain disabled now goes to the XP pool
-18.4/2/11	mechanics	Game mechanics	likely	progression	Terminating adds current unsaved XP to the XP pool
+gone:18.4/3/10	mechanics	Game mechanics	likely	progression	XP gained with XP gain disabled now goes to the XP pool
+gone:18.4/3/11	mechanics	Game mechanics	likely	progression	Terminating adds current unsaved XP to the XP pool
 18.5.1/1/16	mechanics	Game mechanics	likely	pvp	Only items flagged Use Hostile or Use Friendly now PvP-flag the user
 18.5.1/1/28	mechanics	Game mechanics	likely	nanos	Debuffs that break on attack or debuff no longer taunt and so break themselves
 18.5.1/1/36	mechanics	Game mechanics	likely	nanos	All boss and raid reward buffs share one stacking line, with level ranges

@@ -63,6 +63,37 @@
      "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
     }
    ]
+  },
+  {
+   "heading": "",
+   "date": "",
+   "text": "- Fixed the bug with Night Vision goggles and fog that occurred on certain graphics cards.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010805) http://www.thepunchingbag.net:80/",
+     "date": "2001-08-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010805014128/http://www.thepunchingbag.net:80/"
+    },
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010810) http://www.thepunchingbag.net:80/archives/index.php?month=7&year=2001",
+     "date": "2001-08-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010810035237/http://www.thepunchingbag.net:80/archives/index.php?month=7&year=2001"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ],
+   "extra": true
   }
  ]
 }

@@ -25,6 +25,8 @@ harvest/announcements/*
 !harvest/notes/
 harvest/notes/*
 !harvest/notes/summary.tsv
+# lines a copy has that the shown notes leave out (not changes: introductions, "Patch date" lines, headings)
+!harvest/notes/left_out.tsv
 !harvest/notes/versions/
 harvest/notes/versions/*.md
 __pycache__/
@@ -35,6 +37,8 @@ review/
 !harvest/tags/
 harvest/tags/*
 !harvest/tags/results/
+# each line id with a fingerprint of its text, so tag readings follow the text when notes change (tools/note_lines.py)
+!harvest/tags/line_ids.tsv
 !harvest/tags/review_in/
 harvest/tags/review_in/*
 !harvest/tags/review_in/*.md
