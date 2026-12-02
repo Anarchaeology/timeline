@@ -381,4 +381,7 @@ for v in shown:
     search[v] = re.sub(r'\s+', ' ', md_plain(t)).strip()
 for e in events: search['event:' + e['date']] = (e['marker'] + ' ' + e['page_line']).lower()
 json.dump(search, open(os.path.join(out, 'data', 'search.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)
+import shutil
+shutil.copyfile(os.path.join(harvest, 'plain', 'copies.csv'), os.path.join(out, 'copies.csv'))
 print('wrote', len(ALL), 'version pages and a timeline of', len(shown), 'versions and', len(events), 'events to', out)
