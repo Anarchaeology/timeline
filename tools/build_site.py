@@ -115,7 +115,10 @@ FORUM_SHOWN = 8
 def forum_html(v):
     ts = FORUM.get(v, [])
     if not ts: return ''
-    li = lambda x: f'<li><a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">{x[2]} posts</span></li>'
+    # with the day it was started (owner, 2 Dec 2026): some are far from the patch, and a reader after the talk of the time
+    # can tell, as in the letters' list
+    li = lambda x: (f'<li><a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">' + (f'{esc(nice(x[3]))} · ' if x[3] else '')
+                    + f'{x[2]} post{"" if x[2] == 1 else "s"}</span></li>')
     items = ''.join(li(x) for x in ts[:FORUM_SHOWN])
     more = (f'<details><summary class="why">{len(ts) - FORUM_SHOWN} more threads</summary><ul>'
             + ''.join(li(x) for x in ts[FORUM_SHOWN:]) + '</ul></details>') if len(ts) > FORUM_SHOWN else ''
