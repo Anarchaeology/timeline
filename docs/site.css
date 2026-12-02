@@ -258,6 +258,10 @@ html, body { overflow-anchor: none; }
 .notes .linked::before { content: "Linked line"; position: absolute; left: -2px; bottom: calc(100% + 3px); padding: 0.05rem 0.4rem;
   font: 500 0.68rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 3px 3px 0 0; white-space: nowrap; }
 .notes .linked.cur { outline-color: var(--amber); }
+/* while the pointer is on a line's link icon: the same outline, fainter and unlabelled, so it's plain which line it copies
+   (no room made above it: the lines mustn't move under the pointer) */
+.notes [data-l]:not(.linked):has(> .linkline:hover), .notes [data-l]:not(.linked):has(> .linkline:focus-visible) {
+  outline: 2px solid color-mix(in srgb, var(--notum) 55%, transparent); outline-offset: 3px; border-radius: 3px; }
 /* the foot: two links side by side; where the events come from: one short entry per event */
 .foot .sep { color: var(--line); }
 .ev-src h2 { margin: 1.2rem 0 0.2rem; color: var(--ink); }
