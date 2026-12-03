@@ -192,7 +192,13 @@ def note(kind, v, text): used.setdefault(kind, (v, text))
 _MON = r'jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?'
 _DAY = r'monday|tuesday|wednesday|thursday|friday|saturday|sunday'
 _FILL = r'changes?|from|to|text|build|notes?|release|updates?|version|patch|hotfix|series|new|with|for|anarchy|online|client|side|date|v'
+# And these, which say a little more but still only open the notes (owner, 3 Dec 2026: hide those too), 18.4.12's
+# the header of its folded preliminary copy
+PREAMBLE_ALSO = {('12.7.4', 'Changes 12.7.3-12.7.4'), ('16.4', 'Version 16.4.0 Update - Game Engine Changes'),
+                 ('17.8.2', "Here are the release notes for today's update 17.8.2 (short but nice ):"),
+                 ('18.4.12', '18.4.12 Preliminary Update Release Notes')}
 def preamble(s, v, date=''):
+    if (v, s.strip()) in PREAMBLE_ALSO: return True
     if not s.strip() or s.strip().startswith('- '): return False
     t = s.lower()
     own_date = date and '.'.join((date[8:10], date[5:7], date[2:4]))
@@ -258,7 +264,7 @@ def version_body(v):
         elif ml and not (copy and own[0]['filed'].startswith('named')):
             o.append(f'<p class="match">{esc(ml)}</p>')
             note('placed: ' + re.sub(r'\d+ days?', 'N days', n['filed'])[:40], v, ml)
-        pre = ' class="pre"' if not copy and preamble(n['heading'], v, n['date']) else ''
+        pre = ' class="pre"' if (v, n['heading'].strip()) in PREAMBLE_ALSO or not copy and preamble(n['heading'], v, n['date']) else ''
         h = f'<{"h3" if copy else "h2"}{pre}>{esc(n["heading"])}</{"h3" if copy else "h2"}>' if n['heading'] else ''
         k = 0 if copy else lead_lines(n['text'], v, n['date'])
         lines = n['text'].split('\n')
