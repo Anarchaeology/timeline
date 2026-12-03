@@ -103,7 +103,7 @@ for board, (name, about) in BOARDS.items():
                 + pages_nav(board, n, cur))
         crumbs = [('Timeline forum', 'index.html'), (name, None)]
         open(os.path.join(out, f'{board}{"" if cur == 1 else f"-{cur}"}.html'), 'w', encoding='utf-8', newline='\n').write(
-            S.page(name, '../', crumbs, body).replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
+            S.page(name, '../', crumbs, body, desc=about).replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
 
 # the home page: the two boards, as the forum's own board list
 def board_row(board):
@@ -114,6 +114,9 @@ def board_row(board):
     return (f'<tr><td class="tf-icon"><img src="img/forum_old.gif" alt="" width="32" height="32"></td>'
             f'<td><a class="tf-title" href="{board}.html">{esc(BOARDS[board][0])}</a><span class="tf-sub">{esc(BOARDS[board][1])}</span></td>'
             f'<td class="tf-hide">{esc(span)}</td><td class="tf-num">{len(ts):,}</td><td class="tf-num tf-hide">{sum(j["posts"] for j in ts):,}</td></tr>')
+# a shared link's card for the front page and search: the intro's first sentence (owner, 3 Dec 2026)
+FRONT = ("The forum threads and Funcom articles linked by the Timeline, from Funcom's Anarchy Online forums of 2001 to 2023, "
+         'shown the way the forum looked in 2005-06.')
 intro = ('<div class="tborder"><div class="alt1 tf-intro smallfont">'
          "<p>The forum threads and Funcom articles linked by the <a href=\"../index.html\">Timeline</a>, from Funcom's Anarchy Online "
          "forums of 2001 to 2023, shown the way the forum looked in 2005-06. Each links the copy it was rebuilt from.</p>"
@@ -123,7 +126,7 @@ body = (f'<div class="tborder tf-thread-head"><h1 class="tcat">Timeline forum</h
         + '<table class="tf-list"><thead><tr><th></th><th>Forum</th><th class="tf-hide">Years</th><th class="tf-num">Threads</th>'
           '<th class="tf-num tf-hide">Posts</th></tr></thead><tbody>' + ''.join(board_row(b) for b in BOARDS) + '</tbody></table>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(
-    S.page('Timeline forum', '../', [('Timeline forum', None)], body).replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
+    S.page('Timeline forum', '../', [('Timeline forum', None)], body, desc=FRONT).replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
 
 # search: Pagefind's interface, as in the forum archive; a search from the box in the header arrives as ?q=
 search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timeline forum</h1></div>'
@@ -131,6 +134,6 @@ search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timel
           '<div class="tborder"><div class="alt1 tf-intro"><link href="pagefind/pagefind-ui.css" rel="stylesheet"><div id="search" data-base=".." data-post="p"></div></div></div>'
           '<script src="pagefind/pagefind-ui.js"></script><script src="search.js"></script>')
 open(os.path.join(out, 'search.html'), 'w', encoding='utf-8', newline='\n').write(
-    S.page('Search', '../', [('Timeline forum', 'index.html'), ('Search', None)], search, search=False)
+    S.page('Search', '../', [('Timeline forum', 'index.html'), ('Search', None)], search, search=False, desc=FRONT)
     .replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
 print('Timeline forum:', {b: len(v) for b, v in items.items()})

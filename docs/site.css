@@ -36,6 +36,20 @@ p { margin: 0; }
 .crumbs .home { display: inline-flex; align-items: center; gap: 0.5rem; }
 .crumbs img { width: 28px; height: 28px; }
 h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.08; }
+/* the masthead, the same in every section: the logo two lines tall, beside the trail and this page's name, then
+   its one sentence. On narrow screens the trail ("Anarchaeology /") goes small on its own line above the name. */
+.top .masthead, .bar .masthead { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; row-gap: 0.15rem; align-items: center; }
+.masthead .mark { grid-row: 1 / 3; display: block; line-height: 0; }
+.masthead .mark img { width: 64px; height: 64px; }
+.masthead h1 { font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; align-self: end; }
+.masthead .trail a { color: var(--muted); text-decoration: none; }
+.masthead .trail a:hover { color: var(--notum); }
+.masthead .trail .sep { color: var(--muted); font-weight: 500; }
+.masthead h1 .page { display: inline-block; }   /* a long page name moves to the next line whole, not mid-phrase */
+.masthead .lede, .masthead .date { grid-column: 2; align-self: start; }
+@media (max-width: 640px) { .masthead .mark img { width: 52px; height: 52px; } }
+@media (max-width: 440px) { .masthead .trail { display: block; font: 500 0.8rem var(--mono); letter-spacing: 0.04em; margin-bottom: 0.1rem; }
+  .masthead .trail > .sep:last-child { display: none; } }
 .lede { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
 h1.lede { font: 400 1.05rem/1.5 var(--body); }
 .landing .top { padding-block: 1rem 0.4rem; }
@@ -108,8 +122,6 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 .bar { padding-block: 1rem 0.7rem; border-bottom: 1px solid var(--line); background: var(--bg); }
 .bar .wrap { display: grid; gap: 0.5rem; }
 .bar .date { font-size: 1.05rem; }
-.version .title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
-.version .title-line h1 { font: 500 1.5rem var(--mono); color: var(--notum); }
 .why { color: var(--muted); font-size: 0.85rem; }
 .event-line { position: relative; padding-left: 1.2rem; color: var(--amber); }
 .event-line .dot { left: 0.1rem; top: 0.5rem; }

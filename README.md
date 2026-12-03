@@ -1,16 +1,15 @@
 # Anarchaeology: Timeline
 
 The history of Anarchy Online told through its patch notes and major events. Published at
-https://anarchaeology.github.io/timeline/, alongside the [Anarchaeology](https://anarchaeology.github.io/) gallery and
-its [forum archive](https://anarchaeology.github.io/forums/).
+https://anarchaeology.github.io/timeline/, one section of [Anarchaeology](https://anarchaeology.github.io/).
 
 Every version since 2001 with the notes found for it, over 100 events, search and filters, and a forum of the threads and
 Funcom articles the timeline links, shown the way Funcom's forum looked in 2005-06.
 
 The notes are Funcom's, gathered from its websites, launcher, forums and Discord server and from fan sites, mostly from
 copies the Internet Archive's [Wayback Machine](https://web.archive.org/) saved. The site's own
-[How these notes were found](https://anarchaeology.github.io/timeline/sources.html) and
-[Where the events come from](https://anarchaeology.github.io/timeline/events.html) pages explain how; every version page,
+[Sources](https://anarchaeology.github.io/timeline/sources.html) and
+[Events](https://anarchaeology.github.io/timeline/events.html) pages explain how; every version page,
 thread and event links what it came from.
 
 The forum posts are their writers' own. If you wrote something here and want it taken down, please open an issue.

@@ -46,10 +46,12 @@ def has_avatar(site, f):
     return bool(f) and os.path.exists(os.path.join(site, 'forum', 'avatars', f.lower()))
 
 TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
-def preview(title):
-    """What a shared link shows (owner, 2 Dec 2026), as the timeline's own pages (build_site.py)."""
-    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
-            f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
+def preview(title, site='Anarchaeology / Timeline forum', desc=TAGLINE):
+    """What a shared link shows (owner, 2 Dec 2026), as the timeline's own pages (build_site.py): the small line names
+    where in the site it is, the title the page, the description what it is (owner, 3 Dec 2026: a thread's facts)."""
+    return (f'<meta name="description" content="{esc(desc)}"><meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="{esc(site)}"><meta property="og:title" content="{esc(title)}">'
+            f'<meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
             '<meta name="twitter:card" content="summary">')
 # a post can run no script and load nothing from elsewhere, whatever it held (code review): every page tells the
 # browser what it may load. Scripts: none, a thread's page this site's own (mark.js, which marks what a search found;
@@ -59,7 +61,7 @@ def preview(title):
 POLICY = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'none\'; '
           'img-src \'self\' data: https://anarchaeology.github.io; style-src \'self\' \'unsafe-inline\'; object-src \'none\'; '
           'base-uri \'none\'; frame-src https://www.youtube-nocookie.com; form-action \'self\'">')
-def page(title, up, crumbs, body, head_extra='', search=True, thread=False):
+def page(title, up, crumbs, body, head_extra='', search=True, thread=False, desc=TAGLINE):
     """A whole page. up: the path from the page to SITE ('../' for SITE/t and SITE/forum). crumbs: [(label, href)], the
     last one the page itself (no link)."""
     nav = ' &gt; '.join(f'<a href="{esc(h)}">{esc(l)}</a>' if h else f'<strong>{esc(l)}</strong>' for l, h in crumbs[:-1])
@@ -71,7 +73,7 @@ def page(title, up, crumbs, body, head_extra='', search=True, thread=False):
     if not search: policy = POLICY.replace("script-src 'none'", "script-src 'self' 'wasm-unsafe-eval'")
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title) + " - " if title != "Timeline forum" else ""}Timeline forum - Anarchaeology</title>'
-            f'{policy}{preview(title)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}'
+            f'{policy}{preview(title, "Anarchaeology / Timeline" if len(crumbs) == 1 else "Anarchaeology / Timeline forum", desc)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}'
             + (f'<script src="{up}forum/mark.js" defer></script>' if thread else '') + f'</head>'
             f'<body class="tf"><a id="top"></a>'
             f'<header class="tf-top"><a class="tf-logo" href="{up}forum/index.html"><img src="{up}forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a>'
@@ -79,8 +81,11 @@ def page(title, up, crumbs, body, head_extra='', search=True, thread=False):
             f'<div class="tf-frame"><nav class="tborder tf-nav"><div class="tf-crumbs">'
             f'<img src="{up}forum/img/navbits_start.gif" alt="" width="15" height="15"> <span class="navbar">'
             f'<a href="https://anarchaeology.github.io/">Anarchaeology</a> &gt; <a href="{up}index.html">Timeline</a>'
-            + (' &gt; ' + nav if nav else '') + f'</span><br><img src="{up}forum/img/navbits_finallink.gif" alt="" width="30" height="15"> '
-            f'<strong class="tf-here">{esc(last)}</strong></div>{find}</nav>'
+            # the forum's own front page: one line, ending in its name in bold, as vBulletin 3's front page did (owner,
+            # 3 Dec 2026); every other page: the way there on the first line, the page itself on the second
+            + ((' &gt; ' + nav if nav else '') + f'</span><br><img src="{up}forum/img/navbits_finallink.gif" alt="" width="30" height="15"> '
+               f'<strong class="tf-here">{esc(last)}</strong>' if len(crumbs) > 1 else f' &gt; <strong class="tf-here">{esc(last)}</strong></span>')
+            + f'</div>{find}</nav>'
             f'<main class="tf-main">{body}</main>'
             f'<footer class="tfoot tf-foot"><a href="{up}forum/index.html">Timeline forum</a> - <a href="{up}index.html">Timeline</a> - '
             f'<a href="https://anarchaeology.github.io/">Anarchaeology</a> - <a href="#top">Top</a></footer></div>'
