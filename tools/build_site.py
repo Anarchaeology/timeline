@@ -301,7 +301,7 @@ for kind, name, d, v in _seq:
 if _breaks: sys.exit('The timeline is out of order:\n  ' + '\n  '.join(_breaks))
 # Eras: each begins at its launch event and runs to the next, in the timeline's own order (owner, 1 Dec 2026: an era
 # filter beside the year). Every version and event gets its era; year headings show when anything under them does.
-ERAS = [('beta', 'Beta', None), ('launch', 'Launch', 'Anarchy Online launches in North America and the Nordic countries'),
+ERAS = [('beta', 'Beta', None), ('launch', 'Launch', 'AO launches in North America and the Nordic countries'),
         ('nw', 'Notum Wars', 'Notum Wars launches'), ('sl', 'Shadowlands', 'Shadowlands launches'),
         ('ai', 'Alien Invasion', 'Alien Invasion launches'), ('le', 'Lost Eden', 'Lost Eden launches'),
         ('lox', 'Legacy of the Xan', 'Legacy of the Xan launches'),
