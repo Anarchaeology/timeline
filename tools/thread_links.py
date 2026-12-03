@@ -136,9 +136,11 @@ def later_thread(tid):
             t['board'] = t['board'] or (html.unescape(bb[-1]) if bb else '')
             pt = re.search(r'Page 1 of (\d+)', s)
             t['pages_total'] = int(pt.group(1)) if pt else 0      # the forum's own page count
+            rp = re.search(r'Results 1 to (\d+) of \d+', s)       # its posts per page, for a thread missing middle pages
+            t['per_page'] = int(rp.group(1)) if rp else 0
         if '<!-- post #' in s and not POST.search(s):          # a copy saved in 2008-2014, the forum's layout then
             for p in mid_posts(s):
-                if p['pid'] not in seen: seen.add(p['pid']); t['posts'].append(p)
+                if p['pid'] not in seen: seen.add(p['pid']); t['posts'].append(dict(p, pg=n))
             continue
         for pid, p in POST.findall(s):
             if pid in seen: continue
@@ -148,8 +150,30 @@ def later_thread(tid):
             dd = re.search(r'class="date"[^>]*>(.*?)</span>\s*</span>', p, re.S) or re.search(r'class="date"[^>]*>(.*?)</span>', p, re.S)
             b = re.search(r'<blockquote class="postcontent restore[^"]*">(.*?)</blockquote>', p, re.S)
             if b: t['posts'].append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
-                                         d=when(plain(dd.group(1))) if dd else '', h=b.group(1), pid=pid, av=avatar_of(p)))
+                                         d=when(plain(dd.group(1))) if dd else '', h=b.group(1), pid=pid, av=avatar_of(p), pg=n))
     return t
+def page_gaps(t):
+    """For a thread whose saved pages skip some in the middle (371994: pages 1, 5 and 6 of 6), each post's number on the
+    forum and the runs of pages not saved; None for every other thread, which keeps counting its posts from 1 (code
+    review of #4, 3 Dec 2026: "the first 59 of 119" numbered straight across the missing pages 2-4)."""
+    pp, ps = t.get('per_page', 0), t['posts']
+    pgs = sorted({p.get('pg') for p in ps if p.get('pg')})
+    # only when every post knows its page, the page size is known, and the pages saved don't simply run 1, 2, 3...
+    if not pp or not pgs or any(not p.get('pg') for p in ps) or pgs == list(range(1, len(pgs) + 1)):
+        return None
+    nums, k = [], collections.Counter()
+    for p in ps:
+        k[p['pg']] += 1
+        nums.append((p['pg'] - 1) * pp + k[p['pg']])
+    total_pages = max(t.get('pages_total', 0), pgs[-1])
+    missing = [x for x in range(1, total_pages + 1) if x not in pgs]
+    runs = []
+    for x in missing:
+        if runs and runs[-1][1] == x - 1: runs[-1][1] = x
+        else: runs.append([x, x])
+    return dict(nums=nums, pages=pgs, runs=runs, per_page=pp, total_pages=total_pages)
+def and_list(xs): return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+def page_run(a, b): return f'page {a}' if a == b else f'pages {a}–{b}'
 def funcom_thread(tid, slug):
     t = dict(title='', board='forums.funcom.com', original=f'https://forums.funcom.com/t/{slug or "-"}/{tid}', posts=[])
     if tid not in topics: return t
@@ -254,7 +278,9 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
     # a thread saved only in part says so: "113 posts, the first 20 saved"
     n_ = len(t['posts']); posts_word = lambda k: f'{k} post' + ('' if k == 1 else 's')
     saved_pages = len({x[0] for x in pages.get(key[1:], [])}) if key.startswith('F') else 0
-    count = (f'{total} posts, the first {n_} saved' if total > n_ else
+    gaps = page_gaps(t)
+    count = (f'{total} posts, {n_} saved' if gaps and total > n_ else
+             f'{total} posts, the first {n_} saved' if total > n_ else
              f'{posts_word(n_)} saved, page 1 of {t["pages_total"]}' if t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1 else posts_word(n_))
     started = t['posts'][0]['d']
     # No line under the title (owner, 2 Dec 2026: "super distracting"): the date is the first post's, the count is in the
@@ -265,7 +291,15 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
     where = ("Funcom's forum archive" if 'forums-archive.' in (o or '') else "Funcom's forum")
     src = (f'<a href="{esc(o)}">The saved copy</a> ({where}, saved by the Wayback Machine in {ts.group(1)})' if ts else
            f'<a href="{esc(o)}">The original</a> ({where})' if o else '')
-    part = (f'Only the first {n_} of its {total} posts were saved. ' if total > n_ else
+    if gaps:     # "Only pages 1, 5 and 6 of its 6 were saved: posts 1–20 and 81–119."
+        spans, i = [], 0
+        while i < len(gaps['nums']):
+            j = i
+            while j + 1 < len(gaps['nums']) and gaps['nums'][j + 1] == gaps['nums'][j] + 1: j += 1
+            spans.append(f'{gaps["nums"][i]}–{gaps["nums"][j]}' if j > i else f'{gaps["nums"][i]}'); i = j + 1
+    part = (f'Only page{"s" if len(gaps["pages"]) > 1 else ""} {and_list([str(x) for x in gaps["pages"]])} of its {gaps["total_pages"]} '
+            f'{"were" if len(gaps["pages"]) > 1 else "was"} saved: post{"s" if len(t["posts"]) > 1 else ""} {and_list(spans)}. ' if gaps else
+            f'Only the first {n_} of its {total} posts were saved. ' if total > n_ else
             f'Only page 1 of its {t["pages_total"]} was saved. ' if t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1 else '')
     if t.get('notes') and cur == n: part += ' '.join(t['notes']) + ' '
     foot = part + src
@@ -278,8 +312,17 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
     foot = f'<p class="smallfont tf-source">{foot}</p>' if foot else ''
     first = (cur - 1) * PER_PAGE
     # each post keeps its forum id as an anchor (p<id>), so an event can point at one post: t/F610384-5.html#p6177530
-    posts = ''.join(S.post(first + i + 1, p['a'], p['ut'], nice(p['d']), clean(p['h']), p.get('pid', ''),
-                           p.get('av', '') if S.has_avatar(site, p.get('av', '')) else '', '../', p.get('t', ''))
+    # a thread missing middle pages numbers each post as the forum did, with a line where pages are missing
+    def gap_before(i):
+        if not gaps or i == 0: return ''
+        a, b = t['posts'][i - 1]['pg'], t['posts'][i]['pg']
+        if b <= a + 1: return ''
+        pp = gaps['per_page']
+        return (f'<div class="thead smallfont tf-gap" data-pagefind-ignore style="padding:4px 6px;margin:6px 0">'
+                f'{page_run(a + 1, b - 1).capitalize()} (posts {a * pp + 1}–{(b - 1) * pp}) {"was" if b - a == 2 else "were"} not saved.</div>')
+    posts = ''.join(gap_before(first + i)
+                    + S.post(gaps['nums'][first + i] if gaps else first + i + 1, p['a'], p['ut'], nice(p['d']), clean(p['h']), p.get('pid', ''),
+                             p.get('av', '') if S.has_avatar(site, p.get('av', '')) else '', '../', p.get('t', ''))
                     + added_note(p.get('pid'))
                     for i, p in enumerate(t['posts'][first:first + PER_PAGE]))
     posts = post_html.repair(posts)        # a quoted emoji lost here and whole in another saved page's post
