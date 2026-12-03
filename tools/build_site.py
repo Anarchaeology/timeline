@@ -460,7 +460,6 @@ for v in shown:
         t = ''.join(p.out)
     if v in P.LINES: t += '\n' + md_plain(P.LINES[v]['text'])
     search[v] = '\n'.join(x for x in (re.sub(r'\s+', ' ', l).strip() for l in t.split('\n')) if x)
-for e in events: search['event:' + e['date']] = (e['marker'] + ' ' + e['page_line']).lower()
 json.dump(search, open(os.path.join(out, 'data', 'search.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)
 import shutil

@@ -109,7 +109,7 @@ def text_html(text, date='', at=None):
         want = ind + 1 if item else 0
         while len(stack) > want: o.append('</ul>'); stack.pop()
         while len(stack) < want: o.append('<ul>'); stack.append(1)
-        o.append(f'<li{dl}>{body}</li>' if item else (f'<h4{dl}>{body[3:-4]}</h4>' if re.fullmatch(r'<b>.*</b>:?', body) else f'<p{dl}>{body}</p>'))
+        o.append(f'<li{dl}>{body}</li>' if item else (f'<h4{dl}>{re.fullmatch(r"<b>(.*)</b>:?", body).group(1)}</h4>' if re.fullmatch(r'<b>.*</b>:?', body) else f'<p{dl}>{body}</p>'))
     o += ['</ul>'] * len(stack)
     return '\n'.join(o)
 

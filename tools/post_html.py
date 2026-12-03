@@ -181,7 +181,9 @@ def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
                 k = find(name, {'table'} if name not in ('td', 'th') else {'table', 'td', 'th'} - {name})
                 if k >= 0: close_to(k); out.append(f'</{name}>')
             elif name in SPECIAL:
-                k = find(name, SCOPE - {name})
+                # </li> looks no further than the nearest list, as a browser does (code review, 2 Dec 2026: it closed
+                # across a <ul> and left the post's own elements open)
+                k = find(name, (SCOPE | {'ul', 'ol'}) if name == 'li' else SCOPE - {name})
                 if k >= 0: close_to(k); out.append(f'</{name}>')
             else:                                          # span, sub...: up to the nearest block
                 k = find(name, SPECIAL)
@@ -195,7 +197,9 @@ def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
             if an in ('href', 'src'):
                 if an == 'src' and name in ('img', 'iframe'):
                     if name == 'iframe':
-                        if re.match(r'(?:https?:)?//(?:www\.)?youtube(?:-nocookie)?\.com/embed/[\w-]+(?:[?][\w=&;.-]*)?$', _url(v), re.I): src = _url(v)
+                        # YouTube's privacy-enhanced address: no cookies until the video is played (owner, 2 Dec 2026)
+                        m = re.match(r'(?:https?:)?//(?:www\.)?youtube(?:-nocookie)?\.com/(embed/[\w-]+(?:[?][\w=&;.-]*)?)$', _url(v), re.I)
+                        if m: src = 'https://www.youtube-nocookie.com/' + m.group(1)
                         continue
                     m = re.search(r'/images/smilies/([\w-]+\.gif)$', v)
                     if m: v = smiley(m.group(1)) or ''
@@ -223,8 +227,11 @@ def sanitize(h, smiley=lambda name: None, item_link=lambda url: None):
             out.append(outside(src, dict(a), find('a') >= 0))
             continue
         text = ''.join(f' {an}="{html.escape(v)}"' for an, v in a)
-        if name == 'iframe': out.append(f'<iframe{text}></iframe>'); continue
+        if name == 'iframe': out.append(f'<iframe loading="lazy"{text}></iframe>'); continue
         if name == 'img': out.append(f'<img loading="lazy"{text}>'); continue
+        if name == 'hr':                                   # a rule ends an open paragraph too
+            k = find('p', SCOPE)
+            if k >= 0: close_to(k)
         if name in VOID: out.append(f'<{name}{text}>'); continue
         # what a browser closes by itself when this starts
         if name == 'li':

@@ -51,10 +51,14 @@ def preview(title):
     return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
             f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
             '<meta name="twitter:card" content="summary">')
-# a post can run no script, whatever it held (code review): every page but search.html tells the browser to run none,
-# and a thread's page only this site's own files (mark.js, which marks what a search found; owner, 2 Dec 2026)
-POLICY = ('<meta http-equiv="Content-Security-Policy" content="script-src \'none\'; object-src \'none\'; base-uri \'none\'; '
-          'frame-src https://www.youtube.com https://www.youtube-nocookie.com; form-action \'self\'">')
+# a post can run no script and load nothing from elsewhere, whatever it held (code review): every page tells the
+# browser what it may load. Scripts: none, a thread's page this site's own (mark.js, which marks what a search found;
+# owner, 2 Dec 2026), the search page Pagefind's. Pictures, styles and the rest from this site only (the main site's
+# for a hand-added picture; data: for Pagefind's search icon, never a post's: post_html.py drops data: addresses);
+# frames only YouTube's privacy-enhanced player (post_html.py writes every video so).
+POLICY = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'none\'; '
+          'img-src \'self\' data: https://anarchaeology.github.io; style-src \'self\' \'unsafe-inline\'; object-src \'none\'; '
+          'base-uri \'none\'; frame-src https://www.youtube-nocookie.com; form-action \'self\'">')
 def page(title, up, crumbs, body, head_extra='', search=True, thread=False):
     """A whole page. up: the path from the page to SITE ('../' for SITE/t and SITE/forum). crumbs: [(label, href)], the
     last one the page itself (no link)."""
@@ -63,9 +67,11 @@ def page(title, up, crumbs, body, head_extra='', search=True, thread=False):
     find = (f'<form class="find" action="{up}forum/search.html" role="search"><input type="search" name="q" '
             f'placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form>') if search else ''
     policy = POLICY.replace("script-src 'none'", "script-src 'self'") if thread else POLICY
+    # the search page: Pagefind's scripts and its WebAssembly, from this site (code review, 2 Dec 2026: it had no policy)
+    if not search: policy = POLICY.replace("script-src 'none'", "script-src 'self' 'wasm-unsafe-eval'")
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title) + " - " if title != "Timeline forum" else ""}Timeline forum - Anarchaeology</title>'
-            f'{policy if search else ""}{preview(title)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}'
+            f'{policy}{preview(title)}<link rel="icon" type="image/gif" href="{up}forum/img/bullet.gif"><link rel="stylesheet" href="{up}forum/forum.css">{head_extra}'
             + (f'<script src="{up}forum/mark.js" defer></script>' if thread else '') + f'</head>'
             f'<body class="tf"><a id="top"></a>'
             f'<header class="tf-top"><a class="tf-logo" href="{up}forum/index.html"><img src="{up}forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a>'

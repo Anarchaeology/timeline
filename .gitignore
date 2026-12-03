@@ -41,8 +41,7 @@ harvest/tags/*
 !harvest/tags/results/
 # each line id with a fingerprint of its text, so tag readings follow the text when notes change (tools/note_lines.py)
 !harvest/tags/line_ids.tsv
-!harvest/tags/review_in/
-harvest/tags/review_in/*
-!harvest/tags/review_in/*.md
 tools/aodb_export/**/bin/
 tools/aodb_export/**/obj/
+# not the Timeline's: the main site's landing-page mock (kept here, unpublished)
+mock/
