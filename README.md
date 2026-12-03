@@ -26,8 +26,9 @@ Not affiliated with Funcom. Anarchy Online is a trademark of Funcom.
 | `tools/` | the Python that gathers, files, tags and builds (and `forum.css`, the forum's look) |
 | `harvest/` | the hand-made data: the versions' decided dates and notes, events and their sources, tag readings, Funcom's Discord notes |
 
-The raw downloads the tools read (hundreds of megabytes) aren't in the repository, and some tools also read the forum
-archive's repository beside this one, so the site can't be rebuilt from this repository alone.
+The raw downloads the tools read (hundreds of megabytes) aren't in the repository. The timeline and version pages build
+from the repository alone; the forum threads, articles and search also need the downloads and the forum archive's
+repository (see below).
 
 ## The build
 
@@ -43,3 +44,27 @@ python -m http.server 8142
 ```
 
 then open http://localhost:8142/docs/index.html.
+
+## Setting up on a new computer
+
+You need Python 3.12, and for the whole build Node.js too (the build runs Pagefind 1.3.0 through npx: run
+`npx pagefind@1.3.0 --version` once to fetch it).
+
+To change events and their wording, tag rulings or the front end, a clone is enough. Rebuild the tag files once (they are made from the
+tag readings and rulings in `harvest/tags/results`), then build the timeline and version pages:
+
+```
+python -I tools/note_lines.py harvest
+python -I tools/tags_merge.py harvest
+python -I tools/build_site.py harvest docs
+```
+
+The whole build (`tools/build_all.py`, above), and any change to the notes themselves, also needs:
+
+- the downloads, inside `harvest`: copy them in from the `harvest` folder of the latest backup zip of this repository, without
+  overwriting what git holds: `robocopy <unzipped backup>\anarchaeology-patch-notes\harvest harvest /E /XC /XN /XO`
+- `ao_forum_harvest`, the forum archive's build input, in a folder beside this repository's: unzip it from its own
+  backup zip
+- `anarchaeology-forums`, beside it too: a clone of [the forum archive's repository](https://github.com/Anarchaeology/forums)
+
+If anything is missing, the build stops and lists what is missing and where it comes from.

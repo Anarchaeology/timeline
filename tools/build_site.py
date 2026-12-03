@@ -9,8 +9,10 @@
 import sys, os, re, json, html, csv, collections
 from html.parser import HTMLParser
 harvest, out = sys.argv[1], sys.argv[2]
-sys.argv = [sys.argv[0], harvest, os.path.join(harvest, 'plain')]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from inputs import need
+need(harvest, 'tags')
+sys.argv = [sys.argv[0], harvest, os.path.join(harvest, 'plain')]
 import plain_pages as P
 from aoprof import PROF
 

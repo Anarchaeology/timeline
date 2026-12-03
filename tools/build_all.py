@@ -5,6 +5,9 @@
 import sys, os, subprocess, shutil
 harvest, site = sys.argv[1:3]
 here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from inputs import need
+need(harvest, 'downloads', 'forum_harvest', 'archive', *(() if '--notes' in sys.argv else ('tags',)), npx=True)
 def run(*cmd):
     print('>', *cmd, flush=True)
     if subprocess.run(cmd).returncode: sys.exit(f'build_all.py: stopped, {cmd[2] if cmd[0] == sys.executable else cmd[0]} failed')

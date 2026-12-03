@@ -17,6 +17,10 @@ harvest/inventory/*
 # gathered by hand or by research, not rebuilt by a tool: the 2001-07 developer letters and the 18.7 rebalance candidates
 !harvest/inventory/dev_letters_extra.tsv
 !harvest/inventory/rebalance_candidates.tsv
+# read by build_site.py, so a version page or event can be changed from git alone (owner, 2 Dec 2026): the developers'
+# letters list (written by tools/dev_letters.py, kept current by each full build) and the launcher's 51 update pages
+!harvest/inventory/dev_letters.tsv
+!harvest/launcher/
 !harvest/ftp/
 # The owner's thread-sorting decisions and the lists they were made from (owner, 2 Dec 2026: track them; they can't be
 # re-derived, and thread_links.py reads taste_sort.tsv and funcom_presort.tsv): small, thread ids and titles only
