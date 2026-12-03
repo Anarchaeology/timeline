@@ -463,11 +463,23 @@
     ready = true; syncUrl();
     const toRow = v => { const li = v && list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
       if (li) window.scrollTo({ top: li.getBoundingClientRect().top + scrollY - $('.controls').offsetHeight - 8, behavior: 'instant' }); };
-    if (kept && kept.y != null) window.scrollTo({ top: kept.y, behavior: 'instant' });
-    else if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
-    else if (was) toRow(lineVersion(was));
-    else if (anchor) document.getElementById(anchor).scrollIntoView({ block: 'start', behavior: 'instant' });
-    else if (open.length) toRow(open[0]);
+    const place = () => {
+      if (kept && kept.y != null) window.scrollTo({ top: kept.y, behavior: 'instant' });
+      else if (el) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      else if (was) toRow(lineVersion(was));
+      else if (anchor && document.getElementById(anchor)) document.getElementById(anchor).scrollIntoView({ block: 'start', behavior: 'instant' });
+      else if (open.length) toRow(open[0]);
+    };
+    place();
+    // the pinned search area and the fonts can still change height after this, which left a linked row under the
+    // search (browser test, 2 Dec 2026): back to it once they have settled, unless the reader has moved already
+    let moved = false;
+    const mark = () => { moved = true; };
+    for (const t of ['wheel', 'touchmove', 'keydown', 'mousedown']) addEventListener(t, mark, { passive: true, once: true });
+    const again = () => { if (!moved) place(); };
+    requestAnimationFrame(() => requestAnimationFrame(again));
+    if (document.readyState !== 'complete') addEventListener('load', again, { once: true });
+    if (document.fonts) document.fonts.ready.then(again);
   }
   // a page the browser kept whole (its back-forward cache) is already as it was left; otherwise the address says
   // what to show (read again: the browser may put the form back after this script ran)
