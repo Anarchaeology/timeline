@@ -57,6 +57,9 @@ SCOPE = {'table', 'td', 'th', 'caption'}
 
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
 MASKED = '[e-mail address removed]'
+# not a person's address: a file name (a virus page, "w32.sircam.worm@mm.html"), a role-play address in the game's
+# world ("...@eco.omni-tech.com.rk") or a placeholder ("null@null.null"); as the forum archive's BuildForum.cs
+NOT_ADDRESS = re.compile(r'\.(?:s?html?|php\d?|aspx?|jsp|cgi|jpe?g|gif|png|bmp|txt|exe|zip|rk|atlantean|null|xxx)$', re.I)
 def own_mail(a):
     """Funcom's addresses (and a shop's desk for Funcom), not a person's."""
     who, _, dom = a.lower().rstrip('.').partition('@')
@@ -67,7 +70,7 @@ def mask(t):
     if '@' not in t:                                     # "@" written as an entity
         u = re.sub(r'&(?:#64|#[xX]40|commat);', '@', t)
         return mask(u) if EMAIL.search(u) else t
-    return EMAIL.sub(lambda m: m.group(0) if own_mail(m.group(0)) else MASKED, t)
+    return EMAIL.sub(lambda m: m.group(0) if own_mail(m.group(0)) or NOT_ADDRESS.search(m.group(0)) else MASKED, t)
 
 # as in an attribute: an entity without its ";" stays ("?id=1&copy=2")
 def unesc(v): return re.sub(r'&(?:#\d+;?|#[xX][0-9a-fA-F]+;?|\w+;)', lambda m: html.unescape(m.group(0)), v)
@@ -270,4 +273,4 @@ def outside(src, a, linked):
     return words if linked else f'<a href="{html.escape(mask_query(src))}" rel="nofollow">{words}</a>'
 def mask_query(u):
     """A link's address with a person's e-mail address in it (a search, a form): masked too."""
-    return EMAIL.sub(lambda m: m.group(0) if own_mail(m.group(0)) else 'removed', u) if '@' in u and not re.match(r'\s*mailto:', u, re.I) else u
+    return EMAIL.sub(lambda m: m.group(0) if own_mail(m.group(0)) or NOT_ADDRESS.search(m.group(0)) else 'removed', u) if '@' in u and not re.match(r'\s*mailto:', u, re.I) else u
