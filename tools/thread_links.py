@@ -52,8 +52,11 @@ for _r in csv.DictReader(open(_dt, encoding='utf-8'), delimiter='	') if os.path.
 _ann = os.path.join(harvest, 'events', 'directors', 't612052_20140831015512.html')
 if os.path.exists(_ann) and '612052' not in pages:
     pages['612052'].append((1, _ann, 'https://web.archive.org/web/20140831015512/http://forums.anarchy-online.com/showthread.php?t=612052'))
-# threads saved whole by other research, page by page as <folder>/p<n>.html: Lilgatester's 6-slot belt (560681)
-EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester')}
+# threads saved whole or in part by other research, page by page as <folder>/p<n>.html: Lilgatester's 6-slot belt
+# (560681); Nichi's level 60 Slayerdroid (371994: pages 1, 5 and 6 only, from the 2025, 2013 and 2016 copies; the 2006
+# copies of pages 2-4 are forum error pages)
+EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester'),
+         '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible')}
 for tid, (folder, wb) in EXTRA.items():
     d = os.path.join(harvest, folder)
     for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
