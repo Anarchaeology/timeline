@@ -282,10 +282,14 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
     posts = post_html.repair(posts)        # a quoted emoji lost here and whole in another saved page's post
     body = (S.pager(key, n, cur) + f'<div data-pagefind-body>{filters(board, started)}'
             f'<h2 hidden data-pagefind-meta="title">{esc(t["title"])}{f" (page {cur})" if cur > 1 else ""}</h2>{bar}{posts}</div>' + S.pager(key, n, cur) + foot)
-    # a shared link's card: who started it, when, how many replies (owner, 3 Dec 2026: facts, never the post's words)
+    # a shared link's card: who started it, when, how many replies (owner, 3 Dec 2026: facts, never the post's words).
+    # A thread not saved whole, with no count of its own (only page 1 of several, the archive's lost pages or later
+    # replies), says how many posts were saved instead (owner, 3 Dec 2026, after the code review of #3)
     replies = max(total, n_) - 1
+    unknown = total <= n_ and (t.get('partial') or (t.get('pages_total', 0) > max(1, saved_pages) and saved_pages == 1))
     card = (f"Started by {t['posts'][0]['a']} on {nice(started[:10])}, "
-            + ('no replies' if replies < 1 else '1 reply' if replies == 1 else f'{replies:,} replies')
+            + (('1 post' if n_ == 1 else f'{n_:,} posts') + ' saved' if unknown else
+               'no replies' if replies < 1 else '1 reply' if replies == 1 else f'{replies:,} replies')
             + ". From Funcom's Anarchy Online forums, linked from the Timeline.")
     return S.page(t["title"], "../", crumbs(board, t["title"]), body, thread=True, desc=card, head_extra=
                   info(key, board, t['title'], t['posts'][0]['a'], started, max(total, n_), versions, n))
@@ -338,7 +342,8 @@ def archive_thread(k, hosted):
     gap, later, notes = j.get('gapAfter') or 0, j.get('later') or 0, []
     if gap: notes.append("The last page of this thread wasn't saved." if gap == 1 else f"The last {gap} pages of this thread weren't saved.")
     if later: notes.append(f"This thread continued after 2003; its {later:,} later {'reply isn' if later == 1 else 'replies aren'}'t part of this archive.")
-    return dict(title=j.get('title', ''), board=j.get('board', ''), original=j.get('saved', ''), posts=posts, notes=notes)
+    return dict(title=j.get('title', ''), board=j.get('board', ''), original=j.get('saved', ''), posts=posts, notes=notes,
+                partial=bool(gap or later or any('gap' in p_ for p_ in j['posts'])))
 # ---------- the threads, by version ----------
 slugs = {}
 for l in open(os.path.join(harvest, 'funcom_presort.tsv'), encoding='utf-8'):
