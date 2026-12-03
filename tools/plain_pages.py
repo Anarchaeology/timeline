@@ -356,8 +356,8 @@ SOURCES = [
     ('p', 'Funcom often changed the game servers between patches without a new version number. Those changes are '
           'listed on the page of the version that was live at the time.'),
     ('h2', 'Left out'),
-    ('p', "Notes for the test server, which often changed before going live (except where the test steps' notes are all "
-          "there is, as for 12.6); Funcom's German translations of the notes; and its forum posts announcing downtime."),
+    ('p', "Notes for the test server were left out, since they often changed before going live (unless they are all "
+          "there is, as for 12.6), as were Funcom's German translations of the notes, and its forum posts announcing downtime."),
     ('h2', 'Every copy'),
     ('p', 'The full list of copies found, with their dates and links, is in [copies.csv](copies.csv), for anyone who wants '
           'to check the work.'),
