@@ -369,10 +369,15 @@ LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['e
 LABEL['patches'] = 'Patches'; GROUP['Topics'].insert(1, 'patches'); TAG_VERSIONS['patches'] = len(shown)
 # a line's tags go on the element showing it (plain_pages.tidy): a line joined into the one before adds its tags to
 # that row ("data-also"), and each part of a line shown as several items carries the line's tags ("1/29.2")
+# Tags a shown part doesn't hold the words for (code review, 3 Dec 2026): 11.1's line 1/27 starts with the end of
+# 1/26's sentence ("submachine gun the fixers get"), shown joined to 1/26, which has Fixer and Weapons itself; of
+# 14.6's line 1/29, only the fourth part names Special Arrows.
+NOT_ON_PART = {('11.1', '1/27'): {'fixer', 'weapons'}, ('14.6', '1/29'): {'weapon-specials'},
+               ('14.6', '1/29.2'): {'weapon-specials'}, ('14.6', '1/29.3'): {'weapon-specials'}}
 def shown_tags(v):
     have, out = TAGS[v], {}
     for el, also in re.findall(r'data-l="([^"]+)"(?: data-also="([^"]+)")?', notes_html(v)):
-        ts = set(have.get(el.split('.')[0], ())).union(*(have.get(a, ()) for a in also.split()))
+        ts = set(have.get(el.split('.')[0], ())).union(*(have.get(a, ()) for a in also.split())) - NOT_ON_PART.get((v, el), set())
         if ts: out[el] = ts
     shown_ids = {k.split('.')[0] for k in out}
     for sl, ts in have.items():          # a line on no element of its own (a preamble the timeline hides) keeps its tags
