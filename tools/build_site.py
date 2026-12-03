@@ -23,14 +23,14 @@ os.makedirs(os.path.join(out, 'data'), exist_ok=True)
 def plain(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
 def md_plain(t):
     t = re.sub(r'"([^"]+)":(?:https?:|email:|/)\S+?(?=[.,;)]?(?:\s|$))', r'\1', t)      # the launcher's "words":link
-    return re.sub(r'\*\*|^- ', '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
+    return re.sub(r'\*\*|^(?:- |\* |o (?=[A-Z"/])|§ )', '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
 
 def snippet(v):
     j = P.J[v]
     own = [n for n in j['notes'] if not n['filed'].startswith('dated update')]
     if own:
         text = own[0]['text'].split('\n')[P.lead_lines(own[0]['text'], v, own[0]['date']):]      # without Funcom's "Patch Date: ..."
-        items = [md_plain(l.strip()) for l in text if l.strip()]
+        items = [md_plain(r[3]) for r in P.tidy('\n'.join(text)) if r[3].strip()]      # as the notes show
         s = ' · '.join(x for x in items[:3] if len(x) > 3)
     elif v in P.LINES: s = md_plain(P.LINES[v]['text'])
     else:

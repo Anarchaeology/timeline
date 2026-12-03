@@ -91,16 +91,37 @@ def source_line(srcs):
     if also: o += ' Also ' + esc(', '.join(also[:-1]) + (' and ' if len(also) > 1 else '') + also[-1]) + '.'
     return o + '</p>'
 
+def tidy(text):
+    """[[line number, indent, is an item, words]] as the notes show: the words and the line numbers left as saved
+    (owner, 3 Dec 2026). A source's own list marks ("o ", "* ", 11.3's "§ " under its "o " items) show as items; a
+    line that only finishes the sentence of the one before (cut at the source's line width) joins it; items run
+    together on one line show one by one."""
+    rows = []
+    raw = text.split('\n')
+    for n, l in enumerate(raw):
+        ind = (len(l) - len(l.lstrip(' '))) // 2
+        l = l.strip()
+        prev = raw[n - 1].strip() if n else ''
+        if (rows and re.match(r'[a-z]', l) and len(prev) >= 30 and not re.search(r'[.!?:;)]$', prev)
+                and not re.fullmatch(r'\*\*[^*]+\*\*:?', prev) and not re.match(r'(?:- |o |\* |§ )', l)):
+            first, *rest = re.split(r'(?<=[.!?:)])\s+-\s+(?=[A-Z"])', l)
+            rows[-1][3] += ' ' + first
+            rows += [[n, ind, True, r] for r in rest]
+            continue
+        m = re.match(r'(- |\* |o (?=[A-Z"/])|§ )', l)
+        if m and m.group(1) == '§ ': ind += 1
+        item = bool(m)
+        parts = re.split(r'(?<=[.!?:)])\s+-\s+(?=[A-Z"])', l[2:]) if item else [l]
+        rows += [[n, ind, item, p] for p in parts]
+    return rows
+
 def text_html(text, date='', at=None):
     # at = (set number, number of the text's first line): each line's element carries its id within the version,
     # data-l="set/line", the same numbering as the tags (note_lines.py), so the timeline can mark tagged lines
-    o, stack = [], []
-    for n, l in enumerate(text.split('\n')):
+    o, stack, rows = [], [], tidy(text)
+    for n, ind, item, l in rows:
         dl = f' data-l="{at[0]}/{at[1] + n}"' if at else ''
-        ind = (len(l) - len(l.lstrip(' '))) // 2
-        l = l.strip()
-        item = l.startswith('- ')
-        body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l[2:] if item else l))
+        body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l))
         # the launcher's own link markup ("here":http://...): a link to the Wayback Machine's copy nearest the notes'
         # date (the pages it names are gone), else just its words ("player feedback":email:..., relative links)
         wb = f"https://web.archive.org/web/{date.replace('-', '')}/" if date else 'https://web.archive.org/web/'
