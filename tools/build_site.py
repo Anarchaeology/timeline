@@ -252,23 +252,30 @@ def event_row(e):
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's people and owners (owner, 2 Dec 2026: staff, not players or tools; Tencent, 3 Dec): their own colour and a round marker
     # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
+    def what(u):
+        return (f'the note in {u[2:].split(".html")[0].split("#")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u
+                else 'the saved page' if 'web.archive.org' in u else 'the article' if re.match('t/A', u)
+                else 'the thread' if (u.startswith('t/') or 'forum' in u) else u.split('/')[2].removeprefix('www.'))
     if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
-        what = (f'the note in {u[2:].split(".html")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
-                else 'the article' if re.match('t/A', u) else 'the thread' if (u.startswith('t/') or 'forum' in u)
-                else u.split('/')[2].removeprefix('www.'))
-        return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what}" '
-                     f'aria-label="Open {what}: {title}">{link_icon(u)}</a></li>')
+        return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what(u)}" '
+                     f'aria-label="Open {what(u)}: {title}">{link_icon(u)}</a></li>')
     if not ls:
         return li + f'{when}<span class="title">{title}</span></li>'
+    # the event's own link beside its threads (over-equipping: the line in 14.2.1's notes) goes first, named for what it
+    # opens, with no post count; the summary counts threads only (owner, 3 Dec 2026: it showed as an empty "· 0 posts")
+    own = [x for x in ls if not x[0]]
+    ls = own + [x for x in ls if x[0]]
     # a list by profession shows every profession, the ones with no thread too (owner, 2 Dec 2026)
-    item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '') + f'<a href="{esc(x[1])}">{esc(x[0])}</a>'
-                      + f' <span class="why">· {x[2]} posts</span></li>')
+    item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '')
+                      + (f'<a href="{esc(x[1])}">{esc(what(x[1])[0].upper() + what(x[1])[1:])}</a></li>' if not x[0] else
+                         f'<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">· {x[2]} posts</span></li>'))
     rows_ = [item(x) for x in ls]
     if all(x[3] in PROF for x in ls):
         rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
                                          for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
-    return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{len(ls)} threads</span></summary>'
+    nt = len(ls) - len(own)
+    return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{nt} thread{"" if nt == 1 else "s"}</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
 # events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
