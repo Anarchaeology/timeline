@@ -340,9 +340,11 @@ SOURCES = [
           "from fan sites that copied Funcom's notes word for word for a few patches from 2001, and from the notes "
           "Funcom posted in its Discord server for some patches from 2018 to 2021."),
     ('h2', 'One copy of each'),
-    ('p', 'The same notes often appeared in several places, and were saved many times. Each set is shown once, from the '
-          'fullest copy. The source line under it links to the earliest saved copy and says where else the same notes '
-          'appeared. Where two copies differ, the other one is folded away beneath.'),
+    # (owner, 2 Dec 2026: the shown copy is Funcom's own where there is one; the link is the earliest copy's, saved if it was)
+    ('p', "The same notes often appeared in several places, and were saved many times. Each set is shown once: from "
+          "Funcom's own copy where there is one, else from the fullest. The source line under it names the earliest copy, "
+          "links to a saved copy of it where one exists, and says where else the same notes appeared. Where two copies "
+          "differ, the other one is folded away beneath."),
     ('h2', 'Dates'),
     ('p', "A version's date is the day it went live, as closely as the sources show: usually the day Funcom put the "
           'patch on its download server, or the day it posted the notes. Funcom\'s FTP server, ftp.funcom.com, still lists '
