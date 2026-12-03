@@ -359,8 +359,8 @@ SOURCES = [
     ('p', "Notes for the test server were left out, since they often changed before going live (unless they are all "
           "there is, as for 12.6), as were Funcom's German translations of the notes, and its forum posts announcing downtime."),
     ('h2', 'Every copy'),
-    ('p', 'The full list of copies found, with their dates and links, is in [copies.csv](copies.csv), for anyone who wants '
-          'to check the work.'),
+    ('p', 'Every copy of the notes shown here, with its date and link where known, is listed in [copies.csv](copies.csv), '
+          'for anyone who wants to check the work.'),
 ]
 o = [PAGE_TOP.format(title='How these notes were found')]
 for tag, t in SOURCES:
