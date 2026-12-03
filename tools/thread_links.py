@@ -282,7 +282,12 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
     posts = post_html.repair(posts)        # a quoted emoji lost here and whole in another saved page's post
     body = (S.pager(key, n, cur) + f'<div data-pagefind-body>{filters(board, started)}'
             f'<h2 hidden data-pagefind-meta="title">{esc(t["title"])}{f" (page {cur})" if cur > 1 else ""}</h2>{bar}{posts}</div>' + S.pager(key, n, cur) + foot)
-    return S.page(t["title"], "../", crumbs(board, t["title"]), body, thread=True, head_extra=
+    # a shared link's card: who started it, when, how many replies (owner, 3 Dec 2026: facts, never the post's words)
+    replies = max(total, n_) - 1
+    card = (f"Started by {t['posts'][0]['a']} on {nice(started[:10])}, "
+            + ('no replies' if replies < 1 else '1 reply' if replies == 1 else f'{replies:,} replies')
+            + ". From Funcom's Anarchy Online forums, linked from the Timeline.")
+    return S.page(t["title"], "../", crumbs(board, t["title"]), body, thread=True, desc=card, head_extra=
                   info(key, board, t['title'], t['posts'][0]['a'], started, max(total, n_), versions, n))
 
 # ---------- the 2001-03 threads, copied from the forum archive (owner, 2 Dec 2026: the Timeline forum holds them too) ----------
@@ -323,6 +328,8 @@ def archive_thread(k, hosted):
         if at: return f'{attr}="https://anarchaeology.github.io/forums/thread/{archive_file(at[0], at[1] // ARCHIVE_POSTS_PER_PAGE + 1)}#post{pid}'
         return f'{attr}="@gone'
     def body(h):
+        # the gallery moved to /photos/ (3 Dec 2026); a read-out of the archive from before then links its old place
+        h = h.replace('https://anarchaeology.github.io/#', 'https://anarchaeology.github.io/photos/#')
         h = re.sub(r'(href|src)="@(img/|t:[^"]+|p:\d+)', res, h)
         return re.sub(r'<a href="@gone[^"]*">(.*?)</a>', r'\1', h, flags=re.S)
     posts = [dict(a=p_.get('a', '?'), ut=p_.get('ut', ''), d=p_.get('d', ''), h=body(p_.get('h', '')), pid=str(p_.get('pid') or ''),
@@ -445,10 +452,11 @@ print(dict(counts), '- versions with threads:', len(links))
 def standalone_page(title, meta, who, role, date, body, key='A'):
     """A single text of Funcom's (a letter, a news story) as a thread of one post, on the articles board."""
     post = S.post(1, who, role, nice(date), body, '', '', '../')
-    return S.page(title, '../', crumbs('articles', title),
+    card = (f'By {who}, {nice(date[:10])}.' if who else f'{nice(date[:10])}.') + ' A Funcom article linked from the Timeline.'
+    return S.page(title, '../', crumbs('articles', title), desc=card, body=
                   f'<div data-pagefind-body>{filters("articles", date)}<h2 hidden data-pagefind-meta="title">{esc(title)}</h2>{post}</div>'
                   + f'<p class="smallfont tf-source">{meta}</p>',
-                  info(key, 'articles', title, who, date, 1, [], 1), thread=True)
+                  head_extra=info(key, 'articles', title, who, date, 1, [], 1), thread=True)
 def site_relative(body, ts, host):
     """Pictures and links relative to Funcom's old site, pointed at the Wayback copy of the day the page was saved."""
     base = f'https://web.archive.org/web/{ts}'

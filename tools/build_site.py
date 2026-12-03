@@ -91,8 +91,13 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
 TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
 def preview(title):
-    """What a shared link shows (owner, 2 Dec 2026), as the other sections' pages have."""
-    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
+    """What a shared link shows (owner, 2 Dec 2026), as the other sections' pages have. The card mirrors the page's
+    header (owner, 3 Dec 2026): the small line is the trail ("Anarchaeology / Timeline"), the title the page's own name
+    ("14.2.1"), read from the page title ("Anarchy Online 14.2.1 - Timeline - Anarchaeology")."""
+    parts = title.split(' - ')
+    site, name = ('Anarchaeology', 'Timeline') if len(parts) <= 2 else ('Anarchaeology / Timeline', parts[0].removeprefix('Anarchy Online '))
+    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="{esc(site)}"><meta property="og:title" content="{esc(name)}">'
             f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
             '<meta name="twitter:card" content="summary">')
 def head(title, depth, extra=''):
@@ -100,8 +105,17 @@ def head(title, depth, extra=''):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title)}</title>{preview(title)}<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
             f'<link rel="stylesheet" href="{up}site.css">{extra}</head>')
-CRUMBS = ('<p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" '
-          'alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="{up}index.html">Timeline</a>{more}</p>')
+# The masthead, the same in every section of the site: the logo two lines tall, beside the trail and the page's name,
+# then one line under it (owner, 3 Dec 2026). Site-relative links, so a local preview of the whole site stays local.
+def masthead(name, line, more=''):
+    return ('<a class="mark" href="/" aria-label="Anarchaeology, the front page"><img src="/logo.png" alt="" width="64" height="64"></a>'
+            f'<h1><span class="trail"><a href="/">Anarchaeology</a> <span class="sep">/</span>{more}</span> {name}</h1>{line}')
+# a page of the section other than the timeline: Anarchaeology / Timeline / its short name, and its line under it
+# (owner, 3 Dec 2026: short names, "Sources" and "Events", so every page has the same header)
+def text_top(name, line, timeline='./'):
+    return ('<header class="top"><div class="wrap masthead">'
+            + masthead(f'<span class="page">{esc(name)}</span>', f'<p class="lede">{line}</p>', f' <a href="{timeline}">Timeline</a> <span class="sep">/</span>')
+            + '</div></header>')
 
 # --- each version's own page ---
 # Forum threads about each version, linked out to where they live (thread_links.py writes data/forum_links.json)
@@ -190,9 +204,10 @@ for v in ALL:
     nav = (f'<nav class="prevnext">' + (f'<a href="{esc(prev_v)}.html" rel="prev">← {esc(prev_v)}</a>' if prev_v else '<span></span>')
            + (f'<a href="{esc(next_v)}.html" rel="next">{esc(next_v)} →</a>' if next_v else '') + '</nav>')
     badge = '' if own_notes(v) else f' <span class="badge">{BADGE["page"]}</span>'
-    bar = (f'<header class="bar"><div class="wrap">{CRUMBS.format(up="../", more="")}'
-           # the version number as the heading, the date beside it: no big "Anarchy Online" title (owner, 1 Dec 2026)
-           f'<div class="title-line"><h1>{esc(v)}</h1><p class="date">{date}{badge}</p></div>{evs}{nav}</div></header>')
+    # the version number as the page's name, its date as the line under it: no big "Anarchy Online" title (owner, 1 Dec 2026)
+    bar = (f'<header class="bar"><div class="wrap"><div class="masthead">'
+           + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
+           + f'</div>{evs}{nav}</div></header>')
     page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
             + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../version.js" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
@@ -395,8 +410,7 @@ tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="t
               '<button type="button" id="tagclear">Clear</button></p></div></details>')
 index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          # the title back (owner, 1 Dec 2026), its one sentence under it
-         f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="").replace("<span>/</span><a href=\"index.html\">Timeline</a>", "")}'
-         f'<h1>Timeline</h1><p class="lede">{esc(P.INDEX_INTRO)}</p></div></header>'
+         '<header class="top"><div class="wrap masthead">' + masthead('Timeline', f'<p class="lede">{esc(P.INDEX_INTRO)}</p>') + '</div></header>'
          '<main class="wrap"><section class="controls" aria-label="Search and filters">'
          '<div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
          '<button type="button" id="qclear">Clear</button></div>'
@@ -406,8 +420,8 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '<p id="count" class="count" aria-live="polite"></p></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
          # the two pages on where it all comes from, side by side at the foot (owner, 1 Dec 2026: unobtrusive)
-         '<footer class="wrap foot"><a href="sources.html">How these notes were found</a><span class="sep" aria-hidden="true"> · </span>'
-         '<a href="events.html">Where the events come from</a><span class="sep" aria-hidden="true"> · </span>'
+         '<footer class="wrap foot"><a href="sources.html">Sources</a><span class="sep" aria-hidden="true"> · </span>'
+         '<a href="events.html">Events</a><span class="sep" aria-hidden="true"> · </span>'
          '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
          '<script src="site.js" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
@@ -416,8 +430,8 @@ open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write
 src = ''.join(f'<{"h2" if t == "h2" else "p"}>' + re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', esc(x)) + f'</{"h2" if t == "h2" else "p"}>'
               for t, x in P.SOURCES[1:])
 open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').write(
-    head('How these notes were found - Timeline - Anarchaeology', 0) + '<body class="prose">'
-    f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="")}<h1>How these notes were found</h1></div></header>'
+    head('Sources - Timeline - Anarchaeology', 0) + '<body class="prose">'
+    + text_top('Sources', 'How these patch notes were found.') +
     f'<main class="wrap text">{src}</main></body></html>')
 
 # --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
@@ -444,9 +458,9 @@ ev_html = ''.join(
     f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link, esc(EV_SRC.get(e["marker"], "")))}</p></section>'
     for k, e in enumerate(sorted(events, key=lambda e: e['date']), 1))
 open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').write(
-    head('Where the events come from - Timeline - Anarchaeology', 0) + '<body class="prose">'
-    f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="")}<h1>Where the events come from</h1></div></header>'
-    '<main class="wrap text"><p>Every event on the timeline, in date order, with where it comes from and how its date is known.</p>'
+    head('Events - Timeline - Anarchaeology', 0) + '<body class="prose">'
+    + text_top('Events', 'Every event on the timeline with where it comes from and how its date is known.')
+    + '<main class="wrap text">'
     f'{ev_html}</main></body></html>')
 
 # --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
@@ -488,8 +502,8 @@ shutil.copyfile(os.path.join(harvest, 'plain', 'copies.csv'), os.path.join(out, 
 # absolute: the section lives at /timeline/
 open(os.path.join(out, '404.html'), 'w', encoding='utf-8', newline='\n').write(
     head('Page not found - Timeline - Anarchaeology', 0).replace('href="site.css"', 'href="/timeline/site.css"')
-    + f'<body class="prose"><header class="top"><div class="wrap">{CRUMBS.format(up="/timeline/", more="")}<h1>Page not found</h1></div></header>'
-    '<main class="wrap"><p>There is no page at this address. <a href="/timeline/">Back to the Timeline</a></p></main></body></html>')
+    + '<body class="prose">' + text_top('Page not found', 'There is no page at this address. <a href="/timeline/">Back to the Timeline</a>', '/timeline/')
+    + '</body></html>')
 # every line the notes show joined into the one before, or split into several items (plain_pages.tidy), for review:
 # a new or re-extracted note that trips the rules shows up here as a change (code review, 3 Dec 2026)
 with open(os.path.join(harvest, 'inventory', 'tidied.tsv'), 'w', encoding='utf-8', newline='\n') as f:
