@@ -219,7 +219,8 @@ PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
 THREAD_ICON = icon('M2.5 3h11v8H7.5L4.5 13.5V11h-2Z')
 OUTSIDE_ICON = icon('M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5')
 def link_icon(u):
-    if u.startswith('https://anarchaeology.github.io/forums/') or (u.startswith('t/') and not u.startswith('t/A')): return THREAD_ICON
+    # Funcom's letters and articles (t/A...) too: they are hosted in the Timeline forum (owner, 2 Dec 2026)
+    if u.startswith('https://anarchaeology.github.io/forums/') or u.startswith('t/'): return THREAD_ICON
     return OUTSIDE_ICON if u.startswith('http') else PAGE_ICON
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 def event_row(e):
