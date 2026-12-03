@@ -18,6 +18,18 @@ harvest/inventory/*
 !harvest/inventory/dev_letters_extra.tsv
 !harvest/inventory/rebalance_candidates.tsv
 !harvest/ftp/
+# The owner's thread-sorting decisions and the lists they were made from (owner, 2 Dec 2026: track them; they can't be
+# re-derived, and thread_links.py reads taste_sort.tsv and funcom_presort.tsv): small, thread ids and titles only
+!harvest/calibration_marks_*.tsv
+!harvest/calibration_sample*.tsv
+!harvest/prof_marks_*.tsv
+!harvest/prof_presort_*.tsv
+!harvest/taste_*.tsv
+!harvest/survivors_marks_*.tsv
+!harvest/funcom_presort.tsv
+!harvest/later_presort.tsv
+!harvest/legacy_presort.tsv
+!harvest/legacy_patch_threads.tsv
 # Funcom's patch notes posted in its Discord server, copied by hand by the owner (no saved copy exists anywhere else)
 !harvest/discord/
 !harvest/announcements/
