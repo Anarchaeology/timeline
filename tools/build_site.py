@@ -226,7 +226,8 @@ def link_icon(u):
     return OUTSIDE_ICON if u.startswith('http') else PAGE_ICON
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 def event_row(e):
-    ls = EVENT_LINKS.get(e['marker'], []) + ([['', e['link'], 0, '']] if e.get('link') else [])
+    ls = EVENT_LINKS.get(e['marker'], [])
+    if e.get('link') and e['link'] not in {x[1] for x in ls}: ls = ls + [['', e['link'], 0, '']]     # not twice when it is one of its threads
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
     # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
     # patch), linking that version's page; empty for events no one patch brought
