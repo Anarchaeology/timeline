@@ -20,6 +20,8 @@ harvest/inventory/*
 # read by build_site.py, so a version page or event can be changed from git alone (owner, 2 Dec 2026): the developers'
 # letters list (written by tools/dev_letters.py, kept current by each full build) and the launcher's 51 update pages
 !harvest/inventory/dev_letters.tsv
+# written by build_site.py: every note line the pages show joined or split, so a change to it shows in review
+!harvest/inventory/tidied.tsv
 !harvest/launcher/
 !harvest/ftp/
 # The owner's thread-sorting decisions and the lists they were made from (owner, 2 Dec 2026: track them; they can't be

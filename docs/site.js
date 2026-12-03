@@ -375,7 +375,7 @@
       sel.value = [...sel.options].some(o => o.value === v) ? v : '';
     onlyHits = p.get('only') === '1';
     for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked');
-    linked = /^[\d.]+\/\d+\/\d+$/.test(h) ? h : '';
+    linked = /^[\d.]+\/\d+\/\d+(\.\d+)?$/.test(h) ? h : '';     // "1/29.2": the second item shown from line 1/29
     anchor = !linked && h && document.getElementById(h) ? h : '';
     const open = (p.get('open') || '').split(',').filter(Boolean);
     if (linked && !open.includes(lineVersion(linked))) open.push(lineVersion(linked));
@@ -386,7 +386,9 @@
   function unlink() { linked = ''; anchor = ''; for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked'); }
   function lineEl(id) {
     const v = lineVersion(id), li = list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
-    return li && li.querySelector(`.notes [data-l="${CSS.escape(id.slice(v.length + 1))}"]`);
+    const l = CSS.escape(id.slice(v.length + 1));
+    // a line shown joined into the one before is found by its own number too (data-also), so older links still work
+    return li && (li.querySelector(`.notes [data-l="${l}"]`) || li.querySelector(`.notes [data-also~="${l}"]`));
   }
   function markLinked() {
     const el = linked && lineEl(linked);

@@ -1,0 +1,17 @@
+version	line	how	words as shown
+11.1	1/26	the start of 1/27 joined	Fixed wrong skill on the startup submachine gun the fixers get.
+13.5	1/1	joined 1/2	Fixed a visual bug with the weight system, your character will no longer appear as overweight.
+13.7	1/3	joined 1/4	We have had to reduce the effect of the stun nanos, since these trivialised combat when used in a certain manner. NPCs will now have an increased resi
+14.4.2	4/2	joined 4/3	We have made three optimisations to reduce lag in the most populated places.
+14.6	1/29.2	part 2 of 1/29	All weapons with "Bow" as primary attack skill will depend on Physical Initiative.
+14.6	1/29.3	part 3 of 1/29	All Bow-type weapons using "Rifle" as primary attack skill will depend on Ranged Init. The latter applies to crossbows. As part of the process we have
+14.6	1/29.4	part 4 of 1/29	It has been mentioned before, but again: Only Bows using "Bow" as their main attack skill will be able to fire Special Arrows. This means no crossbows
+14.7.1	1/12	joined 1/13	The Sentinels have taken control of Tir, and Omni-Tek employees will be shot on sight. Neutrals should be warned that some Sentinel officers are not t
+17.8	1/7	joined 1/8	Solo PVPranking records progress from kills achieved while engaging in PVP
+17.8	1/51	joined 1/52	In your F10 options menu you can now choose from new social clothing modes.
+18.0.2	1/3	joined 1/4	Based on character affecting changes in the LOX booster a new full IPR will be available to everyone. (Everyone will now have ONE full IPR..these are 
+18.3.1	1/23.2	part 2 of 1/23	Inbox size is 30 mails. If inbox is full, you can not receive more mail.
+18.5.3	1/9.2	part 2 of 1/9	Unredeemed and Redeemed Faction Package: 10000 should no longer set your faction lower than -50 000.
+18.6.6	1/4.2	part 2 of 1/4	The timed city upkeep warning is now removed.
+18.6.6	1/8.2	part 2 of 1/8	Aliens in Sector 10 are tired of players running too far away and will now return to their spawn point after 50 meters.
+18.6.6	1/8.3	part 3 of 1/8	Some monsters in Albtraum have gotten their powers diminished.

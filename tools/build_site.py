@@ -23,19 +23,19 @@ os.makedirs(os.path.join(out, 'data'), exist_ok=True)
 def plain(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
 def md_plain(t):
     t = re.sub(r'"([^"]+)":(?:https?:|email:|/)\S+?(?=[.,;)]?(?:\s|$))', r'\1', t)      # the launcher's "words":link
-    return re.sub(r'\*\*|^- ', '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
+    return re.sub(r'\*\*|^' + P.MARK.pattern, '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
 
 def snippet(v):
     j = P.J[v]
     own = [n for n in j['notes'] if not n['filed'].startswith('dated update')]
     if own:
         text = own[0]['text'].split('\n')[P.lead_lines(own[0]['text'], v, own[0]['date']):]      # without Funcom's "Patch Date: ..."
-        items = [md_plain(l.strip()) for l in text if l.strip()]
+        items = [md_plain(r[3]) for r in P.tidy('\n'.join(text)) if r[3].strip()]      # as the notes show
         s = ' · '.join(x for x in items[:3] if len(x) > 3)
     elif v in P.LINES: s = md_plain(P.LINES[v]['text'])
     else:
         later = j['notes']
-        s = md_plain(later[0]['text'].split('\n')[0]) if later else ''
+        s = md_plain((P.tidy(later[0]['text']) or [[0, 0, 0, '']])[0][3]) if later else ''      # as the notes show
     return s[:170] + ('…' if len(s) > 170 else '')
 
 # A one-line row shows a date only for a series name the live servers skipped (14.2 went live as 14.2.1: "on or before"
@@ -146,7 +146,7 @@ LINES_OF = {}
 def line_list(v):
     if v not in LINES_OF:
         LINES_OF[v] = [(m.group(2), norm(plain(m.group(3)))) for m in
-                       re.finditer(r'(?s)<(li|p|h4)[^>]*? data-l="(\d+/\d+)"[^>]*>(.*?)</\1>', notes_html(v))] if v in P.PAGE else []
+                       re.finditer(r'(?s)<(li|p|h4)[^>]*? data-l="(\d+/\d+(?:\.\d+)?)"[^>]*>(.*?)</\1>', notes_html(v))] if v in P.PAGE else []
     return LINES_OF[v]
 def norm(t): return re.sub(r'[^a-z0-9]+', ' ', html.unescape(t).lower()).strip()
 def line_hits(v, quote): return [(i, t) for i, t in line_list(v) if norm(quote) in t]
@@ -367,7 +367,23 @@ TAG_VERSIONS = collections.Counter(k for v in TAGS if v in _shown_set for k in s
 LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['events'] = len(events)
 # "Patches" beside it (owner, 2 Dec 2026): the same switch for the versions; its number is how many versions there are
 LABEL['patches'] = 'Patches'; GROUP['Topics'].insert(1, 'patches'); TAG_VERSIONS['patches'] = len(shown)
-json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in TAGS[v].items()} for v in TAGS if v in _shown_set}},
+# a line's tags go on the element showing it (plain_pages.tidy): a line joined into the one before adds its tags to
+# that row ("data-also"), and each part of a line shown as several items carries the line's tags ("1/29.2")
+# Tags a shown part doesn't hold the words for (code review, 3 Dec 2026): 11.1's line 1/27 starts with the end of
+# 1/26's sentence ("submachine gun the fixers get"), shown joined to 1/26, which has Fixer and Weapons itself; of
+# 14.6's line 1/29, only the fourth part names Special Arrows.
+NOT_ON_PART = {('11.1', '1/27'): {'fixer', 'weapons'}, ('14.6', '1/29'): {'weapon-specials'},
+               ('14.6', '1/29.2'): {'weapon-specials'}, ('14.6', '1/29.3'): {'weapon-specials'}}
+def shown_tags(v):
+    have, out = TAGS[v], {}
+    for el, also in re.findall(r'data-l="([^"]+)"(?: data-also="([^"]+)")?', notes_html(v)):
+        ts = set(have.get(el.split('.')[0], ())).union(*(have.get(a, ()) for a in also.split())) - NOT_ON_PART.get((v, el), set())
+        if ts: out[el] = ts
+    shown_ids = {k.split('.')[0] for k in out}
+    for sl, ts in have.items():          # a line on no element of its own (a preamble the timeline hides) keeps its tags
+        if sl not in shown_ids: out.setdefault(sl, ts)
+    return out
+json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
@@ -474,4 +490,11 @@ open(os.path.join(out, '404.html'), 'w', encoding='utf-8', newline='\n').write(
     head('Page not found - Timeline - Anarchaeology', 0).replace('href="site.css"', 'href="/timeline/site.css"')
     + f'<body class="prose"><header class="top"><div class="wrap">{CRUMBS.format(up="/timeline/", more="")}<h1>Page not found</h1></div></header>'
     '<main class="wrap"><p>There is no page at this address. <a href="/timeline/">Back to the Timeline</a></p></main></body></html>')
+# every line the notes show joined into the one before, or split into several items (plain_pages.tidy), for review:
+# a new or re-extracted note that trips the rules shows up here as a change (code review, 3 Dec 2026)
+with open(os.path.join(harvest, 'inventory', 'tidied.tsv'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('version\tline\thow\twords as shown\n')
+    for v in ALL:
+        for (w, lid), (how, words) in P.TIDIED.items():
+            if w == v: f.write(f'{v}\t{lid}\t{how}\t{words[:150]}\n')
 print('wrote', len(ALL), 'version pages and a timeline of', len(shown), 'versions and', len(events), 'events to', out)

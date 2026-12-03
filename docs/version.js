@@ -7,8 +7,9 @@
     let h = location.hash.slice(1);
     try { h = decodeURIComponent(h); } catch (err) {}        // a stray % is read as it is
     for (const x of notes.querySelectorAll('.linked')) x.classList.remove('linked');
-    if (!/^\d+\/\d+$/.test(h)) return;
-    const el = notes.querySelector(`[data-l="${h}"]`);
+    if (!/^\d+\/\d+(\.\d+)?$/.test(h)) return;                // "1/29.2": the second item shown from line 1/29
+    // a line shown joined into the one before is found by its own number too (data-also), so older links still work
+    const el = notes.querySelector(`[data-l="${h}"]`) || notes.querySelector(`[data-also~="${h}"]`);
     if (!el) return;                                         // the line isn't there (an old link): the page's top
     const det = el.closest('details'); if (det) det.open = true;
     el.classList.add('linked');

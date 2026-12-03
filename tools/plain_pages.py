@@ -91,16 +91,52 @@ def source_line(srcs):
     if also: o += ' Also ' + esc(', '.join(also[:-1]) + (' and ' if len(also) > 1 else '') + also[-1]) + '.'
     return o + '</p>'
 
+# a source's own list marks: "- ", "-Text" (12.2.7, 15.9), "* " (17.10.2), and the sub-items under an item: "-- "
+# (18.4.5), "o " (11.1, 11.3), and "§ " under an "o " (11.3)
+MARK = re.compile(r'(-- |- |\* |o (?=[A-Z"/])|§ |-(?=[A-Z"]))')
+RUN = re.compile(r'(?<=[.!?:])\s+-\s+(?=[A-Z"])')       # "...properly. - The timed city upkeep warning..."
+TIDIED, SHOWING = {}, ['']        # (version, line id) -> (how, words), for every row tidy() joined or split
+def tidy(text):
+    """[[line number, indent, is an item, words, part, joined line numbers, lines whose start joined it]] as the notes show: the words and the line
+    numbers left as saved (owner, 3 Dec 2026). A source's own list marks show as items (MARK); a line that only
+    finishes the sentence of the one before (cut at the source's line width) joins it, its number kept on the row (old
+    links and its tags still find it); items run together on one line show one by one, numbered as parts of it
+    (14.6's line 1/29: 1/29, 1/29.2, ...). build_site.py lists every join and split in inventory/tidied.tsv."""
+    rows, dash, o_ind = [], None, None
+    raw = text.split('\n')
+    for n, l in enumerate(raw):
+        ind = (len(l) - len(l.lstrip(' '))) // 2
+        l = l.strip()
+        prev = raw[n - 1].strip() if n else ''
+        if (rows and re.match(r'[a-z]', l) and len(prev) >= 30 and not re.search(r'[.!?:;)]$', prev)
+                and not re.fullmatch(r'\*\*[^*]+\*\*:?', prev) and not MARK.match(l)):
+            first, *rest = RUN.split(l)
+            rows[-1][3] += ' ' + first
+            if rest: rows[-1][6].append(n); rows += [[n, rows[-1][1], True, r, k + 1, [], []] for k, r in enumerate(rest)]
+            else: rows[-1][5].append(n)
+            continue
+        m = MARK.match(l)
+        mk = m.group(1) if m else ''
+        if mk == '-- ': ind += 1
+        elif mk == 'o ': ind = o_ind = ind if dash is None else dash + 1
+        elif mk == '§ ': ind = (o_ind if o_ind is not None else ind) + 1
+        elif mk: dash = ind
+        parts = RUN.split(l[m.end():]) if m else [l]
+        rows += [[n, ind, bool(m), p, k + 1, [], []] for k, p in enumerate(parts)]
+    return rows
+
 def text_html(text, date='', at=None):
     # at = (set number, number of the text's first line): each line's element carries its id within the version,
     # data-l="set/line", the same numbering as the tags (note_lines.py), so the timeline can mark tagged lines
-    o, stack = [], []
-    for n, l in enumerate(text.split('\n')):
-        dl = f' data-l="{at[0]}/{at[1] + n}"' if at else ''
-        ind = (len(l) - len(l.lstrip(' '))) // 2
-        l = l.strip()
-        item = l.startswith('- ')
-        body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l[2:] if item else l))
+    o, stack, rows = [], [], tidy(text)
+    for n, ind, item, l, part, also, took in rows:
+        lid = f'{at[0]}/{at[1] + n}{f".{part}" if part > 1 else ""}' if at else ''
+        dl = (f' data-l="{lid}"' + (f' data-also="{" ".join(f"{at[0]}/{at[1] + x}" for x in also)}"' if also else '')) if at else ''
+        if at and (also or took or part > 1):      # for build_site.py's list of them, inventory/tidied.tsv
+            TIDIED[(SHOWING[0], lid)] = ('; '.join([f'joined {at[0]}/{at[1] + x}' for x in also]
+                                                   + [f'the start of {at[0]}/{at[1] + x} joined' for x in took]
+                                                   + ([f'part {part} of {lid.split(".")[0]}'] if part > 1 else [])), re.sub(r'\*\*', '', l))
+        body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l))
         # the launcher's own link markup ("here":http://...): a link to the Wayback Machine's copy nearest the notes'
         # date (the pages it names are gone), else just its words ("player feedback":email:..., relative links)
         wb = f"https://web.archive.org/web/{date.replace('-', '')}/" if date else 'https://web.archive.org/web/'
@@ -234,7 +270,7 @@ def funcom(h): return f'<div class="funcom">{h}</div>'
 def version_body(v):
     """A version page's content after its title: the date line, the notes, later updates, test builds (also used by
     build_site.py, so the prototype shows exactly this text)."""
-    j = J[v]
+    j = J[v]; SHOWING[0] = v
     # a client build's own notes (18.0.4.1, 12.52.1 in Funcom's 2001 numbering) are a section of their own after the
     # version's notes, not "another copy"
     own = [n for n in j['notes'] if not n['filed'].startswith('dated update') and not n.get('build')]
