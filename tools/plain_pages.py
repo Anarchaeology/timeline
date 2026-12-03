@@ -232,7 +232,11 @@ _FILL = r'changes?|from|to|text|build|notes?|release|updates?|version|patch|hotf
 # the header of its folded preliminary copy
 PREAMBLE_ALSO = {('12.7.4', 'Changes 12.7.3-12.7.4'), ('16.4', 'Version 16.4.0 Update - Game Engine Changes'),
                  ('17.8.2', "Here are the release notes for today's update 17.8.2 (short but nice ):"),
-                 ('18.4.12', '18.4.12 Preliminary Update Release Notes')}
+                 ('18.4.12', '18.4.12 Preliminary Update Release Notes'),
+                 # naming a second version too (owner, 3 Dec 2026: hide these as well): shared notes, and 18.8.36's
+                 # moved from the launcher's 18.8.37, which the line above them says
+                 ('18.3.9', '18.3.9/18.3.10 Update Notes'), ('18.3.10', '18.3.9/18.3.10 Update Notes'),
+                 ('18.6.8', '18.6.7 - 18.6.8 Update Release Notes'), ('18.8.36', '18.8.37 Update Release Notes')}
 def preamble(s, v, date=''):
     if (v, s.strip()) in PREAMBLE_ALSO: return True
     if not s.strip() or s.strip().startswith('- '): return False
