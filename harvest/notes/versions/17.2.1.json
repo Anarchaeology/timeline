@@ -1,0 +1,103 @@
+{
+ "version": "17.2.1",
+ "date": "2007-03-22",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.2.1",
+   "date": "",
+   "text": "- Camera options have been moved to a new stand alone section of the F10 options screen under GUI. PLEASE NOTE: If you have a custom GUI you should restore defaults prior to patching to ensure the options appear correctly\n- Toggle added for switching on and off Vertical movement on Right Mouse button\n- Resolved issue with vertical camera position not resetting to its previous position after collision with world geometry\n- Inverted Mouselook option should be working again correctly\n- Resolved issue with selected targets with the mouse cursor\n- Resolved issue with not gaining Loyalty points correctly when leaving battlestation\n- Resolved issue with the tombstones in the Inferno quests\n- Dreadloch Sniper's Friend is now equipable in an additional slot\n- All the military bosses should now have the correct boss corpse timer\n- Resolved issue with Shift-V closing the vehicle menu\n- Resolved issue with the auto-facing being too sensitive\n- Corrected text on Perk retrain screen to not mention 'in game' time as the reset timer is in real time.\n- Dreadloch Damage Amplifier should now be equipable correctly.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 35",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=35"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070329)",
+     "date": "2007-03-29",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070329152832/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_2.html (20070603)",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070603154529/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_2.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070706132334/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_2.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 488045 post 4648855 (Update Notes, silirrion): 17.2.1 Update Notes",
+     "date": "2007-03-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134301/https://forums-archive.anarchy-online.com/showthread.php?488045-17-2-1-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1956: Version 17.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204034010/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1956&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=35)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153518/http://launcher.anarchy-online.com:80/patches?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=35)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021304/http://launcher.anarchy-online.com/patches/patch.html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=35)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200421/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=35)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154910/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=35)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206182940/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=35)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082350/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=35"
+    }
+   ]
+  }
+ ]
+}

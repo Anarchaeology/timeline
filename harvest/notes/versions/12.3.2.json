@@ -1,0 +1,33 @@
+{
+ "version": "12.3.2",
+ "date": "2001-07-31",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "ao.stratics.com news archive, 31 July 2001, quoting Funcom's update: \"Today's patching\" has the concealment and monster spawning changes, 12.3.2's two (owner, 2 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.3.1 to 12.3.2",
+   "date": "",
+   "text": "- Changed monster spawn rates. The world should be properly populated again.\n- Changed the concealment skill. It should be significantly harder for the monsters to detect you now.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010805) http://www.thepunchingbag.net:80/",
+     "date": "2001-08-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010805014128/http://www.thepunchingbag.net:80/"
+    },
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010808) http://www.thepunchingbag.net:80/index.php",
+     "date": "2001-08-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010808172751/http://www.thepunchingbag.net:80/index.php"
+    }
+   ]
+  }
+ ]
+}

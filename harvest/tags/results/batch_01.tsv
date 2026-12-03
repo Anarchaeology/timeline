@@ -1,0 +1,158 @@
+id	professions	confidence	reason
+11.1/1/27	Fixer;Engineer;Bureaucrat	likely	names fixers; trimmers are Engi/Crat robot-pet items
+11.1/1/29	Meta-Physicist	sure	names Meta Physecist (sic)
+11.1/1/30	Fixer	sure	names Fixer
+11.1/1/32	Enforcer	sure	names Enforcer
+11.1/1/33	Meta-Physicist	sure	names Meta-Physicist
+11.3/1/9	Martial Artist	unsure	Dimach: MA special
+11.3/1/14	Nano-Technician	likely	nano-tech = Nano-Technician (nano-mages is a breed)
+11.3/1/54	Agent	sure	names agent change-profession nanos
+11.3/1/92	Martial Artist	unsure	Dimach: MA special
+12.2.8/1/1	Engineer;Bureaucrat	likely	trimmers are Engi/Crat robot-pet items
+12.5/3/2	Soldier	sure	names Soldier
+12.6/1/15	Bureaucrat;Trader	unsure	mind-controlled NPCs: Crat charms, Trader mind-controls
+12.6/1/23	Agent	sure	False Profession is an Agent nano
+12.8/1/20	Nano-Technician;Meta-Physicist	sure	names Nano-Technicians and Meta-Physicists
+12.8/1/21	Nano-Technician	sure	NT heading
+12.8/1/22	Nano-Technician	sure	names Nano-Technicians
+12.8/1/23	Nano-Technician	sure	names Nano-Technician
+12.8/1/24	Nano-Technician	sure	under the NT heading
+12.8/1/25	Nano-Technician	sure	names Nano-Technicians
+12.8/1/26	Meta-Physicist	sure	MP heading
+12.8/1/27	Meta-Physicist	sure	names MPs
+12.8/1/28	Meta-Physicist	sure	under the MP heading
+12.8/1/29	Meta-Physicist	sure	names MP
+12.8/1/30	Meta-Physicist	sure	names MP
+12.8/1/31	Meta-Physicist	likely	under the MP heading
+12.8/1/32	Meta-Physicist	sure	MP heading
+12.8/1/33	Meta-Physicist	sure	under the MP heading
+12.8/1/34	Meta-Physicist	sure	names MP
+12.8/1/35	Meta-Physicist	sure	under the MP heading
+12.8/1/36	Meta-Physicist	sure	under the MP heading
+12.8/1/37	Meta-Physicist	sure	names MP
+12.8/1/38	Meta-Physicist	sure	names MP
+12.8/1/39	Meta-Physicist	sure	under the MP heading
+12.8/1/41	Adventurer	likely	Reet-Form polymorphs are Adventurer nanos
+12.8/1/42	Trader	sure	names Trader
+12.8/1/43	Martial Artist	sure	names Martial Artist
+12.8/1/44	Martial Artist	sure	names Martial Artist
+12.8/1/46	Bureaucrat	sure	names Bureaucrats
+12.8/1/47	Bureaucrat	sure	names Bureaucrat
+12.8/1/48	Engineer;Bureaucrat	sure	names Engineer and Bureaucrat
+12.8/1/49	Engineer;Bureaucrat	sure	names Engineer and Bureaucrat
+12.8/1/50	Trader	sure	names Trader
+12.8/1/51	Trader	sure	names Trader
+12.8/1/52	Bureaucrat;Meta-Physicist	sure	names Bureaucrat and MP
+12.8/1/53	Soldier	sure	names Soldier
+12.8/1/54	Enforcer	sure	names Enforcer
+12.8/1/57	Doctor	sure	names Doctor
+12.8/1/58	Fixer	sure	names Fixers
+12.8/1/59	Trader	sure	names Trader
+12.8/1/60	Meta-Physicist	sure	names Meta Physicist
+12.8/1/61	Adventurer	sure	names Adventurer
+12.8/1/62	Adventurer	likely	Dragon Form: Adventurer polymorph (follows Adventurer Reet Form line)
+12.8/1/63	Adventurer	sure	names Adventurer
+12.8/1/64	Meta-Physicist	sure	names MP Teachings line
+12.8/1/69	Martial Artist	sure	names Martial Artist
+12.8/1/72	Martial Artist	likely	Martial Arts specials; Blessed with Thunder is an MA nano
+12.8/1/80	Bureaucrat;Engineer	sure	names Bureaucrat and Engineer
+12.8/1/81	Bureaucrat;Engineer	sure	names Bureaucrat and Engineer
+12.8/1/82	Engineer;Bureaucrat	likely	NCU upgrades for robot pets, like trimmers
+12.8.1/1/1	Meta-Physicist;Bureaucrat	likely	names MP; BC = Bureaucrat
+12.8.1/1/2	Meta-Physicist	likely	Quantum Wings is an MP nano
+12.8.1/1/5	Meta-Physicist	sure	names MP
+12.8.1/1/6	Bureaucrat	likely	BC = Bureaucrat; charm nanos
+12.9/1/21	Martial Artist	likely	Blessed With Thunder: MA nano
+12.9.1/1/1	Meta-Physicist	sure	names MP
+12.9.2/1/3	Adventurer	unsure	Sparrow Flight possibly an Adventurer nano
+13.0/1/6	Bureaucrat	unsure	fear and charm nanos mainly Bureaucrat
+13.0/1/86	Engineer	sure	Engineer heading
+13.0/1/87	Engineer	sure	names Engineers
+13.0/1/88	Doctor	sure	Doctor heading
+13.0/1/89	Doctor	sure	names Doctors
+13.0/1/90	Meta-Physicist	sure	Metaphysicist heading
+13.0/1/91	Meta-Physicist	sure	names Metaphysicists
+13.0/1/92	Meta-Physicist	likely	under the MP heading
+13.0/1/93	Meta-Physicist	likely	under the MP heading
+13.0/1/94	Agent	sure	Agent heading
+13.0/1/95	Agent;Engineer;Bureaucrat	sure	names Agents, engineer and bureaucrat
+13.0/1/110	Fixer	sure	names fixer
+13.0.1/1/3	Engineer	sure	names Engineer
+13.0.2/1/3	Engineer;Bureaucrat	likely	pet trimmers are Engi/Crat robot-pet items
+13.0.3/1/6	Nano-Technician	sure	names NT
+13.0.3/1/9	Fixer	sure	Fixer heading
+13.0.3/1/10	Fixer	sure	names Fixers
+13.0.3/1/11	Fixer	sure	names Fixers
+13.0.3/1/12	Fixer	sure	names fixer
+13.2/1/8	Adventurer	unsure	Sparrow Flight possibly an Adventurer nano
+13.2/1/12	Meta-Physicist	likely	Quantum Wings is an MP nano
+13.2/1/39	Engineer	sure	Engineer heading
+13.2/1/40	Engineer	sure	names Engineers
+13.2/1/41	Doctor	sure	Doctor heading
+13.2/1/42	Doctor	sure	names doctor
+13.2/1/43	Bureaucrat	sure	Bureaucrat heading
+13.2/1/44	Bureaucrat	sure	names Bureaucrat
+13.2/1/45	Bureaucrat	sure	names Bureaucrat
+13.2/1/46	Bureaucrat	likely	under the Bureaucrat heading
+13.2/1/47	Bureaucrat	sure	names bureaucrat
+13.2/1/48	Bureaucrat	sure	names bureaucrat
+13.2.3/1/1	Bureaucrat	likely	BC = Bureaucrat
+13.4/1/4	Fixer	likely	grid armor is Fixer-summoned armour
+13.4/1/14	Bureaucrat	sure	Bureaucrat heading
+13.4/1/15	Bureaucrat	sure	under the Bureaucrat heading
+13.4/1/16	Bureaucrat	sure	under the Bureaucrat heading
+13.4/1/17	Meta-Physicist	sure	Metaphysicist heading
+13.4/1/18	Meta-Physicist	sure	under the MP heading
+13.4/1/19	Meta-Physicist	sure	under the MP heading
+13.4/1/20	Agent	sure	Agent heading
+13.4/1/21	Agent	sure	names Agents
+13.6/1/7	Engineer;Bureaucrat	likely	trimmers on robot pets (Engi/Crat)
+13.6/1/38	Doctor	sure	names Doctors
+13.6/1/39	Bureaucrat	unsure	Aggressive Captivation likely a Crat charm nano
+13.6/1/40	Fixer	unsure	Ruse of Taren: best guess Fixer nano line
+13.6/1/43	Nano-Technician	sure	labelled NT
+13.6/1/44	Bureaucrat	sure	labelled BC
+13.6/1/45	Bureaucrat	sure	labelled BC
+13.6/1/46	Bureaucrat	sure	labelled BC
+13.6/1/47	Bureaucrat	sure	labelled BC
+13.6/1/48	Bureaucrat	sure	labelled BC
+13.6/1/49	Agent	likely	labelled AG = Agent
+13.6/1/51	Nano-Technician	sure	labelled NT
+13.6/1/52	Nano-Technician	sure	labelled NT
+13.6/1/53	Nano-Technician	sure	labelled NT
+13.6/1/55	Bureaucrat	sure	names Bureaucrat
+13.6/1/58	Trader	likely	Wrangle is a Trader nano line
+13.6/1/59	Engineer	sure	names Engineer
+13.6/1/62	Engineer	sure	names Engineer
+13.6/1/63	Martial Artist	sure	names Martial Artist
+13.6/1/76	Adventurer	sure	names Adventurers
+13.6/1/77	Engineer	likely	Slayerdroids are Engineer pets
+13.8/1/9	Martial Artist	unsure	Dimach: MA special
+13.8/1/15	Meta-Physicist	likely	Quantum Wings is an MP nano
+13.8/1/20	Engineer;Bureaucrat	sure	names Engineers and Bureaucrats
+13.8/1/29	Martial Artist	sure	names Martial Artist
+13.8/1/36	Fixer;Trader	sure	names Fixers and Traders
+13.8/1/39	Nano-Technician	unsure	names Nano Technicians, but NPCs
+13.8/1/46	Nano-Technician	likely	Team Warp Time and Space: NT space-folding line
+13.8/1/48	Agent;Engineer;Bureaucrat	likely	False Profession (Agent) nanos; names Engineer and Bureaucrat
+13.8/1/49	Agent	sure	names Agent
+13.8/1/52	Soldier	sure	labelled Soldier
+13.8/1/53	Martial Artist	sure	labelled Martial Artist
+13.8/1/54	Trader	sure	labelled Trader
+13.8/1/55	Agent;Nano-Technician	likely	labelled Agent; Mimic Profession names NT
+13.8/1/58	Bureaucrat	likely	speech nanos are Bureaucrat
+13.8/1/59	Fixer	unsure	Ruse of Taren: best guess Fixer nano line
+13.8/1/60	Fixer	sure	names Fixers
+13.8/1/61	Meta-Physicist	likely	Quantum Wings is an MP nano
+13.8/1/63	Martial Artist	sure	Martial Artist heading
+13.8/1/64	Martial Artist	sure	under the MA heading
+13.8/1/65	Martial Artist	sure	under the MA heading
+13.8/1/66	Martial Artist	sure	under the MA heading
+13.8/1/67	Martial Artist	sure	under the MA heading
+13.8/1/68	Martial Artist	likely	under the MA heading
+13.8/1/69	Martial Artist	sure	names MAs
+13.8/1/70	Fixer	sure	Fixer heading
+13.8/1/71	Fixer	sure	under the Fixer heading
+13.9/1/1	Martial Artist	likely	martial arts skill and fist damage: MA
+13.9/1/5	Martial Artist	likely	Martial Arts damage: MA
+13.9.1/1/1	Martial Artist	likely	fist damage while wielding weapons: MA

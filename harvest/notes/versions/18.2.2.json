@@ -1,0 +1,68 @@
+{
+ "version": "18.2.2",
+ "date": "2009-10-14",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.2.2 Update Release Notes",
+   "date": "",
+   "text": "**Dark Ruins - Solo / Team Experience instanced playfields:**\n- A New XP-rich story driven playfield aimed at Title Level 5 players with the Shadowlands expansion.\n- Entrance located in Adonis City.\n- First entrance into this area will be locked as a single-player quest.\n- Once the single-player mission series has been completed, a repeatable team experience will be available within the same area.\n- The initial solo experience is available for all levels, the repeatable team experience is available for levels 150-200.\n- Includes new armour set designed for Title Level 5 players.\n**Halloween Celebration:**\n- Uncle Pumpkinhead will soon be out and about once again, up to his old tricks but with tons of new treats to collect.\n- His nastier cousin, the Griefing Uncle Pumpkinhead will also be appearing in full-force, both across Rubi-Ka and even in the orbital battlestations. His treats are different from the regular Uncle Pumpkinhead, so make sure to find both!\n- Take missions from the Frankenleets and Draculeets in major city areas to try your hand at gathering some oldskool phatz so rare they only drop once per year.\n- A new, limited-edition Phasefront vehicle has been added to the Paid Point vendor. Purchase the \"Phasefront Wraith X2-45 - Nosferatu\" quickly before it disappears forever!\n**Other Changes:**\n- A new line of Phasefront hoverboards, the Chimera, has been added to the Paid Point vendor. Two varieties are currently for sale: The \"Standard\" and the \"Violet\" editions. These varieties are not limited-edition and will be sold in the Paid Point vendor beyond the Halloween season. These are currently unavailable in any bundled form.\n- Kill-Bonus VP Rewards will now spawn in the Battle Stations. On killing another player, there is a random chance that a \"VP Reward\" item will spawn beside the player's corpse. Using this item will give the player an amount of VP based off of their level. Three such items exist, each giving a differing quantity of Victory Points.\n-\"Sealed Inner Sanctum Pass\" should no longer vanish when used incorrectly on the Inner Sanctum Portal.\n- Tarasque has been given additional health.\n- Aliens should no longer repeatedly break charms.\n- Fixed various exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 562318 post 5635950 (18.2 Update Forum, means): 18.2.2 Update Notes",
+     "date": "2009-10-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250530120931/https://forums-archive.anarchy-online.com/showthread.php?562318-18-2-2-Update-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 45",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=45"
+    },
+    {
+     "source": "forum",
+     "where": "thread 562328 post 5636144 (Update Notes, means): 18.2.2 Update Release Notes",
+     "date": "2009-10-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134302/https://forums-archive.anarchy-online.com/showthread.php?562328-18-2-2-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2541: Version 18.2 Release Notes",
+     "date": "2009-10-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20100526141659/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2541&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=45)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132339/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=45)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080456/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=45)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153412/http://launcher.anarchy-online.com:80/patches?patch_id=45"
+    }
+   ]
+  }
+ ]
+}

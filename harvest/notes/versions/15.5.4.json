@@ -1,0 +1,103 @@
+{
+ "version": "15.5.4",
+ "date": "2004-06-02",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Wednesday June 2nd 2004: Version 15.5.4",
+   "date": "2004-06-02",
+   "text": "Abandoned Facilities\nIt seems that somebody forgot to clean up after themselves when conducting some biological experiments in the swamplands on Rubi-Ka. Freelancers working with the ICC are attempting to contain the situation, while the Terra Firma clan and Omni-Med are accusing each other of irresponsibility and sabotage, respectively.\nGame Mechanics\n- The recycle time on Dimach has been lowered for Martial Artists with more than 1000 in Dimach skill.\nNano Programs\n- Adventurers have gotten two new heal programs.\n- Voice of Truth and Team Empowered Voice of Truth now have shorter execution time.\n- My Way, Peer Pressure and the Voice of One now has increased range.\n- The Bureaucrat's team empowered charms now have longer duration.\n- Doctor heal programs introduced with Shadowlands no longer require the target to have the Shadowlands expansion.\n- Fixers have gotten three new Heal-over-Time programs.\n- Martial Artists have received two new healing programs.\n- The Composite Physical Expertise programs now include a boost to Martial Arts.\n- Relentless Slayer no longer reduces the target's Ranged Weapons Initiative.\n- Traders have received a new calm program and a new health haggler program.\n- The Enforcer's taunt proc programs have had their taunt effect increased by 10%.\nNon-Player Characters (NPCs) and monsters\n- Wandering creatures have become more interested in actual wandering, and less interested in staring at walls and rocks.\nWorld\n- The basic stores now contain a pre-made implants shop for Keepers.\nItems\n- Obtru Steel-Ribbed Armor Gloves now give protection against Cold, and less protection against Fire.\n- Faithful Adventurer Armor is now correctly limited to clan members only at all quality levels.\n- Queen Blade now has the CanBeParried flag, just like the Enhanced Queen Blade.\n- Control Unit Chest Plate now gives a bonus to Chemistry skill. The same bonus has been removed from Chemical AC.\n- Laughing Soul Stones and Whispering Soul Stones should now drop in the Jobe Research Training Facility.\n- Essence of Pure Jealousy is now more available.\n- Meta-Physicist summoned snake staves have been tweaked slightly.\n- Izgimmer-Modified Cyberdeck now increases nano damage by 3%.\n- The Trick Poker is trickier now, and the Spike of Menace is more menacing.\n- Equipping the Inamorata Ocra Pistol now requires an Unredeemed faction rating above 2500, instead of exactly 2500.\n- The Chosen and Faithful Metaphysicist Body Armors now reduce the cost of executing nano programs instead of increasing it.\nPets\n- Engineer pet nano crystals are now spread out more in the different gardens and sanctuaries.\n- Engineer pets introduced with Shadowlands are now a bit tougher.\nPerks\n- Snipe Shot 1 and Called Shot no longer depend on other effects.\n- Treatment Transfer can now also be used on targets who have learned the sixth perk in the Nano Surgeon line.\n- Weapon Bash, Laser Paint Target, Triangulate Target and Napalm Spray now use Assault Rifle as attack skill.\n- The Violence special can now be used on less injured targets.\n- The Accumulator perk line now gives a bigger bonus to nano pool.\n- Big Smash, Followup Smash, and Blindside Blow now scale correctly with the user's Brawl skill.\nChat and GUI changes\n- Fixed a bug causing the internal mouse-position to be one frame behind the actual position. This could make mouse-clicks go to the wrong window in some cases when the framerate was low.\n- Added support for the <U> and </U> HTML tags (turns underlining on/off).\n- It is now possible to disable underlining and linkcolor on hyperlinks by adding a \"style=text-decoration:none\" attribute to the <A> tag.\n- When text-decoration is disabled the color and underlining of individual parts of the hyperlink can be controlled with <FONT> and <U> tags.\n- The fade-delay and fade-time for fading text messages is now user configurable.\n- Clicking on a group name in a chat window will now make that group the default output channel for the window. SHIFT + click on a group name will activate text-input and insert \"/group <groupname> \" into the input bar (this will also happen if you leftclick a group that is not subscribed to the window anymore even if SHIFT is not pressed).\n- Clicking a user name in a chat window will open a private chat window for that user. SHIFT+lefclick on a username will activate text-input and insert \"/tell <nick> \" into the input bar.\n- Fixed a typo in the \"clickthrough enabled\" message.\n- Made private and system group colors configurable from TextColors.xml.\n- Private messages to yourself is now stopped by the client.\n- Autosubscribe windows now remember the selected output channel when relogging.\n- Fixed the \"Chat indicator (Flash head)\" option.\n- Fixed the '/invite' command, which is used to invite people to private chat groups. The syntax is '/invite <name>'.\n- /cc addbuddy now add the new friend to the \"known friends\" list and not the \"recent messages\" list.\n- Fixed some rendering glitches in the window border rendering.\n- Implemented a workaround for broken Windows versions that don't report left/right distinguishing keystates for qualifiers (SHIFT/CTRL/ALT).\n- Chat windows with both clickthrough enabled and text input disabled will now allow items to be dropped \"through\" the window.\n- Increased the character-reference description size limit from 1KB to 31KB.\n- Fixed a bug in the chat auto-completion system. If typing very fast, or when the framerate was low the auto-complete menu sometimes popped up when hitting SPACE even if an exact match should have been found.\n- The text-view will now read/write ANSI text to the clipboard on windows versions that don't support UNICODE. Should make cut/past between the chat and external programs work on Win98.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 22",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=22"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20040610)",
+     "date": "2004-06-10",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040610192449/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20040618)",
+     "date": "2004-06-18",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040618140705/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_4.html (20040617)",
+     "date": "2004-06-17",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040617135051/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_4.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_4.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516021518/http://anarchy-online.com:80/content/game/inproduction/live/old/15_5_4.html"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=22)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021330/http://launcher.anarchy-online.com/patches/patch.html?patch_id=22"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=22)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200304/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=22"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=22)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164018/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=22"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=22)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206182848/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=22"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=22)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075100/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=22"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=22)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153337/http://launcher.anarchy-online.com:80/patches?patch_id=22"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2077: Version 15.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204012224/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2077&sort=RELDATE+desc&table=CONTENT"
+    }
+   ]
+  }
+ ]
+}

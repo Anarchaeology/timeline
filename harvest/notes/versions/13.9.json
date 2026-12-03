@@ -1,0 +1,89 @@
+{
+ "version": "13.9",
+ "date": "2002-02-28",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 4 (Build Notes v13.8): Changes 28.02.02, matched by Funcom's patch file of 2002-02-28 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes 28.02.02",
+   "date": "2002-02-28",
+   "text": "- You will no longer do damage with your fist while you wield a weapon and have a martial arts skill above 120. The exception is if you use weapons that require a martial arts skill to wield. You will then do both fist and weapon damage as intended.\n- Fixed a client crash.\n- The agg/def slider will no longer move after zoning.\n- Mobs killed by NPCs will no longer be possible to loot.\n- Increased Martial Arts damage output.\n- Decreased the AC on certain humanoid monsters.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 4",
+     "date": "",
+     "filed": "dated list, same day as its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=4"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_8.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20020602124425/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_8.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_8.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20070516021459/http://anarchy-online.com:80/content/game/inproduction/live/old/13_8.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2063: Version 13.8 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20080204014227/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2063&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=4)",
+     "date": "2007-10-28",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20071028020520/http://launcher.anarchy-online.com/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=4)",
+     "date": "2008-10-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20081019200446/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=4)",
+     "date": "2009-04-30",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20090430170417/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=4)",
+     "date": "2012-02-06",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20120206132814/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=4)",
+     "date": "2016-07-27",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20160727075135/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=4)",
+     "date": "2018-02-17",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20180217153358/http://launcher.anarchy-online.com:80/patches?patch_id=4"
+    }
+   ]
+  }
+ ]
+}

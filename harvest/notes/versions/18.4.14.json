@@ -1,0 +1,68 @@
+{
+ "version": "18.4.14",
+ "date": "2012-01-18",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update Release Notes 18.4.14",
+   "date": "",
+   "text": "**Content Alterations:**\n- Sector 10 should now create private team and solo instances\n- Obtaining and constructing the pieces for Wistful Apparition is now less difficult\n- All PVP missions should once again offer an SK reward if you are level 200 or higher\n- DM - A-Pods: The difficulty of the pod spawn has been decreased\n- DM - Inner Sanctum: The quest description has been updated to reflect that any combination of the said cult members can be killed to get the reward\n- Fixed an exploit\n**Item Changes:**\n- All higher quality Shade Spirits can now be combined with Xan Beta Symbiants\n- The Full Data Receptacle Container is no longer consumed when accidentally used on a Grid Terminal\n- The Tiny Sword and The Leet Spine Sword now have appropriate melee combat ranges\n- The snow speeder can now only be used on Rubi-Ka as intended\n- The snow blower should now function correctly\n- The snowflake shirt will now display correctly\n**NPC & Mob Alterations:**\n- Omni Unicorn Squadleader Fixx is now carrying a weapon\n**GUI, Art & Code Alterations:**\n- City plot in Deep Artery Valley has been adjusted in order to fit the intended amount of buildings\n- Hecklers are no longer covered in festive snow",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 596569 post 6037947 (Update Notes, lindelu): 18.4.14 Update Release Notes",
+     "date": "2012-01-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134307/https://forums-archive.anarchy-online.com/showthread.php?596569-18-4-14-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 596570 post 6037957 (18.4 Update Forum, lindelu): Update Release Notes 18.4.14",
+     "date": "2012-01-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602093450/https://forums-archive.anarchy-online.com/showthread.php?596570-Update-Release-Notes-18-4-14"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

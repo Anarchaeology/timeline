@@ -1,0 +1,238 @@
+{
+ "version": "14.8",
+ "date": "2003-04-24",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Funcom's own notes are dated \"Wednesday April 23rd 2003\", a day before the patch file (24 April 2003 on the FTP listing, 29 April by the download server); the next update, Friday 25 April, says \"after the content upgrade\" (content audit; owner, 1 Dec 2026). ao.stratics.com news archive, 23 April 2003: Funcom's launcher, \"The content upgrade (14.8) planned for today has been postponed\", then set for Thursday 24 April; notes posted 24 April, known issues 25 April. Supersedes 23 April, the date on Funcom's notes (owner, 2 Dec 2026).",
+ "inventory_notes_in": "funcom, grey",
+ "notes": [
+  {
+   "heading": "Wednesday April 23rd 2003",
+   "date": "2003-04-23",
+   "text": "**The auto-generated mission areas have received a major upgrade in looks and layout, and should now be both more varied, challenging and visually pleasing.**\nNew dangers in missions include proximity mines, cameras and gun turrets. The “Map Reader Upgrade – Machines” will help somewhat against some of these hazards, and you might be able to locate a central control unit for them. In addition, more variation has been added to creatures found in missions. In fact, some completely new creature variants will only be found in missions. Watch out!\nSome other changes with missions are\n- Supplies can now be found outside of chests too. Look around, and with some luck you'll come across some special goodies.\n- When selecting a mission in the mission booth interface, the coordinates for the mission will be automatically uploaded to your map and compass.\n- All missions now have a time limit of 48 hours.\n- The “brown cave” mission style is no longer available.\n- You will not always be offered an item reward for a mission. Remember to check the mission info.\nOther game system changes and additions\nTeams\n- Damage dealt to an enemy is now tracked on the individual damage dealer instead of the team. A team still adds all members’ damage together when competing with others for the kill. This is done to avoid situations where a corpse would become impossible to loot when a team broke up during the fight.\n- We corrected a bug that allowed you to get XP for the actions of your team when not on the same playfield as them. You'll need to be on the same playfield, and close to the action, to get your share of the XP.\nPlayer versus Player\n- PvP level restrictions have been simplified: When determining whether you can attack, your own level and the level of the target is the only thing that matters now. Teams have no impact on this anymore.\n- Healing pets now use their master’s level – not their own – for checking whether they can heal a target in a land control PvP battle. Simply, if the master can attack somebody of that level, the pet can heal.\n- Barehanded attacks will no longer have the chance of scoring critical hits halved in PvP, but receive the full chance. When using both a weapon and martial arts, this applies to the martial arts attack, but not the weapon.\nLand control\n- New rules for terminating own controllers:\n- Terminating of a controller can now only be carried out during the first hour after a 5% suppression gas period has ended.\n- An organization terminating their own controller can’t construct a new controller in the same area for the next 2 hours, and no organization of the same side can construct a controller in the area for the next hour.\n- Terminating your own controller will now be broadcast on the All Towers channel.\n- Messages about the termination of a controller now contain the correct coordinates.\nCrowd limiting\n- Crowd limiting on login and zoning has been added. If you’re trying to log into a crowded area, and this fails, you will be moved to the first non-crowded location on this list:\n1. The last outdoor playfield you were on\n2. The insurance terminal where you last scanned\n3. Your apartment\nPets\n- Temporary pets (the ones summoned by Meta-Physicists and Bureaucrats) will no longer de-spawn mid-attack if their timer runs out, but continue until they’re done with their current target.\nMiscellaneous\n- We have added a “/stuck” command for players to move themselves from locations where they get stuck in the geometry. The command has a delay of 30 seconds, and you should remain seated for the entire 30 seconds. It is not possible to use this command in water or while in a Yalmaha as you are not able to sit. Please attempt to use this command before petitioning about stuck in geometry issues; in many cases it will solve the issue.\n- Due to the “/stuck” command not always being efficient, we will leave the “/terminate” command in the game for now. It has been given a 1-minute timer though, to prevent abuse.\n- Moving across suppression gas borders will now abort any nano execution in progress.\n- Sitting down while executing a nano program will now abort the execution.\n- You can no longer place containers containing items with the Unique tag in the trade window.\nPerformance\n- The client will now store visibility data for outdoor playfields on your hard-drive. This will cause some extra client lag the first time you enter a given playfield, but a lot less lag after that, as the visibility data doesn’t need to be reconstructed.\n- We’ve implemented a new system for loading items on characters.\n- A memory issue with item generation has been ironed out.\n- The rules for spawning static dungeons and shops have been changed to prevent the creation of new instances (copies) of a specific dungeon or shop unless the current ones are actually filled to the limit.\nTrade skills\n- It’s now possible to build several basic health and nano recharge kits; Treatment Laboratory, First Aid Kit, Nano Recharger and Nano kit.\n- You can now remove the custom motifs from your Adaga Elegantes and Brutals. You can also apply the Brutal motif on top of an Elegante motif, and vice versa. Reversing a paint job can be costly, so make sure you know what you’re doing.\n- We would like to warn people that the Precious Metal Reclaimer is not recommended for use with junk containing minimal amounts of precious metals. Though it might work, it is very likely to ruin the Reclaimer.\n- Some additional trade skill processes have been added. You’ll need to figure these out for yourself though.\n- Yalmaha has improved the instructions in the Yalmaha 29500 - Stiletto Building Kit.\n- Fixed a problem with the \"Jobe-Made Bladestaff Construction Manual\".\nNano programs\n- A nano program for summoning your pet(s) is now available. It’s a very low level program, with no profession restrictions, and can be found in the general nano program store.\n- Divest Skills (Lesser) was incorrectly lowering the skills of the target by 183 points when it should have been 173 points. It has now been changed to lower the skills of the target by 173 points. (Divest Skills is more powerful that Divest Skills (Lesser) and lowers the target's skill by 182 points).\nWorld\n- New planet map by Dovve! To select this map, or other custom maps you might have stored in the map directory, open the planet map, press the “?” button, and select from the list. Map-makers' alert: The txt file for a map now includes a name line. Be sure to update your files, using the new map's txt file as a reference.\n- Ambient sounds are now playing properly in static dungeons, and should make for better atmosphere.\n- Shuttles bringing new arrivals from the spaceport have had their routes changed. Omni-Tek employees will now be transported to Rome Blue, free clanners will be taken to West Athen, and neutrals are brought to either Borealis or Newland.\n- Mission terminals in Tir, Omni-1 Entertainment and Newland no longer serve characters of levels above 25.\n- Some new signs have been added to the training grounds.\nMonsters and NPCs\nGeneral AI\n- Omni-Tek and clan creatures are no longer trigger-happy towards each other. They still love taking shots at player characters though.\n- The guide found in the training grounds will now have a few tasks for the newcomers to carry out while learning the ropes of life on Rubi-Ka.\n- Loren Warr has become a bit more talkative.\n- Thanks to the miracle of neuron re-structuring Jack \"Legchopper\" Menendez will now speak (well... babble) in a more orderly manner.\n- Ljotur, in his infinite and rather special wisdom, has moved over to stand with his guards, so they can actually guard him.\n- Some characters have decided to take a trip to Miir Fashion and update their wardrobe. Some have even bought a collection and developed a taste for changing clothes regularly.\nCombat\n- The Parry skill of level 195+ creatures has been reduced considerably. Note that the change will be more noticeable the higher level the creature is.\n- Creatures now stay on your tail a bit longer if you try escape by running.\n- Creatures who are unable to get close enough to attack for an extended period of time will give up and wander off. The length of this period might be tweaked later, after seeing how it works over time.\n- Omni-Tek has upgraded its trusty old Omni-Pol Juggernauts since they are now used to store and transport some very precious cargo.\n- A number of NPCs that were never meant as Bureaucrat and Trader weapons are no longer susceptible to charming.\n- Some NPCs in the Condemned Subway are now harder to charm.\n- Creatures now react more calmly to being swarmed by attackers, and will fight more efficiently in such situations. Raiders, watch out.\n- Creatures will no longer warp / teleport when in panic-mode (running from the enemy).\n- NPCs that normally de-spawn after a set time (e.g. Peter Lee), will no longer do so while they are attacking somebody.\nOther changes\n- Many creatures have received some special loot. We’ll leave it to you to discover which creatures, and what they carry.\n- The Trash King’s spawn chance has been increased. The time between spawn checks is the same.\nItems\nAvailability\n- Eddie in Last Ditch has started importing a new backpack model. It’s NoDrop, which means it can’t be traded or dropped, and will not move to the reclaim terminal – but stay in your inventory – during resurrection.\n- More sunglasses and other headwear have been added to the game.\n- Several items adding to Vehicle Airborne skill have been added.\n- Due to a complaint from Colonel Kaehler, Omni-Tek employees are now unable to gain the benefits from his specially designed sleeves. Rumours say Kelly Frederickson has acquired a similar pair though.\n- The instruction discs for the Nano Technicians’ Nano Programming buffs are now available. Previously, only the complete crystals could be found.\n- The Manex Catastrophe will no longer be found in missions. We plan on adding them to other locations in the next patch, but for now they’re not available on Rubi-Ka.\nTweaks and corrections\n- Name change on Implants and NanoClusters! After discussing this in great details with you, our players, you decided in a poll to change the names of the Implants and the NanoClusters into something that held the actual stat name instead of the \"analogical\" but slightly obscure stat names. It should now read something that is more easily understandable. The name of the stat is listed first, so it is easy to find in the alphabetic shop view. E.g.: Strength Head Implant.\n- An unintended side effect of the O.E.T. CO. Jess gun has been removed.\n- Parts of the Tarasque are no longer stackable. This to prevent people from accidentally using a stack in the trade skill process, thus losing items.\n- Pills and blister packs now have a 3-minute skill lock on Pharmaceuticals, for balance reasons.\n- The Truspace XL 900 Visor now displays properly on your character.\n- The Boosted Hellfury Assault Cannon incorrectly had a profession check on its dispel proc effect. This check was not meant to be there, and has been removed, so the weapon can now affect Soldiers.\n- Albrecht Heavy Tank Armor has been fitted properly visually to the solitus breed.\n- The level requirement on the Light Notum Tank Armor has been lowered.\n- Some errors in the production of The Mid have been corrected. All models should now have the same attributes, though still dependant on the quality of the vehicle.\n- The Eradicator XCI-52 assault rifle has been remodelled a bit, giving it different looks and better performance.\n- Burst of Speed stims now correctly add to your run speed for 1 minute, and leave you winded for 3 minutes afterwards.\n- The Boots of Infinite Speed now correctly locks your Run Speed skill for 10 minutes when you use their innate nano program.\n- Omni-Tek Armor (the cheap version of Omni-Tek Police Armor) is now considered social clothing, as it was originally intended to be. You will not be able to wear it with other protective gear.\n- Sunglasses of Syncopated Heartbeats no longer look like three pairs of sunglasses.\n- The Implant Disassembly Clinic can now only be worn by Fixers, as it was supposed to be.\n- The Semi Sentient Service Tower has received the proper (lower) skill requirements, and will now respond properly to commands.\n- Barter Armor has received a small boost.\n- The Augmented Cyborg Arm Armor incorrectly had the Psychic and Stamina wear requirements switched. This has been fixed, and the wear requirements for the arm piece are now the same as the rest of the suit.\nTechnical\n- Item equipping rules have been changed a bit, to prevent certain items – normally vehicles – from automatically de-equipping when zoning.\n- Some individuals of several four-legged species had a gene error causing them to walk in strange angles, e.g. nose in the ground and hind legs in the air. This has now been corrected by natural selection, as they were unable to run from Omni-Tek biogenetic regulation units.\n- The frequency of individuals surfing the ground instead of running has diminished. It’s not considered fashionable this year.\n- When using an insurance terminal, you will now be informed of the amount of XP registered in the insurance database.\n- Most creatures on Rubi-Ka will now stop 1 to 2 meters further away when closing in on you to fight. This will result in a more visually pleasing experience.\n- Land control map buttons will no longer pop up on top of other panels when the map panel is closed.\n- When trying to multi-wield a weapon and failing, you will receive a message explaining why.\n- Swimming in place will now use a proper animation instead of the forward swim animation.\n- The Anarchy Online launcher now opens the device selection menu upon start-up if you have installed a new graphics card.\n- The nano program Iron Circle now uses a more suitable icon in the NCU effects display.\n- Water ripples are now properly aligned with the water, no matter the angle of the water surface.\n- Your XP value is now properly synchronized between the server and client. This should remove all messages of losing XP, and get rid of false messages of extremely high XP gain. Note that this was always just a visual bug.\n- Players with Kyro graphic cards no longer require a workaround to get the game to run without glitches.\n- A problem that would cause the nano program timer bars to lock up has been fixed. This could still happen, but should be more rare.\n- The pop-up box to confirm deletion of an item will now list the name of the item you’re about to delete.\n- We put a new skin on the launcher.\n- Several issues with team health and nano pool bars in the Team Window have been corrected.\n- Turning off the displaying of names above people’s heads should now work properly in all situations.",
+   "filed": "dated list, 1 day before its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 13",
+     "date": "",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=13"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20030622)",
+     "date": "2003-06-22",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20030622171600/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030602)",
+     "date": "2003-06-02",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20030602163805/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20030621135020/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20030626)",
+     "date": "2003-06-26",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20030626071629/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_0.html (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20030621151132/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20030801231530/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20070706132307/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2070: Version 14.8 (Upgrade: Missions) Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20080204012221/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2070&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=13)",
+     "date": "2007-10-28",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20071028020923/http://launcher.anarchy-online.com/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=13)",
+     "date": "2008-10-19",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20081019200213/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=13)",
+     "date": "2009-04-30",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20090430170402/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=13)",
+     "date": "2012-02-06",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20120206023137/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=13)",
+     "date": "2016-07-27",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20160727080010/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=13)",
+     "date": "2018-02-17",
+     "filed": "dated list, 1 day before its patch file",
+     "url": "https://web.archive.org/web/20180217153322/http://launcher.anarchy-online.com:80/patches?patch_id=13"
+    }
+   ]
+  },
+  {
+   "heading": "Server side update Friday April 25th 2003",
+   "date": "2003-04-25",
+   "text": "Some tweaks and corrections have been made after the content upgrade.\nMission tweaks\n- Creatures will now be of levels more suitable for the level of the mission.\n- Supplies in missions have been tweaked, adding more diversity. Some items simply showed up a little too often.\n- Turrets have been tuned down a bit, and should no longer be almost certain death to many people. It's still advisable to be careful around them though.\n- Cameras, and the sentries they activate, are slightly less perceptive now.\n- Mission areas should on average be smaller now.\n- Two rooms containing unaccessible locations for chests and elevators have been removed from mission generation.\nOther changes\n- The XP reward boost from 14.7.10 for high level mobs has been turned on again. The new numbers were overwritten by the old ones by mistake.\nIn addition, we forgot one major change in the build notes for the upgrade:\n- The quality level limit on implants has been raised from 220 to 250. Note that the skill requirements on these top quality level implants are often higher than you can currently reach.",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 13",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=13"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20030622)",
+     "date": "2003-06-22",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030622171600/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030602)",
+     "date": "2003-06-02",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030602163805/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030621135020/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20030626)",
+     "date": "2003-06-26",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030626071629/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_0.html (20030621)",
+     "date": "2003-06-21",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030621151132/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20030801231530/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_8_2.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20070706132307/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_8_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2070: Version 14.8 (Upgrade: Missions) Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20080204012221/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2070&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=13)",
+     "date": "2007-10-28",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20071028020923/http://launcher.anarchy-online.com/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=13)",
+     "date": "2008-10-19",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20081019200213/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=13)",
+     "date": "2009-04-30",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20090430170402/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=13)",
+     "date": "2012-02-06",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20120206023137/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=13)",
+     "date": "2016-07-27",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20160727080010/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=13"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=13)",
+     "date": "2018-02-17",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20180217153322/http://launcher.anarchy-online.com:80/patches?patch_id=13"
+    }
+   ]
+  }
+ ]
+}

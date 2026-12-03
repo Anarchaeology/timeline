@@ -1,0 +1,68 @@
+{
+ "version": "17.6.4",
+ "date": "2007-10-30",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, snapshot",
+ "notes": [
+  {
+   "heading": "17.6.4 Version Update",
+   "date": "",
+   "text": "- Resolved an issue with Battlesuits that could cause some users to crash.\n- Players logged off in Halloween Morphs should no longer experience rendering issues when logging back in.\n- Resolved issue with the drop level ranges of The Grinning Devil and the Uncle Pumpkinhead Doll.\n- Resolved issue with the drop level range of The Vagabond Cloak.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 38",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=38"
+    },
+    {
+     "source": "forum",
+     "where": "thread 510201 post 4945604 (Update Notes, pharamond): 17.6 Update Notes",
+     "date": "2007-10-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250608053727/https://forums-archive.anarchy-online.com/showthread.php?510201-17-6-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=38)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200436/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=38)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165114/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=38)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132743/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=38)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074931/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=38)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152948/http://launcher.anarchy-online.com:80/patches?patch_id=38"
+    }
+   ]
+  }
+ ]
+}

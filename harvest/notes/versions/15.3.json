@@ -1,0 +1,103 @@
+{
+ "version": "15.3",
+ "date": "2003-12-04",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Build notes v15.3",
+   "date": "",
+   "text": "- The Jobe scientists have been able to make Jobe City's inter-dimensional portals two-way.\n- It is now possible to delete installed nanos.\n- The trade routes are re-established after the unfortunate strike all the freighter coordinators in Rubi-Ka took out in order to attempt to increase their salaries. A deal was made but was decided to be kept secret since the freighter personnel salaries are not public information. Leaders and workmen seems to get along good and goods transportation will be up and running pretty soon.\n- Fixed an issue with Burst recycle on the pistols \"Pain of Patricia\" and \"Reign of Patricia\". They both reload faster again now.\n- We have made a small step toward better client and server position synchronization.\n- More high level spirits should drop when you kill high level monsters.\n- /stuck now works in the grid.\n- All versions of the unpolluted crystal will now be chargeable on Rubi-Ka towers\n- Updated the EULA.\n- The variation of NPCs in ACG buildings has been increased. This will impact game-play:\n- there might be NPCs from more than one family in a room (not all attack you)\n- there might be different professions in a room cooperating\n- Fixed some icons on the Min-Li Jiu tattoos.\n- The Bane of the Challenger special attack will now appear in the new GUI when you have this nano running. It will appear in the Attack Actions list.\n- There are more Garden/Sanctuary entrances and exits in Shceol, Adonis, Penumbra and Inferno.\n- It is now possible to see ammo count on weapons. You may drag the weapon to the shortcut menu in order to observe the current ammo count on the weapon.\n- Most non-agro grey mobs will no longer assist when their friends are under attack.\n- Coils have had their requirements tweaked down. You should be able to use a more powerful coil of nano energy or coil of health than previous, making the use of coils more effective.\n- Fixed Elysium unredeemed Garden's portal rotations.\n- Some tweaks have been made to the loot drops in quests.\n- Done some tweaking to the weapon reload button.\n- Reworked monster locations in Nascense, Elysium, Scheol, Adonis, Penumbra and Inferno.\n- It should be somewhat easier to move in Adonis Abyss.\n- The requirements on the Trader's AC debuff line to Time and Space and Material Creation has been changed.\n- Ershkigal will now drop his most wanted loot more often.\n- Fixed a bug with corpses not wanting to be looted.\n- Fixed problem with sitting down getting out of sync.\n- The static Dungeons in Nascense Frontier have had their level range reduced.\n- Vendors in Nascense Gardens has been moved closer to the save area.\n- All players of level 80 and upwards should get past Ergo to Scheol without quest.\n- We have added Agents to the list of professions allowed to use the following throwing weapons:\n- Capsule of Fulminating Novictum\n- Chunk of Eternal Ice\n- Electric Bolts\n- Everburning Coal\n- Fallen Star\n- Heroes Discus\n- Koan Shuriken\n- Meteorite Spikes\n- Poison Darts of the Deceptor\n- Tear of Oedipus\n- Fixed a problem where it was not possible to zone into the Inferno Temples. Implemented Friday 5. Dec. 2003\n- The Filingree Rings introduced in Shadowlands now equip to the right finger slot when right-clicked instead of disappearing into the void.\n- Monsters will not yell as loud as before when they cry for help from other mobs.\n- Fixed a problem with The Key to the Garden of Gilthar. Clans will now be able to wear it instead of Omni.\n- The perk line Directorship now gives the correct bonuses.\n- Kuir-kaleth has been moved away from the Redeemed temple entrance.\n- Fixed an issue where you would not zone back to Rubi-Ka if you jumped into the void while inside an ancient machinery in Penumbra Forest.\n- Fixed some dungeons in Nascense Swamp that did not work.\n- Fixed a problem with certain nanos crashing the game-client and everyone in vicinity when used in a special order.\n- Title level is now displayed in the character info.\n- Fixed spelling errors - Ergo in Elysium\n- Fixed a bug with Startup first aid kits.\n- Updated the Shadowlands world-map.\n- The Milliner and Malah Filio now correctly refer to Nhohor as female.\n- Fixed some misleading text in the Clan and Omni Application forms.\n- Added a help button on the pet info window.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 19",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=19"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20031219)",
+     "date": "2003-12-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20031219135323/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20040208)",
+     "date": "2004-02-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040208092123/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20040207)",
+     "date": "2004-02-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040207070538/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_3.html (20031218)",
+     "date": "2003-12-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20031218012616/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_3.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2075: Version 15.3 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204021748/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2075&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=19)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020944/http://launcher.anarchy-online.com/patches/patch.html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=19)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200243/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=19)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430163823/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=19)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206134407/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=19)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075050/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=19)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153332/http://launcher.anarchy-online.com:80/patches?patch_id=19"
+    }
+   ]
+  }
+ ]
+}

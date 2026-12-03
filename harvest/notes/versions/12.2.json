@@ -1,0 +1,33 @@
+{
+ "version": "12.2",
+ "date": "2001-07-14",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes from a fan site",
+ "note": "Funcom's notes \"Changes from 12.1.3 to 12.2\" copied on ao.drtwister.com (saved 3 August 2001), with 12.1.1-12.1.3 before it and 12.2.02-12.2.09 after.",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.1.3 to 12.2",
+   "date": "",
+   "text": "- The green skin artifact experience by users of graphics cards based on the Voodoo 2, Voodoo Banshee and Voodoo 3 series of chipsets is fixed.\n- The black-fog bug experienced by users of graphics cards based on the Rage Pro, Rage 128, Rage 128 Pro and Rage Mobility series of chipsets is fixed.\n- Fixed a client crash that occurred for some players when entering certain indoor playfields.\n- Fixed a bug that allowed treatment laboratories to be used on players while they where (sic) fighting (This time it really IS fixed).\n- Fixed a bug that allowed the effect of certain items to be stacked an unlimited number of times.\n- We have identified and fixed one bug that caused lag in dungeons. We have identified two more bugs related to dungeon lag, and are working to fix these. They will be brought to the live servers one of the coming days.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.mmorpgforums.com (20010717) http://ao.mmorpgforums.com:80/index.php3",
+     "date": "2001-07-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010717141013/http://ao.mmorpgforums.com:80/index.php3"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ]
+  }
+ ]
+}

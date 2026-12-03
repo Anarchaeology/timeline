@@ -1,0 +1,127 @@
+id	family	value	confidence	kind	reason
+14.7.1/1/6	mechanics	Game mechanics	sure	speed	Recharge timers now use modified initiative, not just base initiative
+14.7.1/1/7	mechanics	Game mechanics	sure	speed	Initiative above 1200 counts a third as much toward attack, recharge and nano execution timers
+14.7.1/1/8	mechanics	Game mechanics	unsure	pvp	Pet stops fighting a player and follows when its master leaves the PvP area
+14.7.1/1/9	mechanics	Game mechanics	likely	progression	XP and looting rights come after a delay once a mob dies
+14.7.1/1/10	mechanics	Game mechanics	sure	pvp	Free-for-all PvP limit moved from level 75 to level 150
+14.7.1/1/26	mechanics	Game mechanics	likely	nanos	Root, snare and mesmerise programs work differently (pure mesmerise nanos only)
+14.7.1/1/27	mechanics	Game mechanics	sure	nanos	Roots and snares break less often from attacks, nano damage and debuffs; debuffs under 10%
+14.7.1/1/28	mechanics	Game mechanics	likely	nanos	NT and Bureaucrat mesmerise may survive debuffs; still always broken by damage
+14.7.1/1/29	mechanics	Game mechanics	likely	nanos	Mesmerise programs also debuff the target's initiatives until broken
+14.7.1/1/30	mechanics	Game mechanics	sure	nanos	Target level now used in root, snare and mesmerise defensive rolls; Nano Resist in that calculation cut 10%
+14.7.1/1/32	mechanics	Game mechanics	likely	nanos	Casting an offensive nano on yourself no longer removes hostile nanos from your NCU
+14.7.1/1/53	mechanics	Game mechanics	likely	nanos	Bureaucrat speeches give the first pulse on execution instead of after 20 seconds
+14.7.1/1/54	mechanics	Game mechanics	unsure	other	Charmed mobs (pets) turn on their former master when released
+14.7.1/1/58	mechanics	Game mechanics	likely	nanos	Engineer auras give the first pulse on execution instead of after 20 seconds
+14.7.10/1/19	mechanics	Game mechanics	likely	progression	XP from killing NPCs of level 201 and up raised significantly
+14.7.3/1/2	mechanics	Game mechanics	sure	pvp	Neutrals can initiate PvP in 25% suppression gas areas
+14.7.3/1/3	mechanics	Game mechanics	sure	pvp	New disgrace period after leaving PvP land control areas
+14.7.3/1/4	mechanics	Game mechanics	sure	pvp	Disgrace period of 1 minute after the 1-minute grace period on leaving a land control area, ended by zoning or entering a PvP area
+14.7.3/1/5	mechanics	Game mechanics	sure	pvp	During disgrace you keep the attack status of the gas level you left, toward those in PvP areas or in disgrace
+14.7.3/1/7	mechanics	Game mechanics	likely	other	Fleeing mobs regenerate at the in-combat rate, not the resting rate (regeneration rule)
+14.7.4/1/6	mechanics	Game mechanics	likely	nanos	Nano time reduction items deduct time from hostile nanos (bug sometimes added time)
+14.7.4/1/8	mechanics	Game mechanics	sure	pvp	Characters PvP-enabled anywhere can't be attacked by their own side in 100/75/25% gas; normal PvP level limits apply
+14.7.4/1/17	mechanics	Game mechanics	likely	stats	Only one organisation advantage of each type applies; they no longer stack
+14.7.5/1/4	mechanics	Game mechanics	unsure	pvp	Controller damage shield scales with controller QL and standing towers; controller HP regen faster with more towers
+14.7.5/1/5	mechanics	Game mechanics	sure	pvp	In land control areas after a Shield Disabler, PvP-enabled players can't heal or buff outside their PvP attack range
+14.7.8/1/33	mechanics	Game mechanics	likely	pvp	Land control level restrictions on healing and buffing no longer apply to pets
+14.7.8/1/34	mechanics	Game mechanics	likely	pvp	Pets attacking towers now carries consequences for the master
+14.7.8/1/40	mechanics	Game mechanics	sure	progression	Trade skill XP can no longer give the last XP needed to level
+14.8.2/1/9	mechanics	Game mechanics	likely	pvp	Land control areas cycle to 75% suppression gas instead of 100%
+14.8.2/1/10	mechanics	Game mechanics	sure	pvp	One-minute disgrace period now applies on leaving any PvP area, not just land control
+14.8.2/1/11	mechanics	Game mechanics	sure	pvp	Attacking a PvP-enabled character in 75% or 100% gas makes you PvP-enabled for one minute
+14.8/1/11	mechanics	Game mechanics	likely	progression	Damage now tracked per individual dealer; a team still sums members' damage when competing for the kill
+14.8/1/12	mechanics	Game mechanics	likely	progression	Team XP share requires being on the same playfield and close to the action
+14.8/1/14	mechanics	Game mechanics	sure	pvp	PvP level restrictions use only your level and the target's; teams no longer matter
+14.8/1/15	mechanics	Game mechanics	likely	pvp	Healing pets use their master's level for land control PvP heal checks
+14.8/1/16	mechanics	Game mechanics	sure	pvp	Barehanded (Martial Arts) crit chance no longer halved in PvP; weapon attacks still are
+14.8/1/29	mechanics	Game mechanics	unsure	other	Temporary pets no longer despawn mid-attack when their timer runs out; they finish the current target
+14.8/1/33	mechanics	Game mechanics	likely	nanos	Crossing a suppression gas border aborts any nano execution in progress
+14.8/1/34	mechanics	Game mechanics	likely	nanos	Sitting down while executing a nano aborts the execution
+14.8/1/66	mechanics	Game mechanics	likely	combat	Parry of level 195+ creatures cut considerably, more so the higher the level
+14.8/1/90	mechanics	Game mechanics	likely	speed	Pills and blister packs put a 3-minute skill lock on Pharmaceuticals
+14.8/2/10	mechanics	Game mechanics	likely	progression	Raised XP for high level mobs (from 14.7.10) re-enabled
+14.8/2/12	mechanics	Game mechanics	likely	stats	Implant quality level cap raised from 220 to 250
+14.9/1/8	mechanics	Game mechanics	likely	pvp	A way around PvP level limits on healing and buffing removed
+15.0.2/1/2	mechanics	Game mechanics	unsure	other	Jump height cap raised a lot (movement)
+15.0.2/1/12	mechanics	Game mechanics	likely	pvp	Meta-Physicist confuse pets now follow the same PvP level restrictions as other pets
+15.0.2/1/23	mechanics	Game mechanics	unsure	other	Sitting down affects monster hate less and less predictably (aggro)
+15.0.2/1/24	mechanics	Game mechanics	sure	combat	Monster frenzy (much higher level than players, or low health) now adds attack skill instead of attack speed; bonus cut by over 50%
+15.0.3/1/2	mechanics	Game mechanics	likely	nanos	Roots no longer block teleporting
+15.0.5/1/2	mechanics	Game mechanics	likely	progression	Shadowknowledge (SK) rewards increased
+15.0.5/1/3	mechanics	Game mechanics	likely	progression	No faction gain from killing low-faction creatures once you have some faction rating
+15.0.6/1/2	mechanics	Game mechanics	unsure	nanos	Roots and teleport problem fixed (follow-up to roots no longer blocking teleport)
+15.0.7/1/14	mechanics	Game mechanics	unsure	other	Enemies can no longer heal players
+15.0.1/1/3	mechanics	Game mechanics	sure	progression	XP lost on death goes to a pool, repaid as a bonus of 30% of XP gained until empty; bonus % can be raised
+15.0.1/1/5	mechanics	Game mechanics	sure	combat	Damage multiplier above 1000 attack rating now scales differently per profession
+15.0.1/1/6	mechanics	Game mechanics	sure	combat	Martial Arts templates keep improving above 1000 MA skill; Martial Artists get a barehanded boost over other professions
+15.0.1/1/7	mechanics	Game mechanics	sure	combat	Parry chance raised but needs a parry-capable defender weapon and a parryable attacking weapon
+15.0.1/1/8	mechanics	Game mechanics	sure	combat	Riposte now automatic: blocks the attack and makes a free instant counterattack; checked before Parry, lower base chance, same weapon rules
+15.0.1/1/9	mechanics	Game mechanics	sure	combat	Backstab special: Adventurers/Shades at 340/110 base Sneak Attack, only from behind an unaware target; damage multiplier at 540/235, crit modifier at 625/420
+15.0.1/1/10	mechanics	Game mechanics	sure	combat	Sneak Attack crit chance rises more slowly above 1000 skill
+15.0.1/1/11	mechanics	Game mechanics	likely	combat	Dimach keeps gaining power above 1000 skill; Martial Artists' Dimach recharges faster above 1000
+15.0.1/1/13	mechanics	Game mechanics	sure	nanos	New rules for nano stacking and overwriting (stronger programs replace weaker)
+15.0.1/1/15	mechanics	Game mechanics	sure	nanos	Hard cap on nano cost reduction by breed: Nanomage 55%, Solitus and Opifex 50%, Atrox 45%
+15.0.1/1/16	mechanics	Game mechanics	likely	nanos	No teleporting (incl. evacuation programs) while rooted or stunned
+15.0.1/1/18	mechanics	Game mechanics	sure	combat	Aggression/defence slider has a bigger effect on defensive skills
+15.0.1/1/23	mechanics	Game mechanics	likely	nanos	Player-controlled pets immune to fear programs
+15.0.1/1/25	mechanics	Game mechanics	likely	other	Meta-Physicist confuse pets: a hit mob can't move or fight; a hit player can't move but can still attack (crowd control)
+15.0.1/1/28	mechanics	Game mechanics	likely	combat	While crawling only ranged attacks are possible, with no modifiers
+15.0.1/1/31	mechanics	Game mechanics	unsure	other	Jump height limited (movement)
+15.0.1/1/33	mechanics	Game mechanics	unsure	other	Chance of taking fall damage reduced
+15.0.1/1/40	mechanics	Game mechanics	sure	speed	Some nanos have a minimum execution time that initiative can't go below
+15.0.1/1/43	mechanics	Game mechanics	unsure	nanos	Nano shutdown effects on the user now debuff all nano skills by 4000
+15.0.1/1/53	mechanics	Game mechanics	unsure	other	Mobs prefer to attack sitting and heavily injured characters (aggro)
+15.0.1/1/54	mechanics	Game mechanics	likely	combat	Mobs use all special attacks their weapons allow, with their damage limited
+15.0.1/1/56	mechanics	Game mechanics	unsure	other	Mobs take no environmental damage (acid, lava)
+15.0.1/1/59	mechanics	Game mechanics	sure	speed	Skill Lock Modifier cuts skill lock time 1% per point, at most 50%
+15.0.1/1/61	mechanics	Game mechanics	likely	combat	Martial Arts specials usable while wielding Martial Arts weapons
+15.0.1/1/63	mechanics	Game mechanics	sure	speed	Some weapons have minimum attack and recharge times that initiative can't go below
+15.0.1/1/64	mechanics	Game mechanics	sure	stats	All weapons get Max Beneficial Skill: damage stops scaling past it; full skill still counts for hit chance
+15.0.1/1/65	mechanics	Game mechanics	sure	combat	Parry only possible if the attacker's weapon can be parried and the defender's weapon can parry
+15.0.1/1/67	mechanics	Game mechanics	unsure	combat	Bloodleech/Bloodslave heal is a share of damage actually inflicted, so reflects lower it
+15.1/1/13	mechanics	Game mechanics	sure	stats	Ability cap increase from level 201 up corrected to much lower; over-cap abilities lowered and IP refunded
+15.2.1/1/3	mechanics	Game mechanics	likely	progression	Each team member's faction from a kill depends on their own faction rating versus the enemy's
+15.2.1/1/4	mechanics	Game mechanics	sure	progression	XP/SK bonus for outdoor Shadowlands kills; per-kill XP/SK cap still applies
+15.2/1/4	mechanics	Game mechanics	unsure	other	Freed charmed creatures hate their former enslaver
+15.2/1/8	mechanics	Game mechanics	unsure	other	Fall damage turned off (temporarily)
+15.2/1/9	mechanics	Game mechanics	sure	nanos	Nanos blocked by innate resist still use their recharge timer
+15.2/1/12	mechanics	Game mechanics	likely	progression	XP/SK lost dying to environment or trap damage goes into the lost XP/SK pool
+15.2/1/14	mechanics	Game mechanics	likely	speed	Automatic reload faster: a bug made the character try to attack before recharge started
+15.2/1/16	mechanics	Game mechanics	sure	progression	Grey-level (much lower level) kills now give no XP or SK instead of 1 point
+15.2/1/20	mechanics	Game mechanics	likely	nanos	Shadowlands Bureaucrat roots: defence meant to be 90% nano resist, not 80% nano resist + 20% of target level
+15.4.1/1/3	mechanics	Game mechanics	likely	progression	Faction loss needs substantial damage by you or your team; at most 5% of faction lost per kill
+15.4.1/1/4	mechanics	Game mechanics	unsure	other	Fall damage turned off again
+15.4/1/2	mechanics	Game mechanics	unsure	other	Fall damage turned on again
+15.4/1/6	mechanics	Game mechanics	sure	combat	Parry and Riposte turned off for now
+15.4/1/7	mechanics	Game mechanics	likely	other	Being stunned prevents perk actions (stun rule)
+15.4/1/8	mechanics	Game mechanics	sure	combat	40 m maximum combat range cap now properly enforced
+15.4/1/9	mechanics	Game mechanics	likely	progression	Faction gained from killing creatures of your own side/faction
+15.4/1/12	mechanics	Game mechanics	unsure	nanos	Lounging prevents nano execution
+15.4/1/21	mechanics	Game mechanics	likely	nanos	Team Skill Wrangler no longer stacks with other Wrangler programs
+15.4/1/81	mechanics	Game mechanics	likely	pvp	Pets follow all their master's restrictions on attacking towers
+15.4/1/83	mechanics	Game mechanics	unsure	nanos	Shadowlands pets accept pre-Shadowlands pet buffs
+15.4/1/144	mechanics	Game mechanics	likely	pvp	Pets follow all their master's restrictions on attacking towers (repeated line)
+15.4/1/146	mechanics	Game mechanics	unsure	nanos	Shadowlands pets accept pre-Shadowlands pet buffs (repeated line)
+15.5.4/1/4	mechanics	Game mechanics	likely	speed	Dimach recharge lowered for Martial Artists above 1000 Dimach skill
+15.5.5/1/2	mechanics	Game mechanics	sure	combat	Brawl, Fast Attack, Backstab, Fling Shot, Burst and Full Auto now roll against defensive skills (Full Auto's first bullet too); Aimed Shot, Sneak Attack, Dimach unchanged; to-hit tweaked
+15.5.5/1/3	mechanics	Game mechanics	sure	combat	Fling Shot, Burst, Full Auto and Aimed Shot use ammo; too little ammo limits or voids the effect
+15.5.5/1/4	mechanics	Game mechanics	sure	speed	Skill Lock Modifier no longer shortens special attack recharge (Brawl, Dimach, Fast Attack, Sneak Attack, Fling Shot, Burst, Full Auto, Aimed Shot, Shadowbreeds)
+15.5.5/1/5	mechanics	Game mechanics	sure	pvp	Any hostile nano used on a PvP-flagged character PvP-flags the caster
+15.5.5/1/7	mechanics	Game mechanics	unsure	other	Corpses last exactly 3 minutes, boss corpses 30 minutes
+15.5.5/1/8	mechanics	Game mechanics	likely	combat	All Stunned by Brawl effects count as stuns, blocked by stun resistance or immunity
+15.5.5/1/28	mechanics	Game mechanics	unsure	other	Calmed creatures regenerate at the out-of-combat rate
+15.5.5/1/38	mechanics	Game mechanics	likely	combat	Heavy Weapons and Grenade weapons count as ranged for actions that need a ranged weapon
+15.5.5/1/57	mechanics	Game mechanics	likely	combat	Perk attacks scale properly with attack skill (scaling was faulty, e.g. above 1000)
+15.5/1/6	mechanics	Game mechanics	sure	pvp	Attacking an NPC guard or a PvP-enabled player PvP-enables you for 15 minutes; normal level restrictions still apply
+15.5/1/35	mechanics	Game mechanics	unsure	other	NPC enemies no longer heal you during combat
+15.5/1/71	mechanics	Game mechanics	unsure	other	Anyone in combat with a pet's master is a valid target for the pet
+15.5/1/74	mechanics	Game mechanics	likely	stats	Symbiants above QL 250: Treatment requirement cut by 100; modifiers now linear from QL 249 to QL 300 values
+15.5/1/81	mechanics	Game mechanics	likely	combat	Weapons with only Ranged Energy as attack skill count as ranged weapons
+15.6.1/1/9	mechanics	Game mechanics	unsure	other	Boss-flagged creatures get immunities and longer corpse decay
+15.6.4/1/2	mechanics	Game mechanics	unsure	other	Random alien city attacks every 7 days on average with a cloaking tower on, every 3 without; weighted to org members' usual online hours
+15.6.4/1/4	mechanics	Game mechanics	sure	progression	Alien XP formulas: more gain, less loss, proper team bonus; gain scales with character level
+15.6.4/1/9	mechanics	Game mechanics	likely	nanos	Several nanos moved out of stacking line 0, which is not really used
+15.6.5/1/1	mechanics	Game mechanics	sure	progression	Alien XP no longer carries over to the next level, and losing it can't drop you below your current alien title
+15.6.6/1/2	mechanics	Game mechanics	sure	progression	Alien XP gain raised by a factor of about 4 (low levels) to 2.5 (high levels); AXP loss on death raised too
+15.6.6/1/4	mechanics	Game mechanics	likely	other	Healing draws less attention (hate) from groups of enemies (aggro)

@@ -1,0 +1,103 @@
+{
+ "version": "15.3.2",
+ "date": "2003-12-11",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update Thursday December 11th 2003: Version 15.3.2",
+   "date": "2003-12-11",
+   "text": "World Design\n- The garden and sanctuary entrances and exits in Scheol, Adonis, Penumbra and Inferno announced earlier are now correctly placed and activated.\nNon-Player Characters (NPCs) and Monsters\n- An immortal incarnation of Eric Miller can now be found in the Garden of Roch.\n- Hecklers in Penumbra have grown stronger and more numerous.\nQuests\n- NPCs handing out quests for the sanctuary keys now properly accept the corresponding garden key as trigger to hand out the sanctuary quest.\n- Players can discover the newest in Omni fashion by talking to certain Omni-Tek salesmen. (Included in 15.3.0, but didn't get covered in the build notes.)\n- A new NPC has appeared in Omni-1, in need of assistance with a task. (Included in 15.3.0, but didn't get covered in the build notes.)",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 19",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=19"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20031219)",
+     "date": "2003-12-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20031219135323/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20040208)",
+     "date": "2004-02-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040208092123/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20040207)",
+     "date": "2004-02-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040207070538/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_3.html (20031218)",
+     "date": "2003-12-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20031218012616/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_3.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2075: Version 15.3 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204021748/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2075&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=19)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020944/http://launcher.anarchy-online.com/patches/patch.html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=19)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200243/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=19)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430163823/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=19)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206134407/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=19)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075050/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=19"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=19)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153332/http://launcher.anarchy-online.com:80/patches?patch_id=19"
+    }
+   ]
+  }
+ ]
+}

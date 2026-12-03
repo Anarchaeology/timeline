@@ -1,0 +1,89 @@
+{
+ "version": "15.2.1",
+ "date": "2003-11-12",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes in a dated list",
+ "note": "Probably launcher 18 (Shadowlands tweaking): Update Wednesday November 12th 2003, the only update between 15.2.0 (6 November) and 15.2.2 (19 November). Its patch file's date (13 January 2004) is a re-upload: the 15.2.1-to-15.2.2 patch is dated 19 November 2003.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Update Wednesday November 12th 2003",
+   "date": "2003-11-12",
+   "text": "Game Mechanics\n- The trivial loot message will no longer be displayed. It used to be displayed every time you killed a mob that was much lower level than yourself (grey-coloured life bar), whether the system removed anything or not.\n- A bug with teaming and gaining faction has been fixed. All team members should now get the correct amount of faction from a kill, as a result of the difference between their own and the enemy's faction rating.\n- We have added a bonus to the Experience (XP) and Shadowknowledge (SK) rewards for killing creatures in the Shadowlands. This applies only to outdoor areas, and the limit of how much XP / SK you can get per kill is still in effect. Expect tweaks to this bonus later.\nQuests\n- Ergo has adjusted his requirements for letting people through to the next realm without passing the trials. If you're level 50 or above he will let you pass into Elysium without a trial. The same goes for Scheol when you're level 81 or above (will be adjusted to 80 later). The limits for Adonis and Penumbra are 130 and 160, respectively.\n- Ocra's Sanctuary quest: Giving the Defiled Pattern to Ecclesiast Ocra Lux will now spawn Ocra and update the quest properly.\n- Roch's Sanctuary quest: Giving the Blessed Pattern to Prophet Eckel Roch will now spawn Roch and update the quest properly.\nTechnical\n- The \"mouse syrup\" fix that was introduced in the previous update is now off by default. If you noticed better performance with this turned on, note that you must turn it on each time you start the client.\n- Two client crash bugs have been fixed.",
+   "filed": "dated list, decided",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 18",
+     "date": "",
+     "filed": "dated list, decided",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=18"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_2_0.html (20031119)",
+     "date": "2003-11-19",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20031119062320/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_2_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_2_0.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20070514121326/http://anarchy-online.com:80/content/game/inproduction/live/old/15_2_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2074: Version 15.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20080204021743/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2074&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=18)",
+     "date": "2007-10-28",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20071028021232/http://launcher.anarchy-online.com/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=18)",
+     "date": "2008-10-19",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20081019200238/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=18)",
+     "date": "2009-04-30",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20090430164007/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=18)",
+     "date": "2012-02-06",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20120206023157/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=18)",
+     "date": "2016-07-27",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20160727082318/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=18"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=18)",
+     "date": "2018-02-17",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20180217152923/http://launcher.anarchy-online.com:80/patches?patch_id=18"
+    }
+   ]
+  }
+ ]
+}

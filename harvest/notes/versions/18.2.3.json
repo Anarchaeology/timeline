@@ -1,0 +1,54 @@
+{
+ "version": "18.2.3",
+ "date": "2009-10-20",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.2.3 Update Release Notes",
+   "date": "",
+   "text": "- Cat Girl costume ears should now display correctly.\n- Correct icon updated for Alien Mothership VP item.\n- Bottles and cans for The Grind and Halloween will now display correctly when placed on the ground.\n- Serious exploit removed.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 45",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=45)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132339/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=45)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080456/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=45"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=45)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153412/http://launcher.anarchy-online.com:80/patches?patch_id=45"
+    },
+    {
+     "source": "forum",
+     "where": "thread 562845 post 5641715 (Update Notes, means): 18.2.3 Update Release Notes",
+     "date": "2009-10-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250606104839/https://forums-archive.anarchy-online.com/showthread.php?562845-18-2-3-Update-Release-Notes"
+    }
+   ]
+  }
+ ]
+}

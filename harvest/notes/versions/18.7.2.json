@@ -1,0 +1,47 @@
+{
+ "version": "18.7.2",
+ "date": "2015-05-07",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.7.2 Update Release Notes",
+   "date": "",
+   "text": "**General Changes**\n- Added Full IP Resets - Claim yours today!\n- Fixed client desync issue which caused buffs to seemingly grant incorrect bonuses\n- Notum Wars towers are more securely planted to the ground\n- Semi-Sentient Augmentation Cloud can be casted by froobs; more nanos will be updated/reverted in an upcoming patch\n- Characters who level past 30 will no longer be welcome within Arete Landing\n- Dust Brigade Gamma Drones will be more willing to appear in Mort\n- Pelisse of the Elysian Nymph will drop from Dryads\n- Mutagenic Venom will no longer cause inaccurate feedback when used without Specailization 2 or above\n- Glowing Biotech rings can be created again\n- Vivid Red and Gold Flash yalmahas will be less pink\n- Greedy Shade offers some more YesDrop items\n- Multi Ranged requirements added Nano Technician cyberdecks, as well as an Aimed Shot debuff\n- Tutoring Devices are YesDrop again\n- Odin's Eye buffs cannot be overwritten by Nano Resist buffs\n- Two Left Feet's effect will land more often\n- Bodyguard Outfit will now cost 5 Veteran Points, and can be worn on the chest\n- Pet snare procs' effects will last for a more defined period of time",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 50",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=50"
+    },
+    {
+     "source": "forum",
+     "where": "thread 613977 post 6211948 (Update Notes, ?): 18.7.2 Update Release Notes",
+     "date": "2015-05-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250820092643/https://forums-archive.anarchy-online.com/showthread.php?613977-18-7-2-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=50)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075141/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=50"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=50)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152847/http://launcher.anarchy-online.com:80/patches?patch_id=50"
+    }
+   ]
+  }
+ ]
+}

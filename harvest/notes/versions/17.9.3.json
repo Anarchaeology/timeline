@@ -1,0 +1,26 @@
+{
+ "version": "17.9.3",
+ "date": "2008-08-29",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "snapshot",
+ "notes": [
+  {
+   "heading": "17.9.3 Release Notes",
+   "date": "",
+   "text": "- Fixed a client crash.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=41)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200456/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=41"
+    }
+   ]
+  }
+ ]
+}

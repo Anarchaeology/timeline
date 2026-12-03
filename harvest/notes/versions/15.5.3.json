@@ -1,0 +1,96 @@
+{
+ "version": "15.5.3",
+ "date": "2004-04-27",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "launcher, snapshot, funcom (preliminary)",
+ "notes": [
+  {
+   "heading": "Tuesday April 27th 2004: Version 15.5.3",
+   "date": "2004-04-27",
+   "text": "Game Mechanics\n- Holding down the right mouse button now again allows you to look around by moving the mouse.\nItems\n- Some weapons introduced recently should now be more available due to the source(s) being tweaked a bit.\n- A problem with producing Chosen and Faithful back items has been sorted out. Bureaucrats, Engineers, Fixers, Keepers, Meta-Physicists, Nano Technicians, Shades and Traders can now click their \"Excellent Jobe Suit Support Unit\" to create a profession specific version of this back item. The new version is then combined with the appropriate glyph to produce the Chosen or Faithful back item for the profession. Agents, Doctors and Enforcers do not need to upgrade the \"Excellent Jobe Suit Support Unit\" to combine it with the appropriate glyph. Soldiers, Martial Artists and Adventurers should use their Second Tier back piece to make the Chosen or Faithful back piece.\nChat system\n- A bug with team channels has been fixed. They now go away when you're done with them, and new channels will be assigned to the same window past channels were assigned to.\n- CTRL + c now work for copying marked text from any chat window. You may no longer have text marked in multiple windows at the same time.\n- You may now subscribe to channels in each window's right-click menu. The channel selection supports holding SHIFT while selecting multiple channels.\n- Your chat windows are now listed in the Friends window, and can be opened and closed by clicking on them in that window. A right-click menu for each channel is also available from the Friends window.\n- Added options to disable all keyboard and mouse input to a window, in case you want a window with output only.\n- Re-implemented the /afk format, with the option to write your own \"Away From Keyboard\" message.\n- Added the option to let text in a chat window fade out after a while.\n- We've limited the scrolling buffer in chat windows to 200 messages. If you want to read anything older than that, you'll have to use the logs.\n- Subscribed chat channels are now marked by a check sign instead of a different color in the Chat Config window.\n- The Chat Config window now remembers selected window, opened group folders and position of scroll bars when closed.\n- %t, %f and %m now work properly in pet commands.\n- It's now possible to rename the \"Default Chat Window\".\n- /group, /g and /ch now accept partial channel names, providing the partial name isn't ambiguous.\n- You can now send messages to channels not assigned to the window you're currently typing in, e.g. through the use of /g or /o.\n- PageUp and PageDown may now be used to scroll text in the chat window which currently has focus (i.e. the one where you'll start typing if you hit Enter).\n- If you write a non-existing chat command, you will now get an error message explaining this.\n- Vicinity chat and system messages have been split into two channels.\n- System messages are now by default white, not red. Note that some messages from the game override any color settings on the client.\n- \"/r text\" will now send the entire text, not just the first word, to the most recent person who sent you a tell.\n- \"/reply text\" has been added. It does the same as \"/r text\".\nTechnical\n- All help commands that can be written \"/help CMD\" can now also be written \"/CMD help\". An example is \"/pet help\" and \"/help pet\".\n- Fixed a crash bug related to corrupt or non-existent configuration files.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 21",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=21"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20040509)",
+     "date": "2004-05-09",
+     "filed": "dated update, same day as its patch file",
+     "url": "https://web.archive.org/web/20040509042811/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_0.html (20040619)",
+     "date": "2004-06-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040619064555/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_0.html (20070331)",
+     "date": "2007-03-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070331112058/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2077: Version 15.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204012224/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2077&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=21)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020720/http://launcher.anarchy-online.com/patches/patch.html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=21)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200259/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=21)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165026/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=21)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131417/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=21)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075055/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=21)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153438/http://launcher.anarchy-online.com:80/patches?patch_id=21"
+    }
+   ]
+  }
+ ]
+}

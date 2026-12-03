@@ -1,0 +1,26 @@
+{
+ "version": "18.8.61",
+ "date": "2021-12-14",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 14 Dec 2021 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found; announced. Funcom's announcement (forums.funcom.com, AO Announcements): \"Server Downtime December 14, 2021\" - \"a small update\". Its patch file was put up 10 December 2021.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "December 14, 2021",
+   "date": "2021-12-14",
+   "text": "Added backend support for holiday event",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2021-12-14",
+     "date": "2021-12-14",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "version": "18.6.19",
+ "date": "2015-01-12",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.19 Update Release Notes",
+   "date": "",
+   "text": "Patch Date: January 12th, 2015\nItem Updates:\n- Kuma Tonfas now have the same Expansion/Title Level requirements as the other Xan weapons.\n- Pre-Universe Storage Devices will be more willing to be equipped.\n- Aspect of the Antleet will be able to be uploaded if you already have the Gingerleet nano.\n- Hiisi swords will now correctly apply their modifiers when worn.\n- Nophex Deluxe 3D Printer had its description elaborated upon\nContent Updates:\n- Temple of Three Winds will kick out players above 70; similar functionality will be placed into other dungeons with 18.7.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 612956 post 6201261 (Update Notes, michizure): 18.6.19 Update Release Notes",
+     "date": "2015-01-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204352/http://forums-archive.anarchy-online.com/showthread.php?612956-18-6-19-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

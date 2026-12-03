@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Player Warning: Crowd Limiting System Coming Up. - Timeline forum - Anarchaeology</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: https://anarchaeology.github.io; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-src https://www.youtube-nocookie.com; form-action 'self'"><meta name="description" content="The history of Anarchy Online told through its patch notes and major events."><meta property="og:type" content="website"><meta property="og:title" content="Player Warning: Crowd Limiting System Coming Up."><meta property="og:description" content="The history of Anarchy Online told through its patch notes and major events."><meta property="og:image" content="https://anarchaeology.github.io/logo.png"><meta name="twitter:card" content="summary"><link rel="icon" type="image/gif" href="../forum/img/bullet.gif"><link rel="stylesheet" href="../forum/forum.css"><script type="application/json" id="tf-info">{"key": "A5140L", "board": "articles", "title": "Player Warning: Crowd Limiting System Coming Up.", "by": "Gaute Godager - Game Director", "started": "2002-11-07", "posts": 1, "versions": ["14.6"], "pages": 1}</script><script src="../forum/mark.js" defer></script></head><body class="tf"><a id="top"></a><header class="tf-top"><a class="tf-logo" href="../forum/index.html"><img src="../forum/img/logo.gif" alt="Timeline forum" width="220" height="70"></a><span class="tf-board" aria-hidden="true"></span></header><div class="tf-frame"><nav class="tborder tf-nav"><div class="tf-crumbs"><img src="../forum/img/navbits_start.gif" alt="" width="15" height="15"> <span class="navbar"><a href="https://anarchaeology.github.io/">Anarchaeology</a> &gt; <a href="../index.html">Timeline</a> &gt; <a href="../forum/index.html">Timeline forum</a> &gt; <a href="../forum/articles.html">Funcom&#x27;s letters and articles</a></span><br><img src="../forum/img/navbits_finallink.gif" alt="" width="30" height="15"> <strong class="tf-here">Player Warning: Crowd Limiting System Coming Up.</strong></div><form class="find" action="../forum/search.html" role="search"><input type="search" name="q" placeholder="Search the forum" aria-label="Search the forum"><button type="submit">Go</button></form></nav><main class="tf-main"><div data-pagefind-body><span data-pagefind-filter="board:Funcom&#x27;s letters and articles" hidden></span><span data-pagefind-filter="year:2002" hidden></span><h2 hidden data-pagefind-meta="title">Player Warning: Crowd Limiting System Coming Up.</h2><div class="thead smallfont tf-bar" data-pagefind-ignore>On the timeline: <a href="../v/14.6.html">14.6</a></div><article class="tborder post"><div class="alt2 tf-who"><a class="bigusername" href="../forum/search.html?q=%22Gaute%20Godager%20-%20Game%20Director%22" title="Search the forum for Gaute Godager - Game Director">Gaute Godager - Game Director</a></div><div class="alt1 tf-msg"><div class="message"><p><b>Game Director, Gaute Godager, has written an article about a new system to prevent overcrowding to be released along with The Notum Wars.</b></p>
+
+        
+<p>Let me first define what I mean with Crowd Limiting (CL). CL is a method where a player is either moved out from - or stopped from moving into an area that contains too many players for your client (and our server) to handle. It is also a system (in our case anyway) where you get an alternative location to log in if everything freezes up because of too many players. </p>
+
+<p>This article is not the easiest of documents - and I am sorry about that. The content is complicated, the solutions and problems likewise. Also – please understand that I don’t write this because it is a "nerf" - it is something that will flatly affect everyone to only a very small degree. </p>
+
+<p>I will handle details further down, but let me first explain the motivation. </p>
+
+<p>Anarchy Online is getting a much more organised PvP system with <em>The Notum Wars.</em> You fight for a reason, to keep or obtain prerogatives. You fight for your organisation and for land. You fight for your side! Still - AO has to run on several different PC configurations from relatively low end - to state of the art high ends. They all have to meet and be able to participate. <em>The Notum Wars</em> is not meant to be a playable only by the people with a P4 3K. </p>
+
+<p>The AO engine also lets you personalise your character to very large degree. Several body forms (meshes) plus loads and loads of different clothes and looks (textures). Any player is today of course free to move wherever he or she wants. </p>
+
+<p>If you connect these things you will see that we might possibly get a problem. People have experience what they call "lag" in many situations while playing the game. Usually this is when you get into an extremely crowded area with a lot of other players. To call this "lag" is actually a wrong definition of the problem. Most of the time this is not network lag, or the server running slowly, but what we call the "Resource Manager" loading new meshes and textures from the hard-disk of your computer or the loading of textures and meshes into the 3D card - to be able to display it all gloriously on your monitor :)</p>
+
+<p>The problem is that people can actively start "exploiting" / "using" the dynamic loading of textures and meshes to make PvP'ing very difficult - even downright impossible. Yes, they actually have a huge motivation to do so! How: People can crowd in - so many with so many different looks - that other people coming into the area freeze up or sometimes experience client crashes when your computer tries to load more than the size of the 3D card memory. (You get lock-ups from infinite swapping...)</p>
+
+<p>We have discussed this for a long time - what the exact problem is, and what we can do about it. </p>
+
+<p>The first thing we have done is to work a lot on optimising the resource manager and rendering system of the AO engine. If you play in the booster pack beta you might notice quite a higher frame-rate in many cities (like Omni-Entertainment.) This is from optimisations that all players will get with the 14.7 patch. We have done several other optimisations too, but there will always be a physical limit that people can exploit (even though we have pushed that limit...)</p>
+
+<p>We are then left with a few choices:</p>
+
+<ul><li><p>We can leave it the way it is and make people crash out when they enter a severely crowded area.</p>
+
+</li>
+<li><p>We can make a simple Crowd Limiting system that says first-come-gets-to-stay.</p>
+
+</li>
+<li><p>Or we can make a "fair" Crowd Limiting system that tries to understand the PvP situation and balance the fight.</p>
+
+</li></ul>
+<p>We quickly dropped "a" - this was not an option. You should never hang up or crash out. We should never make a game where getting others to hang - crash - is rewarded.</p>
+
+<p>Still - and this is very important - we are very, very anxious to make a system that is not noticed by the player in any situation besides:  the one where things would normally break! We also want to make sure that the system is configurable to be enabled only in the places where PvP makes crashing others a method of fighting.</p>
+
+<p>Digression: I confess that writing about this makes me uncomfortable. In an ideal world I would very much have liked to have a system were we could handle any number of characters with an infinite number of polygons and textures with 120 frames per second on any PC. Sadly, and of course realistically, no matter how good your technology and PC are (today) you can make it slow down and ultimately hang by moving enough polygons and textures onto the screen... I wish saying "we need a crowd limiting system" felt less like giving up. But then, ignoring this because you want to optimise performance more would be very dangerous too... Let me assure you though, this will not be a cushion in our effort to optimise!</p>
+
+<p>We decided thus on option "c" as this will make the system behave more focused. Let me explain the details of our crowd limiting system that will come to everyone with the booster pack patch (14.7):</p>
+
+<ul><li><p>We will stop players from moving into an area before their systems hang.</p>
+<ul><li><p>You are warned before you enter the crowded area. This is around 80 meters away from the crowd.</p>
+
+</li></ul>
+
+</li>
+<li><p>Where it is relevant - that is in Land Control areas: We will monitor the number of attackers and defenders and try to make it 50/50.</p>
+<ul><li><p>This means that a big force crowding together from one "side" (i.e. attackers) will not stop the other side (defenders) from getting into the area.</p>
+<ul><li><p>But additional characters from the attackers will not get in.</p>
+
+</li>
+<li><p>As defenders move in, and the sum of characters is above the legal limit - attackers will actually be moved out. (And vice versa.)</p>
+
+</li>
+<li><p>This leaves you with a decision to make sure there are enough people with you of the various professions. If you have only ONE character holding the whole attack together, you will have to be very smart and protective of that character. Spread out, not crowd in and force the crowd limiting system to kick in.</p>
+
+</li></ul>
+
+</li></ul>
+
+</li>
+<li><p>Players trying to gain access to a too crowded area through teleportation, logging in or "zoning" (shifting playfield) will be stopped or get an alternative log-in place.</p>
+<ul><li><p>You are stopped from zoning in or teleporting (i.e summoned by an engineer) in if you are in a legal playfield already. You will simply be told "no-can-do" and remain in your old place.</p>
+<ul><li><p>If you try to log in and can't do it because the area is too crowded, your character will be able to log into another less crowded area.</p>
+
+</li></ul>
+
+</li>
+<li><p>The point is simple - you WILL be able to log on!</p>
+
+</li></ul>
+
+</li>
+<li><p>We are also anxious that we get a good discussion going around this.</p>
+<ul><li><p>Should the definition of too crowded include a high-end client with minimum graphics settings?</p>
+
+</li>
+<li><p>Or should the definition of too crowded be a low-end computer with maximum graphics settings? Where should we draw the line?</p>
+
+</li>
+<li><p>Should we include this system in other popular sites where slow frame-rate is a problem? (i.e inside Camelot?)</p>
+
+</li></ul>
+
+</li></ul>
+<p>Ok - I hope you have a clear understanding of our challenge and our possible solution. This is not easy material. Hopefully it will be something that most players will not notice 99,9% of the time spent on Rubi-Ka. </p>
+
+<p><a href="https://anarchaeology.github.io/forums/thread/66577.html">Discuss this article here</a> </p>
+
+<p>Cheers,</p>
+
+<p><i>Gaute Godager <br>
+Game Director Anarchy-Online </i>
+</p></div></div><div class="thead tf-when" data-pagefind-ignore><span><img src="../forum/img/post_old.gif" alt="" width="15" height="15"> 7 November 2002</span><span class="tf-num">#1</span></div></article></div><p class="smallfont tf-source">Funcom's website · 7 November 2002 · <a href="https://web.archive.org/web/20021108122539/http://www.anarchy-online.com/content/news/articles/5140L/">the original</a></p></main><footer class="tfoot tf-foot"><a href="../forum/index.html">Timeline forum</a> - <a href="../index.html">Timeline</a> - <a href="https://anarchaeology.github.io/">Anarchaeology</a> - <a href="#top">Top</a></footer></div><p class="tf-credit">Threads from Funcom's Anarchy Online forums, rebuilt from copies saved by the Internet Archive's Wayback Machine.<br>Not affiliated with Funcom. Anarchy Online is a trademark of Funcom. The posts are their writers' own. If you wrote something here and want it taken down, please <a href="https://github.com/Anarchaeology/timeline/issues">open an issue</a>.</p></body></html>

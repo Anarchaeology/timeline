@@ -1,0 +1,75 @@
+{
+ "version": "17.8.1",
+ "date": "2008-03-18",
+ "date_from": "grey, listed",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "17.8.1 Release Notes",
+   "date": "",
+   "text": "- Client to server position synch issues should now be resolved.\n- Martial Arts special attacks should now function as they did before.\n- Accidental deaths at the end of duels should now be much less common.\n- Duel Markers should now disappear correctly at the end of a duel.\n- Social tagged items should now be able to be equipped in the social window.\n- Wearing Miir Male Underwear Strong Corset or Fixer Galean Body Armor will no longer cause client crashes but may still raise eyebrows.\n- Agent Mimic line nanos should now be able to be cast with only one free NCU.\n- Dust Brigade Instance\n  - The instance should now be created properly ensuring a fresh instance every time for each new team.\n  - Death caused by synch issues in the new Dust Brigade instance should now be corrected.\n  - The DOT inside the new DB instance will now execute correctly without a cast bar and for the correct damage.\n  - Time in which the debuff can be removed has been doubled.\n  - The death of Aune should now properly remove the debuff.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 40",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=40"
+    },
+    {
+     "source": "forum",
+     "where": "thread 525065 post 5120800 (17.8 Update Forum, tarib): 17.8.1 Update Notes... and an apology",
+     "date": "2008-03-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607200352/https://forums-archive.anarchy-online.com/showthread.php?525065-17-8-1-Update-Notes-and-an-apology"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2418: Version 17.8.1 Update Notes",
+     "date": "2008-03-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080422101219/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2418&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=40)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200451/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=40)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430170447/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=40)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131427/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=40)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082400/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=40"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=40)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152953/http://launcher.anarchy-online.com:80/patches?patch_id=40"
+    }
+   ]
+  }
+ ]
+}

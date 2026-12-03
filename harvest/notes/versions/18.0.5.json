@@ -1,0 +1,9 @@
+{
+ "version": "18.0.5",
+ "date": "2009-06-24",
+ "date_from": "ftp, patch file",
+ "decision": "keep: same-day step",
+ "note": "Patch files 18.0.4 to 18.0.5 and 18.0.5 to 18.1.0 are both dated 24 June 2009: a step on the way to 18.1. Notes not found.",
+ "inventory_notes_in": "",
+ "notes": []
+}

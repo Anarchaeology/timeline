@@ -1,0 +1,120 @@
+id	family	value	confidence	kind	reason
+12.8/1/66	bosses	Bosses	sure	other	new unique outdoor boss monsters added across the playfields with unique loot
+12.9/1/11	bosses	Bosses	likely	dungeon	new Steps of Madness dungeon with unique monsters; its boss is Neleb the Deranged (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_steps-of-madness)
+12.9/1/20	bosses	Bosses	sure	dungeon	a boss monster now uses its nanos in combat (follows the Steps of Madness notes)
+13.0/1/82	bosses	Bosses	likely	dungeon	new Cyborg Barracks dungeon with unique monsters; boss Commander Jocasta (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_cyborg-barracks)
+13.0/1/84	bosses	Bosses	likely	other	more unique monsters added (outdoor uniques)
+13.2/1/35	bosses	Bosses	sure	dungeon	Steps of Madness bosses' hit points reduced
+13.2/1/36	bosses	Bosses	sure	other	all boss monsters now get help from their family when attacked
+13.8/1/31	bosses	Bosses	unsure	dungeon	new Smugglers Den dungeon; line names no boss (Mantis Queen nearby per AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_the-mantis-and-smugglers-den)
+13.8/1/44	bosses	Bosses	sure	raid	Tarasque despawns if pulled into suppression gas and returns to his platform
+14.0/1/3	bosses	Bosses	sure	other	team mission bosses: new boss room with a tough boss and better rare loot
+14.0/1/8	bosses	Bosses	likely	other	team mission bosses: warning that the end boss is tough
+14.0/1/39	bosses	Bosses	sure	dungeon	T.I.M. in BIOMARE now treated as a boss (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_biomare)
+14.2.1/1/46	bosses	Bosses	sure	other	team mission bosses larger and glowing; several boss types
+14.2.1/1/47	bosses	Bosses	sure	other	team mission bosses give more experience
+14.2.1/1/48	bosses	Bosses	sure	other	team mission bosses power curve eased at low levels
+14.2.1/1/49	bosses	Bosses	sure	other	team mission bosses: higher nano drop chance
+14.2.1/1/64	bosses	Bosses	sure	other	team mission bosses: new items drop only from them
+14.2.1/1/92	bosses	Bosses	likely	other	new Agent nanos; points to team mission bosses as the drop source
+14.2.1/1/94	bosses	Bosses	likely	other	new Agent nanos; points to team mission bosses as the drop source
+14.2.1/1/95	bosses	Bosses	likely	other	new Agent nanos; points to team mission bosses as the drop source
+14.2.1/1/115	bosses	Bosses	sure	raid	Tarasque AoE nuke bug fixed and stats raised
+14.2.2/1/4	bosses	Bosses	sure	other	team mission bosses: bug stacking their stats (size and hit points) fixed
+14.2.2/2/1	bosses	Bosses	sure	other	team mission bosses drop more items
+14.4.2/1/29	bosses	Bosses	unsure	other	Trash King quest token bug; Trash King is a fought outdoor unique (AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_trash-king) but the quest is not his fight
+14.4.2/1/44	bosses	Bosses	sure	other	team mission bosses: loot scales with team size
+14.4.2/1/45	bosses	Bosses	sure	other	team mission bosses: number of adds in the boss room tuned
+14.4.2/1/47	bosses	Bosses	sure	other	new team mission bosses types, one summons players
+14.4.2/1/48	bosses	Bosses	sure	raid	Tarasque and Morgan La Faye (Camelot) can now summon players (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_camelot-castle)
+14.4.2/1/64	bosses	Bosses	likely	dyna	new monster camps in Andromeda ruled by a strong leader (camp boss, pre-14.5 dyna)
+14.4.2/1/77	bosses	Bosses	unsure	dyna	new monster camps in Southern Artery Valley; no boss named
+14.4.2/1/108	bosses	Bosses	likely	other	new Adventurer nanos; points to team mission bosses as the drop source
+14.4.2/1/113	bosses	Bosses	likely	other	new Adventurer nanos; points to boss monsters as the drop source
+14.4.2/1/114	bosses	Bosses	likely	other	new Adventurer nanos; points to boss monsters as the drop source
+14.5.1/1/7	bosses	Bosses	sure	other	fix for a few boss monsters being critted too often
+14.5.1/2/1	bosses	Bosses	sure	camp	Mercenary Camp spawn points rearranged, special loot drops more often
+14.5/1/4	bosses	Bosses	likely	dyna	heading of the 14.5 Dynacamps section
+14.5/1/5	bosses	Bosses	sure	dyna	150 new dynacamps with bosses, special loot and more XP
+14.5/1/9	bosses	Bosses	sure	camp	new special boss camps, bosses up to level 300 with unique loot and new tricks
+14.5/1/10	bosses	Bosses	sure	dungeon	BIOMARE boss spawn chance and unique loot drop rates changed
+14.5/1/11	bosses	Bosses	sure	dungeon	Tri-Plumbo in BIOMARE loot changed (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_biomare)
+14.5/1/19	bosses	Bosses	likely	camp	QL 201-220 armour appears as loot with the new level 200-300 boss monsters
+14.5/2/4	bosses	Bosses	sure	camp	new boss monsters' armour drops capped at QL 220 (bug fix)
+14.5/2/9	bosses	Bosses	sure	raid	Tarasque hit points reduced, special attacks fixed, special loot chance up
+14.5/2/10	bosses	Bosses	sure	camp	Mercenary Camp special monsters spawn more often and give more XP
+14.6.1/2/5	bosses	Bosses	sure	other	crash related to team mission bosses fixed
+14.6/1/53	bosses	Bosses	sure	dyna	outdoor glowing bosses' evades lowered
+14.6/1/55	bosses	Bosses	sure	dungeon	Commander Jocasta in Cyborg Barracks can drop the Immortal Katana (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_cyborg-barracks)
+14.6/1/61	bosses	Bosses	unsure	dungeon	new Condemned Subway dungeon; line names no boss
+14.6/1/63	bosses	Bosses	likely	camp	spawns adjusted in the big outdoor (boss) camps
+14.7.1/1/22	bosses	Bosses	sure	dyna	NT Nano Programming buffs added as outdoor camp boss loot
+14.7.2/1/9	bosses	Bosses	sure	camp	high level bosses now pick attacks to suit the fight (the level 200-300 boss camps)
+14.7.8/1/2	bosses	Bosses	unsure	dungeon	new Temple of Three Winds dungeon; line names no boss
+14.7.8/1/15	bosses	Bosses	likely	other	a new (named) monster camps in the training grounds; name not given
+14.8/1/63	bosses	Bosses	sure	camp	Ljotur the Lunatic moved to stand with his guards (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_ljotur-the-lunatic)
+14.8/1/77	bosses	Bosses	sure	other	Trash King (outdoor unique) spawn chance increased (AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_trash-king)
+14.9/1/2	bosses	Bosses	sure	dungeon	Inner Sanctum opens; cult leader Hezak the Immortal is its boss (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_the-inner-sanctum)
+14.9/1/17	bosses	Bosses	likely	camp	new high-level monster camp that grows progressively tougher
+14.9/1/20	bosses	Bosses	likely	dyna	merchants' wares now loot of the monster camp leaders
+15.0.8/2/4	bosses	Bosses	unsure	other	Trash King missions text; quest is about the Trash King, not his fight
+15.1/1/16	bosses	Bosses	unsure	other	second Trash King assignment text; quest is about the Trash King, not his fight
+15.2/1/28	bosses	Bosses	sure	dyna	lower level Shadowlands boss mobs now drop super-implants
+15.4/1/33	bosses	Bosses	likely	raid	leaders among Pandemonium's inhabitants learned new tricks
+15.4/1/87	bosses	Bosses	likely	other	Joker's Glyph now drops from a boss mob (which boss not said)
+15.4/1/150	bosses	Bosses	likely	other	Joker's Glyph now drops from a boss mob (which boss not said)
+15.5.5/1/7	bosses	Bosses	sure	other	boss corpses now stay 30 minutes
+15.5.5/1/27	bosses	Bosses	sure	pocket	Blueprint (pocket) bosses no longer flee (AO-Universe: shadowlands_tradeskill-guides-5_general-crafting-4_pocket-boss-guide)
+15.5.5/1/29	bosses	Bosses	sure	raid	Tarasque and The Beast get new combat tricks
+15.5.5/1/32	bosses	Bosses	sure	raid	portal after killing The Beast lasts longer
+15.5.5/1/33	bosses	Bosses	sure	raid	Pandemonium first island split; new adversary added
+15.5.6/1/1	bosses	Bosses	sure	raid	The Beast tweaked to use its new tricks
+15.5/1/1	bosses	Bosses	likely	dungeon	heading for the new Crypt of Home dungeon (AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_the-crypt-of-home)
+15.5/1/36	bosses	Bosses	sure	other	all Shadowlands bosses now stand and fight instead of fleeing
+15.5/1/39	bosses	Bosses	unsure	dyna	Razor, Zark and 'a certain lord' made tougher; read as Shadowlands named bosses, could not place them
+15.5/1/40	bosses	Bosses	sure	dungeon	Den Mantis Queen learned a new trick (AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_the-mantis-and-smugglers-den)
+15.6.1/1/9	bosses	Bosses	sure	other	boss flags corrected on several creatures (immunities, corpse decay)
+15.6.6/1/13	bosses	Bosses	sure	raid	alien generals in city attacks stay out if objective met
+15.6.6/1/14	bosses	Bosses	sure	other	Torrith the Ancient (outdoor unique) returns (AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_torrith-the-ancient)
+15.7.3/1/3	bosses	Bosses	sure	raid	Camelot: Tarasque and Morgana spawn more often, no instancing, better drop rates
+15.7.3/1/6	bosses	Bosses	sure	dyna	dyna camp bosses' loot additions
+15.7.3/1/8	bosses	Bosses	likely	dungeon	Biomare's foreman's favourite robot drops scopes more often (boss loot)
+15.7.3/1/9	bosses	Bosses	sure	camp	Ian Warr, leader of the Mercenaries, drops weapons more often (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_the-mercenaries)
+15.7/1/39	bosses	Bosses	sure	raid	level formula of the alien general in city attacks tweaked
+15.7/1/43	bosses	Bosses	sure	other	boss flag added to some Redeemed and Unredeemed creatures
+15.8.2/1/1	bosses	Bosses	likely	raid	access to the alien raid playfields: Unicorn Gatekeeper portal every seven hours
+15.8/1/2	bosses	Bosses	likely	raid	new Outzone alien raid playfields
+15.8/1/14	bosses	Bosses	sure	pocket	later pocket bosses in the Inferno key quest have less health
+15.8/1/35	bosses	Bosses	sure	raid	Hollow Island eremite bosses' kill buffs fixed (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_hollow-island)
+15.8/1/37	bosses	Bosses	likely	dungeon	Obsidian Jar drop in Inner Sanctum fixed (listed loot in AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_the-inner-sanctum)
+15.8/1/39	bosses	Bosses	sure	other	spawn time reduced on several unique mobs on Rubi-Ka
+15.9.1/1/2	bosses	Bosses	sure	other	CRU mission bosses toned down
+15.9.3/1/3	bosses	Bosses	sure	other	Rubi-Ka mission bosses removed from Shadowknowledge quest areas
+15.9/1/3	bosses	Bosses	sure	raid	new boss encounter in alien ship end rooms
+15.9/1/20	bosses	Bosses	sure	pocket	SK mission bosses drop pocket boss pattern parts to summon faction bosses
+15.9/1/31	bosses	Bosses	sure	raid	The Beast's bodyguards more attentive
+16.0.2/1/9	bosses	Bosses	likely	raid	Unicorn gatekeeper now opens the alien raid playfield gates on time
+16.0/1/30	bosses	Bosses	unsure	dungeon	Biomare dungeon overhauled; line names no boss
+16.0/1/32	bosses	Bosses	sure	other	old Biomare items now also drop from existing Rubi-Ka boss encounters
+16.1.1/1/1	bosses	Bosses	sure	camp	Otacustes fixed so the Mercenaries encounter can continue (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_the-mercenaries)
+16.1/1/9	bosses	Bosses	sure	raid	The Beast learned new tricks
+16.2.4/1/1	bosses	Bosses	likely	raid	updates to the new alien raid playfield (Sector 42) before opening
+16.2.6/1/1	bosses	Bosses	likely	raid	heading for the Sector 42 encounter
+16.2.6/1/2	bosses	Bosses	sure	raid	new alien raid Sector 42 opened
+16.2/1/20	bosses	Bosses	sure	raid	Hollow Island bosses get the boss corpse despawn (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_hollow-island)
+16.3.2/1/3	bosses	Bosses	likely	dyna	spawn rate up on Smoldering Shadow and Guardian of Dissent (Inferno named spawns; not in AO-Universe pages)
+16.3/1/45	bosses	Bosses	unsure	other	Trash King quest robots going missing fixed; quest, not his fight
+16.4.4/1/21	bosses	Bosses	unsure	other	second Trash King quest gives hints to the robots; quest, not his fight
+17.1.2/1/28	bosses	Bosses	sure	other	several boss mobs debuffed themselves instead of players
+17.10.2/1/10	bosses	Bosses	sure	raid	Sector 42 fixed and loot frequency increased
+17.10/1/12	bosses	Bosses	unsure	raid	existing raid playfields converted to raid instances
+17.10/1/13	bosses	Bosses	likely	raid	alien raid Sectors 13, 28 and 35 become raid instances
+17.10/1/14	bosses	Bosses	likely	raid	Unicorn Gatekeeper retired; alien raids start any time, lock after a key event
+17.2.1/1/9	bosses	Bosses	sure	camp	military (Dreadloch camp) bosses get the boss corpse timer
+17.2/1/1	bosses	Bosses	sure	camp	New Boss Encounters (Dreadloch boss camps) (AO-Universe: lost-eden_encounter-guides_high-level-encounter_clan-dreadloch-camps-omni-quests)
+17.2/1/2	bosses	Bosses	sure	camp	five new Clan boss camps for Omni players
+17.2/1/3	bosses	Bosses	sure	camp	five new Omni boss camps for Clan players
+17.2/1/4	bosses	Bosses	sure	camp	neutrals can fight all the new camp bosses
+17.2/1/5	bosses	Bosses	sure	camp	new missions reward killing the new camp bosses
+17.2/1/6	bosses	Bosses	sure	camp	new Dreadloch weapons and items drop from the camp bosses
+17.2/1/40	bosses	Bosses	sure	raid	The Beast's spawn timer cut from eighteen to nine hours

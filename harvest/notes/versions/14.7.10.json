@@ -1,0 +1,110 @@
+{
+ "version": "14.7.10",
+ "date": "2003-02-26",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Patch Notes v14.7.10",
+   "date": "",
+   "text": "Game system Changes\n- Path-finding functionality has been given a thorough quality upgrade. The player \"/follow\" command is still as it was, but a quality upgrade will be added later. The changes made to path-finding will be visible to players in the following ways:\n- Pets and NPCs will find better paths toward their movement-target, be it in follow or attack mode.\n- Pets and NPCs will be less stuck in geometry.\n- Pets and NPCs will jump in order to avoid furniture that blocks their path.\n- Pets will be less likely to fall off bridges and narrow ledges.\n- Pets and NPCs will understand if they get really stuck and use another path.\n- Pets and NPCs will use more balanced time to get to their target due to less need for teleporting.\n- Pets and NPCs will always move to a place with line of sight to their target before attacking.\n- Client and server will have more synchronized pet and NPC positions than earlier.\n- NPCs will in most cases be able to attack across low furniture.\n- Movement with pets through indoor areas will be possible to do faster. NPCs will however also be smarter when following you.\n- The \"invisible NPC\" situation is improved.\n- Organisation problem with elections solved. This should help the leaders who repeatedly get removed from their own organisation when offline.\n- When leaving an organisation, your towers should now be properly removed.\nNPC changes\n- Some creatures in all training grounds likely to be in possession of armour pieces (be it by wearing them or having swallowed them) now have a fair chance of dropping some of those.\n- A new vendor - the Secondhand Peddler - has set up shop in the Training grounds.\n- We have decided to significantly increase the XP from killing all NPCs of levels 201 and up to make them more attractive prey. Happy hunting!\n- Hermit Sho-Li will now give out his bonus reward to all Martial Artists completing a mission for him. Others will still get the XP and cash.\nWorld changes\n- Reclaim Terminals removed from training grounds.\n- The newbie shop in the training grounds has been cleaned up. If you miss any items you could find there earlier you can go talk to the Secondhand Peddler about it.\n- A change has been made to the Temple of Three Winds. If you are over level 70 and are warped into the dungeon, during the 30 seconds before you are kicked out, you will be stunned. This is to fix a problem where certain high level players were entering the dungeon and killing monsters in the period before they were ejected.\nTrade skill changes\n- Given the proper tool it's now possible to transform a Notum Nugget into a Notum Fragment.\n- The alternative way of making several plate armour types has now been activated.\nTechnical changes\n- Text should now be rendered properly with nVIDIA 40.72 drivers under Win98 and WinME, and no longer be \"blocky\".\n- We have implemented a system for sending disconnection info to us when the game client re-connects to the game servers. You will get a pop-up box about this the first time you start the game.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 12",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=12"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /community/messages/patch.html (20030421)",
+     "date": "2003-04-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030421070649/http://www.anarchy-online.com:80/community/messages/patch.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030401)",
+     "date": "2003-04-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030401220830/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030410)",
+     "date": "2003-04-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030410190220/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_10.html (20030430)",
+     "date": "2003-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030430171422/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_10.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_7_10.html (20070704)",
+     "date": "2007-07-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070704120937/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_7_10.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2069: Version 14.7 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204021738/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2069&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=12)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020750/http://launcher.anarchy-online.com/patches/patch.html?patch_id=12"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=12)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200207/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=12"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=12)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164957/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=12"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=12)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143050/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=12"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=12)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075045/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=12"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=12)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152908/http://launcher.anarchy-online.com:80/patches?patch_id=12"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+id	family	value	confidence	kind	reason
+18.1/1/26	weapons		sure		owner: Blunt perk lines are Perks only
+11.3/1/14	breeds	Nanomage	sure		owner: nano-mages here means the breed
+18.6.20/1/5	pets		sure		owner: Guardian Spirits (mission NPCs) out of Pets
+18.6.20/2/7	pets		sure		owner: Guardian Spirits (mission NPCs) out of Pets
+15.0.5/1/2	mechanics	Game mechanics	sure	progression	owner: SK rewards stay in Game mechanics
+17.8/1/114	tradeskills	Tradeskills	sure	skill	owner: the Computer Literacy cap on shop prices stays in Tradeskills (and Game mechanics)
+17.5.1/1/57	weapons		sure		owner: armour stats are Armor only, not Weapons
+17.5/1/55	weapons		sure		owner: armour stats are Armor only, not Weapons
+15.7/1/50	weapons		sure		owner: armour (jewellery) stats are Armor only, not Weapons
+17.6/1/56	weapons		sure		owner: armour stats are Armor only, not Weapons
+18.6.10/1/18	weapons		sure		owner: armour (cloak) stats are Armor only, not Weapons
+18.7.4/1/52	weapons		sure		owner: armour (ring) stats are Armor only, not Weapons

@@ -1,0 +1,68 @@
+{
+ "version": "18.4.10",
+ "date": "2011-10-13",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.4.10 Update Release Notes",
+   "date": "",
+   "text": "- The large flames should no longer instantly kill players randomly at the beginning of the DB3 instance without warning first.\n- Unintended \"dead spaces\" in the \"Flame Boss\" room that over-simplified the instance have been removed.\n- Collision issues preventing players from completing the new Graffiti Daily missions should now be removed.\n- Creator Module, Escape Module, Assistance Module and the Assault Module now also modify Bow.\n- Fixed an issue where some DB3 loot added to the same skill twice.\n- The crates in the second DB3 boss room can no longer be recreated with the use of Boss Calm nanos.\n- HOT effect from High Level new rechargers increased. Benefit to High Level players from low level rechargers decreased.\n- New rechargers should now be possible to use when a team member is in combat in a different playfield.\n- The Throw Snowball nano should no longer put the target in nano-recharge and will now heal the target for an overpowered 1 health.\n- Fixed a server crash.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 594478 post 6015319 (Update Notes, means): 18.4.10 Update Release Notes",
+     "date": "2011-10-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250530091127/https://forums-archive.anarchy-online.com/showthread.php?594478-18-4-10-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 594479 post 6015321 (18.4 Update Forum, means): 18.4.10 Update Release Notes",
+     "date": "2011-10-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607191232/https://forums-archive.anarchy-online.com/showthread.php?594479-18-4-10-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "version": "18.8.46",
+ "date": "2020-02-25",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from the forum",
+ "note": "AndyB (Funcom), forums.funcom.com Patch Notes, \"Game Update - February 17\" (posted 5 March 2020): \"This update is for RK2019 and introduces a server anniversary event...\". Announced \"Server Update: February 25\"; its patch file was put up 20 February 2020. AOItems: 143 new and 18 changed items.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "",
+   "date": "",
+   "text": "This update is for RK2019 and introduces a server anniversary event. For details, please see this post:\nRK2019 Anniversary Event: February 25 - March 17 Announcements\n[AO2019Anniversary] Boy howdy, it’s been one heck of a year. Right around this time last year, we launched Rubi-Ka 2019, our take on a classic/progression server - and it’s been a wild ride since. The launch of the server also coincided with the launch of a new Discord server, which has proven invaluable for connecting and bonding with an intensely passionate community. Together, we’ve revisited what made Anarchy Online such a fantastic experience and a force to be reckoned with into 2020. …",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "forums.funcom.com/t/game-update-february-17/108197 post 1 (AndyB): Game Update - February 17",
+     "date": "2020-03-05",
+     "filed": "named",
+     "url": "https://forums.funcom.com/t/game-update-february-17/108197/1"
+    }
+   ]
+  }
+ ]
+}

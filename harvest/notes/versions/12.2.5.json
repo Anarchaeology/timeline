@@ -1,0 +1,26 @@
+{
+ "version": "12.2.5",
+ "date": "2001-07-20",
+ "date_from": "fansite, saved by, before 12.2.6",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.2 to 12.2.05",
+   "date": "",
+   "text": "- Fixed an exploit that made it possible to get multiple petitions at the same time.\n- Made a change to improve the stability of the servers.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "version": "18.5.4",
+ "date": "2012-11-08",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Patch Notes: 18.5.4",
+   "date": "",
+   "text": "**Market Updates**\n- Changing buy and sell order should now work properly again.\n**Game Updates**\n- Players should no longer lose SK when leveling up.\n**GUI Updates**\n- HasNotUnique criteria now displays properly in the information window.\n- HasNotAnythingWorn criteria now displays properly in the information window.\n- SolveQuest spell now displays properly in the information window.\n**Monster Texture Updates**\n- Reets have gotten a texture update.\n- Waste collectors have gotten a texture update.\n- Sandworms have gotten a texture update.\n- Minibulls have gotten a texture update.\n- Rollerrats have gotten a texture update.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 48",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=48"
+    },
+    {
+     "source": "forum",
+     "where": "thread 602405 post 6099096 (Update Notes, genele): 18.5.4 Update Release Notes",
+     "date": "2012-11-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134307/https://forums-archive.anarchy-online.com/showthread.php?602405-18-5-4-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=48)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080507/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=48"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=48)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153538/http://launcher.anarchy-online.com:80/patches?patch_id=48"
+    }
+   ]
+  }
+ ]
+}

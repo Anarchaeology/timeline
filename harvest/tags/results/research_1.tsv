@@ -1,0 +1,78 @@
+id	family	value	confidence	kind	reason
+17.0.1/1/2	research	Research	sure	personal	Personal Research actions targeting fix
+17.0.1/1/3	research	Research	sure	personal	Personal Research action text fixes
+17.0.1/1/4	research	Research	sure	personal	NCU costs of research actions
+17.0.1/1/5	research	Research	sure	personal	Martial Artist research action cast and recharge times
+17.0.1/1/6	research	Research	sure	personal	Martial Artist research actions stacking
+17.0.1/1/7	research	Research	sure	global	Global Research not updating in all zones
+17.0.1/1/10	research	Research	sure	other	research options shown in the GUI without Lost Eden
+17.0.1/1/11	research	Research	sure	other	help files for the research interface
+17.0.1/1/12	research	Research	sure	other	tooltip for the research button
+17.0.2/1/2	research	Research	sure	personal	personal research actions updated
+17.0.3/1/3	research	Research	sure	personal	Personal Research actions landing on correct targets
+17.0.3/1/4	research	Research	sure	personal	Personal Research actions timing out
+17.0.3/1/5	research	Research	sure	personal	Personal Research actions work with any initiative type
+17.0.3/1/6	research	Research	sure	personal	Meta-Physicist personal research actions and their procs
+17.0.3/1/7	research	Research	sure	personal	Personal Research actions match descriptions
+17.0.4/1/1	research	Research	sure	personal	Type 1 and Type 2 research actions running together
+17.0.4/1/2	research	Research	sure	personal	Bureaucrat personal research actions stunning self and team
+17.0.4/1/3	research	Research	sure	personal	Trader personal research actions buffing
+17.0.4/1/4	research	Research	sure	procs	Thermal Reprieve and Layered Amnesty research procs
+17.0.4/1/5	research	Research	sure	procs	Anatomic Blight research proc
+17.0.4/1/6	research	Research	sure	procs	Muscular Malaise research proc
+17.0.4/1/7	research	Research	sure	procs	Astringent research proc
+17.0.4/1/8	research	Research	sure	procs	Durable Bandages research proc
+17.0.4/1/9	research	Research	sure	procs	Splinter Preservation research proc
+17.0.4/1/10	research	Research	sure	procs	Ego Strike research proc
+17.0.4/1/11	research	Research	sure	procs	Thermal Reprieve overwriting research proc buffs
+17.0.4/1/12	research	Research	sure	procs	Regain Focus research proc duration
+17.0.4/1/16	research	Research	sure	personal	personal research description spelling fixes
+17.0.5/1/1	research	Research	sure	procs	Trader Personal Research procs targeting
+17.0.5/1/2	research	Research	sure	procs	MP Personal Research proc debuffs
+17.0.5/1/3	research	Research	sure	personal	Agent Type 1 Personal Research actions limited to ranged attacks
+17.0.5/1/4	research	Research	sure	personal	Trader Type 1 Personal Research actions limited to ranged attacks
+17.0.5/1/5	research	Research	sure	personal	Keeper Type 1 Personal Research actions limited to melee attacks
+17.0.5/1/6	research	Research	sure	procs	Bureaucrat Personal Research proc Social Services
+17.0/1/6	research	Research	sure	other	link to the Research System overview at Lost Eden launch
+17.0/1/7	research	Research	sure	global	link to the Global Research overview
+17.0/1/8	research	Research	sure	personal	link to the Personal Research Actions overview
+17.0/1/13	research	Research	sure	other	Personal and Global Research systems go live; research window and keys
+17.1/1/7	research	Research	sure	xp	mission rewards giving incorrect research amounts
+17.1/1/10	research	Research	sure	procs	Fixer personal research specials Fish in a Barrel and Luck's Calamity
+17.1/1/11	research	Research	sure	personal	Enforcer Type 1 Personal Research actions limited to melee attacks
+17.1/1/12	research	Research	sure	personal	Martial Artist Type 1 Personal Research actions limited to melee attacks
+17.1/1/13	research	Research	likely	procs	Aesir Absorption is an Adventurer research proc (game data: perk action and nano, like other research procs)
+17.1/1/40	research	Research	sure	personal	Personal Research display in the GUI
+17.1/1/47	research	Research	sure	other	research window hotkey
+17.1/1/49	research	Research	sure	other	research technology popup for characters without Lost Eden
+17.2/1/38	research	Research	sure	procs	Personal Research action procs no longer depend on initiative type
+17.3/1/28	research	Research	sure	personal	personal research actions recast timer with debuffed inits
+17.3/1/37	research	Research	likely	procs	a nano no longer triggers the Looping Service research proc
+17.3/1/67	research	Research	sure	personal	Keeper's Virtue personal research line spelling fix
+17.5.1/1/68	research	Research	sure	procs	Bureaucrat Personal Research stun procs moved to special nano lines
+17.5/1/66	research	Research	sure	procs	Bureaucrat Personal Research stun procs moved to special nano lines
+17.7/1/24	research	Research	sure	procs	Righteous Strike and Pure Strike research proc duration
+17.9/1/22	research	Research	sure	procs	Splinter Preservation research proc stacking with Bio Cocoon
+18.1.1/1/1	research	Research	sure	personal	personal research vanishing from characters
+18.1/1/23	research	Research	sure	procs	Bureaucrat stun research procs become roots; nanodamage research procs changed
+18.2/1/8	research	Research	sure	personal	Full Auto support for Fixers through personal research lines
+18.3.2/1/22	research	Research	sure	procs	Durable Bandages Adventurer research proc now instant
+18.4.11/1/8	research	Research	likely	global	new Global Research item (Research Attunement Device - Tradeskills) at the OFAB vendor
+18.4.11/2/10	research	Research	likely	global	new Global Research item (Research Attunement Device - Tradeskills) at the OFAB vendor
+18.6.1/1/5	research	Research	sure	global	global research not progressing
+18.6.16/1/13	research	Research	sure	xp	Research XP cap raised from 5% to 10%
+18.6/1/16	research	Research	sure	xp	personal research gain not affected by faction standing
+18.7.1/1/22	research	Research	sure	procs	Honor Restored Keeper research proc description
+18.7/1/464	research	Research	likely	procs	heading of the research proc changes list
+18.7/1/469	research	Research	sure	procs	Durable Bandages research proc renamed and changed
+18.7/1/474	research	Research	sure	procs	Alleviate Tension research proc renamed and changed
+18.7/1/479	research	Research	sure	procs	Grim Reaper research proc renamed and changed
+18.7/1/497	research	Research	sure	procs	Astringent research proc changed
+18.7/1/501	research	Research	sure	procs	Muscular Malaise research proc renamed and changed
+18.7/1/503	research	Research	sure	procs	Anatomic Blight research proc changed
+18.7/1/530	research	Research	sure	procs	Escape the System research proc changed
+18.7/1/538	research	Research	sure	procs	Righteous Strike research proc changed
+18.7/1/540	research	Research	sure	procs	Pure Strike research proc changed
+18.7/1/555	research	Research	sure	procs	Ego Strike research proc changed
+18.8.15/1/53	research	Research	sure	other	Apotheosis research line added
+18.8.15/1/54	research	Research	sure	other	Apotheosis research level 10 lets Alien Armor be worn without the perk line

@@ -1,0 +1,82 @@
+{
+ "version": "18.6.4",
+ "date": "2013-05-22",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.4 Update Release Notes",
+   "date": "",
+   "text": "Patch date: May 22nd 2013\nGame Updates\n- Battlestation should now work properly again.\n- The launcher should no longer delete prefs.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 605889 post 6135818 (Update Notes, genele): 18.6.4 Update Release Notes",
+     "date": "2013-05-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204416/http://forums-archive.anarchy-online.com/showthread.php?605889-18-6-4-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2739: 18.6 Update Release Notes",
+     "date": "2013-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20130726012927/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2739&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20130607",
+     "date": "2013-06-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20130607042047/http://launcher.anarchy-online.com:80/patches/patch.html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20140722 (patch_id=49)",
+     "date": "2014-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20140722175950/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20141003 (patch_id=49)",
+     "date": "2014-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20141003233412/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

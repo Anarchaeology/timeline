@@ -1,0 +1,54 @@
+{
+ "version": "18.4.15",
+ "date": "2012-02-09",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update Release Notes 18.4.15",
+   "date": "",
+   "text": "**Valentine's Day Celebration:**\n- New Love themed missions is available from Adrienne Lefebvre in Borealis!\n**Encounter Alterations:**\n- \"Amesha Vizaresh\" in Pandemonium will now announce the spawn timer for this encounter.\n- We fixed a small issue with Azi Dahaka's Reflect Shield.\n- We removed the ability for some of the Vahman's adds to use actions such as DOT's and Fears.\n- We reduced the amount of fires that will spawn during first phase of the encounter with Vahman.\n- We fixed an issue with the mechanic that should allow Shrarosha to boost it's damage.\n**GUI, Art & Code Alterations:**\n- Characters can now enter into a solo instance of the Sector 10 boss area.\n- We fixed a problem that was causing server crashes.\n- We fixed various exploits.\n**Item Changes:**\n- Improved Nano Repulsor and Improved Instinctive Control can be used by Agents in False Profession.\n- The Cerset Zapper Rifle range is increased to match the Solar-Powered Rifle.\n- The cooldown of Shadowlands Recall Beacon available from the Veteran vendor is lowered to match the Rubi-Ka version.\n- We fixed various typos\n**Quest Changes:**\n- We have modified XP rewards for Shadowlands Quests to offer maximum benefits to players of the intended level range of the zone.\n- Players beyond this level range will receive an appropriate amount of XP/SK relative to the overall difficulty of the zone. Displaying the reward from the mission window will tell you how much XP/SK you will get for completing the quest.\n- Token rewards will no longer be available from the Shadowlands Garden and Sanctuary quests.\n- Thanks to Docaholic, all all garden key icons have gotten some polish.\n- We improved the drop-rate for all items required for the Dodga/Alvin quest line.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 597159 post 6042776 (Update Notes, lindelu): 18.4.15 Update Release Notes",
+     "date": "2012-02-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134306/http://forums-archive.anarchy-online.com/showthread.php?597159-18-4-15-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 597160 post 6042777 (18.4 Update Forum, lindelu): Update Release Notes 18.4.15",
+     "date": "2012-02-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250531080313/https://forums-archive.anarchy-online.com/showthread.php?597160-Update-Release-Notes-18-4-15"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

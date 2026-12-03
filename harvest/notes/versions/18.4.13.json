@@ -1,0 +1,61 @@
+{
+ "version": "18.4.13",
+ "date": "2011-12-12",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot, grey (preliminary)",
+ "notes": [
+  {
+   "heading": "Update Release Notes 18.4.13",
+   "date": "",
+   "text": "The holidays are here! Santa Leet and friends will be out spreading Seasonal Joy (and traditional phat lewt) throughout Rubi-Ka. Be sure to visit Santa Leet's workshop!\nDon't forget to claim your free Snow Heckler Action Figure from the Item Shop! It will be under \"Claim Items\"\n**Content Alterations:**\n- Pocket Bosses will no longer remove most of your health.\n- The Gauntlet should no longer cause issues with multiple boss spawns.\n- You can now ask John Smith for up to 3 Battle Station daily missions per day.\n- Daily Mission: Emergency Call should now function correctly for level 219 players. It should also resolve correctly for team members.\n- Daily Mission: Graffiti. The Omni-Tek and Clan propaganda signs now have the correct names.\n- Inside the Ruins in Arid Rift will no longer reset if left for a short period of time (only the solo instance).\n- Daily Mission: Rats/Bugs! Will no longer reset if you leave it, and if you fail you can restart by talking to the Exterminator NPC.\n- Shades: Should now be able to obtain spirits more easily from a new pocket boss in Shadowlands.\n- The Cup is no longer missing a Bartender\n- Penumbra Questline now offers a new Bureaucrat nano crystal reward: Carlita Desposito. If you have already completed this quest line speak to the yutto again to get the reward. The old nano can still be obtained via Rubi-Ka missions terminals, and it is no longer no drop.\n- Fixed various exploits\n**Item Alterations:**\n- New MA weapon and tradeskill added to the Beast\n- The ancient novictum refiner should once again be tradeable.\n- New stims/rechargers have been added as loot of npcs in dungeons on Rubi-Ka\n- Treatment kits can now be used on pets out of combat.\n**NPC & Mob Alterations:**\n- Notum Scourge in Penumbra should no longer be spawning underground\n- Daring Syndrome (AI hostile monster nano from Alien Generals) removed.\n**Sector 10 Specific Changes:**\n- Removed snare towers.\n- Emergency Exits have been added throughout the area.\n- Bosses are no longer rooted.\n- Bosses will now be fought in team/solo instances available at the entrance.\n**GUI, Art & Code Alterations:**\n- The Throw Snowball nanos have a new unique icon.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 595881 post 6031216 (Update Notes, lindelu): 18.4.13 Update Release Notes",
+     "date": "2011-12-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20251028084839/https://forums-archive.anarchy-online.com/showthread.php?595881-18-4-13-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

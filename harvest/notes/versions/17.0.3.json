@@ -1,0 +1,110 @@
+{
+ "version": "17.0.3",
+ "date": "2007-01-11",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.0.3",
+   "date": "",
+   "text": "- Victory points for the Battlestations have been substantially increased.\n- The difficulty of mobs in the alien mothership missions have been balanced better.\n- Personal Research actions should now land on the correct targets.\n- Personal Research actions should now no longer fail to time out.\n- Personal Research actions have been changed so that they should now work with any initiative type, meaning they are no longer restricted to one of ranged, melee or fists but work regardless of what weapon is being used.\n- Meta Physicist personal research actions are now in game correctly and using their correct procs.\n- Personal Research actions should now match their descriptions for all professions.\n- Pelisse of Elysian Nymph should now display correctly on Solitus males\n- You are no longer able to use Orbital Strikes in Shadowlands\n- OFAB Shark MK6 has been improved\n- OFAB Silverback Mk 6 has been improved\n- OFAB Hawk MK6 Has had its skill requirements reduced\n- OFAB Tiger Mk6 has had its skill requirements reduced",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 33",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=33"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070115)",
+     "date": "2007-01-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070115062548/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070120)",
+     "date": "2007-01-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070120181718/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070125)",
+     "date": "2007-01-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070125204424/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/losteden.html (20070220)",
+     "date": "2007-02-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070220105433/http://www.anarchy-online.com:80/content/game/inproduction/live/old/losteden.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/losteden.html (20070711)",
+     "date": "2007-07-11",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070711061246/http://www.anarchy-online.com:80/content/game/inproduction/live/old/losteden.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1958: Version 17.0 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204014952/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1958&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=33)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021213/http://launcher.anarchy-online.com/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=33)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200411/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=33)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154905/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=33)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131421/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=33)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082340/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=33)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153508/http://launcher.anarchy-online.com:80/patches?patch_id=33"
+    }
+   ]
+  }
+ ]
+}

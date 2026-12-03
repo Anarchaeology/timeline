@@ -1,0 +1,96 @@
+{
+ "version": "15.1",
+ "date": "2003-10-15",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum 2001-03, funcom, grey",
+ "notes": [
+  {
+   "heading": "Update Wednesday October 15th 2003",
+   "date": "2003-10-15",
+   "text": "This update mainly contains a lot of world design corrections and changes. Trying to list them all is futile, and would contain numerous entries with \"moved a rock to where it was supposed to be\" and \"you will no longer get stuck at coordinates x y\". Thus, even while this list of changes might seem small, the actual changes are numerous and significant for overall game-play.\nShadowlands world design\n- The teleport / zone point at the end of the Adonis entrance tunnel has been fixed. Ergo will no longer help people get past this tunnel.\n- Some areas were under-populated, thus having a surplus of natural resources. The inhabitants have now multiplied, and new creatures have moved into some of these areas.\n- Some rocks and trees, a good amount of sand and dirt, and an occasional mountain have all been moved around a bit, in a great polishing effort from the world designers.\n- The ground has been smoothed a bit, and some rocks have been made easier to pass, lowering the chance of getting stuck in the geography.\n- Environment music has been added to some areas that were missing it, and changed in others.\n- All mazes now have doors in the doorways.\nNon-Player Characters (NPCs)\n- Two NPCs that were missing have now returned to their designated locations in Penumbra.\n- Hiisi Warriors should now spawn correctly.\nGame Mechanics\n- When reaching level 201 and above, the ability caps (limits) would previously increase with a huge amount. This was not intended, and has been corrected. Expect a much lower increase in the cap from now on. Those who have already increased their abilities above the new and correct cap will have their abilities lowered and IP reimbursed automatically.\nMissions and quests\n- Unredeemed followers can now complete the quest involving Empath Min-Ji Liu and an old piece of cloth.\n- Some information has been added in the mission description for the second Trash King assignment from Alvin and Dodga.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 17",
+     "date": "",
+     "filed": "dated list, same day as its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=17"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20031015)",
+     "date": "2003-10-15",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20031015121742/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_1_0.html (20031016)",
+     "date": "2003-10-16",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20031016155250/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_1_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_1_0.html (20070716)",
+     "date": "2007-07-16",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20070716063549/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_1_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2073: Version 15.1 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20080204015012/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2073&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=17)",
+     "date": "2007-10-28",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20071028020510/http://launcher.anarchy-online.com/patches/patch.html?patch_id=17"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=17)",
+     "date": "2008-10-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20081019200233/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=17"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=17)",
+     "date": "2009-04-30",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20090430161404/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=17"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=17)",
+     "date": "2012-02-06",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20120206025430/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=17"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=17)",
+     "date": "2016-07-27",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20160727080016/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=17"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=17)",
+     "date": "2018-02-17",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20180217152918/http://launcher.anarchy-online.com:80/patches?patch_id=17"
+    }
+   ]
+  }
+ ]
+}

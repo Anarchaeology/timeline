@@ -1,0 +1,157 @@
+id	family	value	confidence	kind	reason
+11.1/1/26	professions	Fixer	likely		Sentence continues on the next line: "submachine gun the fixers get" (the Fixer starting SMG)
+11.1/1/26	weapons	Weapons	sure	item	Wrong skill on the Fixer starting submachine gun (sentence continues on next line)
+11.1/1/27	weapons	Weapons	sure	item	Starts with "submachine gun the fixers get" (the skill fix on the Fixer starting SMG)
+11.1/1/34	weapons	Weapons	sure	family	Weapons droppable by monsters again
+11.1/1/35	weapons	Weapons	sure	family	Weapons easier to get in shops and missions; weapon shops get level ranges
+11.1/1/40	weapons	Weapons	sure	mechanics	Ammunition weight reduced
+11.1/1/41	weapons	Weapons	likely	special attack	Brawl stun effect changed
+11.3/1/8	weapons	Weapons	sure	mechanics	Special attack requirements on weapons reduced
+11.3/1/9	professions		sure		Dimach named only as one of several weapon special attacks in a change for everyone (owner's 11.3 example): a general weapons change
+11.3/1/9	weapons	Weapons	sure	mechanics	Weapon skill requirements from special attacks reduced
+11.3/1/10	weapons	Weapons	sure	mechanics	Primary/secondary weapon skill requirements changed
+11.3/1/14	breeds	Nanomage	likely		"nano-tech / nano-mages": read as the breed (low health); but 12.80 calls NT and MP "Nano Mage professions", so it may mean casters
+11.3/1/16	weapons	Weapons	likely	other	Weapon skill renamed: Entangle weapons to Heavy weapons
+11.3/1/22	weapons	Weapons	likely	special attack	Bow special attack and Fast Attack added, Sneak Attack back
+11.3/1/25	weapons	Weapons	likely	mechanics	Ammo charges correct in treasure
+11.3/1/30	weapons	Weapons	sure	mechanics	Two-handed weapons no longer wieldable in left hand
+11.3/1/51	weapons	Weapons	sure	mechanics	Manual gun reload and reload timer
+11.3/1/58	weapons	Weapons	sure	mechanics	Weapon ammo not saved when zoning
+11.3/1/83	professions		sure		"Leadership" here is an organisation's type of government shown in clan info, not the Bureaucrat Leadership nano
+11.3/1/87	weapons	Weapons	sure	family	Grenade ammunition added to some weapons
+11.3/1/91	weapons	Weapons	sure	family	All weapons get sound
+11.3/1/92	weapons	Weapons	likely	special attack	Dimach and Brawl get sound
+11.3/1/115	weapons	Weapons	likely	special attack	Full Auto hit count feedback
+11.5.11/1/3	weapons	Weapons	sure	mechanics	Weapon range bug
+11.5.5/1/3	weapons	Weapons	likely	other	Weapon tradeskills fixed
+12.2.6/1/1	weapons	Weapons	sure	mechanics	Bug from deleting a worn weapon
+12.2/1/2	professions		sure		"Rage Pro, Rage 128" are ATI graphics chipsets, not the Enforcer Rage nano
+12.3/1/32	weapons	Weapons	sure	mechanics	Ammo display after zoning
+12.3/1/33	weapons	Weapons	sure	mechanics	Special attack requirements now from the right-hand weapon only
+12.5/2/2	weapons	Weapons	sure	family	New melee and distance weapons
+12.5/2/7	weapons	Weapons	likely	other	Aggression Enhancer (taunt item; weapon in game data)
+12.5/2/8	weapons	Weapons	sure	item	Breathing Space weapon line skill fixed (Breathing Space: weapon, open)
+12.5/2/9	weapons	Weapons	sure	item	Seburo weapon line; one-handed weapons dual-wield cost (Seburo: weapon, open)
+12.5/2/10	weapons	Weapons	sure	mechanics	Dual wield skill on lower quality weapons
+12.6/1/24	weapons	Weapons	sure	mechanics	Weapons disabled when skill requirements are not met
+12.6/2/10	weapons	Weapons	sure	mechanics	Equipment disabling now only affects weapons
+12.6/3/4	weapons	Weapons	sure	mechanics	Weapons no longer disabled below requirements
+12.8/1/20	breeds	Nanomage	unsure		"two Nano Mage professions": means NT and MP, not the breed; word match only
+12.8/1/53	weapons	Weapons	likely	skill buff	Soldier Pistol Mastery buff
+12.8/1/55	weapons	Weapons	likely	skill buff	General nanos buffing Heavy Weapon skill
+12.8/1/58	weapons	Weapons	likely	other	Fixer Restock Ammo nanos summon ammunition
+12.8/1/68	weapons	Weapons	sure	family	Trade-skill-only weapons added
+12.8/1/69	weapons	Weapons	sure	family	Martial Artist-only melee weapons added
+12.8/1/73	weapons	Weapons	likely	other	Trade-skill source item requirements for weapons (and implants) reduced
+12.8/1/88	weapons	Weapons	likely	other	Food visible in hands; "will be made into useful weapons later"
+13.0.3/1/10	weapons	Weapons	sure	family	Fixer summoned weapons
+13.0/1/4	weapons	Weapons	likely	other	PvP damage halved incl. ranged and close combat weapons; special attacks capped at 40%
+13.0/1/34	professions		sure		An org leader losing leadership on promotion; not the Bureaucrat Leadership nano
+13.0/1/91	weapons	Weapons	sure	family	Meta-Physicist summoned weapons
+13.0/1/103	breeds	Atrox	sure		Names atrox ("an ugly atrox mug"), passing mention
+13.0/1/105	weapons	Weapons	likely	special attack	Special attack unavailable when it recycled at attack start
+13.2.1/1/2	weapons	Weapons	sure	family	Store-bought weapons appeared stacked
+13.2/1/3	weapons	Weapons	sure	mechanics	Secondary weapons unequipped when zoning
+13.2/1/19	weapons	Weapons	likely	mechanics	Left-hand-only items equippable in both hands
+13.4/1/28	weapons	Weapons	sure	family	Trade skills for improving melee weapons
+13.6/1/8	breeds	Atrox	likely		Da Taunter!: weapon, Atrox (game data, today's)
+13.6/1/8	weapons	Weapons	likely	item	Da Taunter! taunt item (weapon in game data, Atrox)
+13.6/1/14	weapons	Weapons	likely	other	Auto Targeting Computers (ranged weapon tradeskill parts) moved booth
+13.6/1/16	weapons	Weapons	sure	item	Stigma Rifle damage type
+13.6/1/19	weapons	Weapons	sure	item	Kalinkalov Mz-99: brawl requirement removed
+13.8/1/9	weapons	Weapons	likely	special attack	Brawl and Dimach recharge feedback
+13.8/1/21	weapons	Weapons	sure	family	Melee weapons showed ammotype=0
+13.8/1/24	weapons	Weapons	sure	item	Balanced Netgun icon
+13.8/1/25	weapons	Weapons	sure	mechanics	Purchased ammo stacks with looted ammo
+13.8/1/27	weapons	Weapons	sure	family	Special arrows for bows; Bow Special Attack requirement removed from bows
+13.8/1/29	weapons	Weapons	sure	family	Martial Artist weapons initiative type
+13.8/1/40	weapons	Weapons	likely	other	NPC weapons missing textures
+13.8/1/69	weapons	Weapons	sure	mechanics	Fist damage while wielding a weapon
+13.8/1/71	weapons	Weapons	likely	special attack	Fixer Area Burst special attack ("this item")
+13.9.1/1/1	weapons	Weapons	sure	mechanics	Fist damage while using certain weapons
+13.9/1/1	weapons	Weapons	sure	mechanics	Fist damage while wielding a weapon
+14.0/1/19	breeds	Atrox	unsure		Only in a bar's name, "Dancing Atrox"
+14.0/1/36	weapons	Weapons	sure	mechanics	Dual wield requirements displayed on weapons
+14.0/1/39	professions		likely		"The slayerdroid T.I.M. in BIOMARE" is a dungeon boss monster, not the Engineer Slayerdroid pet
+14.0/1/42	weapons	Weapons	likely	special attack	Special Arrows (Bow Special Attack) and Cluster Bullets (Fixer special attack)
+14.0/1/67	weapons	Weapons	sure	mechanics	Trade skill process for arrows (ammunition)
+14.1/2/1	weapons	Weapons	sure	item	Rough Club (weapon, open) and Splintered Test Bone removed
+14.2.1/1/18	weapons	Weapons	likely	mechanics	Multi-melee skill cost (Adventurer IP refund)
+14.2.1/1/36	weapons	Weapons	likely	other	Visual bug: shot going the wrong way when firing close to a mob
+14.2.1/1/38	weapons	Weapons	likely	special attack	Aimed Shot should work better (side effect of a perception change)
+14.2.1/1/41	weapons	Weapons	sure	family	Flying shells from guns using bullets
+14.2.1/1/42	weapons	Weapons	likely	family	Spelling errors with weapons (and armour)
+14.2.1/1/51	weapons	Weapons	likely	item	The Repressor: weapon, Agent in game data (a hate-reducing item)
+14.2.1/1/52	weapons	Weapons	sure	item	Ritual Krys Knife now no-drop
+14.2.1/1/56	weapons	Weapons	likely	item	Flurry of Blows: weapon, open (game data)
+14.2.1/1/57	weapons	Weapons	sure	mechanics	Martial arts multi-wield requirements shown on weapons
+14.2.1/1/59	breeds	Atrox	likely		Da Taunter!: weapon, Atrox (game data, today's)
+14.2.1/1/59	weapons	Weapons	likely	item	Da Taunter! range and damage (weapon in game data)
+14.2.1/1/65	weapons	Weapons	likely	item	Low light targeting scope: weapon, open (game data)
+14.2.1/1/67	weapons	Weapons	sure	item	Customised IMI Desert Reet 1000 pistol
+14.2.1/1/70	weapons	Weapons	sure	mechanics	All ammunition to 100 charges
+14.2.1/1/71	weapons	Weapons	likely	item	Cloaking device made unique (Cloaking Device: weapon, open in game data)
+14.2.1/1/75	weapons	Weapons	sure	family	New SMGs added
+14.2.2/2/3	professions	Engineer;Bureaucrat	likely		Android NCU upgrade: item, open (game data), but it upgrades robot pets (Engineer/Bureaucrat), as tagged on 12.8/1/82
+14.4.2/1/5	weapons	Weapons	likely	other	Ability trickle-down for the ranged energy weapon skill
+14.4.2/1/56	weapons	Weapons	sure	item	Madam Freeze weapon description
+14.4.2/1/58	professions	Agent	likely		Gift of the Old Gargantula: armour, Agent (game data, today's)
+14.4.2/1/61	weapons	Weapons	likely	item	Cloaking devices damage (Cloaking Device: weapon, open in game data)
+14.4.2/1/73	professions	Trader	unsure		"Neutral traders have opened a new shop": traders here means merchants; only if the bare word counts
+14.4.2/1/93	weapons	Weapons	likely	skill buff	Fixer SMG + burst buffs
+14.4.2/1/94	weapons	Weapons	sure	family	Fixer summoned weapons (Bootleg Blades'n Blunts, Beamers'n Bolters)
+14.4.2/1/96	professions	Martial Artist	sure		Lesser Controlled Rage: nano, Martial Artist (game data); not the Enforcer Rage line, so Enforcer removed
+14.4.2/1/100	weapons	Weapons	sure	item	Wall blade and parry stick damage
+14.4.2/1/108	weapons	Weapons	likely	skill buff	Adventurer buffs for 1h-edged, pistol, multi-melee and multi-range
+14.4.2/1/117	weapons	Weapons	likely	item	Adventurer "Flurry of Blows" look-alike item (Flurry of Blows and Eye of the Hunter: weapons in game data)
+14.4.2/1/132	professions		sure		Organisation leadership election; not the Bureaucrat Leadership nano
+14.5/2/5	professions	Soldier	likely		MTI Martins Simple AR01: weapon, Soldier (game data, today's)
+14.5/2/5	weapons	Weapons	sure	item	MTI Martins Simple AR01 removed
+14.6/1/9	weapons	Weapons	sure	family	Some weapons used the wrong initiative type
+14.6/1/10	professions	Adventurer	likely		BBI Faithful (22/100/750/1000): weapon, Adventurer (game data, today's)
+14.6/1/10	weapons	Weapons	sure	item	BBI Faithful: weapon initiative type fixed
+14.6/1/11	weapons	Weapons	sure	item	Nova Flow Mark I: weapon initiative type fixed
+14.6/1/12	weapons	Weapons	sure	item	Arwen MO-404 Grenade Launcher: weapon initiative type fixed
+14.6/1/13	professions	Adventurer	likely		HSR Explorer 661: weapon, Adventurer (game data, today's)
+14.6/1/13	weapons	Weapons	sure	item	HSR Explorer 661: weapon initiative type fixed
+14.6/1/14	weapons	Weapons	sure	item	M-1 Bipower A: weapon initiative type fixed
+14.6/1/15	weapons	Weapons	sure	item	MTI - Russian Good Day: weapon initiative type fixed
+14.6/1/16	weapons	Weapons	sure	item	Manex Catastrophe: weapon initiative type fixed
+14.6/1/17	professions	Agent	likely		Collins IX Bio-Energy Rifle: weapon, Agent (game data, today's)
+14.6/1/17	weapons	Weapons	sure	item	Collins IX Bio-Energy Rifle: weapon initiative type fixed
+14.6/1/18	weapons	Weapons	sure	item	Netgun: weapon initiative type fixed
+14.6/1/19	weapons	Weapons	sure	item	Schuyler Bow: weapon initiative type fixed
+14.6/1/20	weapons	Weapons	sure	family	The listed weapons get correct initiative; some upgraded
+14.6/1/21	weapons	Weapons	sure	item	BBI Ranged Restraint Carbine (Joith Gun)
+14.6/1/22	weapons	Weapons	sure	item	Childhood Memory teddy bear wieldable as a weapon
+14.6/1/25	weapons	Weapons	sure	item	Queen Blade boosted
+14.6/1/26	weapons	Weapons	sure	item	Bonehammer exploit and damage
+14.6/1/29	weapons	Weapons	sure	family	Bows and crossbows initiative, attack skill, damage
+14.6/1/32	weapons	Weapons	sure	item	Deimos' Bio-Enhanced Feedback Rifle defensive skill
+14.6/1/33	professions	Engineer	sure		Slayer droid Sentinel shell: Nano Crystal (Slayerdroid Sentinel) is Engineer (game data); the shell is that nano's pet shell
+14.6/1/34	weapons	Weapons	likely	item	Cloaking Device requirements and bonus (weapon, open in game data)
+14.6/1/35	weapons	Weapons	sure	family	Grenades introduced as throwing weapons
+14.6/1/38	weapons	Weapons	likely	item	Wen-Wen (weapon, open in game data) works like clickable special attacks
+14.6/1/40	professions	Adventurer	likely		Eye of the Hunter: weapon, Adventurer (game data, today's); Flurry of Blows: weapon, open
+14.6/1/40	weapons	Weapons	likely	item	Flurry of Blows and Eye of the Hunter (weapons in game data) AGG/DEF buff; weapon speed
+14.6/1/44	weapons	Weapons	likely	other	Weapon Enhancement nano (weapon damage buff) now buffs fire damage
+14.6/1/55	weapons	Weapons	sure	item	Immortal Katana drop
+14.6/1/66	professions	Enforcer	sure		"Nano shutdown" here is the Challenger line's own side effect, not the Meta-Physicist Nano Shutdown nano; Meta-Physicist removed
+14.6/1/66	weapons	Weapons	likely	skill buff	Enforcer Challenger no longer buffs weapon skills
+14.6/1/70	weapons	Weapons	likely	other	Taunt item for Enforcers (taunt items are weapons in game data)
+14.6/1/72	weapons	Weapons	likely	skill buff	Soldier buffs for Assault rifle, Shotgun, LR energy, burst, full auto
+14.6/1/91	weapons	Weapons	sure	item	A new bow
+14.6/1/100	weapons	Weapons	sure	item	Special Arrows cheaper to make
+14.6/1/105	breeds	Atrox;Nanomage	sure		Rebalance of the Atrox and the Nano breed
+14.6/1/109	weapons	Weapons	sure	mechanics	Weapon reload feedback
+14.6/1/127	weapons	Weapons	likely	family	Weapons displayed correctly with a battle suit
+14.6/1/128	weapons	Weapons	likely	special attack	Special attacks appearing ready too early (sync)
+14.6/1/136	weapons	Weapons	sure	mechanics	Special attack unavailable after switching two weapons of the same type
+14.6/1/140	weapons	Weapons	likely	special attack	Fixer cluster bullets and own damage shield
+14.6/1/141	weapons	Weapons	sure	family	Some weapons instantly recycled special attacks
+14.6/1/145	weapons	Weapons	sure	mechanics	Ammunition counted wrong
+14.6/1/146	weapons	Weapons	sure	item	MTI Defender look
+14.6/1/150	breeds	Atrox	likely		Da Taunter!: weapon, Atrox (game data, today's)
+14.6/1/150	weapons	Weapons	likely	item	Da Taunter! now uses weapon range rules (weapon in game data)
+14.6/1/152	breeds	Solitus	likely		Modified Aggression Enhancer: weapon, Solitus (game data, today's)
+14.6/1/152	weapons	Weapons	likely	other	Modified Aggression Enhancer (taunt item, weapon in game data) requirements

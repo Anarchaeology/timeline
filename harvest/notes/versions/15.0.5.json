@@ -1,0 +1,89 @@
+{
+ "version": "15.0.5",
+ "date": "2003-09-12",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes in a dated list",
+ "note": "ao.stratics.com news archive, 12 September 2003: \"Servers back up after client patch\", with the notes Funcom lists as \"Update Friday September 12th 2003\". 15.0.4 had been live since the 9th/10th and 15.0.6 came on the 19th, so this is 15.0.5; its patch file of 17 September is later (AOItems dates it 11 September). Earlier: AOItems lists 1,355 new items for it, most of the saved ones symbiants, so probably when Shadowlands' symbiants entered the game (owner, 2 Dec 2026).",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Update Friday September 12th 2003",
+   "date": "2003-09-12",
+   "text": "Game Mechanics\n- We've tweaked the Shadowknowledge (SK) system a bit. The SK rewards should now be a bit bigger.\n- The faction system has been slightly tweaked. Note that you won't gain faction from killing creatures with low faction rating (e.g. low level creatures) if you already have some faction rating.\nWorld\n- The teleporter from Jobe Harbour has had its level requirement removed.\nInterface\n- Removed a bug where you could terminate nano programs not showing in the NCU Window by right-clicking below the window.\nNon-Player Characters and monsters\n- Tweaked some creature behaviour.\n- Hypnagogic Urga-Lum Thrak now checks on the correct faction.\n- The Milliner will no longer cause Adonis to crash when handing out the letter for the Village Chief.\n- Ergo has been tweaked a bit here and there.\n- Professor Dedlock now explains why he can't improve your NCU any further.",
+   "filed": "dated list, decided",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 16",
+     "date": "",
+     "filed": "dated list, decided",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=16"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20031004)",
+     "date": "2003-10-04",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20031004161127/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_x.html (20031015)",
+     "date": "2003-10-15",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20031015122011/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_0_x.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_0_x.html (20061207)",
+     "date": "2006-12-07",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20061207004135/http://anarchy-online.com:80/content/game/inproduction/live/old/15_0_x.html"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=16)",
+     "date": "2007-10-28",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20071028020957/http://launcher.anarchy-online.com/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=16)",
+     "date": "2008-10-19",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20081019200228/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=16)",
+     "date": "2009-04-30",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20090430164002/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=16)",
+     "date": "2012-02-06",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20120206132731/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=16)",
+     "date": "2016-07-27",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20160727082313/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=16"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=16)",
+     "date": "2018-02-17",
+     "filed": "dated list, decided",
+     "url": "https://web.archive.org/web/20180217152831/http://launcher.anarchy-online.com:80/patches?patch_id=16"
+    }
+   ]
+  }
+ ]
+}

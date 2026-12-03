@@ -1,0 +1,26 @@
+{
+ "version": "18.8.37",
+ "date": "2019-03-08",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "launcher, snapshot",
+ "notes": [
+  {
+   "heading": "March 08, 2019",
+   "date": "2019-03-08",
+   "text": "**GENERAL**\n- Pioneer Backpack from special offer may now be claimed.\n- Level Cap on Rubi-Ka 2019 increased to 20.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "forums.funcom.com/t/rubi-ka-2019-patch-series-18-8-x/56906 post 2 (AndyB): Rubi-Ka 2019 Patch Series (18.8.x)",
+     "date": "2019-03-08",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://forums.funcom.com/t/rubi-ka-2019-patch-series-18-8-x/56906/2"
+    }
+   ]
+  }
+ ]
+}

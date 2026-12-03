@@ -1,0 +1,129 @@
+id	family	value	confidence	kind	reason
+11.1/1/23	mechanics	Game mechanics	likely	nanos	Nano Resist skill now saved with the character, so it works against nanos
+11.3/1/2	mechanics	Game mechanics	sure	stats	Skill IP costs rebalanced for all professions
+11.3/1/3	mechanics	Game mechanics	likely	stats	Skill IP costs and per-level skill maximums changed; IP may be gained or lost
+11.3/1/4	mechanics	Game mechanics	sure	stats	Max ability increase per level cut from 4 to 3
+11.3/1/7	mechanics	Game mechanics	likely	combat	All armour AC raised 26%
+11.3/1/8	mechanics	Game mechanics	likely	stats	Special attack skill requirements on weapons reduced
+11.3/1/9	mechanics	Game mechanics	likely	stats	Special attack requirements cut by how integral the attack is to the weapon
+11.3/1/10	mechanics	Game mechanics	likely	stats	Two-skill weapons: primary skill requirement raised, secondary lowered
+11.3/1/22	mechanics	Game mechanics	sure	combat	Sneak attack: attacking while unseen gives a greatly increased crit chance
+11.3/1/30	mechanics	Game mechanics	likely	stats	Two-handed weapons can't be wielded in the left hand
+11.3/1/38	mechanics	Game mechanics	sure	combat	Stacked damage debuffs can't push damage below 0 (no healing the opponent)
+11.3/1/40	mechanics	Game mechanics	sure	pvp	Free PvP limit at level 75: levels 75-200 fight with no level restriction
+11.3/1/41	mechanics	Game mechanics	likely	pvp	PvP kill: items gained since last cell scan can be looted; insured items safe
+11.3/1/44	mechanics	Game mechanics	likely	pvp	Team PvP level check: lowest level of one team against highest of the other
+11.3/1/45	mechanics	Game mechanics	unsure	pvp	Can't join a team after it has entered a conflict PvP contest
+11.3/1/46	mechanics	Game mechanics	unsure	pvp	Teams from different sides count as neutral and can't engage in conflict combat
+11.3/1/56	mechanics	Game mechanics	likely	nanos	Refreshing a running nano no longer needs free NCU
+11.5.11/1/2	mechanics	Game mechanics	likely	progression	No XP for killing a mob stuck so it can't fight back
+12.1.3/1/1	mechanics	Game mechanics	unsure	nanos	Certain nanos could stack without limit; fixed
+12.2.6/1/2	mechanics	Game mechanics	likely	progression	No XP for monsters killed by environmental damage
+12.2.6/1/4	mechanics	Game mechanics	likely	progression	No XP for monsters unable to fight back
+12.2/1/5	mechanics	Game mechanics	unsure	stats	Certain item effects could stack without limit; fixed
+12.3.2/1/2	mechanics	Game mechanics	unsure	other	Concealment: monsters now find it much harder to detect you
+12.3/1/22	mechanics	Game mechanics	likely	nanos	Stat debuffs on NPCs now take full effect
+12.3/1/24	mechanics	Game mechanics	likely	combat	Line of sight now required for combat, indoors and outdoors, players and monsters
+12.3/1/33	mechanics	Game mechanics	sure	combat	Special attacks only need the right-hand weapon's requirements met
+12.3/1/34	mechanics	Game mechanics	likely	other	Encumbrance: worn and equipped items (and worn backpack contents) no longer count
+12.5/5/1	mechanics	Game mechanics	sure	progression	XP from killing monsters increased
+12.6/1/7	mechanics	Game mechanics	sure	progression	No XP for killing monsters of your own side (Clan/Omni); neutrals still get it
+12.6/1/17	mechanics	Game mechanics	unsure	other	Pets: run speed now matches the master's
+12.6/1/24	mechanics	Game mechanics	sure	stats	Weapons and armour disabled when skill requirements aren't met (armour gives no effects, weapon can't attack)
+12.6/1/26	mechanics	Game mechanics	likely	combat	Flying characters can't attack (but can be attacked)
+12.6/1/33	mechanics	Game mechanics	unsure	speed	Exploit fixed: starting and stopping fight to skip recharge and item delay
+12.6/1/39	mechanics	Game mechanics	likely	other	Sneak can't be used while attacking or under attack
+12.6/2/10	mechanics	Game mechanics	sure	stats	Disabling for unmet requirements now applies to weapons only
+12.6/2/11	mechanics	Game mechanics	likely	speed	Worn item effects wait until the item delay has completed
+12.6/2/13	mechanics	Game mechanics	likely	speed	Buffed initiative values now used
+12.6/3/4	mechanics	Game mechanics	sure	stats	Weapons no longer disabled when skill falls below requirements
+12.8/1/4	mechanics	Game mechanics	sure	progression	Mission XP only with a token; token chance = share of mission mobs killed; kill XP raised, more for higher-level mobs
+12.8/1/41	mechanics	Game mechanics	unsure	nanos	Some nano effects rechecked on every zone (outdoor-only nanos dropped indoors)
+12.8/1/43	mechanics	Game mechanics	unsure	nanos	MA big damage buffs now stack with fist damage buffs
+12.8/1/45	mechanics	Game mechanics	unsure	nanos	Team nanos now run on the caster
+12.8/1/69	mechanics	Game mechanics	unsure	combat	MA-only melee weapons add their damage to the normal MA attack at high Martial Arts
+12.8/1/71	mechanics	Game mechanics	likely	nanos	Clickable items: timer only on the user, can't target monsters, follow their nano's targeting
+12.8/1/73	mechanics	Game mechanics	likely	other	Tradeskills: source item level requirements cut 10% (QL 100 source fits QL 80-90 targets)
+12.8/1/74	mechanics	Game mechanics	likely	other	Hacked pills, grafts and nano-critters: lower success chance, rising with QL
+12.8/1/78	mechanics	Game mechanics	likely	stats	Item effects disabled after zoning if requirements aren't met
+13.0.3/1/5	mechanics	Game mechanics	unsure	other	Monsters regenerate during fight again
+13.0.3/1/7	mechanics	Game mechanics	sure	pvp	Pets do 50% damage in PvP, like players
+13.0/1/4	mechanics	Game mechanics	sure	pvp	PvP damage halved (nanos, specials, weapons); PvP special attacks capped at 40% of target's max health
+13.0/1/5	mechanics	Game mechanics	likely	nanos	Running nanos can be recast to refresh them (DoTs)
+13.0/1/6	mechanics	Game mechanics	likely	nanos	Fear nanos now have Psychic checks, like charms
+13.0/1/89	mechanics	Game mechanics	likely	nanos	A hostile nano on the caster no longer blocks casting a lesser nano of that line on an enemy
+13.0/2/3	mechanics	Game mechanics	likely	nanos	Hostile AE nanos no longer hit the caster and friendly team members
+13.2.2/1/1	mechanics	Game mechanics	unsure	other	Mobs regenerate more slowly during fight
+13.2/1/2	mechanics	Game mechanics	likely	pvp	15 seconds of invulnerability after zoning unless you attack first
+13.2/1/16	mechanics	Game mechanics	sure	speed	Initiative debuffs change combat speed as soon as they land
+13.2/1/18	mechanics	Game mechanics	unsure	speed	Hacked Boosted Grafts now lock a skill (no reuse without delay)
+13.2/1/38	mechanics	Game mechanics	unsure	other	High level monsters regenerate more slowly
+13.6/1/20	mechanics	Game mechanics	sure	combat	Damage-increasing items add a flat amount, not a percentage
+13.6/1/74	mechanics	Game mechanics	unsure	nanos	Clinic treatment buff is a hostile nano: can't be removed, takes no NCU
+13.7/1/4	mechanics	Game mechanics	likely	nanos	NPCs resist the stun part of damage+stun nanos more; pure stuns recharge slower
+13.8/1/2	mechanics	Game mechanics	unsure	pvp	PvP grace period after zoning now works as intended
+13.8/1/5	mechanics	Game mechanics	likely	pvp	PvP: loot all items gained since last save; trophy if the victim loses over 10% of a level's XP
+13.8/1/7	mechanics	Game mechanics	likely	progression	Tokens give more points at higher levels
+13.8/1/13	mechanics	Game mechanics	sure	progression	Single-player mission XP no longer shared with the team; kill XP still shared
+13.8/1/20	mechanics	Game mechanics	unsure	other	Unique stat enforced: only one unique item of a type in inventory
+13.8/1/27	mechanics	Game mechanics	likely	combat	Bow special attack fires special arrows; its requirement removed from bows
+13.8/1/29	mechanics	Game mechanics	likely	speed	Most Martial Arts weapons now use Physical Initiative, not Melee Initiative
+13.8/1/42	mechanics	Game mechanics	sure	combat	Human monsters had AC added twice; fixed, so fewer minimum-damage hits
+13.8/1/57	mechanics	Game mechanics	likely	nanos	Roots can't be broken by casting hostile nanos on yourself
+13.8/1/62	mechanics	Game mechanics	sure	nanos	AE nanos can now be resisted by everyone hit, not just the original target
+13.8/1/64	mechanics	Game mechanics	likely	combat	Martial arts damage and damage range raised; fewer minimum-damage hits
+13.8/1/65	mechanics	Game mechanics	likely	combat	Martial arts criticals raised a lot
+13.9.1/1/1	mechanics	Game mechanics	unsure	combat	Fist damage while wielding certain weapons fixed
+13.9/1/1	mechanics	Game mechanics	sure	combat	No fist damage while wielding a weapon with Martial Arts over 120, except weapons needing Martial Arts (fist + weapon)
+13.9/1/5	mechanics	Game mechanics	likely	combat	Martial Arts damage output increased
+14.0/1/6	mechanics	Game mechanics	unsure	progression	Team missions: only members present at creation get a reward
+14.0/1/7	mechanics	Game mechanics	likely	progression	Team missions: only members inside at completion earn token, XP and reward
+14.0/1/42	mechanics	Game mechanics	unsure	combat	Special Arrows and Cluster Bullets harder to dodge; Cluster Bullets recycle 20 s, lock a different skill than Burst
+14.0/1/45	mechanics	Game mechanics	unsure	combat	MA fist nanos change the fist damage type (e.g. fire)
+14.0/1/46	mechanics	Game mechanics	sure	speed	Martial arts attacks use Physical Prowess Initiative
+14.0/1/63	mechanics	Game mechanics	likely	stats	Body Development from implants now counts toward max health
+14.2.1/1/2	mechanics	Game mechanics	sure	stats	IP reallocation (IPR) introduced
+14.2.1/1/4	mechanics	Game mechanics	unsure	stats	One-time full IP reset offered
+14.2.1/1/6	mechanics	Game mechanics	sure	stats	Over-equipping rules changed
+14.2.1/1/8	mechanics	Game mechanics	likely	progression	Death penalty reduced at low levels
+14.2.1/1/9	mechanics	Game mechanics	sure	progression	No XP loss on death below level 20
+14.2.1/1/10	mechanics	Game mechanics	sure	progression	No resurrection shock below level 15
+14.2.1/1/11	mechanics	Game mechanics	sure	progression	No item loss on death below level 10
+14.2.1/1/18	mechanics	Game mechanics	unsure	stats	Multi-melee IP cost change refunded to Adventurers
+14.2.1/1/19	mechanics	Game mechanics	likely	other	Hiding: concealment vs perception, 75% at equal skill; search radius 5 m rising to 40 m at 1000 perception
+14.2.1/1/20	mechanics	Game mechanics	likely	other	10 second penalty for entering or leaving sneak
+14.2.1/1/22	mechanics	Game mechanics	sure	stats	Nano resist now trickles down from Intelligence and Psychic
+14.2.1/1/23	mechanics	Game mechanics	likely	progression	More XP for picking locks
+14.2.1/1/35	mechanics	Game mechanics	unsure	speed	Equip time: NCU components 30 s to 10 s, belts 1 min 10 s
+14.2.1/1/38	mechanics	Game mechanics	likely	other	Mob perception in missions needs line of sight
+14.2.1/1/56	mechanics	Game mechanics	unsure	combat	Flurry of Blows crit effect shortened; high AggDef bonus raised (double-edged)
+14.2.1/1/57	mechanics	Game mechanics	likely	combat	Only weapons showing an MA multi-wield requirement can be dual-wielded with martial arts
+14.2.1/1/80	mechanics	Game mechanics	unsure	pvp	PvP 50% damage rule no longer reduces Rage self-damage
+14.2.1/1/85	mechanics	Game mechanics	likely	other	Pets stop obeying if the master's creation skills drop below 20% of the pet's requirement
+14.2.1/1/87	mechanics	Game mechanics	likely	nanos	Pets have limited NCU
+14.2.1/1/88	mechanics	Game mechanics	likely	other	Pets have no hate: attack only on command or /pet guard; mobs treat pets as neutral until they attack
+14.2.1/1/95	mechanics	Game mechanics	unsure	nanos	Lower-NCU nano of a non-stacking line won't override a running one until it gives a higher benefit
+14.2.2/2/2	mechanics	Game mechanics	likely	nanos	Pets start with 8 NCU, +1 per level
+14.4.2/1/5	mechanics	Game mechanics	sure	stats	Ranged energy trickle-down fixed: 40% Sense, 40% Psychic, 20% Intelligence (was 50% Stamina, 50% Sense)
+14.4.2/1/83	mechanics	Game mechanics	unsure	pvp	PvP 50% damage reduction no longer lowers Trader health-transfer self-damage
+14.4.2/1/103	mechanics	Game mechanics	unsure	combat	Martial arts special attacks only usable in a fight
+14.4.2/3/1	mechanics	Game mechanics	unsure	other	No fall damage in indoor playfields
+14.4.3/2/1	mechanics	Game mechanics	likely	pvp	Exploit fixed: DoTs doing full damage in PvP
+14.6.1/2/3	mechanics	Game mechanics	likely	progression	Own corpse can't be looted; items come back through the reclaim booth
+14.6/1/29	mechanics	Game mechanics	sure	speed	Bows: Bow-skill weapons use Physical Init, Rifle-skill (crossbows) Ranged Init; only Bow-skill bows fire Special Arrows
+14.6/1/35	mechanics	Game mechanics	likely	combat	Grenades are thrown weapons usable alongside other weapons
+14.6/1/40	mechanics	Game mechanics	likely	combat	AGG/DEF toward aggressive: faster attacks up to the weapon's hard cap, but more chance of being hit and crit
+14.6/1/52	mechanics	Game mechanics	likely	progression	All outdoor monsters give more XP
+14.6/1/58	mechanics	Game mechanics	likely	nanos	Monsters have an NCU limit like players
+14.6/1/97	mechanics	Game mechanics	unsure	pvp	PvP rating changes unaffected by either combatant being in a team
+14.6/1/98	mechanics	Game mechanics	sure	pvp	Critical chance halved in PvP
+14.6/1/105	mechanics	Game mechanics	sure	stats	Atrox +1 HP per Body Development point; Nanomage +1 nano point per Nano Energy Pool point
+14.6/1/108	mechanics	Game mechanics	likely	progression	Lockpicking and disarming XP now goes to the whole team
+14.6/1/110	mechanics	Game mechanics	likely	other	Hiding from players works up to 40 m (was 7 m)
+14.6/1/111	mechanics	Game mechanics	likely	progression	No XP in a team with a member too far above your level (now warned)
+14.6/1/121	mechanics	Game mechanics	likely	progression	Team damage calculated differently to stop low levels gaining too much XP with high levels
+14.6/1/125	mechanics	Game mechanics	unsure	other	Team heals and buffs no longer break sneak
+14.6/1/131	mechanics	Game mechanics	unsure	combat	AMS modifiers now count in the attack stat when fighting with fists
+14.6/1/141	mechanics	Game mechanics	unsure	speed	Weapons that recycled special attacks instantly now follow the general recycle rules
+14.6/1/154	mechanics	Game mechanics	likely	pvp	DoTs now do correct damage in PvP
+14.6/2/1	mechanics	Game mechanics	unsure	combat	Bug with critical hit chances fixed

@@ -1,0 +1,61 @@
+{
+ "version": "18.6.14",
+ "date": "2014-07-23",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.14 Update Release Notes",
+   "date": "",
+   "text": "**Item Updates**\n- A new 30 day subscription item has been made for The Market. This item is called GRACE.\n- New functionality has been added to The Market. More information about this can be found here and here.\n**Nano Program Updates**\n- Garuk's Improved Viral Assault has been updated with these changes: The attack time is 1.25 seconds (the cap is removed). The recharge time is 1 second. A local cooldown of 9 seconds has ben added. The nano target must have nanoline 8 running. The Matter Creation main criteria is changed to 2000+.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20141003 (patch_id=49)",
+     "date": "2014-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20141003233412/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    },
+    {
+     "source": "forum",
+     "where": "thread 611660 post 6187215 (Update Notes, genele): 18.6.14 Update Release Notes",
+     "date": "2014-07-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204350/https://forums-archive.anarchy-online.com/showthread.php?611660-18-6-14-Update-Release-Notes"
+    }
+   ]
+  }
+ ]
+}

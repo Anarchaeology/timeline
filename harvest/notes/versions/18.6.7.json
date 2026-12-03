@@ -1,0 +1,9 @@
+{
+ "version": "18.6.7",
+ "date": "2013-09-30",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes shared with 18.6.8",
+ "note": "Patch files 18.6.6 to 18.6.7 and 18.6.7 to 18.6.8 are both dated 30 September 2013; Genele posted \"18.6.7 - 18.6.8 Update Release Notes\" that day (test-server notes for 18.6.7 on 19 August).",
+ "inventory_notes_in": "forum later (preliminary)",
+ "notes": []
+}

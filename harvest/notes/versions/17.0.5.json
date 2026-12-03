@@ -1,0 +1,103 @@
+{
+ "version": "17.0.5",
+ "date": "2007-01-23",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.05",
+   "date": "",
+   "text": "- Trader Personal Research procs should now fire correctly on their intended targets\n- MP Personal Research proc debuffs should no longer affect character sheets incorrectly and should time out correctly\n- Agent Type 1 Personal research actions shouldn't clash with their proc based nanolines PLEASE NOTE: In order for this change to work Type 1 actions for Agents only proc on ranged attacks\n- Trader Type 1 Personal Research actions shouldn't clash with the Accumulator perk actions PLEASE NOTE: In order for this change to work Type 1 actions for Traders only proc on ranged attacks\n- Keeper Type 1 Personal Research actions shouldn't clash with their proc based nanolines PLEASE NOTE: In order for this change to work Type 1 actions for keepers only proc on melee attacks\n- Bureaucrat Personal Research proc social services should no longer stun you and / or your team",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 33",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=33"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070125)",
+     "date": "2007-01-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070125204424/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/losteden.html (20070220)",
+     "date": "2007-02-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070220105433/http://www.anarchy-online.com:80/content/game/inproduction/live/old/losteden.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/losteden.html (20070711)",
+     "date": "2007-07-11",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070711061246/http://www.anarchy-online.com:80/content/game/inproduction/live/old/losteden.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 480219 post 4545708 (Update Notes, silirrion): 17.0.5 Update Notes",
+     "date": "2007-01-23",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134254/https://forums-archive.anarchy-online.com/showthread.php?480219-17-0-5-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1958: Version 17.0 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204014952/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1958&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=33)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021213/http://launcher.anarchy-online.com/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=33)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200411/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=33)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154905/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=33)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131421/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=33)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082340/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=33"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=33)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153508/http://launcher.anarchy-online.com:80/patches?patch_id=33"
+    }
+   ]
+  }
+ ]
+}

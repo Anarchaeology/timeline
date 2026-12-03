@@ -1,0 +1,26 @@
+{
+ "version": "11.5.5",
+ "date": "2001-06-30",
+ "date_from": "decisions.tsv, on or before",
+ "decision": "keep: date fixed",
+ "note": "A server patch. ao.drtwister.com files its notes on its \"Patch Alterations June\" page (saved 21 August 2001), so on or before 30 June 2001 (11.5 research; owner, 1 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 11.5.4 to 11.5.5",
+   "date": "",
+   "text": "- It is no longer possible to use charged items when they are in the bank.\n- Fixed an item duplication bug.\n- Implant and weapon tradeskills should now work as intended.\n- Several server changes have been made to improve stability",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010821) http://ao.drtwister.com:80/patches/ao-patchsjune.shtml",
+     "date": "2001-08-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010821002249/http://ao.drtwister.com:80/patches/ao-patchsjune.shtml"
+    }
+   ]
+  }
+ ]
+}

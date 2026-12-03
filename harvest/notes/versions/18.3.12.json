@@ -1,0 +1,61 @@
+{
+ "version": "18.3.12",
+ "date": "2010-08-17",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.12 Update Notes",
+   "date": "",
+   "text": "- All hostile nanos (debuffs ie: UBT) should now be removed from pets after the death of the Master/pet owner.\n- A new version of the \"Mine\" pvp area is available for testing for 200+ level players. Many suggested changes have been made in this version. Thank you all for the excellent feedback so far on this area.\n- The Penumbra Garden Key quest should now correctly provide a significant XP/SK reward.\n- Master of Psy-Mod Alien mothership boss has been \"toned down\".\n- Prophet Abad Mord should now be properly available to exchange Insignias.\n- Crypt of Home monsters are now tab-selectable by Neutrals (Now \"monsters\" rather than \"neutral\" sided.)\n- Daily Missions: Scooplet Outbreak should now scale properly with the player's level.\n- Daily Missions: Aegan/Mutant Domain Infestation should now scale properly with the player's level.\n- Daily Mission: Cyborg Infiltration - Combined Info Tool has should no longer have too high requirements for low level players.\n- Daily Mission: Aegean Infestation - Aggressive high level monsters should no longer attack low level players in this area.\n- Fixed several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 579969 post 5841388 (18.3 Update Forum, means): 18.3.12 Update Release Notes",
+     "date": "2010-08-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603183320/https://forums-archive.anarchy-online.com/showthread.php?579969-18-3-12-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 579970 post 5841389 (Update Notes, means): 18.3.12 Update Release Notes",
+     "date": "2010-08-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134319/https://forums-archive.anarchy-online.com/showthread.php?579970-18-3-12-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "version": "18.8.60",
+ "date": "2021-08-11",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 11 Aug 2021 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found. Patch file put up 9 August 2021; no announcement and no notes found. Dated 11 August 2021, the day of its Discord notes, as its 2019-2021 siblings are dated by their announcement or Discord day (content audit; owner, 1 Dec 2026).",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "August 11, 2021",
+   "date": "2021-08-11",
+   "text": "- Hotfix to address things that are both hot and need fixing",
+   "filed": "dated list, 2 days after its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2021-08-11",
+     "date": "2021-08-11",
+     "filed": "dated list, 2 days after its patch file",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

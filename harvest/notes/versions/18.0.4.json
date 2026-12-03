@@ -1,0 +1,84 @@
+{
+ "version": "18.0.4",
+ "date": "2009-04-22",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.0.4 Update Notes",
+   "date": "",
+   "text": "**Elder Hall Instance**\n- Bosses inside \"Elder Hall\" should now be Boss-Calmable again.\n- The spawn of the Deranged Xan should no longer trigger an NCU wipe. (NCU wipes of any kind should also no longer remove \"reward buffs\" of any kind.)\n- Added buff reward for those who complete the Elder Hall instance. (Not related to the mission. Will happen at every completion of this instance.)\n- Standing the the \"altar\" rooms will now be significantly more painfull.\n**Other Updates**\n- Should Fabio be out of position in Sector 42 he can now be returned to his post by speaking with him.\n- You will no longer have to complete a quest line to access \"Inside the Machine\". Those who have already completed this quest and have received their \"Dust Brigade Security Codes\" will now find that this item will now transport them to the DB instance from anywhere on RK and transport them BACK to a city of their side once outside the instance.\n- Using Enforcer Rage Nanos should no longer clear Neretva Canyon access nanos.\n- Fixed several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 43",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=43)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154920/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=43)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145657/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=43)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080446/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=43)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152842/http://launcher.anarchy-online.com:80/patches?patch_id=43"
+    },
+    {
+     "source": "forum",
+     "where": "thread 552202 post 5495973 (Update Notes, means): 18.0.4 Update Notes",
+     "date": "2009-04-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134305/https://forums-archive.anarchy-online.com/showthread.php?552202-18-0-4-Update-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 552203 post 5495976 (18.0 Update Forum, means): 18.0.4 Update Notes",
+     "date": "2009-04-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607222540/https://forums-archive.anarchy-online.com/showthread.php?552203-18-0-4-Update-Notes"
+    }
+   ]
+  },
+  {
+   "heading": "18.0.4.1",
+   "date": "",
+   "text": "- Insane damage should no longer be inflicted by the Strange Mist inside the Elder Hall instance.\n- Loot tables of the Deranged Xan have been adjusted to the now reasonably stable level of difficulty.",
+   "filed": "named",
+   "build": "1",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 552202 post 5497878 (Update Notes, means): 18.0.4 Update Notes",
+     "date": "2009-04-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134305/https://forums-archive.anarchy-online.com/showthread.php?552202-18-0-4-Update-Notes"
+    }
+   ]
+  }
+ ]
+}

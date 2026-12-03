@@ -1,0 +1,103 @@
+{
+ "version": "16.0.3",
+ "date": "2005-10-12",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 16.0.3",
+   "date": "",
+   "text": "- Made some alterations to a city area in Galway County to improve the alien’s ability to find their way.\n- Issues with area of effect (aoe) nano formula and perk abilities not correctly applying to team mates should now be resolved.\n- Resolved an issue where players could not continue the new Biomare mission chain.\n- Security Cameras in Biomare should now disappear as intended when the Camera Scrambler is used on them.\n- Introduce a temporary solution to compatibility issues with ATI video drivers. This should greatly reduce desktop crashes for those users who suffered from this issue. Please note: This issue is outside of our game code but we have patched in this workaround to help those players who have had this problem, it will though result in some graphical glitches when the problem occurs. We felt this was preferable though to experiencing the game crashing.\n- Fixed a situation where city / tower buffs might not be applied correctly when zoning",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 28",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=28"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018160240/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018163358/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_0_0.html (20051217)",
+     "date": "2005-12-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051217135928/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_0_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_0_0.html (20070614)",
+     "date": "2007-06-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070614210611/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_0_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1963: Version 16.0 Release Notes",
+     "date": "2005-10-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204031627/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1963&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=28)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021515/http://launcher.anarchy-online.com/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=28)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200335/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=28)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154900/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=28)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132737/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=28)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082333/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=28)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153453/http://launcher.anarchy-online.com:80/patches?patch_id=28"
+    }
+   ]
+  }
+ ]
+}

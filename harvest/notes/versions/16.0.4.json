@@ -1,0 +1,89 @@
+{
+ "version": "16.0.4",
+ "date": "2005-10-26",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 16.0.4",
+   "date": "",
+   "text": "- Added some special treats for Halloween, keep your eyes peeled over the halloween weekend for anything strange!",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 28",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=28"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_0_0.html (20051217)",
+     "date": "2005-12-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051217135928/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_0_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_0_0.html (20070614)",
+     "date": "2007-06-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070614210611/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_0_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1963: Version 16.0 Release Notes",
+     "date": "2005-10-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204031627/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1963&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=28)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021515/http://launcher.anarchy-online.com/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=28)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200335/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=28)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154900/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=28)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132737/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=28)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082333/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=28"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=28)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153453/http://launcher.anarchy-online.com:80/patches?patch_id=28"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "version": "18.8.11",
+ "date": "2016-02-10",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.8.11 Update Release Notes",
+   "date": "",
+   "text": "**Content Updates**\n- The Reck is open!\n  - Enter via Tir or Omni-1 Trade whompahs.\n  - Everyone can enjoy and explore a new Rubi-Ka region\n  - Hunt down dyna bosses for new and classic rewards\n  - Complete new Daily Missions for XP and Token rewards (Missions restricted to level 90 - 170 characters).\n- New Planet Map\n  - Included with 18.8.11 is a new Default RK map, in addition to a versino of Saavick's RK Planet map - Enjoy!\n- The Collector should be open for business once again\n**Holiday Updates:**\n- Enabled Valentine's Day from February 9th until February 23rd.\n**Bug Fixes:**\n- /follow should work on NPCs again in the New Engine client\n- John Smith should be more willing to cooperate",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160725",
+     "date": "2016-07-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160725081424/http://launcher.anarchy-online.com:80/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=51)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082431/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=51)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153216/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20190615",
+     "date": "2019-06-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20190615205308/http://launcher.anarchy-online.com:80/patches/patch"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20191024 (patch_id=51)",
+     "date": "2019-10-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20191024125652/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    },
+    {
+     "source": "forum",
+     "where": "thread 615603 post 6227565 (Update Notes, ?): 18.8.11 Update Release Notes",
+     "date": "2016-02-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250818230804/http://forums-archive.anarchy-online.com/showthread.php?615603-18-8-11-Update-Release-Notes"
+    }
+   ]
+  }
+ ]
+}

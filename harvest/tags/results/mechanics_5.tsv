@@ -1,0 +1,30 @@
+id	family	value	confidence	kind	reason
+18.6.16/1/13	mechanics	Game mechanics	sure	progression	Research XP cap raised from 5% to 10%
+18.6/1/16	mechanics	Game mechanics	likely	progression	Personal research gain is not affected by faction standing
+18.7.1/1/37	mechanics	Game mechanics	sure	stats	Max beneficial skill (MBS) applies again
+18.7/1/5	mechanics	Game mechanics	likely	progression	Levels 1-30 get increased XP from completing missions
+18.7/1/27	mechanics	Game mechanics	sure	combat	Parry renamed Deflect
+18.7/1/28	mechanics	Game mechanics	sure	combat	Deflect is a defensive stat raising chance incoming attacks glance; a glance deals 50%; glance chance 0-10% over 0-3000 Deflect
+18.7/1/29	mechanics	Game mechanics	sure	combat	Fast Attack: a glancing hit deals normal damage
+18.7/1/30	mechanics	Game mechanics	sure	combat	Fling Shot: a glancing hit deals normal damage
+18.7/1/31	mechanics	Game mechanics	sure	combat	Sneak Attack: a glance deals 50% damage
+18.7/1/32	mechanics	Game mechanics	sure	combat	Aimed Shot: a glance counts as a miss with 0 damage
+18.7/1/33	mechanics	Game mechanics	sure	combat	Backstab: a glance deals 50% of damage before the backstab multiplier
+18.7/1/34	mechanics	Game mechanics	sure	combat	Brawl: a glance deals 50% damage
+18.7/1/35	mechanics	Game mechanics	sure	combat	Burst: each glanced bullet deals 50% damage
+18.7/1/36	mechanics	Game mechanics	sure	combat	Dimach: a glance deals 50% damage
+18.7/1/37	mechanics	Game mechanics	sure	combat	Full Auto: a glanced shot halves all later bullets
+18.7/1/113	mechanics	Game mechanics	likely	nanos	All initiative debuffs placed in one nanoline
+18.7/1/115	mechanics	Game mechanics	likely	nanos	Blocker nanos (cast to prevent re-casting for a time) removed from the game
+18.7/1/133	mechanics	Game mechanics	likely	nanos	All layer/absorb shields share the same stacking order
+18.7/1/270	mechanics	Game mechanics	likely	stats	New Heal reactivity stat scales healing received, working like the healing multiplier
+18.8.3/1/5	mechanics	Game mechanics	likely	nanos	Damage-to-Nano shields no longer stack with reflect nanos
+18.8.37/1/3	mechanics	Game mechanics	likely	progression	Rubi-Ka 2019 level cap raised to 20
+18.8.4/1/4	mechanics	Game mechanics	likely	pvp	/assist returns no target when target and target's target are both players
+18.8.4/1/5	mechanics	Game mechanics	likely	pvp	/assist returns a target when target is an NPC and its target a player
+18.8.4/1/6	mechanics	Game mechanics	likely	pvp	/assist returns a target when target is a player and its target an NPC
+18.8.4/1/7	mechanics	Game mechanics	likely	pvp	/assist returns a target when target and its target are both NPCs
+18.8.40/1/2	mechanics	Game mechanics	sure	progression	Pooled XP cap is based on character level
+18.8.40/1/3	mechanics	Game mechanics	sure	progression	Characters at the level cap can still gain XP into the XP pool
+18.8.5/1/2	mechanics	Game mechanics	likely	pvp	/assist returns no target when the target is a pet
+18.8.9/1/8	mechanics	Game mechanics	likely	pvp	/assist cannot take a target off a Notum Wars tower

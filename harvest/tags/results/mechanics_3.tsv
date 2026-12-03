@@ -1,0 +1,61 @@
+id	family	value	confidence	kind	reason
+15.7.1/1/2	mechanics	Game mechanics	unsure	progression	XP rates in Shadowlands zones adjusted
+15.7.1/1/4	mechanics	Game mechanics	likely	stats	extra IP resets at alien level 15 (one) and 30 (two)
+15.7.2/1/3	mechanics	Game mechanics	likely	progression	perk reset timer cut from 72 to 24 hours
+15.7/1/2	mechanics	Game mechanics	likely	progression	aliens give Shadowknowledge when killed unless grey to you
+15.7/1/5	mechanics	Game mechanics	sure	progression	land-control XP bonus capped at 10% of the level's XP cap (1% of the level)
+15.7/1/8	mechanics	Game mechanics	unsure	pvp	EDS Neutralizer use follows regular PvP side and level rules
+15.7/1/9	mechanics	Game mechanics	likely	pvp	friendly item effects on players in PvP follow the friendly-nano rules
+15.7/1/59	mechanics	Game mechanics	likely	combat	unused Nano Damage Modifier removed from items; Nano Damage Multiplier is the stat in use
+15.8/1/19	mechanics	Game mechanics	unsure	other	equip rules: unique flag removed from all symbiants
+15.8/1/20	mechanics	Game mechanics	unsure	other	equip rules: unique flag removed from all spirits
+15.9.1/1/4	mechanics	Game mechanics	sure	stats	health and nano delta tick intervals capped at 2 seconds
+15.9.3/1/4	mechanics	Game mechanics	likely	speed	mobs no longer land several hits at the same moment
+15.9/1/49	mechanics	Game mechanics	unsure	combat	Trader skill drains now lower NPC offensive skills
+16.0.2/1/6	mechanics	Game mechanics	likely	pvp	team-mates no longer PvP flagged by AoE attacks from their own team
+16.0/1/21	mechanics	Game mechanics	likely	pvp	friendly perk items on players follow the PvP level rules for nanos
+16.0/1/22	mechanics	Game mechanics	unsure	pvp	friendly items and perks can no longer be used on towers
+16.0/1/43	mechanics	Game mechanics	likely	progression	death: items no longer go to reclaim, they stay in the inventory
+16.0/1/48	mechanics	Game mechanics	sure	pvp	free-for-all PvP level limit raised to 200; level ranges still apply
+16.1/1/11	mechanics	Game mechanics	sure	pvp	PvP damage reduction now applies to reflect-shield damage
+16.1/1/23	mechanics	Game mechanics	unsure	speed	all actions that lock with an attack depending on a skill now grey out together
+16.2/1/34	mechanics	Game mechanics	likely	stats	pet over-equipping computed strictly from the summoning shell's requirements
+16.3/1/15	mechanics	Game mechanics	likely	stats	core abilities (Strength, Agility etc.) can no longer be IP-reset
+16.3/1/28	mechanics	Game mechanics	likely	progression	XP awarded for completing missions and quests increased
+16.3/1/29	mechanics	Game mechanics	sure	progression	mission and quest XP reward cap raised from 5% to 20% of XP to level
+16.4.4/1/8	mechanics	Game mechanics	unsure	nanos	NCU coolant sinks and symbiants now modify the Nano-Interrupt Modifier stat
+17.0.3/1/5	mechanics	Game mechanics	likely	combat	personal research action procs work with any initiative type, not tied to ranged/melee/fists
+17.0.4/1/1	mechanics	Game mechanics	unsure	nanos	Type 1 and Type 2 research actions run side by side
+17.0.5/1/3	mechanics	Game mechanics	unsure	combat	Agent Type 1 research procs fire only on ranged attacks
+17.0.5/1/4	mechanics	Game mechanics	unsure	combat	Trader Type 1 research procs fire only on ranged attacks
+17.0.5/1/5	mechanics	Game mechanics	unsure	combat	Keeper Type 1 research procs fire only on melee attacks
+17.0/1/18	mechanics	Game mechanics	unsure	pvp	Notum Wars SAM battery gives a 50% chance to shoot down an air raid
+17.0/1/20	mechanics	Game mechanics	likely	stats	full IP reset (IPR) available
+17.1/1/11	mechanics	Game mechanics	unsure	combat	Enforcer Type 1 research procs fire only on melee attacks
+17.1/1/12	mechanics	Game mechanics	unsure	combat	Martial Artist Type 1 research procs fire only on melee attacks
+17.1/1/23	mechanics	Game mechanics	sure	combat	damage that would round down to 0 now does 1
+17.1/1/24	mechanics	Game mechanics	sure	pvp	shields calculate damage before the PvP 40% HP cap is applied
+17.1/1/25	mechanics	Game mechanics	likely	speed	casting time of all composite nanos set to 2 seconds
+17.1/1/32	mechanics	Game mechanics	likely	nanos	a buff on a target without NCU space no longer interrupts the target's casting
+17.1/1/42	mechanics	Game mechanics	likely	progression	players can switch off XP gain
+17.1/1/50	mechanics	Game mechanics	unsure	progression	mission XP rewards may be capped by level (Up to Y XP)
+17.10.2/1/2	mechanics	Game mechanics	sure	combat	base chance to fumble/miss removed from success calculations
+17.10.2/1/11	mechanics	Game mechanics	unsure	pvp	PvP-flagged pets can no longer be killed without consequence
+17.10/1/17	mechanics	Game mechanics	likely	speed	instant-cast nanos are truly instant, no stuck casting state
+17.10/1/18	mechanics	Game mechanics	sure	nanos	AoE nanos check the nano resist of every target in range
+17.10/1/33	mechanics	Game mechanics	likely	progression	alien XP (AXP) formulae changed for risk vs reward
+17.10/1/34	mechanics	Game mechanics	sure	progression	XP bonus modifiers now apply to alien XP
+17.2.1/1/12	mechanics	Game mechanics	likely	progression	perk reset timer runs in real time, not game time
+17.2/1/8	mechanics	Game mechanics	likely	combat	defensive proc system: a % chance on every hit taken to cast a short defensive buff
+17.2/1/38	mechanics	Game mechanics	likely	combat	personal research action procs no longer depend on initiative type
+17.2/1/39	mechanics	Game mechanics	sure	nanos	proc nano lines in different stacking lines can run at the same time
+17.2/1/41	mechanics	Game mechanics	likely	progression	perk reset timer cut to two hours
+17.3/1/7	mechanics	Game mechanics	unsure	stats	single IP reset points purchasable (50,000 VP or credits)
+17.3/1/56	mechanics	Game mechanics	likely	combat	defensive procs no longer fire on self actions
+17.4.1/1/3	mechanics	Game mechanics	unsure	combat	range of specials corrected ("mechanical failure concerning range and specials")
+17.4.1/1/6	mechanics	Game mechanics	likely	nanos	nano casting checks the target's available NCU
+17.4/1/16	mechanics	Game mechanics	sure	pvp	PvP damage cap lowered from 40% to 30% of HP
+17.4/1/21	mechanics	Game mechanics	sure	nanos	upgrading a buff needs only the NCU difference free, not the whole cost
+17.6/1/8	mechanics	Game mechanics	unsure	nanos	new vehicle nanos have a 100% break chance on hit
+17.6/1/10	mechanics	Game mechanics	sure	combat	all perks scale correctly above 3,000 attack rating
+17.6/1/53	mechanics	Game mechanics	likely	combat	all cyberdecks use Matter Creation as attack skill (general perk actions scale with it)

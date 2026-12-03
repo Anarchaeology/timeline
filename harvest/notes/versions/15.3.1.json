@@ -1,0 +1,9 @@
+{
+ "version": "15.3.1",
+ "date": "2003-12-05",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes not found",
+ "note": "Patch file 5 December 2003, the day after 15.3.0; no list names it. A next-day fix.",
+ "inventory_notes_in": "",
+ "notes": []
+}

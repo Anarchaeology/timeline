@@ -1,0 +1,54 @@
+{
+ "version": "18.6.15",
+ "date": "2014-10-22",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.15 Update Release Notes",
+   "date": "",
+   "text": "Patch date: October 22nd, 2014\nSeasonal Updates:\n- Pre-Halloween preparations - Halloween will begin next week!\n  - Uncle Pumpkin-Head, his Griefing brethren, and the Commanders of the Entvined army have started carrying some new treasures.\n  - A new Pumpkin-Head has been spotted, tormenting Notum Miners of SBC-Xpm Site Alpha-Romeo 29.\nMission Updates:\n- Reimplemented Battle Station daily mission so that it can be done 3 times in a day.\n- Added XP rewards to PvP Daily Missions; lesser XP rewards applied to the \"easier\" missions.\n- Shadowlands, Lost Eden mothership, and Alien Invasion ship missions will have exits appear when the boss is defeated.\n- Inferno quest NPCs will be more generous with handing out their treasures.\n- Mission \"Deux Ex Machina\" no longer has a mission timer.\n- Exit to the Grid added to the basement of a Borealis Antique Shop.\n- Preparations made for new Inferno Missions - to be enabled on Testlive soon!\nItem Updates:\n- OFAB shoulder pads have been added for Adventurers, Agents, Bureaucrats, Doctors, Fixers, and Meta-Physicists.\n- Pistol-based perks can now be used with (Infused) Dust Brigade and Solar-Powered Master Pistol.\n- Hacked Omni-Tek Gunships and De-Hacked Frederickson Micro-kinetic Sleeves can be used by Neutrals.\n- Improved Cut Red Tape can be used by the Agents who uploaded it.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 612453 post 6196032 (Update Notes, ?): 18.6.15 Update Release Notes",
+     "date": "2014-10-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250820185457/http://forums-archive.anarchy-online.com/showthread.php?612453-18-6-15-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

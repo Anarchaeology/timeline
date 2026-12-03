@@ -1,0 +1,103 @@
+{
+ "version": "14.9",
+ "date": "2003-07-03",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey",
+ "notes": [
+  {
+   "heading": "Thursday July 3rd 2003",
+   "date": "2003-07-03",
+   "text": "**A small, albeit devout, cult worshipping the power of the three winds of time was discovered ob Rubi-Ka some time ago. Hidden inside their massive temple complex, they had for decades tried to unleash the power of the three winds that they thought would lead them on a journey to paradise.**\nNow the seal to the Inner Sanctum has broken. Hezak the immortal, the enigmatic cult leader, is thus unveiled at last. It’s been reported that the zealous cult subordinates deals with any threat interfering with their secret rituals. Citizens are warned to keep away.\nOther world changes\n- Due to a large number of participants and spectators, we've found it necessary to split both the Omni-1 and Tir arenas off from the surrounding city.\n- Be aware that fertilizing saplings can have deadly consequences.\nGame system changes and additions\nPlayer versus Player\n- A way to circumvent the level limits on healing and buffing in Player vs Player (PvP) has been removed.\nTrade skills\n- The Improved Solar-Powered Pistol can now be built.\nNano programs\n- A change has been made to the Nano Technician's Enfraam line of nano programs. The NCU cost of these nano programs has been reduced, and a minor nano resist buff has been added.\n- The team heal Alpha and Omega is now blocked by the soldier's complete heal blocker nano programs. This only affects the healing segment of Alpha and Omega, so a doctor with a CH blocker on them will still be able to complete heal the team, but will not receive the heal themselves.\n- The trader's Margin Call nano program was incorrectly healing the target 19 nano points per tick rather than draining 19 nano points per tick. This has been corrected.\nMonsters and NPCs\nGeneral AI\n- We have added a new type of monster camp which grows progressively tougher. It is aimed at high-level characters. We'll let you figure out where and what by yourselves.\nItems\nAvailability\n- There are reports about organised bands of monsters attacking traveling merchants across Rubi-Ka, stealing their cargo. When some of these merchants were asked about the cargo, they mumbled some incoherent words, and are currently brought in for questioning by the authoroties. Their wares seem to be gone from the market, no doubt taken as treasure by the various monster camp leaders.\n- If you wish to get a new apartment, Rubi-Ka regulations require that you remove any current apartment registrations tied to your name. There is now a form available in tool shops for this purpose. Note that upon using this, your old apartment and all its content will be considered properties of your landlord.\nTweaks and corrections\n- The Banded Ring of Hope can now be worn if you meet all item requirements.\n- The Gloomfall and Shadowfade helmets have now got a new look. They used to look like the Omni-Pol Elite helmet, a look that is supposed to be unique to Omni-Tek.\n- The funeral urns found in the Temple of Three Wind and Inner Sanctum dungeons are no longer NoDrop. The energized versions are still NoDrop, however.\n- Fixed a problem with the Bracelet of Amplified Sound. It now gives its bonuses properly.\n- The price of the Lien's Crystalizer nano crystal was incorrect and has been adjusted to the correct value.\n- The spangled Omni-Tek cloaks now work as they should - clan rebels will no longer be able to wear them.\n- The Globetrotter Helmet and Gunner's Cap have been fixed, and now checks for wear properties.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 14",
+     "date": "",
+     "filed": "dated list, same day as its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=14"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030801161409/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030801162107/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_9_0.html (20030801)",
+     "date": "2003-08-01",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20030801231752/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_9_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/14_9_0.html (20070515)",
+     "date": "2007-05-15",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20070515194623/http://anarchy-online.com:80/content/game/inproduction/live/old/14_9_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2071: Version 14.9 (Upgrade: Inner Sanctum) Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20080204053110/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2071&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=14)",
+     "date": "2007-10-28",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20071028020604/http://launcher.anarchy-online.com/patches/patch.html?patch_id=14"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=14)",
+     "date": "2008-10-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20081019200218/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=14"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=14)",
+     "date": "2009-04-30",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20090430165002/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=14"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=14)",
+     "date": "2012-02-06",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20120206134402/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=14"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=14)",
+     "date": "2016-07-27",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20160727074905/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=14"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=14)",
+     "date": "2018-02-17",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20180217153327/http://launcher.anarchy-online.com:80/patches?patch_id=14"
+    }
+   ]
+  }
+ ]
+}

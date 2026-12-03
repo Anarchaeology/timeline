@@ -1,0 +1,110 @@
+{
+ "version": "15.8",
+ "date": "2005-02-09",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.8.0",
+   "date": "",
+   "text": "**Alien Invasion Changes**\n- **Outzone Raid Playfields**: The Unicorn company have discovered that the invading Aliens have set up a base on the planets surface itself, they are urging citizens to help them repel these forces\n- Release Article can be found \"here\":http://www.anarchyonline.com/content/game/inproduction/live/features/outzone.html\n- **Player Shops**: The ICC have now begun issuing licenses for privately owned shops rented at organisation cities, find your nearest organisation Market place for details or check one of the conveniently located search stations around Rubi-Ka to search the contents of all the privately owned stores on the planet.\n- Release Article can be found \"here\":http://www.anarchyonline.com/content/game/inproduction/live/features/playershops.html\n- Aliens have had their healing abilities toned down somewhat.\n- Some of the Alien nukes have been scaled back, in particular at levels below 190.\n- Some tweaks have been made to the graphics effects used by Alien NPCs. This should improve frame rates during Alien raids.\n- The Disk of Cloudy Crystal works properly in tradeskills now.\n- The process for making the Pulsing Biotech Rod Ring should now work properly.\n- The Nunchaku’s that showed as a skull box should now have the correct mesh and texture.\n- Combat Knowledge now has minus instead of plus in skilllockmodifier as it should.\n**Shadowlands Changes**\n- Some of the later Pocket bosses used in the Inferno key quest have had their health significantly reduced.\n- Xark will now offer a way out for those skilled enough to take him down.\n- You should now be able to use the \"Passage to Chronos Canyon\" from Garden of Enel.\n- The Engineer Widowmaker pet has been boosted.\n- MP Shadowlands pets have been tweaked upwards to better scale.\n- The unique flag has been removed from all Symbiants.\n- The unique flag has been removed from all Spirits.\n- Exterminator Ocular Symbiant can be equipped now.\n- Fixed the inventory icon for the Lord of Angst.\n- Power bolt should now scale correctly above 2k skill.\n- Grid Armor and the Defensive Stance line now give the correct feedback messages when trying to wear them.\n**AO Classic / General Changes**\n- Made some improvements to the chat code that should resolve the backspace crash issue some users have experienced.\n- Icons should now correctly disappear from NCU when zoning to Shadowlands if the nano does not work there.\n- Fixed spelling and grammar errors on several items.\n- Fixed mission locations that were spawning underground in Milky Way, the moles responsible have been fed to the Hollow Island eremites.\n- Fixed various floating trees and objects around Rubi-Ka.\n- The issue with the team window displaying incorrect HP totals should now be resolved\n- Highlighting of selected team members in the team window should work correctly again.\n- Pets should now remember to tell their masters what they are getting up to more often.\n- Dialogue in the Alvin/Dodga Quest fixed so that you now get the card correctly again.\n- The buffs provided for killing the Hollow Island eremite bosses should be working again.\n- Changed Eco Red's breed to solitus.\n- The Obsidian Jar should now drop in Inner Sanctum as intended.\n- Grasping Ring is no longer considered social armor.\n- Reduced the spawn time on several unique mobs on Rubi-Ka.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 26",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=26"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050407)",
+     "date": "2005-04-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050407023643/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20050426)",
+     "date": "2005-04-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050426053814/http://www.anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20050326)",
+     "date": "2005-03-26",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050326202520/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_8_0.html (20050428)",
+     "date": "2005-04-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050428184517/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_8_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_8_0.html (20070621)",
+     "date": "2007-06-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070621212748/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_8_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2080: Version 15.8 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204061300/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2080&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=26)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152938/http://launcher.anarchy-online.com:80/patches?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=26)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020835/http://launcher.anarchy-online.com/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=26)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200324/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=26)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161424/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=26)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206151916/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=26"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=26)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074915/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=26"
+    }
+   ]
+  }
+ ]
+}

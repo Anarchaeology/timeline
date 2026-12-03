@@ -1,0 +1,26 @@
+{
+ "version": "14.9.1",
+ "date": "2003-07-31",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes from the forum",
+ "note": "Cz (Funcom), 31 July 2003, forum \"The change in the 14.9.1 update\": the only change was disabling the /start chat command. Funcom's patch file is dated the same day.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "",
+   "date": "",
+   "text": "The only change in the 14.9.1 update we introduced today was that we disabled the /start chat command, which could be used to start Windows applications from inside AO.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "forum 2001-03 162167 (Community Corner, Cz): The change in the 14.9.1 update",
+     "date": "2003-07-31",
+     "filed": "named",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

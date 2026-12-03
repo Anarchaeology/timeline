@@ -1,0 +1,47 @@
+{
+ "version": "18.8.51",
+ "date": "2020-06-19",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes in a dated list",
+ "note": "Launcher 51 (18.8 Update Series): June 19 2020 Update Release Notes; no announcement. Its patch file was put up 19 June 2020.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "June 19 2020 Update Release Notes",
+   "date": "2020-06-19",
+   "text": "- Addressed some specific instances where players may experience extended bouts of latency and/or unresponsiveness (lasting more than a few seconds). If the issue persists, please let us know.",
+   "filed": "dated list, same day as its patch file",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "dated list, same day as its patch file",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "forum",
+     "where": "forums.funcom.com/t/game-update-19th-anniversary/125782 post 2 (AndyB): Game Update - 19th Anniversary",
+     "date": "2020-06-19",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://forums.funcom.com/t/game-update-19th-anniversary/125782/2"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "dated list, same day as its patch file",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    }
+   ]
+  }
+ ]
+}

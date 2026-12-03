@@ -1,0 +1,68 @@
+{
+ "version": "18.0.2",
+ "date": "2009-04-02",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.0.2 Update Release Notes",
+   "date": "",
+   "text": "Game Updates and Improvements:\n- Challenge the new 12 player Legacy of the Xan final raid instance and gain access to new powerfull items.\n- Based on character affecting changes in the LOX booster a new full IPR will be available to everyone. (Everyone\nwill now have ONE full IPR..these are not saveable/collectible.)\n- The long awaited perk-reset NPC is now available on the Jobe Platform.\n- Hotbar timers should now work in the \"Controls\" window.\n- New Battle Station sided chat channels.\n- All debuffs should now be removed from pets/owners inside the Decontamination Room.\nAddressed Issues:\n- New faster available monster corpses should no longer be tabbable targets.\n- Monsters should no longer gain out-of-combat heal delta during combat.\n- Shopping channels will now be limited to level 11+ to help combat spamming issues.\n- PVP Fear nanos should once again function correctly.\n- The Decontamination room should now once again correctly teleport out players to the correct locations.\n- Several exploit fixes.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 550965 post 5480230 (18.0 Update Forum, means): 18.0.2 Release Notes",
+     "date": "2009-04-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607222620/https://forums-archive.anarchy-online.com/showthread.php?550965-18-0-2-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 43",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=43"
+    },
+    {
+     "source": "forum",
+     "where": "thread 550966 post 5480237 (Update Notes, means): 18.0.2 Update Notes",
+     "date": "2009-04-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134301/https://forums-archive.anarchy-online.com/showthread.php?550966-18-0-2-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=43)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154920/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=43)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145657/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=43)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080446/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=43"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=43)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152842/http://launcher.anarchy-online.com:80/patches?patch_id=43"
+    }
+   ]
+  }
+ ]
+}

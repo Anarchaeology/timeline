@@ -1,0 +1,61 @@
+{
+ "version": "18.3.2",
+ "date": "2010-05-04",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.2 Update Notes",
+   "date": "",
+   "text": "**New Content:**\n**The Collector Instance:**\n- A new, and very challenging, single-team instance has been added to the entrance of Pandemonium. Who will be first to tackle these three very difficult encounters? Who will be the first to steal from the ultimate collection of hidden treasures?\n- Bring your very best and try to survive the most difficult and complex small-group experience we have ever released.\n**The Daily Mission System:**\n- The new Daily Mission System is now available. The first Daily Missions in this first release are available for Rubi-Ka only and will offer players of all levels an alternative and effective way to progress with significant rewards including XP, Victory Points, and Tokens. Daily Missions are available from sided agencies in Old Athens, Rome Blue and daily PvP Mission in a hidden location in Borealis.\n**NPC Changes:**\n- Three simultaneous Artillery Commanders now respond to player intrusion in Sector 42.\n- NPCs falling off the land in Shadowlands will now properly return to their spawn points.\n- Alien Pathing and landing sites for many, many cities have been modified and improved.\n- SAM Batteries are now subject to normal player damage and have reduced health values.\n- Unicorns near Borealis will no longer abandon their posts to harass low level players inside Borealis.\n- Euminedes has retreated deeper into the Abandoned Subway.\n- Subway bosses should now have faster respawn.\n- New NPCs have been added to every single RK playfield to support the addition of the Daily Missions.\n**Item/Nano Changes:**\n- Kyr'Ozch Bio-Material should no longer be NoDrop.\n- Stiletto Yalm orientation has been corrected for easier flying.\n- Grand Theft Humidity and Borrow Reflect have been significantly altered as a first step in the balancing process for the Trader Profession.\n- Clan players should now also receive two shoulderpads as a reward for start-up island quests.\n- The Rihwen MP pet no longer requires the Alien Invasion expansion to cast.\n- Durable Bandages LE Adventurer proc is now correctly instant.\n- Carlo Pinnetti's suit has been re-tailored.\n- Bring the Pain perk should no longer cause an extended death period if the user dies while this perk is in cooldown.\n- NCU Hacker interface should now level to 220 (previously stopped at 200).\n**Other Changes:**\n- All equipment tabs can be locked by selecting \"Lock equipment tabs\" in the GUI > Misc section of the F10 Menu.\n- Removing members from an organization should now work properly again.\n- Free players should now have access to all organization buildings to participate in organization activities. Items inside will remain usable by expansion players only (ie: orbital strike terminals).\n- Those summoned by a boss monster will be subjected to an associated 5 second/37% break on hit chance root.\n- Coast of Peace and Coast of Tranquility playfields have now been hooked into the Grid.\n- Client to server sync has been tightened to more accurately display the correct location of player characters.\n- Hitting the \"end\" button in a blank chat window line should no longer \"end\" your client session.\n- Players should now correctly get the head they choose in character creation.\n- The Pet Info window now has a \"hide buttons\" option.\n**Concealment/Perception Mechanic changes:**\n- The shadow of concealed players should no longer display to others.\n- All Concealment type messages (eg: \"PlayerX tried to hide but failed\" or \"Shadowleet appears\") will no longer display in chat.\n- Concealment/perception checks will now be properly checked on the server rather than client-side.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574321 post 5776495 (Update Notes, means): 18.3.2 Update Release Notes",
+     "date": "2010-05-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134318/https://forums-archive.anarchy-online.com/showthread.php?574321-18-3-2-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574337 post 5776709 (18.3 Update Forum, means): 18.3.2 Update Release Notes",
+     "date": "2010-05-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603181511/https://forums-archive.anarchy-online.com/showthread.php?574337-18-3-2-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

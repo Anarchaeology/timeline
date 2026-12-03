@@ -1,0 +1,105 @@
+{
+ "version": "13.9.2",
+ "date": "2002-03-20",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum 2001-03",
+ "notes": [
+  {
+   "heading": "",
+   "date": "",
+   "text": "Hey hey,\nHere I am with a bag of patch goodness for your hungry appetites (hey, its lunch here. Im hungry).\nThe 13.92 patch is as follows:\n-Both missions and bravery tokens have been made unique. This means that you may only have one of these in your possession at all times. IMPORTANT NOTE; if you have tokens in your inventory at this time, you need to upload these before you can get a new one.\n-Chest loot in missions has been changed. There should now be a larger variety of items dropped.\n-Ash Andersen in Smugglers' Den no longer has any assignments to give out. This is due to some players not fulfilling the mission to his liking...\nDowntime will be 3 hours. Come join the fun in #anarchyonline (irc.funcom.com). Ice cream for everyone.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "forum 2001-03 16537 (Article Discussions, Cosmik): 13.92 patch notes (going live Wednesday March 20)",
+     "date": "2002-03-20",
+     "filed": "named",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "heading": "Changes 20.03.02",
+   "date": "2002-03-20",
+   "text": "- Both mission and bravery tokens have been made unique. This means that you may only have one of these in your possession at any time. IMPORTANT NOTE; if you have tokens in your inventory at this time, you need to upload these before you can get a new one.\n- Chest loot in missions has been changed. There should now be a larger variety of items dropped.\n- Ash Andersen in Smugglers' Den no longer has any assignments to give, this is due to some players not fulfilling the mission to his liking...",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 4",
+     "date": "",
+     "filed": "dated list, the day it came out",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=4"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_8.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20020602124425/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_8.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_8.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20070516021459/http://anarchy-online.com:80/content/game/inproduction/live/old/13_8.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2063: Version 13.8 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20080204014227/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2063&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=4)",
+     "date": "2007-10-28",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20071028020520/http://launcher.anarchy-online.com/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=4)",
+     "date": "2008-10-19",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20081019200446/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=4)",
+     "date": "2009-04-30",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20090430170417/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=4)",
+     "date": "2012-02-06",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20120206132814/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=4)",
+     "date": "2016-07-27",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20160727075135/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=4"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=4)",
+     "date": "2018-02-17",
+     "filed": "dated list, the day it came out",
+     "url": "https://web.archive.org/web/20180217153358/http://launcher.anarchy-online.com:80/patches?patch_id=4"
+    }
+   ]
+  }
+ ]
+}

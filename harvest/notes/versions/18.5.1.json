@@ -1,0 +1,47 @@
+{
+ "version": "18.5.1",
+ "date": "2012-07-19",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Patch Notes: 18.5.1",
+   "date": "",
+   "text": "**Market (GMI) Updates**\n- The \"Net earnings\" label now displays the unit \"credits\".\n- The QL Dropdown Box on the Item Info Window is no longer flickering, and is easier to select.\n- When you withdraw an item or cash from your market inventory, it is sent to you in a mail. The expiration time on these mails are 48 hours, and this differs from the normal mail (14 days). A message, informing you about this is now displayed when withdrawing an item or cash.\n- Some items have been changed to the correct search category.\n- Expired items should now return from the market.\n- \"Basic Armor\" is now called \"Basic Fashion Armor\", to make it easier to find when searching the market.\n- We have fixed some data issues with items that got stuck in the mail system. These items should now be possible to send to the market.\n**Various Code Updates**\n- The claim command should no longer delete credits when used on a character that has reached the max credit cap.\n- Chat window settings, sound settings, item lock settings and hotkey settings no longer carry over between sessions.\n- You should now be able to run AO without having \"Windows Administrator\" rights.\n- An empty folder called \"Chat\" is no longer created on the root of your drive when you close the client.\n- We fixed an issue where effects preferences didn't kick in until after zoning once.\n- The client will no longer crash when opening mail.\n- We have changed the pvp rules so that only items with the \"Use Hostile\" and \"Use Friendly\" flags will PVP flag players. Some items will still unintentionally flag the user, but the amount of items with this bug has been drastically reduced.\n- It should now be possible to copy paste text from the in game browser.\n- The Adonis underwater effect should no longer appear at the character sheet after using /camp.\n- We fixed some UAC issues.\n**Profession Nanos and Perk Updates**\n- Agent Perk Tranquilizer again snares both players and monsters.\n- The Keeper Aura \"Courage of the Just\" is no longer affecting the vicinity, instead it has been converted to a Team Aura and will also remove fear from your team mates. A short line cooldown has been added to prevent spamming of this nano.\n- The Bureaucrat PVP AOE Fear \"Weekend Volunteer\" is now Single Target. The blocker nano have been replaced by a line cooldown.\n- The MA Single Target PvP Fear \"Footsteps of The Master\" has gotten its blocker nano replaced by a line cooldown.\n- The Enforcer Single Target PvP Fear \" You are Next\" has gotten its blocker nano replaced by a line cooldown.\n- The MA proc \"Disharmony\" from the \"Disharmony\" perk line has been converted from a drain proc to a heal proc.\n- The Nano-Technician nano \" Forget Me!\" should no longer pull agro.\n- Debuffs with break on attack/debuff will no longer taunt and cause themselves to break.\n**Monster Updates**\n- Ice Golem no longer give the Hollow Island reward buff, instead it gives a unique \"Chill of the Ice Golem\" reward buff for players 160+. The golem also has some new tricks up his rocky sleeve.\n- The Cenobites in Crypt of Home have forgotten how good they were at hiding, allowing players of the intended level range to spot them.\n- Npcs have put their running shoes back in the closet and will hunt you down if you taunt them.\n- Various npcs have gotten blue names to indicate that they are part of a quest.\n- Cleaning robots have stopped celebrating our 11th birthday.\n- Warden Ystanes bought a suppression gas item to protect himself from being killed.\n- All Boss/Raid buffs should now be in the same stacking line and have various level ranges.\n**Item Updates**\n- Various armor sets have gotten new shiny textures and icon updates; Grid Armor, Bureaucrat Suits, Miiir suit, Monitor Smoking Suit.\n- A new fashionable black dress has been added to the clothing vendor as a result of turning the monitor smoking suit in to an actual suit for female characters.\n- New tokenboards have been created for subscriber characters. If you \"right click\" your current Rubi-Ka tokenboard, it should update to a better board if you are a subscriber.\n- The Clan Basic Startup Equipment now sells the Clan Advancement- Basic Board.\n- The OT Basic Startup Equipment now sells the Omni-Tek Honor- Basic Board.\n**Mission Updates**\n- Lord Galahad's Sanctuary quest line now has the same duration as the Lord Mordeth's Sanctuary quest line.\n**Other**\n- We have fixed various exploits.\n- We have also fixed some typos.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 48",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=48"
+    },
+    {
+     "source": "forum",
+     "where": "thread 600630 post 6079265 (Update Notes, genele): 18.5.1 Update Release Notes",
+     "date": "2012-07-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607194616/https://forums-archive.anarchy-online.com/showthread.php?600630-18-5-1-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=48)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080507/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=48"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=48)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153538/http://launcher.anarchy-online.com:80/patches?patch_id=48"
+    }
+   ]
+  }
+ ]
+}

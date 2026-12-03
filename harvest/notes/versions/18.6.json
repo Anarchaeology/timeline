@@ -1,0 +1,75 @@
+{
+ "version": "18.6",
+ "date": "2013-02-26",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Genele's 18.6.0 notes say \"Patch date: February 26th 2013\"; the server merge downtime began that morning (Joel Bylos: \"the server merge will be happening today\") and players were on the merged server that evening. The patch files are dated 27 February 13:49, an upload after the fact; the inventory had taken the thread's newest post.",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Update Release Notes 18.6.0",
+   "date": "",
+   "text": "**Various Game Updates**\n- There will now just be one dimension for Anarchy Online called Rubi-Ka.\n- Mouse cursors have been updated.\n- You can now use ctrl-click to attack.\n- The prefs have been moved out of the install directory. And in to the app data folder of your operating system.\n- Buttons have been added to the launcher to open the gui, screenshot and scripts folders.\n- Froobs will no longer be allowed to become president of an organization.\n- Inventories will no longer be part of the BLOB.\n- The vehicle nano line should now display properly.\n- Kill monster group missions will now have a more accurate system message.\n- The following Rubi-Ka zones have now been closed: Coast of Tranquility, Coast of Peace, 3 Craters West, 3 Craters East\n- A white Fancy outfit has been added to the Veteran Vendor.\n- The Flea monster has gotten a texture polish. Shade's caress now deals the same damage on both melee and ranged targets.\n- Building size and upkeep should now be displayed in the item description.\n- More characters can be created when less than max are active.\n- Personal research gain output has been updated to reflect it's not affected by faction standing.\n**City Updates**\n- The tax office will now be available to place in your organization city.\n- Outdoor cities have been disabled.\n- The city plot is no longer the main defining factor in the city upkeep. The upkeep price of a city can be controlled by how many beneficial buildings you have placed. 5x5 Buildings will add 5 000 000 to the city upkeep. 10x10 Buildings will add 10 000 000 to the city upkeep. And so on..\n- Some city buildings have been resized to match this new design.\n- A small instanced city has been added. Entrance can be found in ICC. The base upkeep of this city is 5 000 000 credits. The price will be 300 000 000 credits.\n- A Large instanced city has been added. Entrance can be found in ICC. The base upkeep of this city is 15 000 000 credits. The price will be 500 000 000 credits.\n- Serenity Island is now a large city plot. The base upkeep of this city is 15 000 000 credits. The price will be 500 000 000 credits.\n- Market, ECM Tower (the large one) and Medium organization HQ buildings have been disabled.\n- City buildings can be bought in the Tower Shop.\n- All city Buildings are now nodrop. (Buildings can be sold before the final tradeskill step as the final tradeskill step is based on comp. lit.)\n- City advantages have been updated: Guard house will provide heal delta. Landing pad will now provide run speed. Swimming pool now only provides Body Development. HQs no longer provide run speed.\n- A City Resettlement Beacon has been created and will be given to all presidents of an organization with a city. This package contains the following buildings and items: A small and a large HQ, an ECM tower, a Grid House, a Notum Silo, a Satellite Uplink, Mining Operations, a Sauna, a Tax Office and a City voucher which will allow you to buy an instanced city plot of your choice.\n- The Grid house now grants access to the grid by walking on the platform.\n- A punching bag npc is now added in the notum silo.\n- You should no longer be able to place multiple beneficial buildings of the same type.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2739: 18.6 Update Release Notes",
+     "date": "2013-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20130726012927/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2739&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20130607",
+     "date": "2013-06-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20130607042047/http://launcher.anarchy-online.com:80/patches/patch.html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20140722 (patch_id=49)",
+     "date": "2014-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20140722175950/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20141003 (patch_id=49)",
+     "date": "2014-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20141003233412/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

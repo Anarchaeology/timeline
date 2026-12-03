@@ -1,0 +1,54 @@
+{
+ "version": "18.8.35",
+ "date": "2019-03-01",
+ "date_from": "ftp, patch file",
+ "decision": "keep: no notes published; AOItems summary",
+ "note": "Funcom posted no notes; players asked for its notes, 5 March 2019. AOItems (aoitems.com/history/info/18.8.35/, saved 2019) dates it 2019-03-01: 2 new and 63 changed: RK2019 starter gear (the Crude Silencer's set). Dated by Funcom's patch file.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "March 6, 2019",
+   "date": "2019-03-06",
+   "text": "**Now Available: Rubi-Ka 2019, the new Anarchy Online server where current and new subscribers can start anew on a fresh journey through space...and time!**",
+   "filed": "dated update, while it was the live version",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "dated update, while it was the live version",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20190615",
+     "date": "2019-06-15",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20190615205308/http://launcher.anarchy-online.com:80/patches/patch"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20191024 (patch_id=51)",
+     "date": "2019-10-24",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20191024125652/http://launcher.anarchy-online.com:80/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "dated update, while it was the live version",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    }
+   ]
+  }
+ ]
+}

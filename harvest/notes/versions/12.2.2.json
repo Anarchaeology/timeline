@@ -1,0 +1,40 @@
+{
+ "version": "12.2.2",
+ "date": "2001-07-16",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "ao.stratics.com news archive, 16 July 2001: \"The servers are up again after patching\", with its message (owner, 2 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.2 to 12.2.02",
+   "date": "",
+   "text": "- During the last 12 hours we have been testing a lag fix on some of the most popular playfields. We are very satisfied with the results, and have introduced this fix to all playfields. You will probably still notice some lag while being in the major cities, but what this patch does is that it removes a lot of the lag on the servers.\n- Addition (07/17/2001) = It will now only be allowed to send one petition every 30 minutes",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010722) http://ao.drtwister.com:80/",
+     "date": "2001-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010722212557/http://ao.drtwister.com:80/"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.mmorpgforums.com (20010717) http://ao.mmorpgforums.com:80/index.php3",
+     "date": "2001-07-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010717141013/http://ao.mmorpgforums.com:80/index.php3"
+    }
+   ]
+  }
+ ]
+}

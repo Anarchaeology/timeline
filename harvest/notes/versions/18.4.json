@@ -1,0 +1,120 @@
+{
+ "version": "18.4",
+ "date": "2010-11-17",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.4 Update Release Notes",
+   "date": "",
+   "text": "**General Changes:**\n- Anarchy Online no longer supports versions of Windows earlier than Windows XP.\n- The Anarchy Online in-game store is now available.\n- All \"Service Points\" have now been converted to \"Funcom Points\". The conversion rate is 1.2, meaning if you had 1000 Service Points, you now have 1200 Funcom Points. The cost of all services has been updated to reflect this change. Phasefront Points (IE: points already transferred in-game) are not affected by this change.\n- The amount of points you receive with your gametime has been changed. Accounts now receive 60 points for 1 month, 300 points for 3 months, 600 points for 6 months and 1440 points for 12 months.\n- New input system is now available. All keys should now be bindable/customizable through the \"binds\" tab in the F10 options menu.\n- Timers are now available for all temporary items (ie: Grid Armor). Tool tip and Shift+Click will display the item time remaining.\n- New slider in the Tradeskill window to control the level of the result of the tradeskill.\n- It is now possible to lock individual items in the Character Wear window.\n- Enabling/disabling sound options no longer requires the character to zone or relog to notice applied changes.\n- Basic OFAB Armor is no longer no-drop - Improved/Penultimate OFAB is still no-drop. Vendors are still only accessible by profession.\n- Nano Icons and NCU icons are now color coded to make it easier to determine their nature at a quick glance.\n- Nano Icons should now display at their correct resolutions in the Programs window and on Shortcut bars.\n- Social Tab can no longer be enabled or equipped to during combat.\n- XP gained with the \"XP Gain Disabled\" option enabled should now be added to XP pool.\n- Terminating now adds your current unsaved XP to your XP pool.\n- Backpacks looted from monster remains should now be usable as containers for items.\n- Characters should no longer become stuck in \"walk mode\" after dying and returning to a SL save area.\n- The \"You already have this unique item\" message should now include the name of the unique item in question.\n- Signet of the Apocalypse/HHAB rings once again should protect from environmental damage while under resurrection sickness.\n- \"Veteran Healing Laboratory\" changed to heal a percentage of a character's health; now works off of a separate skilllock timer from regular treatment labs.\n- New \"Veteran Nano Recharger\" added to the Veteran vendor.\n- New option \"Fixed Pet Buttons\" in the pet window to lock selection of pets to specific keys and ignore pet spawn order.\n- Added support for automatic renaming of pets on respawn.\n- Right clicking in the loot window should no longer loot the item.\n- Fixed several exploits.\n**Alien Daily Mission Changes**\n- The Artifact no longer has a chance of spawning in the Blazing Flames in the \"Salvage\" Alien daily mission.\n- The Ammunition for the \"Give Ammo to Labbe\" daily mission should now respawn in random locations in the vicinity of the crashed ship every 5-10 seconds.\n- Adjustments made to select aliens inside Alien Daily mission instances.\n- Cocoon Terminator can now be purchased from the agency store.\n- Agency HQ teleport to Unicorn Outpost can now be used for Missions in the LoX areas.\n- Sector 7 Rufus should stand and move correctly when this action is triggered.\n- Many other small adjustments for a smoother Alien Daily Mission experience.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 583943 post 5895293 (Update Notes, means): 18.4 Update Release Notes",
+     "date": "2010-11-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134321/https://forums-archive.anarchy-online.com/showthread.php?583943-18-4-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 583944 post 5895294 (18.4 Update Forum, means): 18.4 Update Release Notes",
+     "date": "2010-11-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250530100602/https://forums-archive.anarchy-online.com/showthread.php?583944-18-4-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2650: Version 18.4 Release Notes",
+     "date": "2011-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  },
+  {
+   "heading": "",
+   "date": "",
+   "text": "- New \"Veteran Nano Regain Laboratory\" added to the Veteran vendor.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ],
+   "extra": true
+  }
+ ]
+}

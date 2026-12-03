@@ -1,0 +1,54 @@
+{
+ "version": "17.4.1",
+ "date": "2007-06-14",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom",
+ "notes": [
+  {
+   "heading": "Update Notes 17.4.1",
+   "date": "",
+   "text": "Airborne Unicorn forces above Sector 42 are now able to delay the Alien airstrike for an additional 10 minutes.\nOFAB Shoulders should now display correctly on all breeds.\nMechanical failure concerning range and specials should now be corrected.\nVeteran L33T Nano should now have a longer recharge for less spam-ability.\nRefreshing buffs on pets should no longer generate NCU errors.\nNano casting should once again correctly take into account the available NCU of your target.\nCertain Veteran Items are now No-Drop as originally intended.\nAddressed an issue that was causing client crashes in Sector 10.\nOne Who Gives Warnings in the Adonis quest series should now give players the correct profession specific reward.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070703)",
+     "date": "2007-07-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070703012720/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070722)",
+     "date": "2007-07-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070722141226/http://www.anarchy-online.com/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070807)",
+     "date": "2007-08-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070807210124/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "forum",
+     "where": "thread 497595 post 4764739 (Update Notes, tarib): 17.4.1 Update Notes",
+     "date": "2007-06-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134300/https://forums-archive.anarchy-online.com/showthread.php?497595-17-4-1-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2059: Version 17.4 Release Notes",
+     "date": "2007-06-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071215090330/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2059&table=CONTENT"
+    }
+   ]
+  }
+ ]
+}

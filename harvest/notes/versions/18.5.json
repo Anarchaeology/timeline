@@ -1,0 +1,54 @@
+{
+ "version": "18.5",
+ "date": "2012-06-19",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "The patch file AOPatch_v18.4.15-v18.5.0.exe is dated 19 June 2012, 13:43 GMT; Funcom the same day (forum thread 599792): \"In update 18.5.0 we disabled the player shops\"; players reported the shops off that day. The notes were posted on 7 June, ahead of release (the German copy calls them preliminary) (owner, 3 Dec 2026).",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.5.0 Update Release Notes",
+   "date": "",
+   "text": "**Important!**\nPlease Note: If you are using a custom GUI, in order to upgrade your client to this version you MUST install the default GUI before applying this update! A link to the 18.5.0 default GUI will be provided before the downtime.\nThe petition window has been updated. To send in a petition or display your active petition simply type /petition\nAs a result of this, the old petition bot has been turned off, and typing /tell pet status is no longer enabled.\n**Login and Character Selection**\n- The Launcher Window has been streamlined and visually improved\n- The Login Window now takes you to a visual Character Selection screen\n- You may return to the Character Selection screen while in-game by using /camp or pressing CTRL+F10 (/quit and ALT+F4 will still attempt to quit the client)\n- You will no longer receive a warning message when attempting to start multiple game clients\n- The Character Creation field of view will no longer appear stretched on a widescreen monitor with a high resolution (1920 x 1080)\n- We fixed an issue that caused horizontal artefacts on the Loading Screen, and the image will now display at the correct position\n**NEW Global Market Interface**\n**Features:**\n- The items you buy will automatically be delivered to your in-game mail inbox. Please note that these delivery mails times out after 7 days, and normal mails after 14 days.\n- You may access the new interface directly from the Market Terminals located within the main cities or with your Portable Market Terminal\n- You can search for all tradable items\n- You can trade across servers, allowing for more accessibility and a more unified economy in preparations for a server migration\n- You can buy existing items directly, or create buy orders with your preferred price\n- You can sell items directly to an existing buy order, or create sell orders with your preferred price\n- You can sell and buy more than one of an item at a time\n- You can sell and buy unique items\n- A small fee will be deducted when creating a buy or a sell order and a small tax will be deducted from the seller when an item is bought to prevent players from abusing the system\n**Requirements:**\n- You don't need an organization to use the market!\n- You need to be a subscriber to do transactions (Alien Invasion)\n- Free players can browse the market\n**Item and Nano Formula Updates**\n- The Meta-Physicist's Pets and the Bureaucrat's Robotic Pets will no longer despawn unless dismissed by their owner. Social pets and Charmed pets are now the only Temporary Pets.\n- Engineers' and Bureaucrats' AOE auras are now functioning like team auras instead of vicinity auras.\nThis is an important change that will reduce the stress on the servers and increase the user's control over who gets the effect of this buff, meaning you will no longer be accidentally PvP-flagged by a random person in your vicinity while having this aura running and you will no longer buff your opponent when dueling them.\nThe user's pets will be affected by these auras as well, and your team mate will get the effect of this buff even if they are not in your immediate vicinity.\n- The lower tiers (1-5) of the Dust Brigade Bracer can now be used by lower level characters (starting from 175), while the higher tiers (6 and up) are for characters level 201 and higher. These items are still expansion content.\n- The PvP-flag obtained by attacking or using actions against an already PvV flagged player has been lowered from 15 minutes to 5 minutes\n- The PvP-flag obtained by doing specific daily missions will no longer cause an attacker to get the Land Control Tower flag, it's duration is still 15 minutes\n- The PvP-flag obtained by the \"I Fail\" Button has been lowered to 5 minutes\n- The PvP-flag obtained by attacking a Land Control Tower without having an organization has been lowered from 4 hours to 1 hour\n- The NCU icon of the 5 minute PVP-flag has been adjusted to reflect the shorter duration\n- Hydro Vehicles, Carrier Vehicles and The Mid may no longer be used in the Battle Station to prevent a client crash issue\n- The MP Nano \"Improved Instill with Malign Intent\" now displays the appropriate buff value\n- The Blackpack and other backpacks can no longer be placed on the ground\n- The Nippy John Stiletto now drops a little more frequently, however, it is still meant to be fairly rare\n- The drop rate on Jathos' Molybdenum Plate Helmet, Kegern's Molybdenum Plate Helmet, the Proactive Helmet and the Reactive Helmet has been altered to be more consistent with the rest of the armor pieces in these sets\n- Buff nano formulas with zero duration are no longer \"buffs\" (this has no effect for you right now but has value behind the scenes)\n- Low level fear nanos no longer fear the target permanently\n- Taunt nanos no longer damage the target for 1 health point\n- Nano based damage is now affected by the individual Damage Modifier stats\nThis means that equipping gear with Damage Modifier stats will be beneficial for casting classes damage output.\nSome items and buffs containing the NanoDamageMultiplier stat have been adjusted to reflect this change.\n**New Items**\n- \"Docaholic's Ring of Treatment\" now drops from locations where other rings have a chance to drop\n- New Social items will be given to reward those who report bugs via the Report a Bug/Exploit Forums\n**GUI Updates**\n- The Battlestation minimap should now display correctly across all resolutions\n- The labels on the Social Wear tab no longer display on top of the gear icons\n- The amount of Alien XP will now display correctly when you reach a new Alien Title, showing both in the status bar and the systems messages\n- The Alien Perk help button now displays correctly when the player receives their first Alien Title\n- The Nano Cost display in the Nano Description window will now take your Nano Cost reduction gear into consideration\n- We fixed an issue where some tells were not logged depending on whether you were chatting in a chat box or in the chat window\n- The LFT interface default values have been adjusted. By default the interface will now search for a character of any side, any profession, on Rubi-Ka (The old default values would search for a Neutral Soldier in the same playfield)\n- We fixed a visual glitch where the pet's health bar would display incorrectly when being outside of your range\n- The Time Exist counter will now correcty display on items you have equipped\n- We improved the way damage and health values are displayed in the item tooltips\n- The icon indicating recharge for Nano Formulas with Local Cooldown will now correctly display in the Nano Window\n**Code Updates**\n- Doing one of the following things on a PvP flagged player will now correctly trigger a temporary PvP flag on the user:\n- Casting a friendly OR hostile Nano Formula\n- Attacking with a pet\n- Using an item\n- Auto Attack has been disabled\n- /pet hunt command has been disabled\n- The HTML parser now support wrapping the > character in quotation marks\n- The IGNORED nameplate will no longer get cut off on some character name lengths\n- NPC's \"Give Item\" window will now appear even when the player has a trade window open\n**Environment and Mission Updates**\n- The Dyna Boss camp \"Malah Eadem\" in north of Penumbra has now been made accessible, as it's location has been moved\n- We fixed an issue where Unredeemed Roch would not always respond properly\n- We improved two player cities in Three Craters. The ship should now land, and the aliens should locate the City Controller properly\n- All inhabitants of the Smugglers' Den and the Mantis' Hive have had their spawn timers reduced significantly, and their spawn chances increased to 100%\n- Mantis Tunnels can now be utilized as shortcuts inside this dungeon\n- All Alien Regeneration Conduits (also known as snare towers) have been removed\n- The grunt monsters in Arid Rift will now return to their original spawn location after chasing you for ~60 meters (they used to chase you for longer than that)\n- Molokhs have been reduced in size and should no longer cause the camera to be inside the monster when fighting it\n- The Scheol Progression Quest now offers the Adonis Meta-Water Repellent Suit even if you are level 129 or lower\n- The reward buffs from various instances no longer stacks, this is to prevent people who enjoy pvp from depending on collecting all these buffs before engaging in pvp. These buffs have also been made visible in your target's NCU window.\n- We fixed Various Typos\n- We fixed Various Exploits",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 599601 post 6068847 (Update Notes, lindelu): 18.5.0 Update Release Notes",
+     "date": "2012-06-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134315/https://forums-archive.anarchy-online.com/showthread.php?599601-18-5-0-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 48",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=48"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2689: Version 18.5 Release Notes",
+     "date": "2012-06-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120622114148/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2689&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=48)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080507/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=48"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=48)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153538/http://launcher.anarchy-online.com:80/patches?patch_id=48"
+    }
+   ]
+  }
+ ]
+}

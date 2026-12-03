@@ -1,0 +1,61 @@
+{
+ "version": "18.3.4",
+ "date": "2010-05-10",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.4 Update Notes",
+   "date": "",
+   "text": "- Two new non-instanced city playfields opened first to the transferring German players are now open to everyone. These two playfields occupy the space between Avalon and Mort on the world map. Whompa access will be added in an upcoming update (along with an update to the world map).\n- Level 200 players should now receive SK from Daily Missions as intended.\n- QL 1 items should no longer drop from The Collector.\n- Wall spikes should no longer hit multple times in the Collector Instance.\n- ICC Peacekeepers have some new flashy outfits for a new flashy year.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574848 post 5782856 (18.3 Update Forum, means): 18.3.4 Update Notes",
+     "date": "2010-05-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603180331/https://forums-archive.anarchy-online.com/showthread.php?574848-18-3-4-Update-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 574849 post 5782857 (Update Notes, means): 18.3.4 Update Release Notes",
+     "date": "2010-05-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134315/https://forums-archive.anarchy-online.com/showthread.php?574849-18-3-4-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "version": "17.5.3",
+ "date": "2007-08-24",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.5.3",
+   "date": "",
+   "text": "- Updated a file required for the in-game concerts.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 37",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=37"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=37)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020854/http://launcher.anarchy-online.com/patches/patch.html?patch_id=37"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=37)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200431/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=37"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=37)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154915/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=37"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=37)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206134327/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=37"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=37)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074925/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=37"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=37)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152943/http://launcher.anarchy-online.com:80/patches?patch_id=37"
+    }
+   ]
+  }
+ ]
+}

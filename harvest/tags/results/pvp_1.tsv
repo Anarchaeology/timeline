@@ -1,0 +1,348 @@
+id	family	value	confidence	kind	reason
+11.3/1/39	pvp	PvP	sure	other	Introduces the new PvP system
+11.3/1/40	pvp	PvP	sure	flags	Free PvP limit set to level 75
+11.3/1/41	pvp	PvP	sure	rewards	Looting items from a PvP kill
+11.3/1/42	pvp	PvP	sure	rewards	Conflict PvP ranking added
+11.3/1/43	pvp	PvP	sure	rewards	Conflict PvP rank title added
+11.3/1/45	pvp	PvP	sure	other	Team rule for conflict PvP contests
+11.3/1/46	pvp	PvP	sure	flags	Who may engage in conflict combat in 25% gas areas
+12.3/1/27	pvp	PvP	sure	other	Pet behaviour in PvP when the master dies
+12.6/1/38	pvp	PvP	likely	flags	Suppression gas level (sets where PvP is allowed) shown in chat
+12.8/1/7	pvp	PvP	likely	flags	Gas level changed around grid entrances against zone-camping
+12.8/1/11	pvp	PvP	likely	flags	Insurance and reclaim terminals moved to higher gas areas
+12.8/1/79	pvp	PvP	sure	other	Vehicle equip times changed to stop getaways in PvP areas
+12.9/1/17	pvp	PvP	likely	other	Untargetable spots used for advantage in PvP removed
+13.0.3/1/7	pvp	PvP	sure	balance	Pets do 50% damage in PvP
+13.0/1/4	pvp	PvP	sure	balance	PvP damage halved and specials capped at 40% of health
+13.4/1/24	pvp	PvP	sure	other	PvP Changes heading
+13.4/1/25	pvp	PvP	sure	flags	Warning when attacking outside your PvP level range
+13.8/1/2	pvp	PvP	sure	flags	PvP grace period fixed
+13.8/1/3	pvp	PvP	sure	rewards	PvP title updates without zoning
+13.8/1/4	pvp	PvP	sure	rewards	Neutrals get PvP titles
+13.8/1/5	pvp	PvP	sure	rewards	PvP loot and trophy reward changed
+13.8/1/32	pvp	PvP	likely	flags	Place set to 100% suppression gas
+13.8/1/33	pvp	PvP	likely	duel	Borders of the Tir arena changed
+14.2.1/1/80	pvp	PvP	sure	balance	Rage nanos self-damage reduced by the PvP 50% rule fixed
+14.4.2/1/16	pvp	PvP	sure	other	New option for auto-attack in PvP
+14.4.2/1/17	pvp	PvP	sure	other	New option for auto-target in PvP
+14.4.2/1/71	pvp	PvP	likely	flags	Gas level of two playfields changed to monster only
+14.4.2/1/83	pvp	PvP	sure	balance	Trader heal transfer self-damage under the PvP damage reduction fixed
+14.4.2/4/4	pvp	PvP	sure	other	PvP exploit fixed
+14.4.3/2/1	pvp	PvP	sure	balance	Exploit giving full DoT damage in PvP removed
+14.5/1/22	pvp	PvP	likely	flags	Gas level of the Fixer grid changed to 100%
+14.6/1/62	pvp	PvP	likely	notum wars	Shops for towers and vehicles
+14.6/1/96	pvp	PvP	sure	other	PvP changes heading
+14.6/1/97	pvp	PvP	sure	rewards	PvP score calculation for teams
+14.6/1/98	pvp	PvP	sure	balance	Critical chance halved in PvP
+14.6/1/154	pvp	PvP	sure	balance	DoT damage in PvP fixed
+14.7.1/1/8	pvp	PvP	sure	other	Pet stops fighting a player when its master leaves the PvP area
+14.7.1/1/10	pvp	PvP	sure	flags	Free-for-all PvP limit moved to 150
+14.7.1/1/20	pvp	PvP	likely	notum wars	Tower and vehicle shops opened
+14.7.1/1/29	pvp	PvP	likely	balance	Mesmerise nanos given an initiative debuff to be useful in PvP
+14.7.1/1/50	pvp	PvP	likely	balance	Reet morph (Other) execution time raised because of PvP abuse
+14.7.1/1/66	pvp	PvP	sure	balance	New PvP direct damage nanos for Nanotechnicians
+14.7.10/1/15	pvp	PvP	sure	notum wars	Towers removed when leaving an organisation
+14.7.3/1/2	pvp	PvP	sure	flags	Neutrals may start PvP in 25% gas areas
+14.7.3/1/3	pvp	PvP	sure	flags	New disgrace period after leaving land control areas
+14.7.3/1/4	pvp	PvP	sure	flags	Disgrace period rules
+14.7.3/1/5	pvp	PvP	sure	flags	Attack status during the disgrace period
+14.7.4/1/2	pvp	PvP	likely	notum wars	Map grid display tied to the Notum Wars expansion
+14.7.4/1/8	pvp	PvP	sure	flags	PvP-enabled characters protected from their own side
+14.7.4/1/13	pvp	PvP	sure	notum wars	Land control heading
+14.7.4/1/14	pvp	PvP	sure	notum wars	Tower build menu shows land control status
+14.7.4/1/15	pvp	PvP	sure	notum wars	Organisation advantages help text
+14.7.4/1/16	pvp	PvP	likely	notum wars	Personal Grid Converter, listed under land control
+14.7.4/1/17	pvp	PvP	sure	notum wars	Stacking of organisation advantages fixed
+14.7.4/1/18	pvp	PvP	sure	notum wars	Lockout after deleting your own controller
+14.7.5/1/3	pvp	PvP	sure	notum wars	Land control changes heading
+14.7.5/1/4	pvp	PvP	sure	notum wars	Tower and controller health and damage shield changes
+14.7.5/1/5	pvp	PvP	sure	notum wars	Healing and buffing limits in land control after the Shield Disabler
+14.7.5/1/7	pvp	PvP	sure	other	New dungeon geared towards PvP
+14.7.5/1/9	pvp	PvP	sure	notum wars	Organisation advantage items and tower components more available
+14.7.6/1/1	pvp	PvP	sure	notum wars	Tower title level requirements fixed
+14.7.8/1/31	pvp	PvP	sure	notum wars	Land control and tower changes heading
+14.7.8/1/32	pvp	PvP	unsure	notum wars	Feeble Service Tower fix under the land control heading; the item may be a deployable helper, not a land control tower
+14.7.8/1/33	pvp	PvP	sure	notum wars	Pets exempt from level limits on healing in land control combat
+14.7.8/1/34	pvp	PvP	sure	notum wars	Pets attacking towers now has consequences for the master
+14.7.8/1/35	pvp	PvP	sure	notum wars	Tower attack reports to the organisation tower channel
+14.7.8/1/39	pvp	PvP	likely	notum wars	Organisation (guild) advantages in the contract view
+14.8.2/1/8	pvp	PvP	sure	notum wars	Land control and PvP heading
+14.8.2/1/9	pvp	PvP	sure	notum wars	Land control areas get a 75% gas period
+14.8.2/1/10	pvp	PvP	sure	flags	Disgrace period applies to all PvP areas
+14.8.2/1/11	pvp	PvP	sure	flags	Attacking a PvP-enabled player in high gas flags you
+14.8.2/2/2	pvp	PvP	sure	notum wars	Tower building after a shield disabler fixed
+14.8/1/13	pvp	PvP	sure	other	Player versus Player heading
+14.8/1/14	pvp	PvP	sure	flags	PvP level restrictions simplified
+14.8/1/15	pvp	PvP	sure	flags	Healing pets use the master's level in land control PvP
+14.8/1/16	pvp	PvP	sure	balance	Barehanded criticals no longer halved in PvP
+14.8/1/17	pvp	PvP	sure	notum wars	Land control heading
+14.8/1/18	pvp	PvP	sure	notum wars	Rules for terminating own controllers
+14.8/1/19	pvp	PvP	sure	notum wars	Controller termination timing
+14.8/1/20	pvp	PvP	sure	notum wars	Controller rebuild lockout
+14.8/1/21	pvp	PvP	sure	notum wars	Controller termination broadcast
+14.8/1/22	pvp	PvP	sure	notum wars	Controller termination messages fixed
+14.8/1/33	pvp	PvP	likely	flags	Crossing suppression gas borders aborts nano execution
+14.8/1/111	pvp	PvP	sure	notum wars	Land control map buttons
+14.9/1/4	pvp	PvP	sure	duel	Omni-1 and Tir arenas split off
+14.9/1/7	pvp	PvP	sure	other	Player versus Player heading
+14.9/1/8	pvp	PvP	sure	flags	Way around PvP level limits on healing removed
+15.0.2/1/12	pvp	PvP	sure	flags	Metaphysicist pets follow PvP level restrictions
+15.2/1/48	pvp	PvP	sure	notum wars	Tower Battle Outcome channel
+15.3/1/8	pvp	PvP	unsure	notum wars	Unpolluted crystals charged on Rubi-Ka towers (control towers), not a PvP use
+15.4/1/81	pvp	PvP	sure	notum wars	Pets follow master's tower attack restrictions
+15.4/1/121	pvp	PvP	likely	notum wars	Organisation advantage display fix
+15.4/1/144	pvp	PvP	sure	notum wars	Pets follow master's tower attack restrictions
+15.4/1/184	pvp	PvP	likely	notum wars	Organisation advantage display fix
+15.5.5/1/5	pvp	PvP	sure	flags	Hostile nanos on a PvP-flagged player flag the caster
+15.5/1/6	pvp	PvP	sure	flags	Attacking guards or PvP-enabled players flags you for 15 minutes
+15.6.4/1/20	pvp	PvP	likely	flags	City areas' suppression gas corrected to 75%
+15.6.6/1/11	pvp	PvP	likely	flags	More city areas' suppression gas corrected to 75%
+15.7.1/1/3	pvp	PvP	sure	flags	Unicorn guards PvP flag attackers
+15.7/1/5	pvp	PvP	sure	notum wars	XP bonus from your side's land control areas
+15.7/1/8	pvp	PvP	sure	notum wars	Shield neutralizer follows PvP side and level rules
+15.7/1/9	pvp	PvP	sure	flags	Friendly item effects in PvP follow nano rules
+15.7/1/31	pvp	PvP	sure	notum wars	Land control area level fixed
+15.8.3/1/9	pvp	PvP	likely	flags	Org city location that was in 25% gas fixed
+16.0.2/1/6	pvp	PvP	sure	flags	Team-mates no longer flagged by team AoE
+16.0.3/1/6	pvp	PvP	likely	notum wars	City and tower buffs on zoning
+16.0/1/21	pvp	PvP	sure	flags	PvP level checks for friendly perk items
+16.0/1/22	pvp	PvP	sure	notum wars	Friendly items and perks no longer usable on towers
+16.0/1/48	pvp	PvP	sure	flags	Free-for-all PvP limit raised to 200
+16.0/1/50	pvp	PvP	sure	notum wars	Tower attack messages
+16.0/1/57	pvp	PvP	sure	notum wars	Tower build menu checks the Notum Wars expansion
+16.1.1/1/3	pvp	PvP	sure	notum wars	Tower attack notifications
+16.1/1/11	pvp	PvP	sure	balance	PvP damage reduction applied to shield damage
+16.1/1/18	pvp	PvP	likely	notum wars	Organisations owning towers disbanded when empty
+16.1/1/24	pvp	PvP	sure	notum wars	Towers allowed per land control district
+16.3/1/6	pvp	PvP	sure	rewards	New PvP Missions heading
+16.3/1/7	pvp	PvP	sure	rewards	Sided PvP missions in enemy cities
+16.3/1/8	pvp	PvP	sure	rewards	Clan PvP mission giver
+16.3/1/9	pvp	PvP	sure	rewards	Omni PvP mission giver
+16.3/1/26	pvp	PvP	sure	notum wars	More tower fields opened on Rimor
+16.4.1/1/1	pvp	PvP	sure	notum wars	Notum Wars towers visible from a distance
+17.0.3/1/1	pvp	PvP	sure	battlestation	Battlestation victory points increased
+17.0/1/4	pvp	PvP	sure	battlestation	Battlestations (Lost Eden)
+17.0/1/9	pvp	PvP	sure	notum wars	Notum Wars additions (Lost Eden)
+17.0/1/11	pvp	PvP	sure	battlestation	Battlestation PvP activated
+17.0/1/15	pvp	PvP	sure	rewards	Victory Point vendors in tower shops
+17.0/1/18	pvp	PvP	sure	notum wars	SAM battery for land control
+17.1.2/1/24	pvp	PvP	sure	battlestation	Battlestation side balance
+17.1.2/1/25	pvp	PvP	sure	battlestation	Battlestation team sign-up disabled
+17.1/1/2	pvp	PvP	sure	battlestation	Battlestation wait time for sign-ups
+17.1/1/8	pvp	PvP	sure	battlestation	Battlestation geometry
+17.1/1/9	pvp	PvP	sure	battlestation	Pets take their master's side on battlestations
+17.1/1/19	pvp	PvP	likely	balance	OFAB weapon made Trader only, watched for PvP balance
+17.1/1/21	pvp	PvP	sure	rewards	Victory Point vendor items for sided tokens
+17.1/1/24	pvp	PvP	sure	balance	Shields and the PvP 40% health cap
+17.1/1/31	pvp	PvP	sure	notum wars	Personal land control tower buffs
+17.1/1/33	pvp	PvP	likely	duel	Pet duel acceptance fixed
+17.1/1/35	pvp	PvP	sure	battlestation	Battlestation teleport animation
+17.1/1/39	pvp	PvP	likely	notum wars	Towers healing after fights
+17.1/1/54	pvp	PvP	sure	notum wars	Towers can't be placed while flying
+17.10.2/1/11	pvp	PvP	sure	flags	PvP-flagged pets
+17.10/1/19	pvp	PvP	sure	duel	Pets and AoE nanos in duels
+17.10/1/21	pvp	PvP	sure	battlestation	Battlestation-only pet shells
+17.2.1/1/6	pvp	PvP	sure	battlestation	Loyalty points when leaving the battlestation
+17.2/1/13	pvp	PvP	sure	balance	PvP version of nano shutdown for Metaphysicists
+17.2/1/15	pvp	PvP	sure	battlestation	New battlestation sign-up terminals
+17.2/1/25	pvp	PvP	sure	battlestation	Battlestation queue
+17.2/1/26	pvp	PvP	sure	battlestation	Battlestation loyalty system
+17.2/1/28	pvp	PvP	sure	battlestation	Battlestation loyalty score
+17.2/1/29	pvp	PvP	sure	battlestation	Battlestation loyalty score
+17.2/1/30	pvp	PvP	sure	battlestation	Battlestation loyalty score lockout
+17.2/1/50	pvp	PvP	sure	battlestation	Battlestation skydome bug
+17.3/1/22	pvp	PvP	sure	battlestation	Battlestation exit location
+17.3/1/55	pvp	PvP	likely	flags	SL pets made harder to charm outside the PvP level range
+17.3/1/65	pvp	PvP	likely	notum wars	Tower description spelling
+17.4/1/16	pvp	PvP	sure	balance	PvP damage cap lowered to 30%
+17.4/1/25	pvp	PvP	likely	battlestation	Auto-afk kicks players from the battlestation
+17.4/1/27	pvp	PvP	sure	battlestation	PvP grace period in the battlestation decontamination room
+17.5.1/1/20	pvp	PvP	sure	battlestation	Battlestation / PvP Updates heading
+17.5.1/1/21	pvp	PvP	sure	battlestation	Victory points for lower level battlestations
+17.5.1/1/22	pvp	PvP	likely	rewards	New nanos on the OFAB (victory point) vendors, under the PvP heading
+17.5.1/1/23	pvp	PvP	sure	battlestation	Drain debuffs after death in the battlestation
+17.5.1/1/24	pvp	PvP	likely	battlestation	Faction stats in a mech (battlestation heading)
+17.5/1/18	pvp	PvP	sure	battlestation	Battlestation / PvP Updates heading
+17.5/1/19	pvp	PvP	sure	battlestation	Victory points for lower level battlestations
+17.5/1/20	pvp	PvP	likely	rewards	New nanos on the OFAB (victory point) vendors, under the PvP heading
+17.5/1/21	pvp	PvP	sure	battlestation	Drain debuffs after death in the battlestation
+17.7/1/54	pvp	PvP	likely	other	Mech death rules outside the battlestation
+17.7/1/57	pvp	PvP	sure	battlestation	Hostile PvP effects removed on battlestation death
+17.8.1/1/3	pvp	PvP	sure	duel	Deaths at the end of duels
+17.8.1/1/4	pvp	PvP	sure	duel	Duel markers
+17.8.2/1/2	pvp	PvP	sure	battlestation	Pets disconnecting in the battlestation
+17.8.2/1/3	pvp	PvP	sure	duel	AoE abilities affecting duels
+17.8/1/5	pvp	PvP	sure	rewards	New PvP System heading (ranking)
+17.8/1/6	pvp	PvP	sure	rewards	Three new PvP ranking systems
+17.8/1/7	pvp	PvP	sure	rewards	Solo PvP ranking
+17.8/1/8	pvp	PvP	sure	rewards	Solo PvP ranking (line continued)
+17.8/1/9	pvp	PvP	sure	rewards	Solo PvP ranks per profession
+17.8/1/10	pvp	PvP	sure	rewards	Solo PvP ranks: Soldier
+17.8/1/11	pvp	PvP	sure	rewards	Solo PvP ranks: Martial Artist
+17.8/1/12	pvp	PvP	sure	rewards	Solo PvP ranks: Engineer
+17.8/1/13	pvp	PvP	sure	rewards	Solo PvP ranks: Fixer
+17.8/1/14	pvp	PvP	sure	rewards	Solo PvP ranks: Agent
+17.8/1/15	pvp	PvP	sure	rewards	Solo PvP ranks: Adventurer
+17.8/1/16	pvp	PvP	sure	rewards	Solo PvP ranks: Trader
+17.8/1/17	pvp	PvP	sure	rewards	Solo PvP ranks: Bureaucrat
+17.8/1/18	pvp	PvP	sure	rewards	Solo PvP ranks: Enforcer
+17.8/1/19	pvp	PvP	sure	rewards	Solo PvP ranks: Doctor
+17.8/1/20	pvp	PvP	sure	rewards	Solo PvP ranks: Nanotechnician
+17.8/1/21	pvp	PvP	sure	rewards	Solo PvP ranks: Metaphysicist
+17.8/1/22	pvp	PvP	sure	rewards	Solo PvP ranks: Keeper
+17.8/1/23	pvp	PvP	sure	rewards	Solo PvP ranks: Shade
+17.8/1/24	pvp	PvP	sure	rewards	Team PvP ranking
+17.8/1/25	pvp	PvP	sure	rewards	Team PvP kill credit
+17.8/1/26	pvp	PvP	sure	rewards	Team PvP ranks
+17.8/1/27	pvp	PvP	sure	duel	New duel mode
+17.8/1/28	pvp	PvP	sure	duel	Duel countdown
+17.8/1/29	pvp	PvP	sure	duel	Duel area
+17.8/1/30	pvp	PvP	sure	duel	Leaving the duel area
+17.8/1/31	pvp	PvP	sure	duel	No outside buffs or heals in duels
+17.8/1/32	pvp	PvP	sure	duel	Ending a duel
+17.8/1/33	pvp	PvP	sure	duel	Zoning counts as a duel loss
+17.8/1/34	pvp	PvP	sure	duel	Auto-refuse duels option
+17.8/1/35	pvp	PvP	sure	duel	Duel ranks
+17.8/1/39	pvp	PvP	sure	duel	Duel wins and losses stat
+17.8/1/40	pvp	PvP	sure	duel	Profession duel wins and losses stat
+17.8/1/41	pvp	PvP	sure	other	New PvP stat bars
+17.8/1/43	pvp	PvP	sure	rewards	Old PvP ranking deactivated
+17.8/1/44	pvp	PvP	sure	rewards	Diminishing returns on PvP kills
+17.8/1/46	pvp	PvP	sure	notum wars	Notum Wars nanos on the OFAB vendor
+17.8/1/116	pvp	PvP	sure	battlestation	Buffs kept on death in the battlestation
+17.8/1/118	pvp	PvP	sure	battlestation	Lockout for leaving the battlestation early
+17.9/1/55	pvp	PvP	sure	battlestation	Pets at battlestation teleporters
+17.9/1/56	pvp	PvP	sure	battlestation	Phantom pets on the battlestation
+17.9/1/58	pvp	PvP	sure	battlestation	Decontamination buff on the battlestation
+17.9/1/59	pvp	PvP	sure	battlestation	Deserter flag in the decontamination room
+17.9/1/60	pvp	PvP	sure	duel	DoT deaths after a duel
+17.9/1/61	pvp	PvP	likely	notum wars	Planting PvP attack beacons
+17.9/1/62	pvp	PvP	sure	battlestation	Neutrals buffed by their chosen side on the battlestation
+17.9/1/64	pvp	PvP	sure	battlestation	Teleporter loop on the battlestation
+18.0.1/1/8	pvp	PvP	sure	balance	PvP fear nanos no longer affect pets and NPCs
+18.0.2/1/7	pvp	PvP	sure	battlestation	Battlestation sided chat channels
+18.0.2/1/13	pvp	PvP	sure	balance	PvP fear nanos fixed
+18.0/1/8	pvp	PvP	sure	balance	New PvP fear nanos on the OFAB PvP vendors
+18.0/1/14	pvp	PvP	unsure	notum wars	Unpolluted crystals filled on towers, not a PvP use
+18.1/1/14	pvp	PvP	sure	duel	Duel draw
+18.2.2/1/15	pvp	PvP	sure	rewards	Kill-bonus victory point rewards on battlestations
+18.3.1/1/6	pvp	PvP	sure	battlestation	Nano banned on the battlestation
+18.3.1/2/6	pvp	PvP	sure	battlestation	Nano banned on the battlestation
+18.3.11/1/10	pvp	PvP	sure	duel	Friendly AoE no longer helps duel opponents
+18.3.12/1/2	pvp	PvP	sure	other	New version of the Mine PvP area
+18.3.13/1/1	pvp	PvP	sure	other	Always-open PvP area for level ranges
+18.3.13/1/2	pvp	PvP	sure	battlestation	Battlestation level ranges and common sign-up room
+18.3.13/1/5	pvp	PvP	sure	other	No unsaved XP lost from PvP deaths
+18.3.14/1/7	pvp	PvP	likely	battlestation	NPC moved to the battlestation sign-up hub
+18.3.2/1/6	pvp	PvP	likely	rewards	Daily missions include a PvP mission and victory points
+18.3.2/1/11	pvp	PvP	sure	notum wars	SAM batteries take normal damage
+18.4.1/1/13	pvp	PvP	sure	battlestation	Battlestation daily mission
+18.4.11/1/19	pvp	PvP	sure	notum wars	Notum Wars towers explode again
+18.4.11/2/22	pvp	PvP	sure	notum wars	Notum Wars towers explode again
+18.4.13/1/6	pvp	PvP	sure	battlestation	Battlestation daily missions per day
+18.4.14/1/4	pvp	PvP	sure	rewards	PvP missions give SK at level 200+
+18.4.3/1/1	pvp	PvP	sure	battlestation	Battlestation level ranges
+18.4.6/1/5	pvp	PvP	sure	battlestation	Battlestation collision and transport
+18.4.6/1/7	pvp	PvP	sure	duel	Duels can't be rejected after they begin
+18.4.8/1/10	pvp	PvP	sure	battlestation	Battlestation Changes heading
+18.4.8/1/11	pvp	PvP	sure	battlestation	Battlestation decontamination time
+18.4.8/1/12	pvp	PvP	sure	battlestation	Control points not capturable during grace
+18.4.8/1/13	pvp	PvP	sure	battlestation	Debuff cleared in battlestation decontamination
+18.4.8/1/51	pvp	PvP	sure	notum wars	Notum Wars towers explode
+18.5.1/1/16	pvp	PvP	sure	flags	Only Use Hostile / Use Friendly items PvP flag players
+18.5.1/1/23	pvp	PvP	sure	balance	Bureaucrat PvP fear changed
+18.5.1/1/24	pvp	PvP	sure	balance	Martial Artist PvP fear cooldown
+18.5.1/1/25	pvp	PvP	sure	balance	Enforcer PvP fear cooldown
+18.5.2/1/38	pvp	PvP	sure	flags	Last items that wrongly flagged players fixed
+18.5.2/1/44	pvp	PvP	sure	other	Terminal in a PvP area fixed
+18.5.2/1/56	pvp	PvP	sure	battlestation	Battlestation map
+18.5.2/1/61	pvp	PvP	unsure	notum wars	Unpolluted crystal charged at the control tower, not a PvP use
+18.5.2/1/74	pvp	PvP	sure	rewards	Unionist PvP quests team friendly
+18.5.2/1/83	pvp	PvP	sure	flags	PvP flag no longer lets team members damage each other
+18.5/1/30	pvp	PvP	sure	flags	Aura no longer PvP flags or buffs duel opponents
+18.5/1/33	pvp	PvP	sure	flags	PvP flag duration lowered
+18.5/1/34	pvp	PvP	sure	flags	PvP flag from daily missions
+18.5/1/35	pvp	PvP	sure	flags	PvP flag from the I Fail button
+18.5/1/36	pvp	PvP	sure	flags	PvP flag for attacking a tower without an organisation
+18.5/1/37	pvp	PvP	sure	flags	PvP flag NCU icon
+18.5/1/38	pvp	PvP	sure	battlestation	Vehicles barred from the battlestation
+18.5/1/53	pvp	PvP	sure	battlestation	Battlestation minimap
+18.5/1/65	pvp	PvP	sure	flags	Actions on a PvP-flagged player flag the user
+18.5/1/84	pvp	PvP	likely	balance	Instance reward buffs no longer stack, aimed at PvP
+18.6.12/1/15	pvp	PvP	sure	battlestation	One battlestation PvP daily mission per day
+18.6.12/1/16	pvp	PvP	likely	rewards	Battlestation PvP daily missions keep their XP
+18.6.15/1/7	pvp	PvP	sure	battlestation	Battlestation daily mission three times a day
+18.6.15/1/8	pvp	PvP	sure	rewards	XP rewards for PvP daily missions
+18.6.17/1/9	pvp	PvP	unsure	notum wars	Tower Updates heading; which towers is not said
+18.6.17/1/10	pvp	PvP	unsure	notum wars	Health and firepower for all towers; probably Notum Wars towers
+18.6.4/1/3	pvp	PvP	sure	battlestation	Battlestation fixed
+18.6.8/1/9	pvp	PvP	likely	notum wars	Control towers fix
+18.6.8/1/18	pvp	PvP	likely	notum wars	Grid converter used on friendly control towers
+18.7.1/1/36	pvp	PvP	sure	battlestation	Battlestation text for Red vs Blue
+18.7.1/1/44	pvp	PvP	sure	battlestation	Battlestation sign-up duel room
+18.7.2/1/4	pvp	PvP	sure	notum wars	Notum Wars towers planted to the ground
+18.7/1/17	pvp	PvP	sure	battlestation	Battlestation Changes heading
+18.7/1/18	pvp	PvP	sure	battlestation	Choose Red or Blue team
+18.7/1/19	pvp	PvP	sure	battlestation	Mechs and turrets in decontamination
+18.7/1/20	pvp	PvP	sure	battlestation	Battlestation sign-up area and OFAB shop
+18.7/1/21	pvp	PvP	sure	battlestation	Battlestation teleporter lock
+18.7/1/22	pvp	PvP	sure	battlestation	Stuck command in the battlestation
+18.7/1/23	pvp	PvP	sure	battlestation	Battlestation glass floor
+18.7/1/24	pvp	PvP	sure	battlestation	Battlestation windows
+18.7/1/25	pvp	PvP	sure	battlestation	Battlestation thumpers replaced
+18.7/1/44	pvp	PvP	sure	notum wars	Tower field in Central Artery Valley
+18.7/1/45	pvp	PvP	sure	notum wars	Tower field in 4 Holes
+18.7/1/48	pvp	PvP	sure	duel	The Ring placed for PvP events
+18.7/1/144	pvp	PvP	likely	balance	Perk gets extended effects in PvM only
+18.7/1/263	pvp	PvP	sure	balance	Initiative buffs shorter in PvP
+18.7/1/423	pvp	PvP	sure	balance	Skill drain buffs shorter in PvP
+18.8.15/1/1	pvp	PvP	sure	notum wars	Notum Wars Updates heading
+18.8.15/1/2	pvp	PvP	sure	notum wars	25% gas time for tower zones
+18.8.15/1/3	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/4	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/5	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/6	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/7	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/8	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/9	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/10	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/11	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/12	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/13	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/14	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/15	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/16	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/17	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/18	pvp	PvP	sure	notum wars	25% gas time for tower zones
+18.8.15/1/19	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/20	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/21	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/22	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/23	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/24	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/25	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/26	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/27	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/28	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/29	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/30	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/31	pvp	PvP	sure	notum wars	Zone in the Notum Wars 25% gas list
+18.8.15/1/32	pvp	PvP	sure	notum wars	Legacy tower behaviour subheading
+18.8.15/1/33	pvp	PvP	sure	notum wars	Zone with legacy tower behaviour
+18.8.15/1/34	pvp	PvP	sure	notum wars	Zone with legacy tower behaviour
+18.8.15/1/35	pvp	PvP	sure	notum wars	Zone with legacy tower behaviour
+18.8.15/1/36	pvp	PvP	sure	notum wars	Zone with legacy tower behaviour
+18.8.15/1/37	pvp	PvP	sure	notum wars	Zone with legacy tower behaviour
+18.8.15/1/38	pvp	PvP	sure	notum wars	Zone with legacy tower behaviour
+18.8.15/1/39	pvp	PvP	sure	notum wars	Conductors added to tower shops
+18.8.15/1/40	pvp	PvP	sure	notum wars	Conductor added to tower shops
+18.8.15/1/41	pvp	PvP	sure	notum wars	Conductor added to tower shops
+18.8.15/1/42	pvp	PvP	sure	notum wars	Conductor added to tower shops
+18.8.2/1/4	pvp	PvP	sure	battlestation	Battlestation terminals list team names
+18.8.3/1/10	pvp	PvP	sure	flags	AoE taunt nanos no longer flag players
+18.8.39/1/1	pvp	PvP	sure	notum wars	Requirements added to SAM batteries
+18.8.4/1/3	pvp	PvP	sure	other	PvP Changes subheading (/assist on players)
+18.8.5/1/1	pvp	PvP	sure	other	PvP Changes heading
+18.8.5/1/2	pvp	PvP	likely	other	/assist on pets, under the PvP heading
+18.8.9/1/7	pvp	PvP	sure	other	PvP Updates heading
+18.8.9/1/8	pvp	PvP	sure	notum wars	No /assist target off a Notum Wars tower

@@ -1,0 +1,54 @@
+{
+ "version": "18.8.52",
+ "date": "2020-06-23",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes in a dated list",
+ "note": "Launcher 51 (18.8 Update Series): June 23 2020 Update Release Notes. Funcom's announcement (forums.funcom.com, AO Announcements): \"Hotfix: June 23\". Its patch file was put up 22 June 2020.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "June 23, 2020",
+   "date": "2020-06-23",
+   "text": "**Temple of the Three Winds raid**\nGartua the Gate Guardian no longer teleports players to himself.\nGartua is rooted in place during entire encounter.\n**Pyramid of Home**\n- Searing Flames are not immediately active.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "forums.funcom.com/t/game-update-19th-anniversary/125782 post 3 (AndyB): Game Update - 19th Anniversary",
+     "date": "2020-06-23",
+     "filed": "dated list, the day it came out",
+     "url": "https://forums.funcom.com/t/game-update-19th-anniversary/125782/3"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 51",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=51"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20240624",
+     "date": "2024-06-24",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20240624084511/http://launcher.anarchy-online.com/patches"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250816",
+     "date": "2025-08-16",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20250816084153/http://launcher.anarchy-online.com/patches/patch"
+    },
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2020-06-23",
+     "date": "2020-06-23",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

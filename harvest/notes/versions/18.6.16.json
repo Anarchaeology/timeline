@@ -1,0 +1,54 @@
+{
+ "version": "18.6.16",
+ "date": "2014-11-12",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.16 Update Release Notes",
+   "date": "",
+   "text": "Patch Date: November 12th, 2014\nMission Updates:\n- Implemented new Inferno Missions\n- Enemies involved with the Peacekeeper Constad/Dust Brigade questline have been slightly toned down\n- After helping Warden Ystanes for the first time, you may select which Prisoner to hunt\n- Lowered level requirements to speak with Shadowlands mission NPCs (Normal teaming level ranges still apply):\n  - Adonis: Lv 130-190\n  - Penumbra: Lv 150-210\n  - Inferno: Lv 190+\n- Froobs can now take the more \"simple\" daily missions from John Smith\n- Inferno quest NPCs modified in 18.6.15 should be mezzable again\nCode Updates:\n- Research XP cap increased from 5% to 10%\nItem Updates:\n- Agent OFAB shoulder pads' requirements have been fixed\n- It should no longer be possible to spawn legions of Kizzermole Gumbaba\nSocial Updates:\n- Adjusted the furniture scale and lighting within The Cup, Enjoy it While it Lasts, The Happy Rebel, Baboons, and Rompas.\n- Added \"Dex's Invisible Gloves\" to Veteran Shop\nSeasonal Updates:\n- Outdoors Uncle Pumpkin-Heads have an increased chance to drop Lya armor\n- Griefing and Ganking Uncle Pumpkin-Heads can now drop Miy armor",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 612583 post 6197755 (Update Notes, michizure): 18.6.16 Update Release Notes",
+     "date": "2014-11-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204350/https://forums-archive.anarchy-online.com/showthread.php?612583-18-6-16-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

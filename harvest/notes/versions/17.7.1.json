@@ -1,0 +1,68 @@
+{
+ "version": "17.7.1",
+ "date": "2007-12-13",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "17.7.1 Release Notes",
+   "date": "",
+   "text": "- Fixed a serious exploit concerning the Notum Overflow hostile perk.\n- The combat skills of some Dust Brigade Quest targets have been adjusted.\n- Electing to beat answers out of John Solare will now update the entire teams mission to a kill mission to avoid having to kill him multiple times.\n- The Final Turret at Checkpoint Relay Five will now only spawn after the other three Dust Brigade Turrets are defeated.\n- Dust Brigade Turrets on \"The Patrol\" will now despawn after 10 minutes if not killed to prevent turret pile-up.\n- Sean Powell will now speak to players correctly as intended. Keep him alive to gain his trust!\n- *Motivational Speech: Improved Heroic Measures* is now properly available to Bureaucrats through the Dust Brigade Quest line.\n- Adventurer team and self versions of *Calias Form: Parrot* should now have a higher stacking order.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 39",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=39"
+    },
+    {
+     "source": "forum",
+     "where": "thread 515986 post 5000677 (Update Notes, pharamond): 17.7.3 Update Notes",
+     "date": "2007-12-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250607121321/https://forums-archive.anarchy-online.com/showthread.php?515986-17-7-3-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=39)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153528/http://launcher.anarchy-online.com:80/patches?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=39)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200441/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=39)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164631/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=39)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206181215/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=39"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=39)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082355/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=39"
+    }
+   ]
+  }
+ ]
+}

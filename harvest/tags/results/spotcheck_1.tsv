@@ -1,0 +1,21 @@
+id	family	value	confidence	kind	reason
+15.7/1/55	perks		sure		item stat change (Bracer of Striking Force, Bracer of Killing Intent), not a perk
+15.8/1/10	perks		sure		making the Pulsing Biotech Rod Ring, an item, not a perk
+15.8/1/10	armor	Armor	sure	jewellery	Pulsing Biotech Rod Ring
+15.9/1/13	perks		sure		Power of the Muscle is a ring: an item stat change, not a perk
+15.9/1/13	armor	Armor	sure	jewellery	Power of the Muscle (ring)
+18.4.6/1/15	perks		sure		Bracer of Focused Concentration: an item stat change, not a perk
+18.4.6/1/15	armor	Armor	sure	jewellery	Bracer of Focused Concentration
+18.4.6/1/16	perks		sure		Power of the Mind is a ring: an item stat change, not a perk
+18.4.6/1/16	armor	Armor	sure	jewellery	Power of the Mind (ring)
+18.4.6/1/17	perks		sure		Power of the Muscle is a ring: an item stat change, not a perk
+18.4.6/1/17	armor	Armor	sure	jewellery	Power of the Muscle (ring)
+15.4/1/96	armor	Armor	sure	back	Blackpack, a back item
+15.4/1/159	armor	Armor	sure	back	Blackpack, a back item
+15.5.3/1/5	armor	Armor	sure	back	Chosen and Faithful back items
+17.0.3/1/8	armor	Armor	sure	back	Pelisse of the Elysian Nymph, a back item
+17.3/1/46	armor	Armor	sure	back	Pelisse of the Elysian Nymph, a back item
+17.5/1/83	armor	Armor	sure	back	Engineer Tier 3 back item
+17.5.1/1/85	armor	Armor	sure	back	Engineer Tier 3 back item
+15.7/1/5	side		sure		land-control XP cap for every side: a general line
+14.6/1/40	weapons		sure		Flurry of Blows and Eye of the Hunter are util items

@@ -1,0 +1,9 @@
+{
+ "version": "15.8.7",
+ "date": "2005-03-22",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes not found",
+ "note": "Patch file 22 March 2005, the same day as 15.8.6; the Outzone Playfields notes stop at 15.8.6. Probably a same-day hotfix.",
+ "inventory_notes_in": "",
+ "notes": []
+}

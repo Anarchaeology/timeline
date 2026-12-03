@@ -1,0 +1,61 @@
+{
+ "version": "18.3.13",
+ "date": "2010-09-30",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3.13 Update Notes",
+   "date": "",
+   "text": "- New always open pvp area added for seven different level ranges (level 10+). Accessible through the new PvP signup common area.\n- New Battlestation level ranges introduced and less players are now required to both start a battlestation AND keep it running. New common signup room for all ranges accessible from old BS terminals. New ranges are: 10-30, 31-60, 61-100, 101-150, 151-174, 175-214, 215-220\n- Alien style superior daily missions have been removed from the superior daily mission system. These and more will be back with a new Alien Daily mission system in the next update.\n- Pandemonium protection rings requirement changed from TL6 to level 201+.\n- Players should no longer lose unsaved XP from deaths in PvP.\n- Tradeskill requirements to make Sector 10 Boss patterns significantly reduced.\n- Daily Mission: Experimental Formula - should now resove correctly on hand in of the Analyzer.\n- Daily Mission: Prototype Formula - Nanob should no longer be cancelled by the Rage line of nanos.\n- Time limits on Penumbra Yuttos missions removed.\n- Bureaucrat XP Perks should no longer cancel Phasefront Vehicles.\n- Removed a crash associated with Charmed pets.\n- New visual XL backpack selection added to container shop.\n- Fixed several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 46",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 581831 post 5866436 (Update Notes, means): 18.3.13 Update Release Notes",
+     "date": "2010-09-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134318/https://forums-archive.anarchy-online.com/showthread.php?581831-18-3-13-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=46)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=46)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=46)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+    },
+    {
+     "source": "forum",
+     "where": "thread 581832 post 5866437 (18.3 Update Forum, means): 18.3.13 Update Release Notes",
+     "date": "2010-09-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603181636/https://forums-archive.anarchy-online.com/showthread.php?581832-18-3-13-Update-Release-Notes"
+    }
+   ]
+  }
+ ]
+}

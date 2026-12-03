@@ -1,0 +1,99 @@
+{
+ "version": "12.3",
+ "date": "2001-07-29",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "fansite, funcom",
+ "notes": [
+  {
+   "heading": "Changes from 12.2.08 to 12.30",
+   "date": "",
+   "text": "**General Changes:**\nOptimized resource management to reduce amount of loading.\nOptimized lookup of items, to process incoming characters faster.\nReduced message size for character updates, when entering new zones.\nIncluded a server-side option to reduce observation range in cities and other crowded areas.\nEnabled stream compression to reduce bandwidth.\nEliminated some small memory leaks in the client.\nEliminated several resource leaks.\nFixed an exploit allowing players to select the same mission several times.\n**GUI and controls:**\nRemoved “Trade Canceled” flooding if you ignore someone who wants to trade with you.\nAll playfield names should now displayed correctly.\nThe “skill available” message should now be written in a different color, and thus be easier to identify.\nChat channel settings saved.\nFog settings saved correctly.\nClient position is now updated correctly on the world map when you change playfield.\n**AI:**\nThe humanoid vendors will now be able to deal with more than one customer at the time.\nThe monsters should stop attacking when you have \"initiated\" a playfield change, but the servers fail to complete it.\nNano Formulas run by monsters will from now on be aborted when the monster reach zero health.\nNPC's should no longer be able to attack each other in 100% suppression gas areas.\n\"Debuffing\" NPC stats will be more effective from now on. This also means that low-level NPC's should no longer use nano programs out of their level range.\nAggressive \"Grey\" monsters will no longer \"always\" attack you unprovoked.\nLine-of-sight battle indoor and outdoor enabled. This applies to both players and monsters.\n**RPG Tweaks, Bugs and changes:**\nMission Tokens: The mission tokens have always been supposed to be a special reward given for “heroic” actions. From now on you will get your token if your side “deems” you worthy. Tokens will no longer be shown as a reward in the mission description.\nIn PvP when the master dies, pets will turn into ordinary monsters. When the master gets close to it again, he regains control\nYou should now look OK after zoning with your trench coat on.\nPoison and Heal over Time formulas should still be active on your character after zoning.\nYou should no longer be able to “use” items in chests without using their charges.\nTeam Nano programs and area of effect Nano programs can now be aborted.\nAmmo should be displayed correctly after play-field shifting.\nCleaned up special attack requirements. Now you only need to meet the requirements of the right-hand weapon to be able to use the attack.\nWorn and equipped items will no longer be included in the encumbrance calculation. This applies to items inside worn backpacks too.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+     "date": "2003-01-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+     "date": "2007-05-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+     "date": "2002-06-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+    },
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010805) http://www.thepunchingbag.net:80/",
+     "date": "2001-08-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010805014128/http://www.thepunchingbag.net:80/"
+    },
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010810) http://www.thepunchingbag.net:80/archives/index.php?month=7&year=2001",
+     "date": "2001-08-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010810035237/http://www.thepunchingbag.net:80/archives/index.php?month=7&year=2001"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ]
+  },
+  {
+   "heading": "",
+   "date": "",
+   "text": "- Fixed the bug with Night Vision goggles and fog that occurred on certain graphics cards.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010805) http://www.thepunchingbag.net:80/",
+     "date": "2001-08-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010805014128/http://www.thepunchingbag.net:80/"
+    },
+    {
+     "source": "fansite",
+     "where": "www.thepunchingbag.net (20010810) http://www.thepunchingbag.net:80/archives/index.php?month=7&year=2001",
+     "date": "2001-08-10",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010810035237/http://www.thepunchingbag.net:80/archives/index.php?month=7&year=2001"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ],
+   "extra": true
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "version": "15.9",
+ "date": "2005-04-26",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Funcom's patch file 15.8.7 to 15.9.0 is dated 26 April 2005; the 9 May date came from the next series (Shadowknowledge Quests).",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot, forum later (preliminary)",
+ "notes": [
+  {
+   "heading": "Version 15.9",
+   "date": "",
+   "text": "**Alien Invasion Changes**\n- CRU Missions. Special missions will now be available for players to take to get a special CRU unit as the mission reward.\n- There is a new boss encounter that you have a chance of encountering when entering the end room in alien ship encounters\n- Bureaucrats can get access to a new style of pet at level 220\n- In alien attacks, team members not in the organisation owning the city can become members of the spaceship boarding team.\n- Cyberdeck nukes now do additional damage to targets who have Cellular Re-Structure, Poisoned Thorns, Frost Blades, Magma Covering, or Self Illumination running on them.\n- Added feedback when you try to equip an item that requires a perk.\n- Players can no longer change the colours of the text for their player shop terminals\n- Removed some monsters from spawning inside city limits in Galway County\n- Fixed an issue with monsters overrunning some cities in Belial Forest.\n- The Rookie and the Unicorn guards and towers in the outzone playfields should now be invulnerable to aoe abilities\n- Gates in the Sector 28 should no longer re-spawn behind you.\n- Power of the Muscle now correctly modifies Body Development instead of Intelligence.\n- Fuzzy Nano Input Hood now correctly modifies Matter Metamorphoses instead of Material Creation.\n- Alien Healers should now no longer be able to infinitely chain heal\n**Shadowlands Changes**\n- **New Shadowknowledge Quests**The conflict between the redeemed and unredeemed has escalated and their agents are offering new quests for players over level 150 to access in Adonis, Penumbra and Inferno\n-There will be solo and team versions, both will provide instanced indoor areas with an end boss\n-There will be three difficulty levels available in each area allowing you to choose how challenging you would like it to be!\n-The bosses will drop parts of special pocket boss patterns that can be used to summon projections of each areas Faction boss that can then be tackled for extra faction bonuses. The difficulty of the mission will effect the percentage drop of the pattern parts with the hardest difficulty ensuring a 100% drop of a pattern part\n- Tier Armor Quests. Players will now be able to trade in other wills, advents, visions and fruitions with an NPC in Jobe to get the ones they need for their own armor processes. This will be at a 2:1 or 3:1 (depending on the part) ratio so for every two of the other item you trade in you will get one of the type you need.\n- Updated the loot tables for chests in the Shadowlands indoor areas\n- NPCs in ACG buildings in Shadowlands now give an XP bonus.\n- Using the Disassembler Tool on certain cyberdecks should no longer cause the requirements on the deck to change.\n- Acolyte Gal Bela will talk to neutrals as well now.\n- The value of some ingots has been reduced\n- The duration of Affected by Reinforce Slugs has been extended to two minutes.\n- Nightstick of the Slaughterer and Nightstick of the Butcher should now have the proper inventory icons.\n- Added descriptions to the Reaver perk specials.\n- Revised the Accumulator perk description to reflect that it only procs on ranged weapon attacks. (the way the attacks works has not been altered)\n- The Beast’s bodyguards should now be more attentive to their master\n- Moved the teleport location of the exit statue that leads from the Garden of Thrak to The Core to resolve the ‘double zoning’ issue\n- Fixed several issues where monsters would spawn in areas outside players reach on the Penumbra brink.\n- The duration of the snare effect from Full Frontal and the root effect from Confinement will now be lowered by items or effects which reduce the duration of roots/snares.\n- Close Call can now be used properly by players who have only trained up to level 6 in the Embrace perk line.\n- The NCU requirements for the Violence special have been lowered to 1, and the duration of the effect has been lowered to two minutes as listed in the description of the ability.\n- Fixed the stacking order of the Fixer damage buffs.\n- Several perk special icons which did not gray out when used are now working properly.\n- Lost Imp should now be spawning correctly again\n- Zealot's Armor Sleeves are no longer considered unique.\n- Ceremonial Embrace can now be found in the Pandemonium Gardens.\n- The disharmony perk proc no longer counts reflected damage\n- Fixed inconsistencies between the execution requirements and the uploading requirements of several nanos in the Gallant Slave line:\n-Gallant Slave: The Bitter Vassal is now QL 170\n-Gallant Slave: The Incensed Subordinate is now QL 190.\n**Classic Changes**\n- Looking for Team Interface – New functionality added to provide an interface for searching for a team. Players will be able to flag themselves as ‘looking for team’ and a global interface will allow players to search for other players currently looking for a team\n- There are several new quests available for new low-level players.\n- Trader Skill Drains now affect NPCs offensive abilities.\n- General improvements made to pet and mob pathing\n- Pets should register commands better in built up situations (tower battles, large raids etc)\n- The residents of the subway dungeons now drop a trendy new garment\n- Metaphysic Energy Shields can now only be wielded in the right hand.\n- River Series 6 weapons now require energy ammo\n- Members of Omni-Tek and the Clans will no longer be able to use application forms issued by their own side.\n- We have put some of the NPCs on a more healthy diet now so you will see variations in their weight\n- Basic Refined Chest Implants no longer give any modifiers when worn.\n- Patchwork Gladiatorbot has had its requirements adjusted to match the requirements on the robotic shell it summons.\n- Removed the level restrictions on all basic mission terminals.\n- Fixed the poison damage modifiers on Leader of the Pack.\n- Faded Nanocluster of Nano Regeneration will no longer spawn below quality level 81.\n- The bakeries of Rubi-Ka have made some new pies for all the pie fans out there\n- Adjusted the description of the Personal Grid Converter\n- Shockwave Slash now lists the damage type as melee in the description.\n- Fixed descriptions on several Omni-Armed Forces items to correctly reflect the proper name of that division.\n- Fixed a typo in the description of the Platinum Filigree Ring\n- Updated the description of the NCU Hacker Interface.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 27",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=27"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050901)",
+     "date": "2005-09-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050901191049/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018192012/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20070630)",
+     "date": "2007-06-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070630235631/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2081: Version 15.9 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204071749/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2081&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=27)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021410/http://launcher.anarchy-online.com/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=27)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200329/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=27)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154855/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=27)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145651/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=27)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074920/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=27)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153448/http://launcher.anarchy-online.com:80/patches?patch_id=27"
+    }
+   ]
+  }
+ ]
+}

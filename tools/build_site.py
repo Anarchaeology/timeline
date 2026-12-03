@@ -1,0 +1,476 @@
+# The prototype of the /patch-notes section (owner, 30 Nov 2026): a landing page in the site's own look (light and
+# dark, phone layout, search, filters) with every version as a timeline and the events between them; each version opens
+# in place, and as a page of its own. The notes are in the site's own look too: usability first (owner, 30 Nov 2026,
+# dropping the idea of Funcom's look of each era; the teal look stays with the patch forum).
+#   python -I build_site.py HARVEST OUT
+# Reads what plain_pages.py reads (and builds the plain pages again: it is imported for its text, so the prototype shows
+# exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
+# OUT/v/<version>.html, OUT/data/search.json. OUT/site.css, site.js and version.js are written by hand.
+import sys, os, re, json, html, csv, collections
+from html.parser import HTMLParser
+harvest, out = sys.argv[1], sys.argv[2]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from inputs import need
+need(harvest, 'tags')
+sys.argv = [sys.argv[0], harvest, os.path.join(harvest, 'plain')]
+import plain_pages as P
+from aoprof import PROF
+
+esc, nice = P.esc, P.nice
+os.makedirs(os.path.join(out, 'v'), exist_ok=True)
+os.makedirs(os.path.join(out, 'data'), exist_ok=True)
+
+def plain(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+def md_plain(t):
+    t = re.sub(r'"([^"]+)":(?:https?:|email:|/)\S+?(?=[.,;)]?(?:\s|$))', r'\1', t)      # the launcher's "words":link
+    return re.sub(r'\*\*|^- ', '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
+
+def snippet(v):
+    j = P.J[v]
+    own = [n for n in j['notes'] if not n['filed'].startswith('dated update')]
+    if own:
+        text = own[0]['text'].split('\n')[P.lead_lines(own[0]['text'], v):]      # without Funcom's "Patch Date: ..."
+        items = [md_plain(l.strip()) for l in text if l.strip()]
+        s = ' · '.join(x for x in items[:3] if len(x) > 3)
+    elif v in P.LINES: s = md_plain(P.LINES[v]['text'])
+    else:
+        later = j['notes']
+        s = md_plain(later[0]['text'].split('\n')[0]) if later else ''
+    return s[:170] + ('…' if len(s) > 170 else '')
+
+# A one-line row shows a date only for a series name the live servers skipped (14.2 went live as 14.2.1: "on or before"
+# that day, as 12.0 before 12.1; owner, 1 Dec 2026), never for a number not shown to exist (13.3, 14.3)
+def dated_line(v): return P.LINES.get(v, {}).get('kind') == 'series name' and bool(P.J[v]['date'])
+def date_short(v):
+    j = P.J[v]
+    if not j['date']: return ''
+    r = P.LINES.get(v, {})
+    fmt = 'about {d}' if (r.get('date_note') or '').startswith('estimate') else P.DATE_SHORT.get(j['date_from'].split(', ')[-1], '{d}')
+    # the date column shows plain dates, for reading (owner, 1 Dec 2026: no "by", no tilde; "if someone wants to correct
+    # a date they can"); the version's own page says how its date is known. The one exception is the first row, 11.0,
+    # "by 11 June 2001": its own day isn't known at all
+    if fmt.startswith('by ') and v == '11.0': return fmt.format(d=nice(j['date']))
+    fmt = '{d}'
+    return fmt.format(d=nice(j['date']))
+
+events = list(csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t'))
+def event_date(e, column=False):
+    if e['certainty'].startswith('month'): return nice(e['date']).split(' ', 1)[1]          # "November 2013"
+    # known from a later report: "by" in prose, a plain date in the timeline's date column like the versions' (owner, 1 Dec 2026)
+    if e['certainty'].startswith('by'): return ('' if column else 'by ') + nice(e['date'])
+    return nice(e['date'])
+shown = [v for v in P.order if P.LINES.get(v, {}).get('show', 'page') in ('page', 'list') or v in P.PAGE]
+shown = [v for v in shown if P.LINES.get(v, {}).get('show') != 'hidden' and not P.LINES.get(v, {}).get('show', '').startswith('under:')]
+
+# An event follows the version it is placed after; if that version isn't a row of its own (a test build listed under its
+# release, as 12.6.3 under 12.6), it follows the nearest earlier version that is, so no event is ever lost
+# An event on the same day as the version it belongs to comes right after that version (owner, 1 Dec 2026: the patch
+# first, then what came with it), so Steps of Madness follows 12.9 rather than standing before it.
+EV_AFTER = {}
+for e in events:
+    a = e['after']
+    if e['page'] in shown and P.J[e['page']]['date'] == e['date']:
+        a = e['page']
+    if a and a not in shown:
+        if a not in P.order: print('event placed after an unknown version:', a, e['marker'])
+        earlier = [v for v in P.order[:P.order.index(a)] if v in shown] if a in P.order else []
+        a = earlier[-1] if earlier else ''
+    # and it never stands before a version dated on or before its own day (owner, 1 Dec 2026: the Condemned Subway raid
+    # opened with 18.8.54, so it follows it; Lost Eden follows 17.0): it moves down past the rows that follow at once
+    # and are no later, but no further, so a mis-dated version further on can't pull it out of place
+    if a in shown:
+        k = shown.index(a)
+        while k + 1 < len(shown) and P.J[shown[k + 1]]['date'] and P.J[shown[k + 1]]['date'] <= e['date']:
+            k += 1
+        a = shown[k]
+    EV_AFTER.setdefault(a, []).append(e)
+EV_PAGE = {}
+for e in events: EV_PAGE.setdefault(e['page'], []).append(e)
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
+TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
+def preview(title):
+    """What a shared link shows (owner, 2 Dec 2026), as the other sections' pages have."""
+    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">'
+            f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
+            '<meta name="twitter:card" content="summary">')
+def head(title, depth, extra=''):
+    up = '../' * depth
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<title>{esc(title)}</title>{preview(title)}<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
+            f'<link rel="stylesheet" href="{up}site.css">{extra}</head>')
+CRUMBS = ('<p class="crumbs"><a class="home" href="https://anarchaeology.github.io/"><img src="https://anarchaeology.github.io/logo.png" '
+          'alt="" width="28" height="28">Anarchaeology</a><span>/</span><a href="{up}index.html">Timeline</a>{more}</p>')
+
+# --- each version's own page ---
+# Forum threads about each version, linked out to where they live (thread_links.py writes data/forum_links.json)
+_fl = os.path.join(out, 'data', 'forum_links.json')
+FORUM = json.load(open(_fl, encoding='utf-8')) if os.path.exists(_fl) else {}
+# threads about a number with no page of its own go to the page that covers it: a series name to its live release
+# (14.2 -> 14.2.1, the line's own link), a test build to the version it is listed under (12.6.3 -> 12.6)
+for _v, _r in P.LINES.items():
+    _to = (_r['show'][6:] if _r['show'].startswith('under:') else
+           (re.search(r'\]\(([\d.]+)\)', _r['text']) or [None, None])[1] if _r['show'] == 'list' and _r['kind'] == 'series name' else None)
+    if _to and _v in FORUM:
+        _have = {x[1] for x in FORUM.get(_to, [])}
+        FORUM[_to] = sorted(FORUM.get(_to, []) + [x for x in FORUM[_v] if x[1] not in _have], key=lambda x: -x[2])
+FORUM_SHOWN = 8
+def forum_html(v):
+    ts = sorted(FORUM.get(v, []), key=lambda x: (x[3], -x[2]))        # oldest first (owner, 2 Dec 2026), as the letters
+    if not ts: return ''
+    # with the day it was started (owner, 2 Dec 2026): some are far from the patch, and a reader after the talk of the time
+    # can tell, as in the letters' list
+    li = lambda x: (f'<li><a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">' + (f'{esc(nice(x[3]))} · ' if x[3] else '')
+                    + f'{x[2]} post{"" if x[2] == 1 else "s"}</span></li>')
+    items = ''.join(li(x) for x in ts[:FORUM_SHOWN])
+    more = (f'<details><summary class="why">{len(ts) - FORUM_SHOWN} more threads</summary><ul>'
+            + ''.join(li(x) for x in ts[FORUM_SHOWN:]) + '</ul></details>') if len(ts) > FORUM_SHOWN else ''
+    return f'<section class="forum-links"><h2>On the forum</h2><ul>{items}</ul>{more}</section>'
+
+def notes_html(v):
+    body = P.version_body(v)
+    if body and body[0].startswith('<p class="date">'): body = body[1:]          # the date goes in the bar above
+    return '\n'.join(body)
+
+# A version without notes of its own is marked before its line, so it isn't taken for notes: "No notes" (a version that
+# came out, with the archive's line about it), "Not released" (a number never live: 13.3, or 14.2, whose release was 14.2.1)
+BADGE = {'page': 'No notes', 'line': 'Not released'}
+def own_notes(v): return any(not n['filed'].startswith('dated update') for n in P.J[v]['notes'])
+
+ALL = [v for v in P.order if v in P.PAGE]
+
+# --- one line of a version's notes, named by quoting it (owner, 2 Dec 2026): the line's number is a place and shifts when
+# the notes are edited, so the data holds the words and the build finds the line
+LINES_OF = {}
+def line_list(v):
+    if v not in LINES_OF:
+        LINES_OF[v] = [(m.group(2), norm(plain(m.group(3)))) for m in
+                       re.finditer(r'(?s)<(li|p|h4)[^>]*? data-l="(\d+/\d+)"[^>]*>(.*?)</\1>', notes_html(v))] if v in P.PAGE else []
+    return LINES_OF[v]
+def norm(t): return re.sub(r'[^a-z0-9]+', ' ', html.unescape(t).lower()).strip()
+def line_hits(v, quote): return [(i, t) for i, t in line_list(v) if norm(quote) in t]
+for e in events:        # "v/17.8 additional tab called 'social'": the version's page at that line
+    m = re.fullmatch(r'v/([\d.]+) (.+)', e.get('link') or '')
+    if not m: continue
+    hit = line_hits(*m.groups())
+    if len(hit) != 1: sys.exit(f'{len(hit)} lines of {m.group(1)} match the event "{e["marker"]}": {m.group(2)}')
+    e['link'] = f'v/{m.group(1)}.html#{hit[0][0]}'
+
+# The developers' letters (dev_letters.py: data in HARVEST/inventory/dev_letters.tsv), each on the page of the version
+# live the day it was posted (owner, 1 Dec 2026: by date; a letter often looks ahead to the next patch)
+LETTERS = collections.defaultdict(list)
+_dl = os.path.join(harvest, 'inventory', 'dev_letters.tsv')
+_dated = [(P.J[v]['date'], i, v) for i, v in enumerate(ALL) if P.J[v]['date']]
+for r in csv.DictReader(open(_dl, encoding='utf-8'), delimiter='\t') if os.path.exists(_dl) else []:
+    live = [x for x in _dated if x[0] <= r['date']]
+    if live: LETTERS[max(live)[2]].append(r)
+def letters_html(v):
+    ls = sorted(LETTERS.get(v, []), key=lambda r: r['date'])
+    if not ls: return ''
+    li = lambda r: (f'<li><a href="{esc(("../" + r["link"]) if r["link"].startswith("t/") else r["link"])}">{esc(r["title"])}</a> '
+                    f'<span class="why">{"by " if r["how"].startswith(("first saved", "month")) else ""}{esc(nice(r["date"]))}</span></li>')
+    return f'<section class="forum-links"><h2>From the developers</h2><ul>{"".join(li(r) for r in ls)}</ul></section>'
+# the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the links at the top and
+# bottom do; not with a modifier key held, and not while typing in a box
+ARROWS = ('<script>addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;'
+          'const t=document.activeElement;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;'
+          'const r=e.key==="ArrowLeft"?"prev":e.key==="ArrowRight"?"next":"";const a=r&&document.querySelector("a[rel="+r+"]");'
+          'if(a){e.preventDefault();location.href=a.href}})</script>')
+for f in os.listdir(os.path.join(out, 'v')):        # a version folded into another (12.5.1) leaves no page behind
+    if f.endswith('.html') and f[:-5] not in ALL: os.remove(os.path.join(out, 'v', f))
+for v in ALL:
+    i = ALL.index(v)
+    prev_v, next_v = (ALL[i - 1] if i else None), (ALL[i + 1] if i + 1 < len(ALL) else None)
+    j = P.J[v]
+    how = j['date_from'].split(', ')[-1]
+    date = f'{nice(j["date"])} <span class="why">({esc(P.date_why(v, how))})</span>' if j['date'] else ''
+    evs = ''.join(f'<p class="event-line{" staff" if e.get("kind") == "staff" else ""}"><span class="dot"></span>{esc(e["page_line"])}</p>'
+                  for e in EV_PAGE.get(v, []))
+    nav = (f'<nav class="prevnext">' + (f'<a href="{esc(prev_v)}.html" rel="prev">← {esc(prev_v)}</a>' if prev_v else '<span></span>')
+           + (f'<a href="{esc(next_v)}.html" rel="next">{esc(next_v)} →</a>' if next_v else '') + '</nav>')
+    badge = '' if own_notes(v) else f' <span class="badge">{BADGE["page"]}</span>'
+    bar = (f'<header class="bar"><div class="wrap">{CRUMBS.format(up="../", more="")}'
+           # the version number as the heading, the date beside it: no big "Anarchy Online" title (owner, 1 Dec 2026)
+           f'<div class="title-line"><h1>{esc(v)}</h1><p class="date">{date}{badge}</p></div>{evs}{nav}</div></header>')
+    page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
+            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../version.js" defer></script></body></html>')
+    open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
+
+# --- the landing page: the timeline, rendered here; site.js filters, searches and opens versions in place ---
+# A version dated only by a late saved copy (13.2.1, "by 28 October 2007") is listed in the year of its neighbours:
+# its year can't be later than the next version with a firm date
+ESTIMATE = ('saved by', 'on or before', 'first post', 'test thread')
+def firm(v): return P.J[v]['date'] and P.J[v]['date_from'].split(', ')[-1] not in ESTIMATE
+YEAR = {}
+nxt = None
+for v in reversed(shown):
+    y = P.J[v]['date'][:4]
+    if firm(v): nxt = y
+    YEAR[v] = min(y, nxt) if (y and nxt) else (y or nxt or '')
+# An event's threads (thread_links.py: data/event_links.json) and its one outside link (events.tsv "link": the froob
+# Beast video). One link: the event's words are the link. More: the event opens in place to list them (owner, 1 Dec 2026).
+_el = os.path.join(out, 'data', 'event_links.json')
+EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
+for _k in EVENT_LINKS:
+    if not any(e['marker'] == _k for e in events): print('event threads for an unknown event:', _k)
+# the icon says where a link goes (owner, 2 Dec 2026): a page of ours, a thread of ours (or our forum archive), another site
+def icon(d): return ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" '
+                     'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
+THREAD_ICON = icon('M2.5 3h11v8H7.5L4.5 13.5V11h-2Z')
+OUTSIDE_ICON = icon('M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5')
+def link_icon(u):
+    # Funcom's letters and articles (t/A...) too: they are hosted in the Timeline forum (owner, 2 Dec 2026)
+    if u.startswith('https://anarchaeology.github.io/forums/') or u.startswith('t/'): return THREAD_ICON
+    return OUTSIDE_ICON if u.startswith('http') else PAGE_ICON
+def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
+def event_row(e):
+    ls = EVENT_LINKS.get(e['marker'], []) + ([['', e['link'], 0, '']] if e.get('link') else [])
+    when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
+    # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
+    # patch), linking that version's page; empty for events no one patch brought
+    pg = e['page'].strip()
+    when = (f'<a class="num" href="v/{esc(pg)}.html" title="Open {esc(pg)}\'s own page">{esc(pg)}</a>' if pg
+            else '<span class="num"></span>') + when
+    kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's people (owner, 2 Dec 2026: staff, not players or tools): their own colour and a round marker
+    # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
+    li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
+    if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
+        u = ls[0][1]
+        what = (f'the note in {u[2:].split(".html")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u else 'the saved page' if 'web.archive.org' in u
+                else 'the article' if re.match('t/A', u) else 'the thread' if (u.startswith('t/') or 'forum' in u)
+                else u.split('/')[2].removeprefix('www.'))
+        return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what}" '
+                     f'aria-label="Open {what}: {title}">{link_icon(u)}</a></li>')
+    if not ls:
+        return li + f'{when}<span class="title">{title}</span></li>'
+    # a list by profession shows every profession, the ones with no thread too (owner, 2 Dec 2026)
+    item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '') + f'<a href="{esc(x[1])}">{esc(x[0])}</a>'
+                      + f' <span class="why">· {x[2]} posts</span></li>')
+    rows_ = [item(x) for x in ls]
+    if all(x[3] in PROF for x in ls):
+        rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
+                                         for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
+    return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{len(ls)} threads</span></summary>'
+            f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
+rows, year = [], None
+# events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
+for e in EV_AFTER.get('', []):
+    if e['date'][:4] != year:
+        year = e['date'][:4]; rows.append(f'<li class="year" data-year="{year}"><h2 id="y{year}">{year}</h2></li>')
+    rows.append(event_row(e))
+for v in shown:
+    j = P.J[v]
+    y = YEAR[v] or year or ''
+    if y != year and y:
+        rows.append(f'<li class="year" data-year="{y}"><h2 id="y{y}">{y}</h2></li>'); year = y
+    has = 'notes' if any(not n['filed'].startswith('dated update') for n in j['notes']) else ('page' if v in P.PAGE else 'line')
+    if v in P.PAGE:
+        rows.append(f'<li class="v" data-v="{esc(v)}" data-year="{y}" data-has="{has}">'
+                    f'<button class="row" aria-expanded="false"><span class="num">{esc(v)}</span><span class="when">{esc(date_short(v))}</span>'
+                    + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
+                       f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
+                    # beside the row's button, not in it: the button opens and closes the notes
+                    f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{PAGE_ICON}</a>'
+                    f'<div class="open" hidden></div></li>')
+    else:
+        rows.append(f'<li class="v line" data-v="{esc(v)}" data-year="{y}" data-has="line">'
+                    f'<div class="row"><span class="num">{esc(v)}</span><span class="when">{esc(date_short(v)) if dated_line(v) else ""}</span>'
+                    # (only a version's own page gets "v/": an outside link stays as it is; code review, 1 Dec 2026)
+                    f'<span class="snip"><span class="badge">{BADGE["line"]}</span> {re.sub(r"href=\"(?![a-zA-Z][a-zA-Z0-9+.-]*:|/|#)", "href=\"v/", P.line_html(P.LINES[v]["text"]))}</span></div></li>')
+    for e in EV_AFTER.get(v, []):
+        if e['date'][:4] > year:        # an event in a later year than its version opens that year (2026, after 2023's last patch)
+            year = e['date'][:4]; rows.append(f'<li class="year" data-year="{year}"><h2 id="y{year}">{year}</h2></li>')
+        rows.append(event_row(e))
+# The timeline must be a line (owner, 1 Dec 2026, after the content audit found 13.2.1-13.2.4 dated 2007 among 2001's
+# rows): version numbers rise row by row, and no row is dated before a row above it. The build stops on a break,
+# naming it. ORDER_OK: the known exceptions, each with its reason.
+ORDER_OK = {}
+def _vk(v): return [int(x) for x in v.split('.')]
+_seq = [('event', e['marker'], e['date'], None) for e in EV_AFTER.get('', [])]
+for v in shown:
+    _seq.append(('version', v, P.J[v]['date'] if v in P.PAGE or dated_line(v) else '', v))     # (13.3, never released, shows none)
+    _seq += [('event', e['marker'], e['date'], None) for e in EV_AFTER.get(v, [])]
+_breaks, _latest, _prev_v = [], ('', ''), None
+for kind, name, d, v in _seq:
+    if v:
+        if _prev_v and _vk(v) <= _vk(_prev_v): _breaks.append(f'version {v} comes after {_prev_v}')
+        _prev_v = v
+    if not d: continue
+    if d < _latest[0] and name not in ORDER_OK:
+        _breaks.append(f'{kind} {name} ({d}) is dated before {_latest[1]} ({_latest[0]}), above it')
+    if d > _latest[0]: _latest = (d, name)
+if _breaks: sys.exit('The timeline is out of order:\n  ' + '\n  '.join(_breaks))
+# Eras: each begins at its launch event and runs to the next, in the timeline's own order (owner, 1 Dec 2026: an era
+# filter beside the year). Every version and event gets its era; year headings show when anything under them does.
+ERAS = [('beta', 'Beta', None), ('launch', 'Launch', 'AO launches in North America and the Nordic countries'),
+        ('nw', 'Notum Wars', 'Notum Wars launches'), ('sl', 'Shadowlands', 'Shadowlands launches'),
+        ('ai', 'Alien Invasion', 'Alien Invasion launches'), ('le', 'Lost Eden', 'Lost Eden launches'),
+        ('lox', 'Legacy of the Xan', 'Legacy of the Xan launches'),
+        ('rebalance', 'Post-rebalance', 'The profession rebalance goes live with 18.7')]     # owner, 1 Dec 2026: LoX's breakpoint
+for _k, _n, _m in ERAS[1:]:
+    if not any(e['marker'] == _m for e in events): print('era starts at an unknown event:', _m)
+era, era_years, _era_of = ERAS[0][0], {}, []
+_edate = {e['marker']: e['date'] for e in events}
+for i, r in enumerate(rows):
+    for _k, _n, _m in ERAS[1:]:
+        if f'<span class="title">{esc(_m)}</span>' in r:
+            era = _k
+            # the launch day's own patch sits just before its event: it opens the new era too
+            j = i - 1
+            while j >= 0 and (_v := re.search(r'data-v="([^"]+)"', rows[j])) and P.J[html.unescape(_v.group(1))]['date'] == _edate[_m]:
+                _era_of[j] = era; j -= 1
+    _era_of.append(None if r.startswith('<li class="year"') else era)
+for i, r in enumerate(rows):
+    if _era_of[i] is None: continue
+    rows[i] = re.sub(r'^<li ', f'<li data-era="{_era_of[i]}" ', r, count=1)
+    _y = re.search(r'data-year="(\d{4})"', r)
+    if _y: era_years.setdefault(_era_of[i], []).append(_y.group(1))
+era_opts = ''.join(f'<option value="{k}">{esc(n)} ({min(era_years[k])}–{"" if k == ERAS[-1][0] else max(era_years[k])})</option>'
+                   for k, n, _ in ERAS if k in era_years)
+years_all = sorted({r for r in re.findall(r'data-year="(\d{4})"', ''.join(rows))})
+opts = ''.join(f'<option value="{y}">{y}</option>' for y in years_all)
+
+# --- the tags (owner, 1 Dec 2026: filter tags per note line, prepared by reading every line; tags_merge.py) ---
+# data/tags.json: {"lines": {version: {"set/line": [tag, ...]}}}, fetched the first time a tag is picked. Lines tagged
+# "unsure" are left out until reviewed; "sure" and "likely" count. The picker groups the tags by family; "any" shows
+# versions with a line carrying any picked tag, "all" those with one line carrying every picked tag (Engineer + Pets).
+TAG_GROUPS = [('Professions', 'professions.tsv', 'professions'), ('Breeds', 'breeds.tsv', 'breeds'), ('Side', 'side.tsv', 'sides')]
+TOPICS = [('weapons', 'Weapons'), ('specials', 'Weapon specials'), ('armor', 'Armor'), ('utilities', 'Utilities'),
+          ('implants', 'Implants & symbiants'), ('perks', 'Perks'), ('pets', 'Pets'), ('bosses', 'Bosses'), ('pvp', 'PvP'),
+          ('tradeskills', 'Tradeskills'), ('research', 'Research'), ('mechanics', 'Game mechanics')]
+_slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+TAGS = collections.defaultdict(dict)          # version -> line -> set of tag keys
+LABEL, GROUP = {}, collections.OrderedDict()
+def _tag_rows(f):
+    p = os.path.join(harvest, 'tags', f)
+    return [r for r in csv.DictReader(open(p, encoding='utf-8'), delimiter='\t') if r['confidence'] != 'unsure'] if os.path.exists(p) else []
+for g, f, col in TAG_GROUPS:
+    GROUP[g] = []
+    for r in _tag_rows(f):
+        for x in [x.strip() for x in r[col].split(';') if x.strip()]:
+            k = _slug(x); LABEL[k] = x
+            if k not in GROUP[g]: GROUP[g].append(k)
+            v, sl = r['id'].split('/', 1); TAGS[v].setdefault(sl, set()).add(k)
+GROUP['Professions'].sort(); GROUP['Breeds'].sort(); GROUP['Side'].sort(key=['omni', 'clan', 'neutral'].index)
+GROUP['Topics'] = []
+for fam, lab in TOPICS:
+    k = _slug(lab); LABEL[k] = lab; GROUP['Topics'].append(k)
+    for r in _tag_rows(f'{fam}.tsv'):
+        v, sl = r['id'].split('/', 1); TAGS[v].setdefault(sl, set()).add(k)
+_shown_set = set(shown)
+TAG_VERSIONS = collections.Counter(k for v in TAGS if v in _shown_set for k in set().union(*TAGS[v].values()))
+# Events, first among the topics (owner, 1 Dec 2026: "a way to browse only the events"), in the events' amber: not a
+# tag on lines but a switch for the event rows (site.js); its number is how many events there are
+LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['events'] = len(events)
+# "Patches" beside it (owner, 2 Dec 2026): the same switch for the versions; its number is how many versions there are
+LABEL['patches'] = 'Patches'; GROUP['Topics'].insert(1, 'patches'); TAG_VERSIONS['patches'] = len(shown)
+json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in TAGS[v].items()} for v in TAGS if v in _shown_set}},
+          open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
+              '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
+              '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
+              + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
+                  f'<label class="tag{" ev" if k == "events" else ""}"><input type="checkbox" value="{k}" data-label="{esc(LABEL[k])}"> {esc(LABEL[k])} <span class="n">{TAG_VERSIONS[k]}</span></label>'
+                  for k in ks if TAG_VERSIONS[k]) + '</fieldset>' for g, ks in GROUP.items())
+              + '<p class="tagfoot"><span class="why">The number is how many versions or events match the tag.</span> '
+              '<button type="button" id="tagclear">Clear</button></p></div></details>')
+index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
+         # the title back (owner, 1 Dec 2026), its one sentence under it
+         f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="").replace("<span>/</span><a href=\"index.html\">Timeline</a>", "")}'
+         f'<h1>Timeline</h1><p class="lede">{esc(P.INDEX_INTRO)}</p></div></header>'
+         '<main class="wrap"><section class="controls" aria-label="Search and filters">'
+         '<div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
+         '<button type="button" id="qclear">Clear</button></div>'
+         f'<div class="filters"><label>Era <select id="era"><option value="">All</option>{era_opts}</select></label>'
+         f'<label>Year <select id="year"><option value="">All</option>{opts}</select></label>{tag_picker}'
+         '</div><div id="chips" class="chips" hidden></div>'
+         '<p id="count" class="count" aria-live="polite"></p></section>'
+         f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
+         # the two pages on where it all comes from, side by side at the foot (owner, 1 Dec 2026: unobtrusive)
+         '<footer class="wrap foot"><a href="sources.html">How these notes were found</a><span class="sep" aria-hidden="true"> · </span>'
+         '<a href="events.html">Where the events come from</a><span class="sep" aria-hidden="true"> · </span>'
+         '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
+         '<script src="site.js" defer></script></body></html>')
+open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
+
+# --- how the notes were found (the same text as the plain page) ---
+src = ''.join(f'<{"h2" if t == "h2" else "p"}>' + re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', esc(x)) + f'</{"h2" if t == "h2" else "p"}>'
+              for t, x in P.SOURCES[1:])
+open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('How these notes were found - Timeline - Anarchaeology', 0) + '<body class="prose">'
+    f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="")}<h1>How these notes were found</h1></div></header>'
+    f'<main class="wrap text">{src}</main></body></html>')
+
+# --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
+# HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a
+# version's page ("v/12.9"; at the line the entry quotes, when it quotes one), or a page hosted here ("t/...") ---
+EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_sources.tsv'),
+                                                                    encoding='utf-8'), delimiter='\t')}
+for e in events:
+    if e['marker'] not in EV_SRC: print('event with no sources entry:', e['marker'])
+def quoted_line(v, text):
+    """The line of v's notes an entry quotes: the longest line that one of its quotations names alone ("a ... b" in parts)."""
+    hits = [h for q in re.findall(r'"([^"]+)"', text) for part in q.split('...') if len(norm(part)) > 8
+            for h in [line_hits(v, part)] if len({t for _, t in h}) == 1]        # the same line in two sets: the first
+    return max((h[0] for h in hits), key=lambda x: len(x[1]))[0] if hits else ''
+def ev_link(m):
+    label, target = m.group(1), html.unescape(m.group(2))
+    if target.startswith('v/'):
+        target = target.removesuffix('.html')
+        at = quoted_line(target[2:], html.unescape(m.string))
+        target += '.html' + (f'#{at}' if at else '')
+    return f'<a href="{esc(target)}">{label}</a>'
+ev_html = ''.join(
+    f'<section class="ev-src" id="e{k}"><h2><span class="when">{esc(event_date(e))}</span>{esc(e["marker"])}</h2>'
+    f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link, esc(EV_SRC.get(e["marker"], "")))}</p></section>'
+    for k, e in enumerate(sorted(events, key=lambda e: e['date']), 1))
+open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('Where the events come from - Timeline - Anarchaeology', 0) + '<body class="prose">'
+    f'<header class="top"><div class="wrap">{CRUMBS.format(up="", more="")}<h1>Where the events come from</h1></div></header>'
+    '<main class="wrap text"><p>Every event on the timeline, in date order, with where it comes from and how its date is known.</p>'
+    f'{ev_html}</main></body></html>')
+
+# --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
+search = {}
+class Shown(HTMLParser):
+    """The text an opened version shows: its page's notes without Funcom's preambles and the sources, which the timeline
+    leaves out (so a search finds nothing the reader can't see), a line of the notes on a line."""
+    BLOCK = {'p', 'li', 'ul', 'ol', 'h2', 'h3', 'h4', 'div', 'section', 'summary', 'details', 'br', 'td', 'tr'}
+    VOID = {'br', 'img', 'hr', 'input', 'wbr', 'source', 'link', 'meta'}
+    def __init__(self): super().__init__(); self.out, self.depth, self.skip, self.on = [], 0, 0, 0
+    def handle_starttag(self, tag, at):
+        at = dict(at)
+        if self.on and tag in self.BLOCK: self.out.append('\n')
+        if tag in self.VOID: return
+        self.depth += 1
+        if at.get('id') == 'notes': self.on = self.depth
+        elif self.on and not self.skip and {'pre', 'src'} & set((at.get('class') or '').split()): self.skip = self.depth
+    def handle_endtag(self, tag):
+        if tag in self.VOID: return
+        if self.on and tag in self.BLOCK: self.out.append('\n')
+        if self.depth == self.skip: self.skip = 0
+        if self.depth == self.on: self.on = 0
+        self.depth -= 1
+    def handle_data(self, d):
+        if self.on and not self.skip: self.out.append(re.sub(r'\s+', ' ', d))
+for v in shown:
+    f, t = os.path.join(out, 'v', f'{v}.html'), ''
+    if os.path.exists(f):
+        p = Shown(); p.feed(open(f, encoding='utf-8').read()); p.close()
+        assert not p.skip and not p.on, (v, 'its page is unbalanced')
+        t = ''.join(p.out)
+    if v in P.LINES: t += '\n' + md_plain(P.LINES[v]['text'])
+    search[v] = '\n'.join(x for x in (re.sub(r'\s+', ' ', l).strip() for l in t.split('\n')) if x)
+json.dump(search, open(os.path.join(out, 'data', 'search.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)
+import shutil
+shutil.copyfile(os.path.join(harvest, 'plain', 'copies.csv'), os.path.join(out, 'copies.csv'))
+# the page for an address that isn't there. GitHub Pages serves it at whatever address was asked for, so its links are
+# absolute: the section lives at /timeline/
+open(os.path.join(out, '404.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('Page not found - Timeline - Anarchaeology', 0).replace('href="site.css"', 'href="/timeline/site.css"')
+    + f'<body class="prose"><header class="top"><div class="wrap">{CRUMBS.format(up="/timeline/", more="")}<h1>Page not found</h1></div></header>'
+    '<main class="wrap"><p>There is no page at this address. <a href="/timeline/">Back to the Timeline</a></p></main></body></html>')
+print('wrote', len(ALL), 'version pages and a timeline of', len(shown), 'versions and', len(events), 'events to', out)

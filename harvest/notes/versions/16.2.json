@@ -1,0 +1,243 @@
+{
+ "version": "16.2",
+ "date": "2006-02-28",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot, forum later (preliminary)",
+ "notes": [
+  {
+   "heading": "16.2 Update Notes",
+   "date": "",
+   "text": "**Shadowlands Changes**\n- New Shadowlands Quests – Elysium and Nascence have been populated with over sixty new quests for low to mid level players\n- Fixed a problem where the Unredeemed Easy solo and team missions in Adonis Abyss would give you the wrong faction.\n- Specialisations you have attained are now listed one per line in the info view.\n- The wormhole portals between east and west Elysium should be easier to use now\n**Alien Invasion Changes**\n- Fixed a bug that allowed price changes in a player shop to apply to the wrong item.\n- Aliens have been given upgraded visual sensors and will no longer heal players instead of their fellow aliens!!\n- Fixed a troublesome alien pathing/Swimming issue in Stret West Bank\n- Fixed a location in Greater Tir County to improve the alien’s ability to get to the controller\n**Classic Changes**\n- Shuttleport Changes\n- Added new quests to the Shuttleport\n- The Teleport Tower on the Shuttleport has been moved.\n- New Characters now start directly on the beach\n- Changed the starter quests in the Shuttleport starter area\n- Most Mobs in the Shuttleport starter area now give better exp\n- Optimized the texture usage on the Shuttleport.\n- Mission window has been changed to offer a better view of your current missions or quests.\n- All the Hollow Island bosses should now have a suitable ‘boss’ despawn on their corpse when they die\n- You should now get the correct feedback when attempting to use a perk special with a remaining recharge time after a teleport\n- Fixed a bug where items from a player-to-player trade would become invisible if the seller had just traded with a vending machine.\n- Fixed some locations where players got stuck in the geometry\n- The Jack Legchopper quests now have a level requirement of level 100. (So that players who would not have gotten the mission reward at the end anyway can’t get the mission)\n- Enforcers should be able to complete the Jack Legchopper quest again\n- Fixed the bug that caused Attack bars to occasionally appear when not in combat\n- Attack bars should now synch better between client and server\n- Changed the game launcher to open links in the default browser rather then only in Internet Explorer\n- Pets should no longer spam their masters when changing chat channels whilst the pet is targeted.\n- Default dialogue text colors have been altered to make NPC chats easier to understand.\n- When polymorphed and sneaking, characters will no longer slide.\n- Resolved several memory leaks\n- Fixed bad behavior when using Ctrl + Backspace on links in text input.\n- Fixed instances where engineer pets that wouldn’t follow commands correctly after using the shell to summon them. Over-Equipping calculations are now based directly off the stats of the shell being used to summon them. **Please note**this issue was caused by incorrect starting points for the over equipping calculation on some pets. This caused issues with pets being uncontrollable when they should have been, but also gave some pets leeway in the players favor in OE calculations, these calculations are now enforced strictly based exactly on the pets correct requirements as they always should have been.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 30",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=30"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060301)",
+     "date": "2006-03-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060301214208/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060302)",
+     "date": "2006-03-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060302123301/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060321)",
+     "date": "2006-03-21",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060321012827/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060325)",
+     "date": "2006-03-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060325012313/http://www.anarchy-online.com/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20060406)",
+     "date": "2006-04-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060406132851/http://anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060406)",
+     "date": "2006-04-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060406132851/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060422)",
+     "date": "2006-04-22",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060422042708/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060509)",
+     "date": "2006-05-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060509015738/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20060612)",
+     "date": "2006-06-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060612202011/http://anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20060613)",
+     "date": "2006-06-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060613192436/http://anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060616)",
+     "date": "2006-06-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060616070936/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060616)",
+     "date": "2006-06-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060616070936/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060618)",
+     "date": "2006-06-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060618223128/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060619)",
+     "date": "2006-06-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060619194538/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060628)",
+     "date": "2006-06-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060628015853/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060708)",
+     "date": "2006-07-08",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060708042527/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060713)",
+     "date": "2006-07-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060713053305/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060713)",
+     "date": "2006-07-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060713053305/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060719)",
+     "date": "2006-07-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060719145027/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060720)",
+     "date": "2006-07-20",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060720102134/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20060813)",
+     "date": "2006-08-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060813212731/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20060325)",
+     "date": "2006-03-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060325015340/http://www.anarchy-online.com/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20060625)",
+     "date": "2006-06-25",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060625072652/http://anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/ (20060629)",
+     "date": "2006-06-29",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20060629201538/http://www.anarchy-online.com:80/content/game/inproduction/live/old/"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1961: Version 16.2 Release Notes",
+     "date": "2006-04-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204054023/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1961&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=30)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020907/http://launcher.anarchy-online.com/patches/patch.html?patch_id=30"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=30)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200356/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=30"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=30)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430163911/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=30"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=30)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206023202/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=30"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=30)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075115/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=30"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=30)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153352/http://launcher.anarchy-online.com:80/patches?patch_id=30"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "version": "15.5",
+ "date": "2004-04-05",
+ "date_from": "launcher, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Monday April 5th 2004: Version 15.5.0",
+   "date": "2004-04-05",
+   "text": "The Crypt of Home\nA new menace has appeared in the depths under the Rubi-Ka desert. This place contains both new and age old evil. Somewhere on the planet of Rubi-Ka there is adventure for the daring and a link to the past.\nThe dungeon is intended for 6 people, i.e. a full team, and has an upper level restriction of 110.\nGame Mechanics\n- The chat system has been updated, and now supports multiple customizable chat windows. Please check the \"chat interface guide\":http://ark.funcom.com/NewChat/index_html for instructions on use.\n- Attacking an NPC (Non-Player Character) guard now makes you PvP (Player versus Player) enabled - open to attacks from other players - for 15 minutes. Attacking a PvP enabled player also PvP enables you for 15 minutes. Normal level restrictions for PvP still apply.\n- Trades that would cause one of the involved characters to end up with a billion credits or more will now be aborted.\n- The nanobot recharge bar no longer disappears if you try execute a new nano program while the nanobots are recharging.\n- The overflow window will now open properly when your inventory is full and an NPC returns the items you try give him.\n- Using /stuck in a backyard will now move you to a valid location, not into the void.\n- Actions requiring another effect to already run on the target or user will now explain this if the required effect is not running.\n- Both attacker and target will now again get a message when the target counters / resists a hostile nano program.\n- Mission completion will now be handled faster, handing out rewards without delay.\n- You will now be able to relax a bit more while in water, not constantly trying to get forward.\nNano Programs\n- Programs in the Bureaucrat Gallant Slave line now have the same requirements for uploading and executing the programs.\n- Team Empowered Captivated Thoughts now requires the Bureaucrat to have completed the second specialization.\n- Trader's Nano Resist drain programs now execute correctly.\n- Element of Ice now executes correctly.\n- Null Space Disruptor now starts the effect immediately, not with a 20 seconds delay.\n- Tap Notum Vein: Inferno now takes the Fixer to one of the gardens in Inferno, not Penumbra.\n- Slip of Mind can now be uploaded.\n- Fixed a stacking problem with Blast of Avoidance.\n- Improved Cut Red Tape now checks whether the target is using Grid Armor, not the defence modifier.\n- Corrected the specialization requirements on Mongo's Gargantua and Mongo's Mighty Colossus.\n- Updated the description on some Shadowlands bind and recall programs.\n- Corrected the health boost effect on Titan Physique.\n- Izgimmer's Celestial Fury now deals Cold damage as per the description.\n- Izgimmer's Corrosive Tear has had its description corrected. It deals Chemical damage, not Poison damage.\n- Summoning pets that confuse and cloud the mind of your enemies will no longer be subject to fumbles.\n- Martial Artist programs that increase damage and change damage type will no longer be overwritten by other programs that increase damage, except better Martial Artist programs of course.\n- Corrected an error with the Bureaucrat program Voice of God.\n- Fixed a requirement error in the Adventurer Wolf Aura program line.\nNon-Player Characters (NPCs) and monsters\n- You should no longer find your NPC enemies healing you during combat.\n- All \"bosses\" in Shadowlands have had their conviction strengthened and will stand and fight instead of fleeing, regardless of the opposition.\n- Rancid is no longer aligned with the Redeemed.\n- Hecklers now have a smaller XP bonus than other outdoor Shadowlands creatures.\n- Razor, Zark and a certain lord are now all a bit tougher.\n- Den Mantis Queen has learned a new trick.\n- Sharks in Adonis Abyss have decided that manners are for wimps, and will gladly invite themselves to sharing other sharks' dinner.\n- The wandering Yuttos can no longer be attacked.\n- Killing the Heckler of Evolution no longer gives an experience point reward.\n- Chimeran Canines have discovered there's an abundance of prey now, and won't bother chasing fleeing snack for miles. They're also not too keen on charging anything in their vicinity anymore.\n- Spoiled Brat has decided to stay in one place. She is also impossible to get rid of, like spoiled brats are supposed to be.\n- ICC Representatives and Peacekeepers are now a little less aggressive.\n- Skilled Clan Scientist is a bit tougher.\n- Many creatures in the Shadowlands now look different, adding more visual diversity.\n- The female representatives of IPS will no longer be referred to as males during conversation.\nQuest\n- Empath Min-Ji Liu's pattern has been added as loot on Unredeemed in Scheol.\n- It's no longer possible to receive the sealed instructions without having completed the first part of Ergo's quest for access to Inferno.\n- Hypnagogic Urga-Lum Thrak and Sipius Aban Lux-Wei now recognize the ancient device even if it's been activated.\n- There's now an additional source for the Amulet of Algid Amber.\n- The items Ergo on Rubi-Ka requests are now only available in the Condemned Subway.\nWorld\n- The clan Vanguard has moved into Athen.\n- The portal from Elysium to Jobe has had its level requirement removed.\n- The Unredeemed Pandemonium garden now contains a Statue of Transportation.\n- All mission areas should now have inhabitants.\n- The impression that Old Athen was growing into Wartorn Valley was just a mirage. \"People claiming to have seen the city's buildings outside the city walls need to stay out of the heat,\" says an anonymous Funcom employee.\n- You will now get a message about the saved amount of Experience (XP) or Shadowknowledge (SK) when saving /scanning your character in the Shadowlands.\n- A representative for Omni-Trans is now located in Omni-1 Trade.\n- A ghostly mountain in Linger Echo was made solid.\n- A volcano in Inferno has sunk a bit into the ground.\n- The walls of the Adonis Temple Maze have become substantial.\n- Fixed a position in the Brink in Scheol where you did not get teleported to Rubi-Ka.\nPets\n- The Engineer dog pets have been modified a bit. They should now increase properly in usability at the top levels.\n- Pets who are hunting will now ignore Jobe citizens and NPCs connected to the Jobe Research training missions.\n- Anybody engaged in combat with a pet's master is now a viable target for the pet.\nItems\n- Elysium now contains some extra rewards.\n- Treatment requirement for symbiants above QL 250 has been reduced with 100. Modifiers for symbiants of QL 250 and above have been changed to go linearly from what they were at QL 249 to what they were at QL 300.\n- We have removed the NoDrop flag on the following tattoo sets: Ectoplasm, Entophagous and Sombreous.\n- The glyphs used for making profession specific armour have gotten the Unique flag removed. The flag led to too much trouble to be worth it.\n- Some Yuttoses have started selling a much sought after resource that is used for upgrading weapons.\n- Removed the Unique and NoDrop flags from several novictum pieces.\n- We have removed the NoDrop flag on the Embryos and Visions required for making the First Tier armours.\n- The Caterwaul Rifle has been made Agent only. It will not be unequipped from other characters, but you won't be able to equip it anymore.\n- A bug causing weapons with only Ranged Energy as attack skill to not count as ranged weapons has been corrected.\n- Higher quality ingots have had their value decreased somewhat.\n- Corrected some items that affected the Skill Lock Modifier. They increased the skill lock time instead of decreasing it.\n- The shoulder pads handed out by Alvin and Dodga will no longer bestow their bonuses on people of the wrong side.\n- Virgo's Practical Spirit Helper can now be equipped in all the correct slots.\n- We have put a level requirement on the Nippy John Stiletto and reduced its minimum damage.\n- Added a line of warning on Turn Spirits\n- Sacrificed Bracelet of Kay now has the correct modifiers and wear requirements.\n- Stacks of items may no longer contain more than 50000 items.\n- Fixed bug that caused some token boards to vanish when upgraded.\n- Fixed a visual bug with Shades of Lucubration.\nTrade Skills\n- Added another use for the Breaking and Entering skill.\nPerks and Shadowbreeds\n- The Omni-Tek Nanomage Shadowbreed \"Death\" has been toned down. The damage shield has been halved. In addition, nobody can be affected by the direct damage part more than once every 30 seconds, and nobody can have the damage shield run in their NCU more than once every 30 seconds.\n- Nobody can be affected by the clan Solitus Shadowbreed \"The Choice\" more than once per 30 seconds.\n- The action icon for the clan Solitus Shadowbreed \"The Lighter Side\" is now visible, and the Shadowbreed can be activated properly.\n- The attacks from the Pistol Mastery perk line now scale properly according to your skill with pistols.\n- The Devour perk attack now scales properly with your Strength.\n- The Taunt perk action now works at all levels.\n- Malicious Prohibition now properly reduces the target's ability to heal others. The description on the effect has been updated to reflect the actual effect.\n- Notum Overflow now correctly makes the target more susceptible to direct nano damage.\n- The Tranquilizer perk attack now deals damage even if you have Assassin perk level 10.\n- A bug with combining the perk attacks Triangulate Target and Called Shot has been fixed.\n- Dazzle with Lights no longer debuffs your team members.\n- Detonate Stoneworks now runs correctly when used on targets affected by Stoneworks.\n- Encased in Stone now properly roots the user.\n- Sabotage Quark Field now works correctly.\n- Reap Life now properly recognizes Bloodletting and will be more effective if run on a target already affected by Bloodletting.\n- The Triangulate Target action now runs Affected by Triangulate Target on the target, not on the user.\n- Fixed a problem where weaker absorb shields would overwrite the Bio Cocoon perk special.\n- The skill lock on the Deconstruction perk action is now set correctly.\n- Corrected a small error on the damage boost from the 8th rank of the Disharmony perk line.\n- Fixed the NCU cost on the Harmonize Body and Mind.\n- The Outdoorsman perk line description has been updated. The line was not meant to add a proc effect.\n- Several perks actions that missed a description have been given one.\n- The Channel Rage perk action has had its description corrected.\n- The description of the Insurance Agent perk effect now describes the effect of the perk.\n- The description of the Escape action has been corrected.\n- A feedback issue with Big Smash has been corrected.\nTechnical\n- To optimize the use of server CPU we've done some changes to how the servers handle NPCs that nobody can see. This should have no effect on your gaming experience except speeding up the game servers a bit.\n- Anarchy Online now handles switching from full screen mode to viewing the desktop a lot better.\n- Corrected a bunch of typographical errors.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 21",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=21"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20040509)",
+     "date": "2004-05-09",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040509042811/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_0.html (20040619)",
+     "date": "2004-06-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20040619064555/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_5_0.html (20070331)",
+     "date": "2007-03-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070331112058/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_5_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2077: Version 15.5 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204012224/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2077&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=21)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020720/http://launcher.anarchy-online.com/patches/patch.html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=21)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200259/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=21)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165026/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=21)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206131417/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=21)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075055/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=21"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=21)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153438/http://launcher.anarchy-online.com:80/patches?patch_id=21"
+    }
+   ]
+  }
+ ]
+}

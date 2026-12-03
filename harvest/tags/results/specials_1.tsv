@@ -1,0 +1,84 @@
+id	family	value	confidence	kind	reason
+11.1/1/41	specials	Weapon specials	sure		names Brawl
+11.3/1/8	specials	Weapon specials	sure		special attack requirements in weapons
+11.3/1/9	specials	Weapon specials	sure		names Burst, Dimach, Full-Auto
+11.3/1/22	specials	Weapon specials	sure		names Fast Attack, Sneak Attack
+11.3/1/92	specials	Weapon specials	sure		names Brawl, Dimach
+11.3/1/115	specials	Weapon specials	sure		names Full-Auto
+12.3/1/33	specials	Weapon specials	sure		special attack requirements
+13.0/1/4	specials	Weapon specials	sure		special attacks capped in PvP
+13.0/1/105	specials	Weapon specials	sure		special attack availability bug
+13.6/1/19	specials	Weapon specials	sure		names Brawl
+13.8/1/9	specials	Weapon specials	sure		names Brawl, Dimach
+13.8/1/27	specials	Weapon specials	sure		Bow Special Attack (special arrows) (owner: the Bow special attack counts)
+13.8/1/68	specials	Weapon specials	likely		animations of special attacks
+13.8/1/71	specials	Weapon specials	likely		"Area Burst special attack", not in today's data
+14.0/1/42	specials	Weapon specials	sure		Bow Special Attack (special arrows) (owner: the Bow special attack counts)
+14.2.1/1/38	specials	Weapon specials	sure		names Aimed Shot
+14.4.2/1/93	specials	Weapon specials	sure		names Burst
+14.6/1/72	specials	Weapon specials	sure		names Burst, Full Auto
+14.6/1/100	specials	Weapon specials	sure		special arrows for the Bow Special Attack (owner: the Bow special attack counts)
+14.6/1/128	specials	Weapon specials	sure		special attack readiness
+14.6/1/136	specials	Weapon specials	sure		special attack availability bug
+14.6/1/141	specials	Weapon specials	sure		special attack recycle rules
+14.7.1/1/40	specials	Weapon specials	sure		names Burst
+14.7.1/1/62	specials	Weapon specials	likely		protection from special attacks
+14.7.4/1/5	specials	Weapon specials	likely		special attack absorbers
+15.0.1/1/9	specials	Weapon specials	sure		names Backstab, Sneak Attack
+15.0.1/1/10	specials	Weapon specials	sure		names Sneak Attack
+15.0.1/1/11	specials	Weapon specials	sure		names Dimach
+15.0.1/1/54	specials	Weapon specials	sure		mobs use their weapons' special attacks
+15.3/1/4	specials	Weapon specials	sure		names Burst
+15.5.4/1/4	specials	Weapon specials	sure		names Dimach
+15.5.4/1/42	specials	Weapon specials	likely		perk attacks scaling with the Brawl skill
+15.5.5/1/2	specials	Weapon specials	sure		names Aimed Shot, Backstab, Brawl, Burst, Dimach, Fast Attack, Fling Shot, Full Auto, Sneak Attack
+15.5.5/1/3	specials	Weapon specials	sure		names Aimed Shot, Burst, Fling Shot, Full Auto
+15.5.5/1/4	specials	Weapon specials	sure		names Aimed Shot, Brawl, Burst, Dimach, Fast Attack, Fling Shot, Full Auto, Sneak Attack
+15.5.5/1/8	specials	Weapon specials	sure		names Brawl
+15.7/1/50	specials	Weapon specials	sure		names Aimed Shot, Fling Shot
+15.7/1/63	specials	Weapon specials	sure		names Full Auto
+15.9.1/1/5	specials	Weapon specials	sure		names Backstab
+16.0/1/67	specials	Weapon specials	likely		feedback text for special attacks
+16.3.2/1/4	specials	Weapon specials	sure	only specials	names Full Auto
+17.1/1/14	specials	Weapon specials	sure		names Full Auto
+17.1/1/15	specials	Weapon specials	sure		names Full Auto
+17.1/1/16	specials	Weapon specials	sure		names Full Auto
+17.1/1/19	specials	Weapon specials	sure		names Aimed Shot
+17.4.1/1/3	specials	Weapon specials	likely	only specials	"range and specials"
+17.7/1/14	specials	Weapon specials	likely		weapon upgrades add special attacks
+18.1/1/22	specials	Weapon specials	sure		AS, FA and specials balance
+18.2/1/8	specials	Weapon specials	sure		names Full Auto
+18.6.10/1/18	specials	Weapon specials	sure		names Aimed Shot
+18.7.2/1/13	specials	Weapon specials	sure		names Aimed Shot
+18.7.4/1/7	specials	Weapon specials	sure		names Brawl
+18.7.4/1/45	specials	Weapon specials	likely		ammo summoned by Burst skill
+18.7.4/1/50	specials	Weapon specials	sure		names Dimach
+18.7.4/1/51	specials	Weapon specials	sure		names Fast Attack
+18.7.4/1/58	specials	Weapon specials	sure		names Brawl
+18.7.4/1/59	specials	Weapon specials	sure		names Dimach
+18.7/1/28	specials	Weapon specials	likely		Deflect is not a melee special, in the glancing-hit list of specials
+18.7/1/29	specials	Weapon specials	sure		names Fast Attack
+18.7/1/30	specials	Weapon specials	sure		names Fling Shot
+18.7/1/31	specials	Weapon specials	sure		names Sneak Attack
+18.7/1/32	specials	Weapon specials	sure		names Aimed Shot
+18.7/1/33	specials	Weapon specials	sure		names Backstab
+18.7/1/34	specials	Weapon specials	sure		names Brawl
+18.7/1/35	specials	Weapon specials	sure		names Burst
+18.7/1/36	specials	Weapon specials	sure		names Dimach
+18.7/1/37	specials	Weapon specials	sure		names Full Auto
+18.7/1/118	specials	Weapon specials	sure		names Aimed Shot
+18.7/1/121	specials	Weapon specials	sure		names Brawl
+18.7/1/130	specials	Weapon specials	sure		names Sneak Attack
+18.7/1/131	specials	Weapon specials	sure		names Fast Attack, Sneak Attack
+18.7/1/132	specials	Weapon specials	sure		names Fast Attack
+18.7/1/198	specials	Weapon specials	sure		names Aimed Shot
+18.7/1/223	specials	Weapon specials	sure		names Aimed Shot
+18.7/1/225	specials	Weapon specials	sure		names Aimed Shot, Sneak Attack
+18.7/1/275	specials	Weapon specials	sure		names Brawl
+18.7/1/293	specials	Weapon specials	sure		names Sneak Attack
+18.7/1/309	specials	Weapon specials	sure		names Fast Attack, Sneak Attack
+18.7/1/315	specials	Weapon specials	sure		names Sneak Attack
+18.7/1/326	specials	Weapon specials	sure		names Fast Attack
+18.7/1/426	specials	Weapon specials	sure		Take the Bait reduces special attack stats
+18.8.55/1/1	specials	Weapon specials	sure		names Sneak Attack
+14.6/1/29	specials	Weapon specials	sure		only Bows using Bow skill fire Special Arrows (owner: the Bow special attack counts)

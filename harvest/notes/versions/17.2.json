@@ -1,0 +1,110 @@
+{
+ "version": "17.2",
+ "date": "2007-03-14",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.2",
+   "date": "",
+   "text": "- New Boss Encounters\n- Five new Clan boss camps for Omni Players to tackle.\n- Five new Omni boss camps for Clan Players to take on.\n- Neutral players will be able to fight all of the bosses.\n- New Missions will be available that offer rewards for taking down these bosses and their cohorts.\n- The military units have been stockpiling new shipments of unique Dreadloch weapons and items that players will be able to secure from defeated bosses.\n- New items for purchase with Victory Points.\n- New OFAB Helmets that use a new defensive proc system. Wearing the item grants an inherent % chance every time you are hit that casts a short defensive buff.\n- New AMS / DMS transfer nanos for Traders.\n- Extension of the divest and plunder lines for Traders.\n- New damage and healing debuff nanos for Meta-Physicists.\n- New Shield nano for Meta-Physicists.\n- New PVP orientated version of nano shutdown for Meta-Physicists.\n- New init debuff nanos for Bureaucrats.\n- New sign-up terminals for the battlestations placed out to make it easier for people to sign up for the battlestations. The new terminals are found at the following locations:\n- Levels 20-49 Borealis (Main gate).\n- Levels 50-74 Borealis (rear gate).\n- Levels 75-99 Newland (near whompas).\n- Levels 100-124 Newland (Near front gate).\n- Levels 125-149 Outside Newland.\n- Levels 150-174 Outside Newland.\n- Levels 175-199 ICC.\n- Levels 200-209 Unicorn Landing pad.\n- Levels 210-220 Unicorn Landing pad.\n- Tweaked the way the queue system works to ensure more consistently even sides in the battlestation.\n- Added a loyalty system to lock out people from the battlestation if they continually refuse invites or leave before the end of the battle you will get locked out from the battlestation.\n- All players start with a loyalty score of 10.\n- Receiving a battlestation invitation deducts your loyalty score by one.\n- Completing a battlestation (win or lose) adds two to your loyalty score, up to a maximum of 10.\n- If your loyalty score reaches 0 you will not be able to enter the battlestation queue.\n- A duty mission will be available to increase your loyalty level again if it falls to 0. Rumors that it may involve picking up trash in Borealis may not be unfounded.\n- Improved the existing Meta-Physicist damage debuff nano line\n- Casting time reduced to 2sec.\n- Taunt reduced on primary line.\n- Taunt removed on secondary line.\n- Reduced Nano Cost.\n- Nano Resist checks reduced.\n- Personal Research Actions Procs are no longer dependent on initiative type.\n- Proc based nano lines in different stacking lines should now be able to run at the same time.\n- The Beast encounter in the Shadowlands will be moved from its current eighteen hour timer to a nine hour one.\n- The Perk reset timer will be reduced to two hours.\n- New camera functionality\n- Added option sliders for mouse look rotation and zoom speeds for camera movement.\n- Suir-Katan, The Custodian should now be spawning correctly for the omni inferno sanctuary quest.\n- Adjusted stats on Ofab Bureaucrat Helmet and Chest\n- Pet window should no longer show attack button for heal pets after having been out of range.\n- The notum animations on the Shadowlands incarnators has returned. The Shadowleets who stole it have been suitably punished.\n- Grid amour face textures should no longer showing through helmet after equipping.\n- Skin tone in character creation should now correctly update with head.\n- Resolved issue where people could teleport to Rubi-Ka but have the battlestation skydome visible.\n- Fixed color issue in text for Return to Scouting Panorama quest.\n- Resolved typos in the dialog of Dr. Jones - Physical Anthropologist.\n- Tessa Stewart will now let players get both her missions instead of just one.\n- Adjusted collision in Central Elysium that was trapping the Limber Dryad.\n- Engineers Offensive Aura Line should now include Cold ACs correctly instead of chemical ACs twice",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 35",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=35"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070316)",
+     "date": "2007-03-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070316082808/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070329)",
+     "date": "2007-03-29",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070329152832/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_2.html (20070603)",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070603154529/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_2.html (20070706)",
+     "date": "2007-07-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070706132334/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_2.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 486886 post 4635051 (17.2 Update Forum, famine): 17.2 Update Notes",
+     "date": "2007-03-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250530170302/https://forums-archive.anarchy-online.com/showthread.php?486886-17-2-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1956: Version 17.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204034010/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1956&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=35)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021304/http://launcher.anarchy-online.com/patches/patch.html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=35)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200421/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=35)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154910/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=35)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206182940/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=35)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082350/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=35"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=35)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153518/http://launcher.anarchy-online.com:80/patches?patch_id=35"
+    }
+   ]
+  }
+ ]
+}

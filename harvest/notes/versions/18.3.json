@@ -1,0 +1,33 @@
+{
+ "version": "18.3",
+ "date": "2009-11-17",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.3 Update Release Notes",
+   "date": "",
+   "text": "*The Mail System*\n- Reclaim terminals are now mail terminals. Reclaim is now /reclaim.\n- Free Accounts can not send mail, but can receive. Froobs can buy sending abilities (one time fee).\n- Inbox size is 30 mails. If inbox is full, you can not receive more mail.\n- Standard delivery: 2000 credits, 30-35 minutes.\n- Express delivery: 200000 credits, 2-7 minutes.\n- Rate limit is one mail per minute.\n- Minimum credit amount to send is 4000 credits.\n- Can not send nodrops, backpacks or temporary items.\n- COD fee is 5% + normal send fee.\n- COD mail will return after the timeout period (2days) and stay in your inbox for 2 days after that.\n- Normal mail timeout is 14 days.\n- Any mail that times out will be deleted and items/credits will be lost (will not be reimbursed).\n- Mail can not be deleted unless all attachments are taken.\n- Right click in friends window when inbox is open to send mail to a friend.\n- A big icon will appear when you have new mail. The icon can be moved.\n*Sector 10 Changes*\n- Bosses are now spawned using a pocketboss system using parts looted in the playfield from regular aliens.\n- Health of some aliens has been decreased.\n- Alien Regeneration Conduits have been adjusted.\n- Bonus AXP has been added to repeatable missions.\n- Mini-map improved to better show the playfield structure during night and day cycles.\n*Other Changes*\n- Mercenary Bosses should no longer summon. Further updates to this area will be in the next update.\n- Various Reload issues should no longer occur.\n- LOX instances: Mitaar Hero, Vortexx and Elder Hall no longer require complete LOX mission lines for access.\n- Chain death should now function correctly for Neutral players.\n- The Grind Nightclub is now permanently open. Speaking with the bouncer is no longer necessary for entrance.\n- The Grind VIP item should no longer vanish when used incorrectly.\n- Visual issue with multiple hotbars becoming active should no longer occur.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 564732 post 5662567 (Update Notes, famine): 18.3.0 Update Release Notes",
+     "date": "2009-11-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250603180532/https://forums-archive.anarchy-online.com/showthread.php?564732-18-3-0-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2562: Version 18.3 Release Notes",
+     "date": "2009-12-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20100423134051/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2562&table=CONTENT"
+    }
+   ]
+  }
+ ]
+}

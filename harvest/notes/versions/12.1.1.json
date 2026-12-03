@@ -1,0 +1,33 @@
+{
+ "version": "12.1.1",
+ "date": "2001-07-09",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "AOForge's \"Patch Message\" of 9 July 2001, 18:52, gives the 12.1 to 12.1.1 notes, after the servers came back from a server-side patch that afternoon (aoforge.com, saved 11 July) (11.5 research; owner, 1 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.1 to 12.1.1",
+   "date": "",
+   "text": "- Fixed a teleport bug\n- Fixed a bug that made the server crash when using a trap directly\n- Fixed a problem with trading when the inventory was full\n- It is no longer possible to open treasure chests while fighting\n- Improved movement sync'ing between client and server\n- Improved stability",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "aoforge.com (20010711) http://aoforge.com:80/index.php3",
+     "date": "2001-07-11",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010711024713/http://aoforge.com:80/index.php3"
+    },
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    }
+   ]
+  }
+ ]
+}

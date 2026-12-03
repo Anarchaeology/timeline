@@ -1,0 +1,33 @@
+{
+ "version": "17.9.1",
+ "date": "2008-06-19",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "snapshot",
+ "notes": [
+  {
+   "heading": "",
+   "date": "",
+   "text": "**New Content and Major additions**\n- Nightmare Therapy Pills should no longer cause client crashes.\n- New social clothing vendors should once again be available for business.\n- The Hacked Medi-Blade should now correctly use Piercing as its attack skill.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 531460 post 5214430 (17.9 Update Forum, famine): 17.9.1 Release Notes",
+     "date": "2008-06-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250605200215/https://forums-archive.anarchy-online.com/showthread.php?531460-17-9-1-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=41)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200456/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=41"
+    }
+   ]
+  }
+ ]
+}

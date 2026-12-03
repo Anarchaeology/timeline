@@ -1,0 +1,110 @@
+{
+ "version": "16.4.4",
+ "date": "2006-11-16",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 16.4.4",
+   "date": "",
+   "text": "- Removed the Arrival hall from the new player start-up process. Players now begin on the beach in the shuttleport (or in Shadowlands as appropriate)\n- New quests added to the Shuttleport\n- Improved the dialogue on the starter quests in the shuttleport\n- Improved the framerate in Shadowlands Dungeons\n- Disabled the animation-freeze for stuns\n- Fixed animation problems with sitting players\n- Hologram items should now be placeable on the ground properly again\n- NCU Coolant Sinks and Symbiants now modify the Nano-Interrupt Modifier stat correctly.\n- Resolved issue where players were not able to train Alien Technology Expertise\n- Trimmer Casings now exist up to level 300\n- Nanobot defense should now work correctly for all breeds\n- Energize Rubi-Ka Grid Tunnel can now be uploaded, and will provide access to the Fixer Grid from the Shadowlands Gardens\n- Supplymaster quests should now be working correctly again\n- Resolved issue with some Shadow-knowledge missions not giving SK rewards when completed.\n- Sarah Winter will once again accept the Ring of Hope in exchange for the Living Cyber Gloves\n- Ofoz will now accept money from those above level 202 as well as those below\n- The ICC Peacekeeper Commander will now take a pause before despawning when he gives you the location of Joe Two-Fingers. This should be enough even for slow readers!\n- The Bronto Drover Apprentice from the OT Tailor quest should now be easier to locate\n- Ethel Anthony will now have a dialog option for you if you're on a quest to tag her for the crime investigations\n- Improved the mission descriptions given by Drake Rodriguez\n- The second part of the Trash King quests should now give hints to the whereabouts of the robots in the mission text\n- Completing the 'Culling the Cause' quest will now give you the correct follow up quest\n- Veronica Escobar will no longer give the Nascence unredeemed key quest to clanners\n- You can now interact with Carbonrich Rocks correctly again for the Cyber Armor quest\n- Resolved an issue where Yorick Kjarval in Jobe would not accept the hologram log\n- Ashmara Ravin should now appear correctly again\n- Blood of Lethe should now appear correctly again\n- Acolyte Senior Gal Bela should now appear correctly again",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 32",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=32"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live (20061205)",
+     "date": "2006-12-05",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061205032812/http://anarchy-online.com:80/content/game/inproduction/live"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20061207)",
+     "date": "2006-12-07",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20061207204950/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_4.html (20070114)",
+     "date": "2007-01-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070114070227/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_4.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/16_4.html (20070614)",
+     "date": "2007-06-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070614133412/http://www.anarchy-online.com:80/content/game/inproduction/live/old/16_4.html"
+    },
+    {
+     "source": "forum",
+     "where": "thread 469690 post 4427133 (Update Notes, silirrion): 16.4.4 Update Notes",
+     "date": "2006-11-16",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134253/https://forums-archive.anarchy-online.com/showthread.php?469690-16-4-4-Update-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 1959: Version 16.4 Release Notes",
+     "date": "2006-10-12",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204071330/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=1959&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=32)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153503/http://launcher.anarchy-online.com:80/patches?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=32)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021125/http://launcher.anarchy-online.com/patches/patch.html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=32)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200406/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=32)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165048/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=32)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132333/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=32"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=32)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075125/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=32"
+    }
+   ]
+  }
+ ]
+}

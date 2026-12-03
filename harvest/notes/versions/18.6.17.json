@@ -1,0 +1,54 @@
+{
+ "version": "18.6.17",
+ "date": "2014-12-17",
+ "date_from": "forum later, in the notes",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.6.17 Update Release Notes",
+   "date": "",
+   "text": "Patch Date: December 17th, 2014\nMission Updates:\n- Xan Reliquary\n  - Shortened length on some of the attacking waves\n  - Expanded loot offerings from the Caravan Lizard, and Hard/Medium final bosses\n  - Moved Guardian Spirits closer to each other\n  - Guardian Spirits will now defend against player attacks\n- Increased spawn amount of Inferno Quest targets; reduced respawn time\nTower Updates:\n- Increased health and firepower for all towers\nMonster Updates:\n- Medusa Grandmatriarchs have been spotted in Eastern Foul Plains; approach with caution\n- Notum Profundis has been going to the gym and is ready to defend some new loot\n- Upon Tarasque's death, a less-than-pleased assistant of De'Valos will appear in Camelot Castle to indicate when repairs will be complete\nItem Updates:\n- Lowered requirements for - 000 weapons and adjusted damage ranges\n- Added a set of Illegally modified weapons for low-level players; these can be found in the Subway\n- Updated Clans and Omni-Tek general weapon shops to offer -000 Weapons (Neutrals can now access these shops)\n- Updated Clans and Omni-Tek general armor shops to offer a few pieces of Carbonum armor (Neutrals can now access these shops)\n- Blades of Boltar and Honed Edge of Tarasque have been sharpened slightly\n- Twice Augmented Hellspinner Shock Cannon has been improved slightly\n- Legacy of the Xan weapons will now require owning Legacy of the Xan, as well as Title Level 6\n- Nano-Charged Stun Gloves are now Martial Arts weapons\nSocial Updates:\n- Construction has begun in ICC\nSeasonal Updates:\n- Anarchy Online's winter events have begun and will continue until January 5th, 2015.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "thread 612816 post 6199983 (Update Notes, michizure): 18.6.17 Update Release Notes",
+     "date": "2014-12-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250527204415/https://forums-archive.anarchy-online.com/showthread.php?612816-18-6-17-Update-Release-Notes"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 49",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=49)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074936/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=49)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153652/http://launcher.anarchy-online.com:80/patches?patch_id=49"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20250828 (patch_id=49)",
+     "date": "2025-08-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
+    }
+   ]
+  }
+ ]
+}

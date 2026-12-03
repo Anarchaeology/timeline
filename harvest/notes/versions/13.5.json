@@ -1,0 +1,103 @@
+{
+ "version": "13.5",
+ "date": "2001-12-20",
+ "date_from": "ftp, patch file",
+ "decision": "keep: notes in a dated list",
+ "note": "launcher 2 (Build Notes v13.4): **Changes December 20th:**, matched by Funcom's patch file of 2001-12-20 (same day). Recorded 29 Nov 2026.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "Changes December 20th",
+   "date": "",
+   "text": "- Fixed a visual bug with the weight system, your character will no\nlonger appear as overweight.\n- Made a change to the camera angle, so you will have a better 1st person view.\n- Fixed a room in the new dungeon, where players could get stuck.",
+   "filed": "dated list, probably",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 2",
+     "date": "",
+     "filed": "dated list, probably",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=2"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2061: Version 13.4 Release Notes",
+     "date": "2007-06-03",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20080204071743/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2061&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=2)",
+     "date": "2018-02-17",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20180217152928/http://launcher.anarchy-online.com:80/patches?patch_id=2"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20011227)",
+     "date": "2001-12-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20011227202420/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/index.html (20011227)",
+     "date": "2001-12-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20011227202826/http://www.anarchy-online.com:80/content/game/inproduction/live/index.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_4.html (20020525)",
+     "date": "2002-05-25",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20020525234845/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_4.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_4.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20070514121212/http://anarchy-online.com:80/content/game/inproduction/live/old/13_4.html"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=2)",
+     "date": "2007-10-28",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20071028020422/http://launcher.anarchy-online.com/patches/patch.html?patch_id=2"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=2)",
+     "date": "2008-10-19",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20081019200248/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=2"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=2)",
+     "date": "2009-04-30",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20090430164013/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=2"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=2)",
+     "date": "2012-02-06",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20120206172653/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=2"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=2)",
+     "date": "2016-07-27",
+     "filed": "dated list, probably",
+     "url": "https://web.archive.org/web/20160727082323/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "version": "18.5.2",
+ "date": "2012-10-03",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Patch Notes: 18.5.2",
+   "date": "",
+   "text": "**Item Shop Changes**\n- Breed change is now sold in the itemshop.\n- Gender Change is now sold in the itemshop.\n- Side Change is now sold in the itemshop.\n- Faction Increase is now sold in the itemshop.\n- Premium XP buff nano is now sold in the itemshop.\n- Premium Grid nano is now sold in the itemshop.\n- New buff cans are now sold in the itemshop.\n- Nascence, Elysium, Scheol, Adonis, Penumbra and Inferno Garden Access are now sold in the itemshop.\n- Premium Nano and Healing Kit is now sold in the itemshop.\n- The window for item shop should no longer be possible to expand beyond shop size.\n**Seasonal Updates**\n- Uncle Pumpkinheads, Entwines and Elfleets should now be equipped with this year's seasonal goodies.\n**Market Updates**\n- It should now be possible to upload multiple items to the market inventory at once.\n- The \"quick sell\" screen now shows a warning at the bottom informing players that trades are final.\n- Order list \"i\" button should link to the right QL on in the market\n- It should now be possible to sort on the various columns on the order page.\n- Thousand separators have now been added to the credit values in the market.\n- The listing durations for orders have been extended to 14, 28, 42 and 56 days. The fees for these order durations are 0.5, 1, 1.5 and 2%.\n- It should now be possible to modify the price on buy and sell orders.\n- The QL drop down should no longer clip outside the window.\n- Buy and sell orders with high price should now display the correct price.\n- Items returned from the market should now have the correct log entries.\n**NPC Updates**\n- Monsters in the Smugglers and Mantis den have improved their insurance plan and should now re-spawn more quickly.\n- Xark and Razor have decided to reduce their lunch hunt from 7 hours to 2..\n- Asanon has stopped hiding inside an invisible wall in inferno.\n- Pets have gained an increased resistance against the damage caused by the shadowlands spirit DOTs.\n- The malahs in Alappaa have spoken with their sisters and learned to stun enemies instead of slowing them down.\n- The Predators in Alappaa have increased their cooperation skills and will now debuff their target's critical hit resistance instead of slowing their enemies down.\n- The Shadows in Alappaa are sick of being kited, and have decided to change their stun proc to a snare proc.\n- The damage of the Molokh Spawns has been reduced a bit.\n- Frozen Steps from Unnatural Ice should no longer affect pets.\n- Various npc nanos have gotten their icons replaced with new modern icons.\n**Item Updates**\n- The Fancy black dress now shows enough melons!\n- We have now cleaned up the last items that unintentionally flag players.\n- The Kyr'Ozch Nano Protection Ring should no longer have zone validation.\n- Chunk of smoking rock should look less purple.\n- The Veteran Token now displays the proper criteria.\n- We removed the of Night Vision effect on Advanced Scent Sensor, as it was considered annoying.\n- The new subscriber tokenboards now have Zone Validation.\n- The Refresh Terminal in the PvP area \"SBC-Xpm Site Alpha-Romeo 29\" is now working properly.\n- The OFAB NT Helmet should no longer add nanocost instead of subtracting it.\n- We have removed the unique flag from various items: Empty Ancient Device, Ancient Containers, Finely Refined Notum, Metawater Repellent Spiritech Suit, Hyper-Radiation Protection Skin and Glasses, Lava Protection Boots and Skin Galvanizer, Hold Hell at Bay, De'Valos Protection Ring, Carlos/Allyssas armor, Alien Augmentation Devices, Carioso Menthol Pseudo-Coffee Block, Fink Fragrant Morning Enhanced Coffee Block and Hollow Island Token Boards.\n- Experience constructs, Shop Buyable XP buffs, PVP xp buffs, and seasonal XP buffs will no longer stack with Bureaucrat XP aura. They will however have a much higher xp multiplier to make up for this change.\n- The Token Boards should now be fully upgradable to Subscriber Token Boards when you have the right amount of tokens!\n- Zone Validation has been removed from Hold Hell at Bay.\n- Turn Spirit Flesh Pouch no longer has broken criteria.\n- The Scourged Bracer of Jobe should no longer get you stuck inside the Research and Training Biosphere in Jobe Research.\n- Items with special characters have been re-exported without them and these items should now display properly in the market.\n- The Gunships should no longer have energy.\n**Client Updates**\n- The /mentor\" command should no longer allow you to spam multiple invite boxes on other players. (You guys need to start playing nice with the other kids! )\n- The yellow dot that represents your character on Battle Station map should now be on top of the star icons.\n- The keyboard input should be directed to the password field by default.\n- Deleting mails should now be easier.\n- Sitting should no longer be required for hitting ALF+F4 twice to exit the client.\n**Nano Updates**\n- The unpolluted crystal spawned by the \"Boon of Ergo\" nano programs should actually spawn and no longer be temporary items. We hope this will provide a tranquilizer for the Meta-Physicists that have been slamming their heads against the control tower.\n- The Fixer evacuation grid nanos can no longer be used when you just zoned in to prevent that you attempt to zone before you are able to. Once you are able to zone, the nano programs can be used normally.\n- All the Shadowlands Maps are now available for all professions!\n- The Veteran Nano: Insight into the Shadowlands now includes all maps!\n- Adventurer nano \"Nano Crystal (A Clear Sense of Scheol - Extended (Team)\" obtained from \"Knowledge of the Yuttos\" Quest line in Sheol is now named \"Nano Crystal (Pr0n0wnzm3nt 0f H4xx)\" and will turn the adventurer in to a shadowleet. It will also increase the adventurer's Concealment skill by 424 points and be sharing the nano line with other concealment buffs.\n- All long term XP buffs have been sorted in to the same nano line\n- Bureaucrat and Adventurer XP buffs will now be equally powerful and include xp numbers from both buffs.\n- The Sauna XP buff will give an xp buff equal to the weakest bureaucrat XP buff.\n- Veteran Leet transformation is now self only, to prevent people from spamming the morph on other players. The premium version can still be used on other players every 30 seconds.\n- Raid Buffs have been given a zone validation and can no longer be utilized by players below their intended level range.\n**Mission Updates**\n- All alien daily missions in the unicorn hub (APF) should now allow you to use the agency teleporter.\n- Various mission nanos have gotten their icons replaced with new modern icons.\n- The unionist pvp-quests are now much more team friendly, offering the quest item for everyone in the team who has the quest.\n- Daily Mission: Famous Last Words: you will no longer be able to click on the page you already have picked up, this is to ensure that the pages will not despawn as often - making it easier for you to find a page\n- OT Tailor is less hungry when a player hands him a piece of rollerrat flesh when they don't have the proper quest.\n**Vendor Updates**\n- Shining Nano Knot of Swimming has been removed from the tradeskill vendors.\n- Market Floor plans have been removed from Uncle Bazzit shop.\n**Environment and Formula Updates**\n- We have changed the SL environmental damage to deal \"nano damage\" to prevent the player's damage add to increase the damage.\n- The Non-Instanced Pandemonium will now properly require you to have the Pandemonium Map Nano running, the Map Nano is obtainable by killing the Geosurvey Dogs.\n- The PvP flag no longer lets team members damage each other through the use of pets or perks",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 48",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=48"
+    },
+    {
+     "source": "forum",
+     "where": "thread 601821 post 6093002 (Update Notes, genele): 18.5.2 Update Release Notes",
+     "date": "2012-10-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134309/https://forums-archive.anarchy-online.com/showthread.php?601821-18-5-2-Update-Release-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=48)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080507/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=48"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=48)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153538/http://launcher.anarchy-online.com:80/patches?patch_id=48"
+    }
+   ]
+  }
+ ]
+}

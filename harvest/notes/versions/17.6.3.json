@@ -1,0 +1,75 @@
+{
+ "version": "17.6.3",
+ "date": "2007-10-24",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, snapshot",
+ "notes": [
+  {
+   "heading": "17.6.3 Version Update",
+   "date": "",
+   "text": "- Lots of new tricks and treats added for the Halloween festivities, make sure you join in the seasonal anarchy!\n- A new Halloween edition Phasefront Banshee is now available and on display at Phasefront..but only for a limited time.\n- Novictum Bombs in Albtraum now come with three charges and new improved 20m range.\n- The Keeper of Albtraum has had his nuke significantly reduced for all professions.\n- Issues with Battlegroup Heal 2 not healing at Assault Force Medic level 5 should be resolved.\n- Opifex Hoverboarders should no longer have interesting spinning propeller hats.\n- Corrected an effects system issue that would display the hoverboard propeller on characters incorrectly.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 38",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=38"
+    },
+    {
+     "source": "forum",
+     "where": "thread 510201 post 4938979 (Update Notes, pharamond): 17.6 Update Notes",
+     "date": "2007-10-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250608053727/https://forums-archive.anarchy-online.com/showthread.php?510201-17-6-Update-Notes"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=38)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028020533/http://launcher.anarchy-online.com/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=38)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200436/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=38)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430165114/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=38)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206132743/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=38)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074931/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=38"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=38)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217152948/http://launcher.anarchy-online.com:80/patches?patch_id=38"
+    }
+   ]
+  }
+ ]
+}

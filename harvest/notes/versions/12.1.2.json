@@ -1,0 +1,33 @@
+{
+ "version": "12.1.2",
+ "date": "2001-07-12",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "Funcom's message \"[07.12.01 - 11.30 GMT] - Servers are UP! All servers are up after the patch\", with the 12.1.1 to 12.1.2 notes, quoted by aodata.net (saved 13 July) (11.5 research; owner, 1 Dec 2026).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.1.1 to 12.1.2",
+   "date": "",
+   "text": "- Fixed exploit where you were able to attack monsters that couldn't attack back.\n- Fixed problem with spawning mission objectives that would prevent you from entering mission areas.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.drtwister.com (20010803) http://ao.drtwister.com:80/ao-patchs.shtml",
+     "date": "2001-08-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010803005515/http://ao.drtwister.com:80/ao-patchs.shtml"
+    },
+    {
+     "source": "fansite",
+     "where": "www.aodata.net (20010713) http://www.aodata.net:80/index.cfm",
+     "date": "2001-07-13",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20010713072252/http://www.aodata.net:80/index.cfm"
+    }
+   ]
+  }
+ ]
+}

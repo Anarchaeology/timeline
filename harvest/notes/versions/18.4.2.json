@@ -1,0 +1,75 @@
+{
+ "version": "18.4.2",
+ "date": "2010-12-15",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot, grey (preliminary)",
+ "notes": [
+  {
+   "heading": "18.4.2 Update Release Notes",
+   "date": "",
+   "text": "- The Holiday Season is here and Santa Leet and his friends will be \"present\" to share the phatz of the season!\n- Camera Sensitivity should now be the same for both X and Y axis in first person.\n- Stabilized framerate for people who move the mouse \"really fast\".\n- Daily mission Aliens adjusted again for more challenge between level 195 and 220.\n- Weapon parts for an Alien Daily mission should no longer spawn inside a wall in Sector 10.\n- Fixed several exploits.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 47",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=47"
+    },
+    {
+     "source": "forum",
+     "where": "thread 585223 post 5911697 (Update Notes, means): 18.4.2 Update Release Notes",
+     "date": "2010-12-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250529134322/https://forums-archive.anarchy-online.com/showthread.php?585223-18-4-2-Update-Release-Notes"
+    },
+    {
+     "source": "forum",
+     "where": "thread 585224 post 5911698 (18.4 Update Forum, means): 18.4.2 Update Release Notes",
+     "date": "2010-12-15",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20250602093505/https://forums-archive.anarchy-online.com/showthread.php?585224-18-4-2-Update-Release-Notes"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2650: Version 18.4 Release Notes",
+     "date": "2011-08-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120204",
+     "date": "2012-02-04",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120204021643/http://launcher.anarchy-online.com:80/patches/index_html?"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=47)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206143129/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=47)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727082415/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=47"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=47)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
+    }
+   ]
+  }
+ ]
+}

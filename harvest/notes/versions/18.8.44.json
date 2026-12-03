@@ -1,0 +1,26 @@
+{
+ "version": "18.8.44",
+ "date": "2019-08-22",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from Funcom's Discord",
+ "note": "Notes found in Funcom's Discord server, posted 22 Aug 2019 (copied by the owner, 1 Dec 2026; harvest/discord). Before: keep: notes not found; announced. Funcom's announcement (forums.funcom.com, AO Announcements): \"Server Update: August 22\" - \"to apply some fixes\". Its patch file was put up 21 August 2019. AOItems (aoitems.com/history/info/18.8.44/, Wayback copy) dates it 2019-08-21: 1 new and 7 changed items (Nano Cube (Pumpking Jr), Gift of the Hollow Reaper, The Reaper's Cloak, The Reaper's Legwear...).",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "August 22, 2019",
+   "date": "2019-08-22",
+   "text": "**GENERAL**\nFixed naughty bugs. This note's for you, d0tt ;)",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2019-08-22",
+     "date": "2019-08-22",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

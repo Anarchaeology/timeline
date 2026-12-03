@@ -1,0 +1,33 @@
+{
+ "version": "18.8.55",
+ "date": "2020-10-30",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: notes from the forum",
+ "note": "AndyB (Funcom), forums.funcom.com Patch Notes, \"Game Update - Subway Raid\": \"October 30, 2020 Hotfix\" (Sneak Attack added to Vicious Support Beam of Malice; balance changes to the Subway Raid instance; Refactor NCU Matrix improved...). Announced \"Hotfix: October 30\"; patch file 29 October 2020.",
+ "inventory_notes_in": "",
+ "notes": [
+  {
+   "heading": "October 30, 2020 Hotfix",
+   "date": "2020-10-30",
+   "text": "- Sneak Attack added to Vicious Support Beam of Malice.\n- Implemented balance changes to Subway Raid Instance.\n- Improved effectiveness of nano Refactor NCU Matrix.\n- Added short cooldown to Wake Up Call.",
+   "filed": "dated list, the day it came out",
+   "build": "",
+   "sources": [
+    {
+     "source": "forum",
+     "where": "forums.funcom.com/t/game-update-subway-raid/145983 post 1 (AndyB): Game Update - Subway Raid",
+     "date": "2020-10-30",
+     "filed": "dated list, the day it came out",
+     "url": "https://forums.funcom.com/t/game-update-subway-raid/145983/1"
+    },
+    {
+     "source": "discord",
+     "where": "Funcom's Discord server, 2020-10-30",
+     "date": "2020-10-30",
+     "filed": "dated list, the day it came out",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

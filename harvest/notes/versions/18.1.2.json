@@ -1,0 +1,54 @@
+{
+ "version": "18.1.2",
+ "date": "2009-07-12",
+ "date_from": "forum later, notes posted",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "18.1.2 Update Notes",
+   "date": "",
+   "text": "- - Mouse-Look should once again work correctly when using the middle mouse button.\n- Tool-tips should no longer prevent scrolling of the shortcut bar.\n- Target NCU window should no longer revert to list mode on log-in.\n- Shadowbreed icons should now correctly have a timer on the shortcut bar.\n- Player city grid destination should no longer display as \"unknown playfield\".\n- Jobe Modified Unlearning Device is no longer No-Drop or Unique and can be purchased for significantly lower costs and sold by high computer literacy professions.\n- Elysium quest NPCs should now correctly have blue names and a 6 minute grace period if they are attackable.\n- Beast Room raid locks should now apply correctly when entering the instance.\n- Respawn of boss monsters (ie: The Beast, Zodiacs) should no longer happen in locked instances.\n- Adonis Key quest npcs should now drop \"the note\" with the same percentage chance for both Redeemed and Unredeemed factions.\n- Peach Adonis Recollection Shard, Purple Adonis Recollection Shard,Green Adonis Recollection Shard required in the Adonis \"Syndicate Brain Line\" of missions should now drop with a significantly higher drop rate.\n- Cell Templates, Mitochondria Samples and Plasmid Cultures should now have their own recognizable icons.\n- Experience Construct and Advanced Experience Construct are now No-Drop.\n- Protection buffs gained from using \"Crystals\" inside the LOX Vortexx instance should now have a 30 second duration (increased from 8) to decrease the number of failures to get immunity due to mistimed use.\n- Kyr'Ozch Bio-Materials - Type 18, 34, 812, 687, 295, 468, 64, 935, 328 should now have a new icon to make them visually different from Solid Clump of Biomaterial.\n- Devastating Blow and Bring the Pain should once again function correctly and correctly display in the Hostile Target NCU window.\n- Devastating Blow and Bring the Pain are no longer part of a chain and can be used independantly.\n- Power of Light and Devastating Blow descriptions changed to more accurately reflect the effects of these specials.\n**The following weapon procs should now show in the Hostile Target NCU window:**\n- Dreadloch Shen Sticks, heal/nano init debuff\n- Dreadloch Remodulator, AAD debuff\n- Dreadloch Combat Remodulator, Evades debuff\n- Dreadloch Modified Shark, runspeed debuff\n- Dreadloch Obliterator, init debuffs\n- Dreadloch Rapier, AC debuff\n- Dreadloch Tigress, nano/nano dmg debuff\n- Amplified Kyr'Ozch Carbine - Type 12, DoT\n- Honed Edge of Tarasque, DoT\n- Vektor ND Grand Wyrm, ADD debuff + self Heal",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "grey",
+     "where": "grey article 2540: Version 18.1 Release Notes",
+     "date": "2009-06-24",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20100429002120/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2540&table=CONTENT"
+    },
+    {
+     "source": "launcher",
+     "where": "launcher 44",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=44"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=44)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206023252/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=44"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=44)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727080451/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=44"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=44)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153407/http://launcher.anarchy-online.com:80/patches?patch_id=44"
+    }
+   ]
+  }
+ ]
+}

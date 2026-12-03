@@ -1,0 +1,96 @@
+{
+ "version": "15.9.5",
+ "date": "2005-06-23",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 15.9.5",
+   "date": "",
+   "text": "- Veterans program is live!\n- Veteran shops are located in Tir, Borealis and Omni-Ent.\n- Players will be awarded veteran points based on how many months they have **paid**for access to Anarchy Online. You can view how many veteran points you have by checking your information window (target yourself and press T). NOTE: only elapsed months count, those that pre-pay do not get veterans credit until the relevant period has actually passed.\n- Veterans points are awarded as follows:\n- 6 months = +1 Veteran point\n- 12 months = +2 Veteran points\n- 18 months = +3 Veteran points\n- 24 months = +4 Veteran points\n- 30 months = +5 Veteran points\n- 36 months = +6 Veteran points\n- 42 months = +7 Veteran points\n- 48 months = +8 Veteran points\n- The points are **cumulative**so someone who has paid for two years for example will get 10 points (1+2+3+4).\n- Veteran points will apply to every character on an account, even newly created ones. So if a veteran player elligable for 10 veteran points creates a new character that character will have 10 veteran points ready to spend.\n- Each character on an account can spend the total number of points so veteran points are not spread out across all your characters, if you are eligible for 10 points every character gets to spend 10 points each.\n- Veteran points will be used to buy items from the special veterans vendors.\n- Veteran points are **not refundable**so be sure about which items your purchasing. You can find some descriptions and screenshots of the item of the items \"here\":http://anarchy-online.com/content/game/inproduction/features/veterans.html on the official site.\n- Rubberbanding in the Shadowlands should be reduced.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 27",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=27"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20050901)",
+     "date": "2005-09-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20050901191049/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20051018)",
+     "date": "2005-10-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20051018192012/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/15_9_0.html (20070630)",
+     "date": "2007-06-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070630235631/http://www.anarchy-online.com:80/content/game/inproduction/live/old/15_9_0.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2081: Version 15.9 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204071749/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2081&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=27)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153448/http://launcher.anarchy-online.com:80/patches?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=27)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021410/http://launcher.anarchy-online.com/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=27)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200329/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090501 (patch_id=27)",
+     "date": "2009-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090501154855/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=27)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206145651/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=27)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074920/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=27"
+    }
+   ]
+  }
+ ]
+}

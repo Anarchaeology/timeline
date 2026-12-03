@@ -1,0 +1,110 @@
+{
+ "version": "17.3",
+ "date": "2007-04-26",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "forum later, funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Version 17.3",
+   "date": "",
+   "text": "- New Shadowlands Team instanced playfield: High level players can now access a special new playfield in Inferno\n- Playfield is instanced to your specific team\n- A Quest series will give players a series of repeatable goals inside the playfield.\n- Three separate types of bosses, mini-bosses during the quest chain, a final boss encounter as well as a series of spawnable 'pocket bosses'\n- New quest and monster loot to be found inside the playfield.\n- You can find more information on the playfield \"here\":http://www.anarchy-online.com/content/game/inproduction/features/17_3_content.html\n- Single IPR points can now be purchased from the OFAB vendor for 50,000 VP or from Jobe for credits (NOTE: price in credits will vary depending on your computer literacy skill)\n- The Unicorns are interested in speaking to anyone who has secured the Alien Invasion plans from Sector 42\n- New OFAB Vendor items\n- New profession rings\n- New Martial Arts attacks\n- New Bureaucrat calm nanos aimed for use in boss encounters\n- New Bureaucrat pet buff nanos\n- New Doctor DoT nanos\n- New Soldier HoT Blocker nano\n- New MP pet buff nanos\n- New Engineer pet buff nanos\n- Carlo Pinetti's contract has been renegotiated to be more flexible.\n- Added an extra confirmation for trades with other players.\n- Reduced cost of plastic surgery clinic to 25 million credits.\n- Bank terminal added to player market buildings.\n- Players will now exit the battlestation near the terminal from which they signed up.\n- Tweaked the difficulty on some of the Rubi-Ka military bosses.\n- Engineers Offensive Aura Line should now include Cold ACs correctly instead of chemical ACs twice.\n- Pets in modes except /pet hunt will again finish their current fight before despawning after their timer expires.\n- The Cripple perk ability should now be correctly affected by having the Numb perk running.\n- Increased the amount by which the Engineer Miniaturization nanos will shrink their pets.\n- Fixed some personal research actions that were incorrectly causing a long recast timer when inits were debuffed.\n- The team version of Calia's Form: Sabertooth now gives the correct 56 fire damage modifier.\n- Kyudo and Greater Kyudo should now stack with general and composite nanos.\n- Amended description of level of the Nano Crystal for Enfraam's Triple to match the nano correctly.\n- added Poison damage & Cold damage to the Borrow reflect nano.\n- adjusted the way side bonus is displayed in chat when XP is capped.\n- Added feedback to the person promoting org members.\n- Client should now Update AMS on client correctly when leaving a mech.\n- Client should now Update stats window correctly when entering or leaving a mech.\n- Channelling of Notum is no longer hostile so it will no longer proc looping service or be resisted by friendly targets or received by enemy targets.\n- Reduced cast time on Shadowlands bind and recall nanos\n- Health should no longer update incorrectly visually on the client when zoning\n- The donations to the Newland Militia have been received and they now have access to alien weapons.\n- Doctor nanos Viral Neurotoxin and Entropic Sores now have the correct corresponding level use requirements.\n- Using an MMR (Improve Thrusting Weapon) on the Jagged Claw will no longer consume the MMR.\n- Quest keys should now be deleted correctly when a quest is removed (solved/deleted).\n- Players head should no longer disappear for Opifex male characters with the MP wing items\n- /anon should now work while in a mech.\n- The Pelisse of the Elyssian Nymph should now drop again. The drop rate has also been increased slightly.\n- The White Dryad is now visible again.\n- Vanward Four realized that he gave meta-physicists an incorrect reward and now offers a new item, both to new and previous helpers.\n- New option to see your target's target visually in the GUI (this can be activated from the F10 menu)\n- The description of NCU Booster now displays the level locks on targets for the perk effect.\n- Level 1 of NCU Booster should now show the correct icon in your NCU.\n- Targeting with the mouse cursor now uses bounding boxes (=should be easier to click overlapping stuff). Targeting small objects near/under big objects requires you to click several times to cycle through objects under your mouse to the one you want.\n- Wearing boots with 'can be worn with social' no longer disables social armor on zone.\n- Right wrist Arul saba bracelet should now correctly give 120 Max health and 53 additional fire damage\n- Increased Psychic on level locked SL pets to prevent charming out of pvp level range.\n- Defensive Procs will no longer fire on 'self' actions (i.e. nuking yourself)\n- Pet attack / heal buttons should now update correctly when pets comes inand out of range.\n- Clan superior stores should now have a Superior Bookstore instead of an advanced one.\n- Character view distance slider now displays the value of the settings in meters.\n- Fixed issue where the GUI would not always properly show the red overlay for over-equipped items.\n- You should no longer get an incorrect error message when attempting to choose an invalid nickname.\n- Fixed some vendor terminals that allowed opposing faction players to access.\n- Fixed spelling error in Viral Targeting Subunit description.\n- Fixed spelling errors in predator armor items.\n- Fixed Spelling errors in some tower descriptions.\n- Fixed Spelling error in the Ring of Nucleus Basalis.\n- Fixed Spelling error in Keeper Keeper's Virtue personal research line.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 36",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=36"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070501)",
+     "date": "2007-05-01",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070501042223/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070519)",
+     "date": "2007-05-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070519012958/http://anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070531)",
+     "date": "2007-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070531200906/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/ (20070531)",
+     "date": "2007-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070531200906/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/17_3.html (20070702)",
+     "date": "2007-07-02",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070702234618/http://www.anarchy-online.com:80/content/game/inproduction/live/old/17_3.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2082: Version 17.3 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204054036/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2082&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=36)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153523/http://launcher.anarchy-online.com:80/patches?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=36)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021247/http://launcher.anarchy-online.com/patches/patch.html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=36)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200426/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=36)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430164029/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=36)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206172709/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=36"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=36)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727075130/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=36"
+    }
+   ]
+  }
+ ]
+}

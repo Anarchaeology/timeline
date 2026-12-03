@@ -1,0 +1,89 @@
+{
+ "version": "13.2",
+ "date": "2001-11-28",
+ "date_from": "ftp, patch file",
+ "decision": "",
+ "note": "",
+ "inventory_notes_in": "funcom, grey, launcher, snapshot",
+ "notes": [
+  {
+   "heading": "Build Notes v13.20",
+   "date": "",
+   "text": "**General Changes:**\n- Added 15 seconds of invulnerability when someone zones into a new playfield or district. This has been done to eliminate zone camping. Unless you attack someone first, you will be invulnerable to attack for the 15 second period.\n- Fixed a bug that caused secondary weapons to unequip when switching playfields. Basically, when 're-building' the character after zoning, weapons were checked before implants were, thus when trying to place the weapon, the implants would not be taken into consideration and you would not meet the requirements.\n- Fixed a bug that could cause items to disappear.\n- The level range for monsters in mission dungeons are now calculated differently. You should see an improvement based on the difficulty slider better affecting what monsters are generated in the missions.\n- Fixed some client crashes.\n- Cleaned and optimised the ground rendering system in AO.\n- Sparrow flight no longer drops after zoning.\n- Monsters should no longer heal each other as frequently as they used to.\n- The text color of buffs wearing out has been changed to be easier to distinguish from other text messages.\n- Fixed a server crash.\n- Yalmahas and Quantum Wings should work properly after zoning.\n- Fixed an item dupe bug.\n- Fixed a bug that sometimes caused the \"You countered the nanoprogram...\" to flood your chat.\n- Your current health and nano should now be correct after zoning.\n- Initiative debuffs should now affect combat speed when they are landed, not only when a new combat is started.\n**Item Changes:**\n- Hacked Boosted Graft: Many of the boosted grafts didn’t lock any skill so you could reuse them without any delay. This has now been fixed.\n- Fixed a bug that allowed left-hand only items to be equipped in both hands.\n- Hacked Symbio Grafts: Some items didn’t work because of broken Criteria. This should now be fixed.\n- Improved splitting of item stacks. By pressing CTRL+left Click you try to split a stack. Now, by pressing CTRL+Shift+Left Click you can slide your mouse left-right and define the size of the stack you want to pick up!\n- We’ve found and eradicated container gnomes! Items will now stay in the location you placed them. This applies to your inventory, bank and containers.\n- Added a clarifying description to the Battlesuits and Tank Armor, mentioning their drawbacks.\n**Game world changes:**\n- Fixed a number of dungeon entrances that were impossible to enter.\n- Fixed some shops that were empty. Also fixed a bug that caused shops to run out of goods.\n- Fixed a number of small game world issues: Trees and grass hanging in the air, etc.\n- **Stret West Bank:**Added a Whompa to Borealis and a ferry to Stret East Bank.\n- The Cell Scanner in Holes in the Wall is now placed properly on the ground.\n- Added some more vendors to the Last Ditch.\n- Fixed a Cell Scanner in Belial Forest. It only saved your XP, not your position.\n- Newland City: Added a sign to the \"Neuters r us\" club. Added signs to several shops.\n- Moved the Cell Scanner to the Jail area. Added a General Shop.\n**Monster changes:**\n- Reduced the number of hit point for the \"bosses\" in the Steps of Madness dungeon.\n- \"Boss\" monsters should now receive help from monsters of their \"family\" when attacked.\n- Fixed many stationary NPCs that wouldn't move even if attacked. They will now behave properly if attacked.\n- High level monsters should now regenerate a bit more slowly.\n**Engineer Changes:**\nEngineers have received a Summon line of nanos. One will allow them to teleport any person in their team to the current location of the engineer. The other will allow them to teleport every person in their team to the current location of the engineer.\n**Doctor Changes:**\nFixed the Exhaust Muscles doctor nano. It had 10x the duration it should have (640 seconds instead of 64).\n**Bureaucrat Changes**\n- The Bureaucrat XP gain line bonus has been increased to 3, 6 and 9%.\n- New single-target psychosis nano for the Bureaucrat: Contemplation. Also increased the duration of the bureaucrat's single-target psychosis nanos by 40%.\n- All psychosis (mezz) nanos will now play their hit effect continuously for the duration of the nanos, or until it is removed (such as by being attacked). This should make it much easier to determine which monsters are under the effects of psychosis and which are not.\n- The first of the bureaucrat Motivational speeches are in. This set increases general offensive and defensive abilities slightly.\n- Made some changes to the bureaucrat pets: Increased speed of attack and increased AC and evade skills.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "launcher",
+     "where": "launcher 1",
+     "date": "",
+     "filed": "named",
+     "url": "http://launcher.anarchy-online.com/patches?patch_id=1"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_2.html (20020219)",
+     "date": "2002-02-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020219115303/http://www.anarchy-online.com:80/content/game/inproduction/live/old/13_2.html"
+    },
+    {
+     "source": "funcom",
+     "where": "funcom /content/game/inproduction/live/old/13_2.html (20070514)",
+     "date": "2007-05-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20070514121531/http://anarchy-online.com:80/content/game/inproduction/live/old/13_2.html"
+    },
+    {
+     "source": "grey",
+     "where": "grey article 2060: Version 13.2 Release Notes",
+     "date": "2007-06-03",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20080204024718/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2060&sort=RELDATE+desc&table=CONTENT"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20180217 (patch_id=1)",
+     "date": "2018-02-17",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20180217153427/http://launcher.anarchy-online.com:80/patches?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20071028 (patch_id=1)",
+     "date": "2007-10-28",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20071028021013/http://launcher.anarchy-online.com/patches/patch.html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20081019 (patch_id=1)",
+     "date": "2008-10-19",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20081019200153/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20090430 (patch_id=1)",
+     "date": "2009-04-30",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20090430161359/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20120206 (patch_id=1)",
+     "date": "2012-02-06",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20120206023132/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=1"
+    },
+    {
+     "source": "snapshot",
+     "where": "launcher copy 20160727 (patch_id=1)",
+     "date": "2016-07-27",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20160727074900/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=1"
+    }
+   ]
+  }
+ ]
+}
