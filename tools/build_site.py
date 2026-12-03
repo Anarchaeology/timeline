@@ -365,7 +365,7 @@ LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['e
 LABEL['patches'] = 'Patches'; GROUP['Topics'].insert(1, 'patches'); TAG_VERSIONS['patches'] = len(shown)
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in TAGS[v].items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-tag_picker = ('<details class="tagpick" id="tagpick"><summary>Tags <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
+tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
