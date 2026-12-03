@@ -7,6 +7,7 @@ version	decision	note	date
 14.0.4	test build of 14.0	Test-server build before 14.0 went live (17 April 2002); never live under this number. List under 14.0.	
 14.0.5	test build of 14.0	Test-server build before 14.0 went live (17 April 2002); never live under this number. List under 14.0.	
 16.4.5	test build	Testlive build, December 2006 ("Welcome to Testlive! Version: 16.4.5"); live went 16.4.4 then 17.0. List under 16.4 unless it turns out to have gone live.	
+18.5	keep: date fixed	The patch file AOPatch_v18.4.15-v18.5.0.exe is dated 19 June 2012, 13:43 GMT; Funcom the same day (forum thread 599792): "In update 18.5.0 we disabled the player shops"; players reported the shops off that day. The notes were posted on 7 June, ahead of release (the German copy calls them preliminary) (owner, 3 Dec 2026).	2012-06-19
 18.7.20	test build of 18.7	Probably test build 18.7.0.20 (February 2015). List under 18.7.	
 13.3	skipped number	Never released. Funcom (Cz, 6 Dec 2001, forum "What happened to 13.3?"): main client patches go up in steps of .2, odd numbers left free for releases between scheduled patches. Use for an "about the version numbers" note.	
 14.3	skipped number	Never shown to exist. Players asked in June 2002 (14.2.2 went to 14.4); one said it was server-side only, unconfirmed. Covered by the even-numbers note.	

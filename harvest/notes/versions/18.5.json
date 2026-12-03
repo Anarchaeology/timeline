@@ -1,9 +1,9 @@
 {
  "version": "18.5",
- "date": "2012-06-07",
- "date_from": "forum later, notes posted",
- "decision": "",
- "note": "",
+ "date": "2012-06-19",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "The patch file AOPatch_v18.4.15-v18.5.0.exe is dated 19 June 2012, 13:43 GMT; Funcom the same day (forum thread 599792): \"In update 18.5.0 we disabled the player shops\"; players reported the shops off that day. The notes were posted on 7 June, ahead of release (the German copy calls them preliminary) (owner, 3 Dec 2026).",
  "inventory_notes_in": "forum later, grey, launcher, snapshot",
  "notes": [
   {
