@@ -13,7 +13,7 @@ for f in [os.path.join(harvest, 'tags', 'professions.tsv')]:     # the readers' 
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
         tags[r['id']] = dict(ps=[p.strip() for p in r['professions'].split(';') if p.strip()], conf=r['confidence'].strip(), reason=r['reason'].strip())
 key = lambda i: ([int(x) for x in i.split('/')[0].split('.')], int(i.split('/')[1]), int(i.split('/')[2]))
-def text_html(t): return esc(re.sub(r'\*\*|^- ', '', t))
+def text_html(t): return esc(re.sub(r'\*\*|^\s*(-- |- |\* |o (?=[A-Z"/])|§ |-(?=[A-Z"]))', '', t))     # the marks plain_pages.MARK shows as items
 # --- names to settle ---
 names = list(csv.DictReader(open(os.path.join(harvest, 'tags', 'results', 'names_to_resolve.tsv'), encoding='utf-8'), delimiter='	'))
 _lk = os.path.join(harvest, 'tags', 'results', 'lookup_names.tsv')
