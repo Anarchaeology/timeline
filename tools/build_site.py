@@ -29,7 +29,7 @@ def snippet(v):
     j = P.J[v]
     own = [n for n in j['notes'] if not n['filed'].startswith('dated update')]
     if own:
-        text = own[0]['text'].split('\n')[P.lead_lines(own[0]['text'], v):]      # without Funcom's "Patch Date: ..."
+        text = own[0]['text'].split('\n')[P.lead_lines(own[0]['text'], v, own[0]['date']):]      # without Funcom's "Patch Date: ..."
         items = [md_plain(l.strip()) for l in text if l.strip()]
         s = ' · '.join(x for x in items[:3] if len(x) > 3)
     elif v in P.LINES: s = md_plain(P.LINES[v]['text'])

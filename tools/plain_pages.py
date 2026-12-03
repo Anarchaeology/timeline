@@ -188,22 +188,25 @@ def note(kind, v, text): used.setdefault(kind, (v, text))
 # "Update Thursday December 11th 2003: Version 15.3.2", "Patch Date: June 29, 2015"). It stays on the version's own
 # page; the timeline's open view hides it, since its row already gives both (owner, 1 Dec 2026: easier to browse).
 # One that names another version stays everywhere ("Release Notes for Version 14.4.2" on 14.4, "18.3.9/18.3.10").
+# "Version 15.4.0" is 15.4, and "Changes 08.02.02" is the notes' own date, 8 February 2002, not a version.
 _MON = r'jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?'
 _DAY = r'monday|tuesday|wednesday|thursday|friday|saturday|sunday'
 _FILL = r'changes?|from|to|text|build|notes?|release|updates?|version|patch|hotfix|series|new|with|for|anarchy|online|client|side|date|v'
-def preamble(s, v):
+def preamble(s, v, date=''):
     if not s.strip() or s.strip().startswith('- '): return False
     t = s.lower()
+    own_date = date and '.'.join((date[8:10], date[5:7], date[2:4]))
     for m in re.finditer(r'(from\s+)?v?(\d+\.\d+\.\d+)', t):
-        if not m.group(1) and '.'.join(str(int(x)) for x in m.group(2).split('.')) != v: return False
+        n = '.'.join(str(int(x)) for x in m.group(2).split('.'))
+        if not m.group(1) and v not in (n, n.removesuffix('.0')) and m.group(2) != own_date: return False
     t = re.sub(r'\bv?\d+(st|nd|rd|th)?\b', ' ', re.sub(r'\*', '', t))
     return not re.search(r'[a-z]', re.sub(rf'\b({_MON}|{_DAY}|{_FILL})\b', ' ', t))
-def lead_lines(text, v):
+def lead_lines(text, v, date=''):
     """How many of the text's first lines are preamble (at most 2)."""
     end = found = 0
     for i, l in enumerate(text.split('\n')):
         if not l.strip(): continue
-        if found == 2 or not preamble(l, v): break
+        if found == 2 or not preamble(l, v, date): break
         found += 1; end = i + 1
     return end
 
@@ -255,9 +258,9 @@ def version_body(v):
         elif ml and not (copy and own[0]['filed'].startswith('named')):
             o.append(f'<p class="match">{esc(ml)}</p>')
             note('placed: ' + re.sub(r'\d+ days?', 'N days', n['filed'])[:40], v, ml)
-        pre = ' class="pre"' if not copy and preamble(n['heading'], v) else ''
+        pre = ' class="pre"' if not copy and preamble(n['heading'], v, n['date']) else ''
         h = f'<{"h3" if copy else "h2"}{pre}>{esc(n["heading"])}</{"h3" if copy else "h2"}>' if n['heading'] else ''
-        k = 0 if copy else lead_lines(n['text'], v)
+        k = 0 if copy else lead_lines(n['text'], v, n['date'])
         lines = n['text'].split('\n')
         if k: h += '<div class="pre">' + text_html('\n'.join(lines[:k]), n['date'] or j['date'], (SN[id(n)], 1)) + '</div>'
         rep = REPEATS.get(v) if i == 0 and not copy else None
