@@ -3,8 +3,7 @@
 # README.md, "Setting up on a new computer", says how to get each.
 import os, sys, shutil
 
-BACKUP = ("copy in the downloads from the harvest folder of the latest anarchaeology-patch-notes backup zip"
-          " (README.md, Setting up on a new computer)")
+BACKUP = "unzip the latest timeline-rebuild-inputs zip into the folder holding this repo (README.md, Setting up on a new computer)"
 FAMILIES = ('professions', 'breeds', 'side', 'weapons', 'specials', 'armor', 'utilities', 'implants', 'perks', 'pets',
             'bosses', 'pvp', 'tradeskills', 'research', 'mechanics')
 # name: ([paths, from HARVEST], where it comes from)
@@ -15,7 +14,7 @@ NEEDS = {
                    'later/pages/done.tsv', 'events/beast', 'funcomforum/topics', 'announcements/topics', 'teal/assets/files',
                    'avatars'], BACKUP),
     'forum_harvest': (['../../ao_forum_harvest/threads.jsonl.gz'],
-                      'unzip the ao_forum_harvest backup zip into a folder ao_forum_harvest beside this repo'),
+                      BACKUP),
     'archive': (['../../anarchaeology-forums/thread', '../../anarchaeology-forums/images'],
                 'clone github.com/Anarchaeology/forums into a folder anarchaeology-forums beside this repo'),
 }

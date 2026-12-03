@@ -59,12 +59,19 @@ python -I tools/tags_merge.py harvest
 python -I tools/build_site.py harvest docs
 ```
 
-The whole build (`tools/build_all.py`, above), and any change to the notes themselves, also needs:
+The whole build (`tools/build_all.py`, above), and any change to the notes themselves, also needs two things git doesn't
+hold:
 
-- the downloads, inside `harvest`: copy them in from the `harvest` folder of the latest backup zip of this repository, without
-  overwriting what git holds: `robocopy <unzipped backup>\anarchaeology-patch-notes\harvest harvest /E /XC /XN /XO`
-- `ao_forum_harvest`, the forum archive's build input, in a folder beside this repository's: unzip it from its own
-  backup zip
-- `anarchaeology-forums`, beside it too: a clone of [the forum archive's repository](https://github.com/Anarchaeology/forums)
+- **The rebuild inputs zip**, `timeline-rebuild-inputs_<date>.zip`, kept off GitHub because the raw forum pages hold
+  posters' e-mail addresses. It has only files git doesn't track, in their own places:
+  - `anarchaeology-patch-notes/harvest/`: the saved pages the build reads (`forum`, `forum_retry`, `later`, `events`,
+    `funcomforum`, `announcements`, `teal`, `avatars`, `files` with `done.tsv`, `lostnotes/sites2001`, `inventory`)
+  - `ao_forum_harvest/threads.jsonl.gz`: the forum archive's build input
+
+  Unzip it into the folder that holds this repository's folder, and the files land where the build looks for them.
+  Some saved pages have long names (up to 222 characters inside the zip), so on Windows keep that folder's path short,
+  like `C:\Users\<name>\source\repos`, or Windows' 260-character limit stops the unzip.
+- **The forum archive**, cloned beside this repository:
+  `git clone https://github.com/Anarchaeology/forums anarchaeology-forums`
 
 If anything is missing, the build stops and lists what is missing and where it comes from.
