@@ -173,7 +173,7 @@
     const el = hits[box._at], det = el.closest('details');
     if (det) det.open = true;
     el.classList.add('cur');
-    if (el.matches('[data-l]')) el.append(lbtn);     // the line's link icon, within the keyboard's reach
+    if (el.matches('[data-l]')) putLink(el);          // the line's link icon, within the keyboard's reach
     el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     box.querySelector('.fcount').textContent = `${box._at + 1} of ${hits.length} matching lines`;
   }
@@ -403,26 +403,42 @@
   // address bar (owner, 1 Dec 2026: no Copy link button - it confused casual readers)
   const toast = document.createElement('div');
   toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast);
-  let toastTimer;
-  function copy(url, said) {
-    const full = new URL(url, location.href).href;
-    const done = ok => { toast.textContent = ok ? said : 'Copy this link: ' + full; toast.classList.add('on');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), ok ? 1800 : 6000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(full).then(() => done(true), () => done(false)); else done(false);
+  let toastTimer, copiedTimer;
+  // the icon is a link to the line (owner, 3 Dec 2026), so the browser's own right-click "Copy link" and middle-click
+  // "open in a new tab" work; a plain click copies it and the icon itself says so, a check and "Link copied" beside it (the
+  // toast at the foot was easy to miss); the toast stays for screen readers, and shows the link when copying fails
+  const LINK_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const CHECK_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const lbtn = document.createElement('a');
+  lbtn.className = 'linkline'; lbtn.title = 'Copy a link to this line'; lbtn.setAttribute('aria-label', 'Copy a link to this line');
+  lbtn.innerHTML = LINK_SVG;
+  function unCopied() { clearTimeout(copiedTimer); lbtn.classList.remove('copied'); lbtn.innerHTML = LINK_SVG; }
+  // the line alone, in its whole note (owner, 1 Dec 2026: "just a direct line link"): not this view's search or
+  // filters, and the address bar goes on holding the view
+  function putLink(el) {
+    if (lbtn.parentElement === el) return;
+    unCopied();
+    lbtn.href = `${location.pathname}#${el.closest('li.v').dataset.v}/${el.dataset.l}`;
+    el.append(lbtn);
   }
-  const lbtn = document.createElement('button');
-  lbtn.type = 'button'; lbtn.className = 'linkline'; lbtn.title = 'Copy a link to this line'; lbtn.setAttribute('aria-label', 'Copy a link to this line');
-  lbtn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   list.addEventListener('mouseover', e => {
     const el = e.target.closest('.notes [data-l]');
-    if (el && lbtn.parentElement !== el) el.append(lbtn);
+    if (el) putLink(el);
   });
   lbtn.addEventListener('click', e => {
     e.stopPropagation();
-    // the line alone, in its whole note (owner, 1 Dec 2026: "just a direct line link"): not this view's search or
-    // filters, and the address bar goes on holding the view
-    const el = lbtn.parentElement, v = el.closest('li.v').dataset.v;
-    copy(`${location.pathname}#${v}/${el.dataset.l}`, 'Link to this line copied');
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;     // a new tab or window: the browser's
+    e.preventDefault();
+    const full = lbtn.href;
+    const done = ok => {
+      clearTimeout(toastTimer);
+      toast.textContent = ok ? 'Link to this line copied' : 'Copy this link: ' + full;
+      toast.classList.toggle('on', !ok);
+      if (!ok) { toastTimer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
+      lbtn.classList.add('copied'); lbtn.innerHTML = CHECK_SVG;
+      clearTimeout(copiedTimer); copiedTimer = setTimeout(unCopied, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(full).then(() => done(true), () => done(false)); else done(false);
   });
 
   readUrl();

@@ -24,19 +24,35 @@
 
   const toast = document.createElement('div');
   toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast);
-  let timer;
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'linkline'; btn.title = 'Copy a link to this line'; btn.setAttribute('aria-label', 'Copy a link to this line');
-  btn.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  let timer, copiedTimer;
+  // the icon is a link to the line, so right-click "Copy link" and middle-click work; a plain click copies it and the
+  // icon says so (a check and "Link copied"), as on the timeline (site.js)
+  const LINK_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const CHECK_SVG = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const btn = document.createElement('a');
+  btn.className = 'linkline'; btn.title = 'Copy a link to this line'; btn.setAttribute('aria-label', 'Copy a link to this line');
+  btn.innerHTML = LINK_SVG;
+  function unCopied() { clearTimeout(copiedTimer); btn.classList.remove('copied'); btn.innerHTML = LINK_SVG; }
   notes.addEventListener('mouseover', e => {
     const el = e.target.closest('[data-l]');
-    if (el && btn.parentElement !== el) el.append(btn);
+    if (!el || btn.parentElement === el) return;
+    unCopied();
+    btn.href = location.origin + location.pathname + '#' + el.dataset.l;
+    el.append(btn);
   });
   btn.addEventListener('click', e => {
     e.stopPropagation();
-    const url = new URL('#' + btn.parentElement.dataset.l, location.href).href;
-    const done = ok => { toast.textContent = ok ? 'Link to this line copied' : 'Copy this link: ' + url; toast.classList.add('on');
-      clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), ok ? 1800 : 6000); };
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;     // a new tab or window: the browser's
+    e.preventDefault();
+    const url = btn.href;
+    const done = ok => {
+      clearTimeout(timer);
+      toast.textContent = ok ? 'Link to this line copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      toast.classList.toggle('on', !ok);
+      if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
+      btn.classList.add('copied'); btn.innerHTML = CHECK_SVG;
+      clearTimeout(copiedTimer); copiedTimer = setTimeout(unCopied, 1800);
+    };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   });
 })();
