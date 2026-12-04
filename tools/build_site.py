@@ -451,21 +451,27 @@ EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(ha
 for e in events:
     if e['marker'] not in EV_SRC: print('event with no sources entry:', e['marker'])
 def quoted_line(v, text):
-    """The line of v's notes an entry quotes: the longest line that one of its quotations names alone ("a ... b" in parts)."""
+    """The line of v's notes an entry quotes: the first line that one of its quotations names alone ("a ... b" in parts),
+    as the timeline's own link does (code review of #6: 17.4's note went to the longest quoted line, the timeline to the first)."""
     hits = [h for q in re.findall(r'"([^"]+)"', text) for part in q.split('...') if len(norm(part)) > 8
             for h in [line_hits(v, part)] if len({t for _, t in h}) == 1]        # the same line in two sets: the first
-    return max((h[0] for h in hits), key=lambda x: len(x[1]))[0] if hits else ''
-def ev_link(m):
-    label, target = m.group(1), html.unescape(m.group(2))
-    if target.startswith('v/'):
-        target = target.removesuffix('.html')
-        at = quoted_line(target[2:], html.unescape(m.string))
-        target += '.html' + (f'#{at}' if at else '')
-    return f'<a href="{esc(target)}">{label}</a>'
+    return hits[0][0][0] if hits else ''
+def ev_link(e):
+    """A note's links; one to the version the event's own link opens goes to the same line (code review of #6)."""
+    own = e.get('link') or ''
+    def f(m):
+        label, target = m.group(1), html.unescape(m.group(2))
+        if target.startswith('v/'):
+            target = target.removesuffix('.html')
+            at = own.split('#', 1)[1] if own.startswith(target + '.html#') else quoted_line(target[2:], html.unescape(m.string))
+            target += '.html' + (f'#{at}' if at else '')
+        return f'<a href="{esc(target)}">{label}</a>'
+    return f
 ev_html = ''.join(
-    f'<section class="ev-src" id="e{k}"><h2><span class="when">{esc(event_date(e))}</span>{esc(e["marker"])}</h2>'
-    f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link, esc(EV_SRC.get(e["marker"], "")))}</p></section>'
-    for k, e in enumerate(sorted(events, key=lambda e: e['date']), 1))
+    f'<section class="ev-src" id="{ev_slug(e["marker"])}"><h2><span class="when">{esc(event_date(e))}</span>{esc(e["marker"])}</h2>'
+    f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link(e), esc(EV_SRC.get(e["marker"], "")))}</p></section>'
+    for e in sorted(events, key=lambda e: e['date']))   # each section's id is its event's own name, as on the timeline, so a
+    # shared link keeps its event when others are added (code review of #6: the ids were e1, e2... by place)
 open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').write(
     head('Events - Timeline - Anarchaeology', 0) + '<body class="prose">'
     + text_top('Events', 'Every event on the timeline with where it comes from and how its date is known.')
