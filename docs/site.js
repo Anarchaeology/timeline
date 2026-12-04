@@ -4,7 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const list = $('#timeline');
   const rows = [...list.children];
-  const q = $('#q'), year = $('#year'), era = $('#era'), count = $('#count');
+  const q = $('#q'), era = $('#era'), count = $('#count');
   const pick = $('#tagpick'), chips = $('#chips'), tagn = $('#tagn');
   let index = null, lower = null, loading = null, tags = null, tagLoading = null;
   let onlyHits = false;      // "Matching lines only", shared by every opened version
@@ -178,10 +178,10 @@
     box.querySelector('.fcount').textContent = `${box._at + 1} of ${hits.length} matching lines`;
   }
 
-  // a chip for each filter in use (owner, 1 Dec 2026: an Era or Year is easy to forget once chosen): Era and Year
-  // first, then the tags; removing a chip resets its dropdown or unticks its tag
+  // a chip for each filter in use (owner, 1 Dec 2026: an Era is easy to forget once chosen): Era first, then the
+  // tags; removing a chip resets its dropdown or unticks its tag. (No Year filter since 4 Dec 2026, owner.)
   function showChips(want) {
-    const sel = [[era, 'Era'], [year, 'Year']].filter(([s]) => s.value);
+    const sel = [[era, 'Era']].filter(([s]) => s.value);
     chips.hidden = !want.length && !sel.length;
     tagn.textContent = want.length ? `(${want.length})` : '';
     chips.innerHTML = sel.map(([s, name]) => {
@@ -195,7 +195,7 @@
 
   function apply() {
     const ts = terms(), marks = index ? ts : [];
-    const y = year.value, er = era.value, want = chosen(), m = mode();
+    const er = era.value, want = chosen(), m = mode();
     const lt = want.filter(k => !SWITCH.includes(k)), evOn = want.includes(EV), pvOn = want.includes(PV);
     list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
@@ -208,7 +208,7 @@
     for (const li of rows) {
       if (li.classList.contains('v')) {
         total++;
-        const ok = (!y || li.dataset.year === y) && inEra(li)
+        const ok = inEra(li)
           && match(li.dataset.v) && tagged(li.dataset.v);
         li.hidden = !ok;
         if (ok) { shown++; yearHas[li.dataset.year] = true; showSnip(li, marks); }
@@ -218,7 +218,7 @@
       if (li.classList.contains('event')) {
         const text = fold((li.querySelector('.title') || li).textContent);   // not its threads' titles
         // an event shows in its year; while searching, only if its own words match
-        li.hidden = (y && li.dataset.year !== y) || !inEra(li) || (want.length > 0 && !evOn)   // events carry no tags
+        li.hidden = !inEra(li) || (want.length > 0 && !evOn)   // events carry no tags
           || (ts.length > 0 && !ts.every(t => has(text, t)));
         if (!li.hidden) { yearHas[li.dataset.year] = true; evShown++; }
       }
@@ -242,7 +242,6 @@
   if (qclear) qclear.addEventListener('click', () => { q.value = ''; unlink(); clearTimeout(timer); apply(); q.focus(); });
   q.addEventListener('focus', loadIndex, { once: true });
   // changing what is shown leaves a linked line behind: it belonged to the view the link described
-  year.addEventListener('change', () => { unlink(); apply(); });
   era.addEventListener('change', () => { unlink(); apply(); });
   pick.addEventListener('change', () => { unlink(); apply(); });
   $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; apply(); });
@@ -344,7 +343,7 @@
   });
 
   // --- links: the address bar always holds the view, so copying it shares it ---
-  // ?q=search&tags=pets,engineer&all=1&era=..&year=..&open=18.7,15.5&only=1#18.7/1/380 (the last part: one line,
+  // ?q=search&tags=pets,engineer&all=1&era=..&open=18.7,15.5&only=1#18.7/1/380 (the last part: one line,
   // version/set/line). A pixel scroll position isn't shared - it means nothing on another screen - but a line is.
   let linked = '', anchor = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
   const lineVersion = id => id.split('/')[0];
@@ -354,7 +353,6 @@
     const want = chosen();
     if (want.length) { add('tags', want.join(',')); if (mode() === 'all') add('all', '1'); }
     if (era.value) add('era', era.value);
-    if (year.value) add('year', year.value);
     const open = [...list.querySelectorAll('.v.is-open')].map(li => li.dataset.v);
     if (open.length) add('open', open.join(','));
     if (onlyHits) add('only', '1');
@@ -362,7 +360,7 @@
     return location.pathname + (p.length ? '?' + p.join('&') : '') + (linked ? '#' + linked : anchor ? '#' + anchor : '');
   }
   function syncUrl() { if (!ready) return; try { history.replaceState(history.state, '', viewUrl()); } catch (err) {} }
-  // the view a link describes, put into the search, tags, Era, Year and the switch; returns the versions to open
+  // the view a link describes, put into the search, tags, Era and the switch (an old link's year= is ignored); returns the versions to open
   function readUrl() {
     const p = new URLSearchParams(location.search);
     let h = location.hash.slice(1);
@@ -371,7 +369,7 @@
     const want = (p.get('tags') || '').split(',').filter(Boolean);
     for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = want.includes(c.value);
     pick.querySelector(`input[name=tagmode][value="${p.get('all') ? 'all' : 'any'}"]`).checked = true;
-    for (const [sel, v] of [[era, p.get('era') || ''], [year, p.get('year') || '']])
+    for (const [sel, v] of [[era, p.get('era') || '']])
       sel.value = [...sel.options].some(o => o.value === v) ? v : '';
     onlyHits = p.get('only') === '1';
     for (const x of list.querySelectorAll('.notes .linked')) x.classList.remove('linked');

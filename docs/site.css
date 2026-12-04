@@ -67,9 +67,14 @@ h1.lede { font: 400 1.05rem/1.5 var(--body); }
 #qclear:hover { color: var(--ink); text-decoration: underline; }
 #q:placeholder-shown + #qclear { display: none; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.9rem; color: var(--muted); }
-/* Era, Year and Tags: one look, the same chevron set in from the right edge (not the browser's own select arrow) */
+/* Era and Tags: one look, the same chevron set in from the right edge (not the browser's own select arrow) */
 .filters select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0.2rem 1.75rem 0.2rem 0.5rem; margin-left: 0.3rem;
   appearance: none; -webkit-appearance: none; background: var(--surface) var(--caret) no-repeat right 0.55rem center / 0.65rem; cursor: pointer; }
+/* Era narrows smoothly with the window, from 17rem (room for its longest era, "Legacy of the Xan (2009–2015)", in
+   IBM Plex Sans) down to a minimum, so Filter stays on its line on a phone; Filter drops to a line of its own only when even the minimum doesn't fit (owner, 4 Dec
+   2026: not a jump from one size to another). A chosen era too long for the box is cut at its right edge. */
+.filters .era { display: flex; align-items: center; flex: 1 1 5.6rem; max-width: 17rem; min-width: 0; }
+.filters .era select { flex: 1 1 auto; width: 0; min-width: 0; }
 .check { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
 .count { font: 0.8rem var(--mono); color: var(--muted); }
 
