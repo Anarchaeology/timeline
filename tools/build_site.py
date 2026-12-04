@@ -9,6 +9,13 @@
 import sys, os, re, json, html, csv, collections
 from html.parser import HTMLParser
 harvest, out = sys.argv[1], sys.argv[2]
+import hashlib
+def asset(name):
+    """A hand-written script's address with its own content's hash, so a browser holding the old one fetches the new one
+    the moment it changes, never runs an old script against a new page (owner, 4 Dec 2026: the Year filter's removal
+    broke a cached site.js)."""
+    p = os.path.join(out, name)
+    return name + ('?v=' + hashlib.sha1(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else '')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inputs import need
 need(harvest, 'tags')
@@ -209,7 +216,7 @@ for v in ALL:
            + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
            + f'</div>{evs}{nav}</div></header>')
     page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
-            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../version.js" defer></script></body></html>')
+            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../{asset('version.js')}" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
 # --- the landing page: the timeline, rendered here; site.js filters, searches and opens versions in place ---
@@ -354,8 +361,6 @@ for i, r in enumerate(rows):
     if _y: era_years.setdefault(_era_of[i], []).append(_y.group(1))
 era_opts = ''.join(f'<option value="{k}">{esc(n)} ({min(era_years[k])}–{"" if k == ERAS[-1][0] else max(era_years[k])})</option>'
                    for k, n, _ in ERAS if k in era_years)
-years_all = sorted({r for r in re.findall(r'data-year="(\d{4})"', ''.join(rows))})
-opts = ''.join(f'<option value="{y}">{y}</option>' for y in years_all)
 
 # --- the tags (owner, 1 Dec 2026: filter tags per note line, prepared by reading every line; tags_merge.py) ---
 # data/tags.json: {"lines": {version: {"set/line": [tag, ...]}}}, fetched the first time a tag is picked. Lines tagged
@@ -423,8 +428,8 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '<main class="wrap"><section class="controls" aria-label="Search and filters">'
          '<div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
          '<button type="button" id="qclear">Clear</button></div>'
-         f'<div class="filters"><label>Era <select id="era"><option value="">All</option>{era_opts}</select></label>'
-         f'<label>Year <select id="year"><option value="">All</option>{opts}</select></label>{tag_picker}'
+         f'<div class="filters"><label class="era">Era <select id="era"><option value="">All</option>{era_opts}</select></label>'
+         f'{tag_picker}'     # no Year filter (owner, 4 Dec 2026: not that interesting)
          '</div><div id="chips" class="chips" hidden></div>'
          '<p id="count" class="count" aria-live="polite"></p></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
@@ -432,7 +437,7 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '<footer class="wrap foot"><a href="sources.html">Sources</a><span class="sep" aria-hidden="true"> · </span>'
          '<a href="events.html">Events</a><span class="sep" aria-hidden="true"> · </span>'
          '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
-         '<script src="site.js" defer></script></body></html>')
+         f'<script src="{asset("site.js")}" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
 
 # --- how the notes were found (the same text as the plain page) ---
