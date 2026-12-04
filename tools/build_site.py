@@ -267,8 +267,10 @@ def event_row(e):
     own = [x for x in ls if not x[0]]
     ls = own + [x for x in ls if x[0]]
     # a list by profession shows every profession, the ones with no thread too (owner, 2 Dec 2026)
+    # "The note in 14.2.1", "The thread"...; a site's own address stays as written (code review of #6: "Ao-universe.com")
+    def label(u): w = what(u); return w[0].upper() + w[1:] if w.startswith('the ') else w
     item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '')
-                      + (f'<a href="{esc(x[1])}">{esc(what(x[1])[0].upper() + what(x[1])[1:])}</a></li>' if not x[0] else
+                      + (f'<a href="{esc(x[1])}">{esc(label(x[1]))}</a></li>' if not x[0] else
                          f'<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">· {x[2]} posts</span></li>'))
     rows_ = [item(x) for x in ls]
     if all(x[3] in PROF for x in ls):
