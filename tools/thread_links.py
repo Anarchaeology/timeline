@@ -54,9 +54,16 @@ if os.path.exists(_ann) and '612052' not in pages:
     pages['612052'].append((1, _ann, 'https://web.archive.org/web/20140831015512/http://forums.anarchy-online.com/showthread.php?t=612052'))
 # threads saved whole or in part by other research, page by page as <folder>/p<n>.html: Lilgatester's 6-slot belt
 # (560681); Nichi's level 60 Slayerdroid (371994: pages 1, 5 and 6 only, from the 2025, 2013 and 2016 copies; the 2006
-# copies of pages 2-4 are forum error pages)
+# copies of pages 2-4 are forum error pages); 16.0's green grass (412347 whole; 412357 page 1 of 10) and AO-Universe's
+# recruiting thread (411508, page 1 of 3, the only page saved), and the January 2011 GM incident's threads (585947, the
+# forum copy of Friday with Means of 7 Jan 2011, all 7 pages; 585852, whole), from the 2025 copies
 EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester'),
-         '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible')}
+         '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible'),
+         '412347': ('events/grass/412347', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
+         '412357': ('events/grass/412357', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412357-Feedback-Thread-Ground-Textures-Upgade'),
+         '411508': ('events/aou/411508', 'https://web.archive.org/web/20250518123037/https://forums-archive.anarchy-online.com/showthread.php?411508-Project-AO-Universe!'),
+         '585947': ('events/gm2011/585947', 'https://web.archive.org/web/20250527081759/https://forums-archive.anarchy-online.com/showthread.php?585947-Friday-with-Means-January-7th-2011-Unplanned-But-Exciting-Event'),
+         '585852': ('events/gm2011/585852', 'https://web.archive.org/web/20250530091301/https://forums-archive.anarchy-online.com/showthread.php?585852-Can-t-attack-anything-since-hack-action')}
 for tid, (folder, wb) in EXTRA.items():
     d = os.path.join(harvest, folder)
     for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
