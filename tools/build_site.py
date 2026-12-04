@@ -11,11 +11,15 @@ from html.parser import HTMLParser
 harvest, out = sys.argv[1], sys.argv[2]
 import hashlib
 def asset(name):
-    """A hand-written script's address with its own content's hash, so a browser holding the old one fetches the new one
-    the moment it changes, never runs an old script against a new page (owner, 4 Dec 2026: the Year filter's removal
-    broke a cached site.js)."""
+    """A hand-written file's address with its own content's hash (site.css, site.js, version.js), so a browser holding
+    the old one fetches the new one the moment it changes, never an old script or stylesheet against a new page (owner,
+    4 Dec 2026: the Year filter's removal broke a cached site.js). Line endings don't count, so a Windows checkout that
+    holds the files with CRLF hashes them the same. Missing: the build stops."""
     p = os.path.join(out, name)
-    return name + ('?v=' + hashlib.sha1(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else '')
+    if not os.path.exists(p): sys.exit(f'build_site.py: stopped, {p} is missing (written by hand, kept in git)')
+    with open(p, 'rb') as f: data = f.read().replace(b'\r\n', b'\n')
+    return name + '?v=' + hashlib.sha1(data).hexdigest()[:8]
+ASSET = {n: asset(n) for n in ('site.css', 'site.js', 'version.js')}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from inputs import need
 need(harvest, 'tags')
@@ -111,7 +115,7 @@ def head(title, depth, extra=''):
     up = '../' * depth
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{esc(title)}</title>{preview(title)}<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
-            f'<link rel="stylesheet" href="{up}site.css">{extra}</head>')
+            f'<link rel="stylesheet" href="{up}{ASSET["site.css"]}">{extra}</head>')
 # The masthead, the same in every section of the site: the logo two lines tall, beside the trail and the page's name,
 # then one line under it (owner, 3 Dec 2026). Site-relative links, so a local preview of the whole site stays local.
 def masthead(name, line, more=''):
@@ -216,7 +220,7 @@ for v in ALL:
            + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
            + f'</div>{evs}{nav}</div></header>')
     page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
-            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../{asset('version.js')}" defer></script></body></html>')
+            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
 # --- the landing page: the timeline, rendered here; site.js filters, searches and opens versions in place ---
@@ -437,7 +441,7 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '<footer class="wrap foot"><a href="sources.html">Sources</a><span class="sep" aria-hidden="true"> · </span>'
          '<a href="events.html">Events</a><span class="sep" aria-hidden="true"> · </span>'
          '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
-         f'<script src="{asset("site.js")}" defer></script></body></html>')
+         f'<script src="{ASSET["site.js"]}" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
 
 # --- how the notes were found (the same text as the plain page) ---
@@ -521,7 +525,7 @@ shutil.copyfile(os.path.join(harvest, 'plain', 'copies.csv'), os.path.join(out, 
 # the page for an address that isn't there. GitHub Pages serves it at whatever address was asked for, so its links are
 # absolute: the section lives at /timeline/
 open(os.path.join(out, '404.html'), 'w', encoding='utf-8', newline='\n').write(
-    head('Page not found - Timeline - Anarchaeology', 0).replace('href="site.css"', 'href="/timeline/site.css"')
+    head('Page not found - Timeline - Anarchaeology', 0).replace('href="site.css', 'href="/timeline/site.css')
     + '<body class="prose">' + text_top('Page not found', 'There is no page at this address. <a href="/timeline/">Back to the Timeline</a>', '/timeline/')
     + '</body></html>')
 # every line the notes show joined into the one before, or split into several items (plain_pages.tidy), for review:
