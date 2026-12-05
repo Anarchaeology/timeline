@@ -231,7 +231,7 @@ for v in ALL:
            + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
            + f'</div>{nav}</div></header>')
     page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
-            + f'<body class="version">{bar}<main class="wrap">{evs}<div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
+            + f'<body class="version">{bar}<main class="wrap">{evs}<div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
 # --- the landing page: the timeline, rendered here; site.js filters, searches and opens versions in place ---

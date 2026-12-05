@@ -56,3 +56,25 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   });
 })();
+
+// Once the page's own header has scrolled away, a slim bar pinned to the top keeps the version, its date and the ← →
+// links in reach (owner, 5 Dec 2026: in place of the links at the foot of the page). The header itself never moves
+// or changes size, so nothing on the page jumps as the bar comes and goes.
+(() => {
+  const bar = document.querySelector('header.bar'), nav = bar && bar.querySelector('.prevnext');
+  if (!bar || !nav || !('IntersectionObserver' in window)) return;
+  const prev = nav.querySelector('a[rel=prev]'), next = nav.querySelector('a[rel=next]');
+  const page = bar.querySelector('.masthead .page'), date = bar.querySelector('.masthead .date');
+  const day = date && date.firstChild && date.firstChild.nodeType === 3 ? date.firstChild.textContent.trim() : '';
+  const link = a => { if (!a) return '<span></span>'; const c = a.cloneNode(true); c.removeAttribute('rel'); return c.outerHTML; };
+  const mini = document.createElement('div');
+  mini.className = 'minibar';
+  mini.innerHTML = `<div class="wrap"><span class="mp">${link(prev)}</span>`
+    + `<a class="mv" href="#" title="Back to the top">${page ? page.textContent : ''}${day ? `<span class="md"> · ${day}</span>` : ''}</a>`
+    + `<span class="mn">${link(next)}</span></div>`;
+  const show = on => { mini.classList.toggle('on', on); mini.inert = !on; on ? mini.removeAttribute('aria-hidden') : mini.setAttribute('aria-hidden', 'true'); };
+  show(false);
+  mini.querySelector('.mv').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.append(mini);
+  new IntersectionObserver(([e]) => show(!e.isIntersecting)).observe(bar);
+})();
