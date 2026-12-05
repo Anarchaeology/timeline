@@ -40,7 +40,12 @@ def md_plain(t):
 def snippet(v):
     j = P.J[v]
     own = [n for n in j['notes'] if not n['filed'].startswith('dated update')]
-    if own:
+    C = P.CLEAN.get(v, {})
+    first = next((k + 1 for k, n in enumerate(j['notes']) if not n['filed'].startswith('dated update')), None)
+    if own and first in C:      # the cleaned notes: its shown lines, headings included, as the page shows them
+        items = [md_plain(r['text'].replace('\\*', '\x00')).replace('\x00', '*') for r in C[first]['rows'] if r['kind'] != 'x']
+        s = ' · '.join(x for x in items[:3] if len(x) > 3)
+    elif own:
         text = own[0]['text'].split('\n')[P.lead_lines(own[0]['text'], v, own[0]['date']):]      # without Funcom's "Patch Date: ..."
         items = [md_plain(r[3]) for r in P.tidy('\n'.join(text)) if r[3].strip()]      # as the notes show
         s = ' · '.join(x for x in items[:3] if len(x) > 3)
@@ -172,6 +177,43 @@ BADGE = {'page': 'No notes', 'line': 'Not released'}
 def own_notes(v): return any(not n['filed'].startswith('dated update') for n in P.J[v]['notes'])
 
 ALL = [v for v in P.order if v in P.PAGE]
+
+# --- the cleaned notes say what Funcom's say (owner, 5 Dec 2026): each cleaned line's words, joined lines and parts
+# together, are the scraped line's words, apart from the corrections listed in clean/corrections.tsv (version, line,
+# before, after, kind, decision; only "accepted" ones count). Capitals, punctuation, marks and link addresses aside.
+def _words(t):
+    t = re.sub(r'\]\([^)]*\)', ' ', t)
+    t = re.sub(r'":(?:https?:|email:|/)\S+', ' ', t)
+    t = re.sub(r'https?://\S+', ' ', t)
+    return re.findall(r'[a-z0-9]+', t.lower())
+_corr = os.path.join(harvest, 'notes', 'clean', 'corrections.tsv')
+CORR = collections.defaultdict(list)
+if os.path.exists(_corr):
+    for r in csv.DictReader(open(_corr, encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
+        if r.get('decision') == 'accepted': CORR[(r['version'], r['line'])].append((r['before'], r['after']))
+_bad = []
+for v, sets in P.CLEAN.items():
+    if v not in P.J: _bad.append(f'{v}: a cleaned file for a version with no notes'); continue
+    for si, C in sets.items():
+        if si > len(P.J[v]['notes']): _bad.append(f'{v} set {si}: no such set'); continue
+        # the set's words in order, the scraped lines (less their list marks, with the accepted corrections) against
+        # the cleaned lines: a sentence's end that moved to the line before (11.1's 1/26) still lines up
+        raw = P.J[v]['notes'][si - 1]['text'].split('\n')
+        want, where = [], []
+        for k, l in enumerate(raw):
+            t = re.sub(r'^\s*' + P.MARK.pattern, '', l.strip())
+            for b, a in CORR.get((v, f'{si}/{k + 1}'), []): t = t.replace(b, a)
+            w = _words(t); want += w; where += [f'{si}/{k + 1}'] * len(w)
+        got = [x for r in C['rows'] for x in _words(r['text'].replace('\\*', ' '))]
+        if got != want:
+            k = next((i for i, (x, y) in enumerate(zip(got, want)) if x != y), min(len(got), len(want)))
+            at = where[min(k, len(where) - 1)] if where else f'{si}/?'
+            _bad.append(f'{v} near {at}: the cleaned words differ from the scraped ones: '
+                        f'{" ".join(got[max(0, k - 3):k + 6])!r} / {" ".join(want[max(0, k - 3):k + 6])!r}')
+if _bad:
+    print('\n'.join(_bad[:40]))
+    sys.exit(f'build_site.py: {len(_bad)} cleaned lines don\'t match the notes (HARVEST/notes/clean)')
+print('cleaned notes: checked against the scraped words,', sum(len(C['rows']) for sets in P.CLEAN.values() for C in sets.values()), 'lines')
 # an event follows a row with a page of its own, the page that lists it (code review of #10: a row shown only as a
 # line would leave it on no page, and the events page linking to a page never written)
 _nopage = [f"{e['marker']} (after {a})" for a, es in EV_AFTER.items() if a and a not in ALL for e in es]
@@ -578,6 +620,19 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
             _rep = P.REPEATS.get(v) if si == 1 and not _later else None
             _from = (P.lead_lines(n['text'], v, n['date']) + _rep[0]) if _rep else None     # where the repeat starts
             _sec = ''
+            C = P.CLEAN.get(v, {}).get(si)
+            if C:      # the cleaned notes: each line's kind is written down, nothing to work out
+                for r in C['rows']:
+                    if r['kind'] == 'x': continue
+                    if r['kind'] == 'h': _sec = md_plain(r['text']); continue
+                    text = md_plain(r['text'].replace('\\*', '\x00')).replace('\x00', '*')
+                    _part = 'later update' if _later else 'notes'
+                    _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'] if C['title'] else '', _sec, r['id'], text,
+                                 '; '.join(sorted(LABEL.get(k, k) for k in _st.get(r['id'], ()))), P.place(_src)[1], _src.get('url', ''),
+                                 _comb, f'https://anarchaeology.github.io/timeline/v/{v}.html#{r["id"]}'])
+                    _rows += 1
+                    if _part == 'notes': _count[v] += 1
+                continue
             for ln, _ind, _item, words, part, also, _took in P.tidy(n['text']):
                 if not words.strip(): continue
                 h = None if _item else _heading(words)
