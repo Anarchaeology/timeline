@@ -72,7 +72,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 13.9,live,2002-02-28,the day Funcom put the patch on its download server,yes,6,,,,https://anarchaeology.github.io/timeline/v/13.9.html
 13.9.1,live,2002-03-06,the day Funcom put the patch on its download server,yes,2,,,,https://anarchaeology.github.io/timeline/v/13.9.1.html
 13.9.2,live,2002-03-20,the day Funcom put the patch on its download server,yes,7,yes,,,https://anarchaeology.github.io/timeline/v/13.9.2.html
-14.0,live,2002-04-10,the day players reported it going up,yes,58,,,,https://anarchaeology.github.io/timeline/v/14.0.html
+14.0,live,2002-04-10,the day players reported it going up,yes,57,,,,https://anarchaeology.github.io/timeline/v/14.0.html
 14.0.4,test build,,,no,0,,14.0,Test-server build before 14.0 went live; never live under this number.,https://anarchaeology.github.io/timeline/v/14.0.html
 14.0.5,test build,,,no,0,,14.0,Test-server build before 14.0 went live; never live under this number.,https://anarchaeology.github.io/timeline/v/14.0.html
 14.1,live,2002-04-17,the day Funcom put the patch on its download server,yes,3,,,,https://anarchaeology.github.io/timeline/v/14.1.html
@@ -243,8 +243,8 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.2.1,live,2009-10-14,the day Funcom posted the notes,yes,9,,,,https://anarchaeology.github.io/timeline/v/18.2.1.html
 18.2.2,live,2009-10-14,the day Funcom posted the notes,yes,16,,,,https://anarchaeology.github.io/timeline/v/18.2.2.html
 18.2.3,live,2009-10-20,the day Funcom posted the notes,yes,4,,,,https://anarchaeology.github.io/timeline/v/18.2.3.html
-18.3,live,2009-11-17,the day Funcom posted the notes,yes,30,,,,https://anarchaeology.github.io/timeline/v/18.3.html
-18.3.1,live,2009-12-14,the day Funcom posted the notes,yes,45,yes,,,https://anarchaeology.github.io/timeline/v/18.3.1.html
+18.3,live,2009-11-17,the day Funcom posted the notes,yes,27,,,,https://anarchaeology.github.io/timeline/v/18.3.html
+18.3.1,live,2009-12-14,the day Funcom posted the notes,yes,18,yes,,,https://anarchaeology.github.io/timeline/v/18.3.1.html
 18.3.2,live,2010-05-04,the day Funcom posted the notes,yes,32,,,,https://anarchaeology.github.io/timeline/v/18.3.2.html
 18.3.3,live,2010-05-05,the day Funcom posted the notes,yes,7,,,,https://anarchaeology.github.io/timeline/v/18.3.3.html
 18.3.4,live,2010-05-10,the day Funcom posted the notes,yes,5,,,,https://anarchaeology.github.io/timeline/v/18.3.4.html
@@ -252,7 +252,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.3.6,live,2010-06-03,the day Funcom posted the notes,yes,11,,,,https://anarchaeology.github.io/timeline/v/18.3.6.html
 18.3.7,live,2010-06-10,the day Funcom posted the notes,yes,11,,,,https://anarchaeology.github.io/timeline/v/18.3.7.html
 18.3.8,live,2010-06-23,the day Funcom posted the notes,yes,5,,,,https://anarchaeology.github.io/timeline/v/18.3.8.html
-18.3.9,live,2010-07-13,the day Funcom put the patch on its download server,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.3.9.html
+18.3.9,live,2010-07-13,the day Funcom put the patch on its download server,no,0,,,"It came out the same day as 18.3.10, and Funcom posted one set of notes for the two, headed ""18.3.9/18.3.10 Update Notes"".",https://anarchaeology.github.io/timeline/v/18.3.9.html
 18.3.10,live,2010-07-13,worked out from several sources,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.3.10.html
 18.3.11,live,2010-08-05,the day Funcom posted the notes,yes,10,yes,,,https://anarchaeology.github.io/timeline/v/18.3.11.html
 18.3.12,live,2010-08-17,the day Funcom posted the notes,yes,11,,,,https://anarchaeology.github.io/timeline/v/18.3.12.html

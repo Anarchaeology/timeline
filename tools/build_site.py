@@ -207,6 +207,13 @@ def letters_html(v):
     li = lambda r: (f'<li><a href="{esc(("../" + r["link"]) if r["link"].startswith("t/") else r["link"])}">{esc(r["title"])}</a> '
                     f'<span class="why">{"by " if r["how"].startswith(("first saved", "month")) else ""}{esc(nice(r["date"]))}</span></li>')
     return f'<section class="forum-links"><h2>From the developers</h2><ul>{"".join(li(r) for r in ls)}</ul></section>'
+# the timeline's foot: the two pages on where it all comes from, the Timeline forum, and the source code on GitHub, with
+# the arrow the site uses for a link that leaves it (owner, 5 Dec 2026: on the timeline itself, not its other pages)
+def foot(up=''):
+    sep = '<span class="sep" aria-hidden="true"> · </span>'
+    return (f'<footer class="wrap foot"><a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
+            f'<a href="{up}forum/index.html">Timeline forum</a>{sep}'
+            '<a href="https://github.com/Anarchaeology/timeline">GitHub<span aria-hidden="true"> ↗</span></a></footer>')
 # the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the header's links and the
 # pinned bar's do (the bar's copies have no rel, so these find the header's); not with a modifier key held, and not
 # while typing in a box
@@ -528,7 +535,7 @@ def shown_tags(v):
         if ts: out[el] = ts
     shown_ids = {k.split('.')[0] for k in out}
     for sl, ts in have.items():          # a line on no element of its own (a preamble the timeline hides) keeps its tags
-        if sl not in shown_ids: out.setdefault(sl, ts)
+        if sl not in shown_ids and sl not in P.DROPPED.get(v, ()): out.setdefault(sl, ts)     # (not one dropped as a repeat)
     return out
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -538,12 +545,13 @@ json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for
 # the source broke over two lines is one row, items run together on one line are rows of their own, "1/29.2"), with
 # the id of its link ("1/23": set 1, line 23) and the page's own tags for it. A short bold line is a heading: not a row,
 # but the "section" of the lines under it; a bold sentence is a row like any other (code review of #11). "source" is the
-# copy the text was taken from. Funcom's list that only repeats another version's notes (17.5.1) is marked as such.
-_HEAD = re.compile(r'\*\*([^*]+?)\*\*:?')
+# copy the text was taken from. The part of Funcom's list that only repeats another version's notes (17.5.1, 18.3.1) is
+# left out, as on the page.
+_HEAD = re.compile(r'\*\*([^*]+?)\*\*:?|\*([^*]+?)\*:?')
 def _heading(words):
     m = _HEAD.fullmatch(words.strip())
     if not m: return None
-    h = m.group(1).strip().rstrip(':').strip()
+    h = (m.group(1) or m.group(2)).strip().rstrip(':').strip()
     return h if len(h) <= 70 and not re.search(r'[.!?]$', h) else None
 def _plain(words):
     t = md_plain(words)
@@ -573,7 +581,8 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
                 text = _plain(words)
                 if not text: continue
                 lid = f'{si}/{ln + 1}' + (f'.{part}' if part > 1 else '')
-                _part = ('later update' if _later else f'repeat of {_rep[1]}' if _rep and ln >= _from else 'notes')
+                if _rep and ln >= _from: continue          # the repeat of another version's notes: not shown, not a row
+                _part = 'later update' if _later else 'notes'
                 _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'], _sec, lid, text,
                              '; '.join(sorted(LABEL.get(k, k) for k in _st.get(lid, ()))), P.place(_src)[1], _src.get('url', ''),
                              _comb, f'https://anarchaeology.github.io/timeline/v/{v}.html#{lid}'])
@@ -623,10 +632,7 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '</div><div id="chips" class="chips" hidden></div>'
          '<p id="count" class="count" aria-live="polite"></p></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
-         # the two pages on where it all comes from, side by side at the foot (owner, 1 Dec 2026: unobtrusive)
-         '<footer class="wrap foot"><a href="sources.html">Sources</a><span class="sep" aria-hidden="true"> · </span>'
-         '<a href="events.html">Events</a><span class="sep" aria-hidden="true"> · </span>'
-         '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
+         + foot() +      # (the two pages on where it all comes from: owner, 1 Dec 2026, unobtrusive; the forum: 2 Dec)
          f'<script src="{ASSET["site.js"]}" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
 

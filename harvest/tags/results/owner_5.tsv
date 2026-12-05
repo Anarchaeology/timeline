@@ -32,7 +32,7 @@ id	family	value	confidence	kind	reason
 17.0/1/17	pvp	PvP	sure	rewards	owner (review fixes): Victory Points are a PvP reward
 18.3.8/1/4	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
 14.8/1/81	armor	Armor	sure	social	owner (review fixes): sunglasses and headwear
-18.3.9/1/5	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
+gone:18.3.9/1/5	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
 18.3.10/1/5	armor	Armor	sure	social	owner (review fixes): sunglasses are social clothing
 18.8.15/1/48	pets	Pets	sure	pet	owner (review fixes): Rihwen, the Meta-Physicist pet
 18.8.15/1/49	pets	Pets	sure	pet	owner (review fixes): Rihwen, the Meta-Physicist pet

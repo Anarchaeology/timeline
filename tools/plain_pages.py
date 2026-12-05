@@ -164,6 +164,7 @@ def text_html(text, date='', at=None):
             TIDIED[(SHOWING[0], lid)] = ('; '.join([f'joined {at[0]}/{at[1] + x}' for x in also]
                                                    + [f'the start of {at[0]}/{at[1] + x} joined' for x in took]
                                                    + ([f'part {part} of {lid.split(".")[0]}'] if part > 1 else [])), re.sub(r'\*\*', '', l))
+        l = re.sub(r'^\*([^*]+)\*(:?)$', r'**\1**\2', l)        # a heading in single asterisks (18.3's "*The Mail System*")
         body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l))
         # the launcher's own link markup ("here":http://...): a link to the Wayback Machine's copy nearest the notes'
         # date (the pages it names are gone), else just its words ("player feedback":email:..., relative links)
@@ -239,8 +240,9 @@ OTHER_UPDATE = 'Another copy of this update, which differs'
 EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
 # a version whose notes go on to repeat another version's: how many of its own lines come first, and whose notes the
 # rest repeats (content audit; owner, 1 Dec 2026: the launcher lists 17.5's whole content list under 17.5.1's two fixes)
-REPEATS = {'17.5.1': (2, '17.5')}
+REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3')}       # (18.3.1: owner, 5 Dec 2026)
 REPEAT_NOTE = "The rest of Funcom's list repeats the notes of {v}"
+DROPPED = {}         # version -> the ids of the lines left out as a repeat (build_site.py: no tags, no rows for them)
 TEST_HEAD = 'Test builds'
 
 PAGE_TOP = ('<!doctype html><meta charset="utf-8"><title>{title}</title><link rel="stylesheet" href="plain.css">'
@@ -340,12 +342,12 @@ def version_body(v):
         lines = n['text'].split('\n')
         if k: h += '<div class="pre">' + text_html('\n'.join(lines[:k]), n['date'] or j['date'], (SN[id(n)], 1)) + '</div>'
         rep = REPEATS.get(v) if i == 0 and not copy else None
-        if rep:           # the version's own lines, then the rest of Funcom's list folded away as a repeat
-            m = k + rep[0]
+        if rep:           # the version's own lines, then a line pointing to the version the rest of Funcom's list repeats
+            m = k + rep[0]  # (owner, 5 Dec 2026: the repeat is dropped, not folded away, so it isn't searched or tagged twice)
             o.append(funcom(h + text_html('\n'.join(lines[k:m]), n['date'] or j['date'], (SN[id(n)], k + 1))))
-            summ = REPEAT_NOTE.format(v=rep[1]); note('repeat of another version', v, summ)
-            o.append(f'<details class="other"><summary>{esc(summ)}</summary>'
-                     + funcom(text_html('\n'.join(lines[m:]), n['date'] or j['date'], (SN[id(n)], m + 1))) + '</details>')
+            summ = REPEAT_NOTE.format(v=f'[{rep[1]}]({rep[1]})'); note('repeat of another version', v, summ)
+            o.append(f'<p class="match">{line_html(summ)}.</p>')
+            DROPPED[v] = {f'{SN[id(n)]}/{x + 1}' for x in range(m, len(lines))}
         else:
             o.append(funcom(h + text_html('\n'.join(lines[k:]), n['date'] or j['date'], (SN[id(n)], k + 1))))
         o.append(source_line(n['sources'], n))
@@ -438,7 +440,8 @@ SOURCES = [
           "the only record of what went live (12.5 and 12.6). Also left out: Funcom's German translations of the notes, and its forum posts announcing downtime."),
     ('h2', 'Every copy'),
     ('p', 'Every copy of the notes shown here, with its date and link where known, is listed in [copies.csv](copies.csv), '
-          'for anyone who wants to check the work.'),
+          'for anyone who wants to check the work. Every line of the notes is also in one table, [notes.csv](data/notes.csv), '
+          'and every version in [versions.csv](data/versions.csv).'),
 ]
 o = [PAGE_TOP.format(title='How these notes were found')]
 for tag, t in SOURCES:

@@ -44,7 +44,7 @@ and items run together on one line are rows of their own. Written by `tools/buil
 | `version` | the version number, as the site names it (`12.6.2`) |
 | `date` | the version's date (`YYYY-MM-DD`) |
 | `date_how` | how that date is known, in words ("the day Funcom put the patch on its download server"; "estimate: on or before…") |
-| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own; `repeat of X` for the part of Funcom's list that only repeats version X's notes (17.5.1) |
+| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own. Where Funcom's list for a version goes on to repeat another version's notes (17.5.1 repeats 17.5, 18.3.1 repeats 18.3), the repeat is left out, here and on the page |
 | `part_date` | a later update's own date |
 | `set_heading` | the heading Funcom gave the notes ("Changes from 12.5-12.6") |
 | `section` | the heading inside the notes that the line falls under ("Pet changes"); a heading is not a row of its own |
@@ -79,8 +79,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 ## Things to know before drawing conclusions
 
 - **Counting changes per version: filter on `part`.** `notes` rows are the version's own; `later update` rows came
-  while it was live, without a number; `repeat of 17.5` rows (82 under 17.5.1) are 17.5's changes again and would be
-  counted twice. Funcom also sometimes listed the same change twice in one list (15.4's "The Battlegroup Heal 3
+  while it was live, without a number. Funcom also sometimes listed the same change twice in one list (15.4's "The Battlegroup Heal 3
   action icon…" at 1/110 and 1/173); to count changes rather than lines, drop rows of a version with identical text.
 - **The text is Funcom's words, as saved**, typos included, but arranged as the site shows it: lines are joined and split
   as described above, and for the versions marked `combined`, the note was put together by hand from several copies,
