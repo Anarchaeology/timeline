@@ -10,7 +10,7 @@ To answer a question about the game's history, start from the data files below r
 |---|---|
 | `docs/data/versions.csv` | **Every version number, one row each:** the 357 on the timeline with their dates, and the test builds and numbers that never went live. The place to list patches or find a date. |
 | `docs/data/notes.csv` | **Every line of every version's notes, one row each.** The place to search, filter or count changes. |
-| `harvest/inventory/events.tsv` and `event_sources.tsv` | The timeline's events (described below). |
+| `harvest/inventory/events.tsv` and `event_sources.tsv` | The timeline's events, and each one's published note (described below). |
 | `harvest/notes/versions/<version>.json` | One file per version: its date and how it was worked out, its notes, and every copy found (with links). |
 | `docs/copies.csv` | Every copy of the notes that was found, with its date and link. |
 
@@ -63,16 +63,16 @@ and items run together on one line are rows of their own. Written by `tools/buil
 | Column | Meaning |
 |---|---|
 | `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
-| `after` | the version it follows on the timeline; its version page lists it (with what happened while that version was live) |
+| `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (`versions.csv` and the events page both show it) |
 | `page` | the version it came with, where it did (a dungeon opening with a patch); empty for most others |
 | `certainty` | how firm the date is: `firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
 | `marker` | the event's name, as on the timeline: **the key that joins the files** |
-| `sources` | research notes on where it came from (not published as such) |
+| `sources` | private research notes on where it came from: not the published note, which is in `event_sources.tsv` |
 | `link` | the one page the timeline row links, where it has one |
 | `kind` | `staff` for changes in Funcom's staff; empty for the rest |
 
-`harvest/inventory/event_sources.tsv` (`marker`, `sources`) holds each event's note as the events page publishes it,
-in Markdown with links; `event_threads.tsv` lists the forum threads linked from events (column `event` is the marker).
+`harvest/inventory/event_sources.tsv` (`marker`, `sources`) holds each event's **published note**, as the events page
+shows it, in Markdown with links (its column is also called `sources`, but this is the public text); `event_threads.tsv` lists the forum threads linked from events (column `event` is the marker).
 An event's place on the events page is `events.html#<id>`, the id being its marker in lower case with every run of
 other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/build_site.py`, `ev_slug`).
 
@@ -80,7 +80,8 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 
 - **Counting changes per version: filter on `part`.** `notes` rows are the version's own; `later update` rows came
   while it was live, without a number; `repeat of 17.5` rows (82 under 17.5.1) are 17.5's changes again and would be
-  counted twice.
+  counted twice. Funcom also sometimes listed the same change twice in one list (15.4's "The Battlegroup Heal 3
+  action icon…" at 1/110 and 1/173); to count changes rather than lines, drop rows of a version with identical text.
 - **The text is Funcom's words, as saved**, typos included, but arranged as the site shows it: lines are joined and split
   as described above, and for the versions marked `combined`, the note was put together by hand from several copies,
   with lines that only repeat others (or never went live) left out. `harvest/inventory/combined_notes.json` holds each
