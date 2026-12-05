@@ -1,7 +1,7 @@
 id	family	value	confidence	kind	reason
 11.3/1/6	tradeskills	Tradeskills	unsure	skill	Ability IP costs; trade skills named only as an example of skill hobbies
 11.5.5/1/3	tradeskills	Tradeskills	sure	process	Implant and weapon tradeskills work as intended
-12.5/2/9	tradeskills	Tradeskills	sure	skill	Seburo weapons no longer need Mechanical Engineering to use
+12.5/1/37	tradeskills	Tradeskills	sure	skill	Seburo weapons no longer need Mechanical Engineering to use
 12.8/1/59	tradeskills	Tradeskills	sure	skill	Trader Computer Literacy buffs made self-only
 12.8/1/64	tradeskills	Tradeskills	sure	process	New nano crystals obtainable through tradeskills
 12.8/1/67	tradeskills	Tradeskills	sure	process	Tradeskill processes for all nano crystals added
@@ -129,8 +129,8 @@ id	family	value	confidence	kind	reason
 18.1.2/1/6	tradeskills	Tradeskills	unsure	skill	Unlearning device sold by high Computer Literacy professions (shop price)
 18.1.2/1/15	tradeskills	Tradeskills	likely	materials	Kyr'Ozch Bio-Materials given distinct icons
 18.1/1/29	tradeskills	Tradeskills	sure	process	Tradeskills to improve Xan weapons; components in tradeskill shops
-18.3.1/1/20	tradeskills	Tradeskills	sure	materials	Sector 10 tradeskill item drop rate restored
-18.3.1/2/22	tradeskills	Tradeskills	sure	materials	Sector 10 tradeskill item drop rate restored
+gone:18.3.1/1/20	tradeskills	Tradeskills	sure	materials	Sector 10 tradeskill item drop rate restored
+18.3.1/1/22	tradeskills	Tradeskills	sure	materials	Sector 10 tradeskill item drop rate restored
 18.3.10/1/4	tradeskills	Tradeskills	sure	process	Tradeskills for Alien Invasion social clothing still need the expansion
 18.3.12/1/9	tradeskills	Tradeskills	unsure	process	Daily mission Combined Info Tool requirements lowered; may be a combined item
 18.3.13/1/6	tradeskills	Tradeskills	sure	process	Tradeskill requirements to make Sector 10 boss patterns reduced
@@ -139,13 +139,13 @@ id	family	value	confidence	kind	reason
 18.3.7/1/8	tradeskills	Tradeskills	sure	skill	Composite tradeskill nanos added to shops
 18.3.8/1/2	tradeskills	Tradeskills	likely	materials	Components for a new player city building
 18.3.9/1/4	tradeskills	Tradeskills	sure	process	Tradeskills for Alien Invasion social clothing still need the expansion
-18.4.11/1/8	tradeskills	Tradeskills	likely	skill	Research Attunement Device - Tradeskills added
-18.4.11/2/10	tradeskills	Tradeskills	likely	skill	Research Attunement Device - Tradeskills added
+gone:18.4.11/1/8	tradeskills	Tradeskills	likely	skill	Research Attunement Device - Tradeskills added
+18.4.11/1/9	tradeskills	Tradeskills	likely	skill	Research Attunement Device - Tradeskills added
 18.4.13/1/16	tradeskills	Tradeskills	sure	process	New MA weapon and tradeskill added
 18.4.13/1/17	tradeskills	Tradeskills	sure	tools	Ancient novictum refiner tradeable again
 18.4.14/1/9	tradeskills	Tradeskills	sure	process	Shade Spirits can be combined with Xan Beta Symbiants
-18.4.5/2/4	tradeskills	Tradeskills	sure	process	Items tradeskilled with a screwdriver to wear in shoulder slots
-18.4.6/1/14	tradeskills	Tradeskills	sure	process	Holiday Hovering Lantern tradeskilled for the shoulder slot
+18.4.5/1/4	tradeskills	Tradeskills	sure	process	Items tradeskilled with a screwdriver to wear in shoulder slots
+18.4.6/1/15	tradeskills	Tradeskills	sure	process	Holiday Hovering Lantern tradeskilled for the shoulder slot
 18.4.8/1/17	tradeskills	Tradeskills	sure	process	Old stims and rechargers tradeskilled into new ones
 18.4.8/1/18	tradeskills	Tradeskills	sure	tools	Ancient Novictum Refiner sold by Yutto tool vendors or from a quest
 18.4.8/1/19	tradeskills	Tradeskills	sure	process	Feedback when tradeskilling a stack

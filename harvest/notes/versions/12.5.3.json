@@ -9,7 +9,7 @@
   {
    "heading": "Changes from 12.5.2-12.5.3",
    "date": "2001-09-07",
-   "text": "**Stability**\n- Fixed a server crash\n- Optimized server side memory usage",
+   "text": "**Stability**\n- Fixed a server crash\n- Optimized server side memory usage\n- Prevents timewarps.",
    "filed": "named",
    "build": "",
    "sources": [
@@ -20,42 +20,42 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml"
     }
-   ]
-  },
-  {
-   "heading": "Changes from 12.52.1-12.53",
-   "date": "",
-   "text": "more server stability\nprevents timewarps",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "Combined with Funcom's notes for 12.53, which add one line: {set:2}.",
+   "combined_from": [
     {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
-     "date": "2003-01-12",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
-     "date": "2007-05-16",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
-     "date": "2001-12-27",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
-     "date": "2002-06-02",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+     "set": 2,
+     "heading": "Changes from 12.52.1-12.53",
+     "sources": [
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+       "date": "2003-01-12",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+       "date": "2007-05-16",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+       "date": "2001-12-27",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+       "date": "2002-06-02",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      }
+     ]
     }
    ]
   }

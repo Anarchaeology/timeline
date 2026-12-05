@@ -5,7 +5,7 @@ id	family	value	confidence	kind	reason
 11.3/1/29	implants	Implants & symbiants	sure	implant	Time to swap implants in the stationary implant enabler
 11.3/1/66	implants	Implants & symbiants	sure	implant	Bug selling worn implants
 11.5.5/1/3	implants	Implants & symbiants	sure	tradeskill	Implant tradeskills fixed
-12.6/3/5	implants	Implants & symbiants	sure	implant	Exploit related to implants
+12.6/1/31	implants	Implants & symbiants	sure	implant	Exploit related to implants
 12.8/1/73	implants	Implants & symbiants	sure	tradeskill	Source item tradeskill requirements for implants reduced
 13.2/1/3	implants	Implants & symbiants	likely	implant	Zoning bug: weapon requirements checked before implant bonuses applied
 13.6/1/74	implants	Implants & symbiants	likely	other	Stationary surgery clinic Treatment buff (used for installing implants)

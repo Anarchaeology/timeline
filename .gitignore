@@ -14,6 +14,8 @@ harvest/inventory/*
 !harvest/inventory/thread_notes.tsv
 !harvest/inventory/date_notes.tsv
 !harvest/inventory/fan_notes.json
+# one note per version, written by hand from all its copies and reviewed by the owner (extract_notes.py)
+!harvest/inventory/combined_notes.json
 # gathered by hand or by research, not rebuilt by a tool: the 2001-07 developer letters and the 18.7 rebalance candidates
 !harvest/inventory/dev_letters_extra.tsv
 !harvest/inventory/rebalance_candidates.tsv

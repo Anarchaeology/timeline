@@ -446,6 +446,7 @@ links, counts = collections.defaultdict(list), collections.Counter()
 MOVED = {}
 for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'public_lines.tsv'), encoding='utf-8'), delimiter='\t'):
     if _r['show'].startswith('under:'): MOVED[_r['version']] = _r['show'][6:]
+    elif _r['show'].startswith('on:'): MOVED[_r['version']] = _r['show'][3:]       # a number never live: its line's page
     elif _r['show'] == 'list' and _r['kind'] == 'series name':
         _m = re.search(r'\]\(([\d.]+)\)', _r['text'])
         if _m: MOVED[_r['version']] = _m.group(1)

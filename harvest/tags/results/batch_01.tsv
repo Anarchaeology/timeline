@@ -9,9 +9,9 @@ id	professions	confidence	reason
 11.3/1/54	Agent	sure	names agent change-profession nanos
 11.3/1/92	Martial Artist	unsure	Dimach: MA special
 12.2.8/1/1	Engineer;Bureaucrat	likely	trimmers are Engi/Crat robot-pet items
-12.5/3/2	Soldier	sure	names Soldier
-12.6/1/15	Bureaucrat;Trader	unsure	mind-controlled NPCs: Crat charms, Trader mind-controls
-12.6/1/23	Agent	sure	False Profession is an Agent nano
+12.5/1/67	Soldier	sure	names Soldier
+12.6/1/22	Bureaucrat;Trader	unsure	mind-controlled NPCs: Crat charms, Trader mind-controls
+12.6/1/33	Agent	sure	False Profession is an Agent nano
 12.8/1/20	Nano-Technician;Meta-Physicist	sure	names Nano-Technicians and Meta-Physicists
 12.8/1/21	Nano-Technician	sure	NT heading
 12.8/1/22	Nano-Technician	sure	names Nano-Technicians

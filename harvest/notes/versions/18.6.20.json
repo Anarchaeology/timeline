@@ -9,7 +9,7 @@
   {
    "heading": "18.6.20 Update Release Notes",
    "date": "",
-   "text": "**Seasonal Updates**\nAnarchy Online's Valentine's Day events have begun and will continue until March 1st, 2015.\n**Mission Updates**\n- Xan Reliquary - Certain loot that seemed to stop dropping, should start dropping again\n  - Guardian Spirits will now defend against player pets' attacks\n  - Higher level sided monsters should drop the correct weapons\n**Monster Updates**\n- General Kronillis, Nirtox, and Vivyan should be more generous to those strong enough to defeat them\n**Item Updates**\n- Nippy John Stilettos require Title Level 2 to wear",
+   "text": "**Seasonal Updates**\nAnarchy Online's Valentine's Day events have begun and will continue until March 1st, 2015.\n**Mission Updates**\n- Xan Reliquary - Certain loot that seemed to stop dropping, should start dropping again\n  - Guardian Spirits will now defend against player pets' attacks\n  - Higher level sided monsters should drop the correct weapons\n**Monster Updates**\n- General Kronillis, Nirtox, and Vivyan should be more generous to those strong enough to defeat them",
    "filed": "named",
    "build": "",
    "sources": [
@@ -41,21 +41,21 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
     }
-   ]
-  },
-  {
-   "heading": "",
-   "date": "",
-   "text": "Patch Date: February 11, 2015\nSeasonal Updates:\n- Anarchy Online's Valentine's Day events have begun and will continue until March 1st, 2015.\nMission Updates:\n- Xan Reliquary\n  - Certain loot that seemed to stop dropping, should start dropping again\n  - Guardian Spirits will now defend against player pets' attacks\n  - Higher level sided monsters should drop the correct weapons\nMonster Updates:\n- General Kronillis, Nirtox, and Vivyan should be more generous to those strong enough to defeat them\nEDIT: Nippy John Stiletto update will be with 18.7; it didn't make it into this patch.",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "The {set:2|copy of these notes on Funcom's forum} says the Nippy John Stiletto change didn't make it into this patch; it came with [18.7](18.7) as \"Lowered level lock for Nippy Stilettos\", so it is left out here.",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 613134 post 6203117 (Update Notes, michizure): 18.6.20 Update Release Notes",
-     "date": "2015-02-11",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250527204326/https://forums-archive.anarchy-online.com/showthread.php?613134-18-6-20-Update-Release-Notes"
+     "set": 2,
+     "heading": "",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 613134 post 6203117 (Update Notes, michizure): 18.6.20 Update Release Notes",
+       "date": "2015-02-11",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250527204326/https://forums-archive.anarchy-online.com/showthread.php?613134-18-6-20-Update-Release-Notes"
+      }
+     ]
     }
    ]
   }

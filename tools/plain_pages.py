@@ -7,11 +7,12 @@
 # Funcom's, for the owner to check: the owner reviews every kind of wording before it goes public).
 # What a version page shows:
 #   - the version and its date, with a short note on where the date comes from
-#   - its notes as Funcom wrote them: the fullest copy; another copy that differs is folded away under it
+#   - its notes as Funcom wrote them: the fullest copy; another copy that differs is folded away under it, or, where
+#     inventory/combined_notes.json has one, one note combined from all of them (owner, 5 Dec 2026)
 #   - for a list Funcom dated but didn't number, a line saying why it is on this page
 #   - later updates made while the version was live that have no version number of their own
 #   - one source line per set: the earliest copy, linked, and the other kinds of places the same text appeared
-#   - for a version without notes, its line from public_lines.tsv; test builds of it, under "Test builds"
+#   - for a version without notes, its line from public_lines.tsv (test builds are not listed: owner, 5 Dec 2026)
 # The site speaks without "we": no first person anywhere on it.
 import sys, os, re, json, html, csv, collections
 from datetime import datetime
@@ -32,6 +33,11 @@ PAGE = {v for v in order if J[v]['notes'] or LINES.get(v, {}).get('show') == 'pa
 UNDER = collections.defaultdict(list)
 for v, r in LINES.items():
     if r['show'].startswith('under:'): UNDER[r['show'][6:]].append(v)
+# a number never live (13.3, or 14.2, whose first live release was 14.2.1) has no row: its line shows under the date of
+# the first live version after it, so a reader wondering where it went finds out (owner, 5 Dec 2026)
+ON = collections.defaultdict(list)
+for v, r in LINES.items():
+    if r['show'].startswith('on:') and r['text']: ON[r['show'][3:]].append(v)
 
 launcher_title = {}
 for n in range(1, 52):
@@ -77,7 +83,7 @@ def place(s):
 
 KIND = {'launcher': "on Funcom's launcher", 'funcom': "on Funcom's website", 'forum': "on Funcom's forum",
         'grey': "in a news article on Funcom's website", 'discord': "in Funcom's Discord server", 'fansite': 'on a fan site'}
-def source_line(srcs):
+def source_line(srcs, n=None):
     groups = collections.OrderedDict()
     for s in sorted(srcs, key=lambda s: s['date'] or '9999'):
         groups.setdefault(place(s), []).append(s)
@@ -86,10 +92,24 @@ def source_line(srcs):
     when = (f", posted {nice(lead['date'])}" if lead['source'] in ('forum', 'discord') else f", as saved {nice(lead['date'])}") if lead['date'] else ''
     link = f'<a href="{esc(lead["url"])}">{esc(first_name)}</a>' if lead.get('url') else esc(first_name)
     others = {k for (k, _) in list(groups)[1:] if k != kind}
+    # a combined note (extract_notes.py, inventory/combined_notes.json): a copy that added nothing counts as a place
+    # it also appeared; one that added lines is named, linked, in the note that follows instead
+    parts = (n or {}).get('combined_from', [])
+    if parts and not n.get('combined'): others |= {place(s)[0] for p in parts for s in p['sources']} - {kind}
     also = [KIND[k] for k in KIND if k in others]
     o = f'<p class="src">Source: {link}{esc(when)}.'
     if also: o += ' Also ' + esc(', '.join(also[:-1]) + (' and ' if len(also) > 1 else '') + also[-1]) + '.'
+    if n and n.get('combined'): o += ' ' + combined_html(n)
     return o + '</p>'
+def combined_html(n):
+    """A combined note's line saying what it was made from: "{set:N}" names set N's first copy, linked;
+    "{set:N|words}" links those words to it instead."""
+    def part(m):
+        p = next(p for p in n['combined_from'] if p['set'] == int(m.group(1)))
+        s = sorted(p['sources'], key=lambda s: s['date'] or '9999')[0]
+        label = m.group(2) or place(s)[1]
+        return f'[{label}]({s["url"]})' if s.get('url') else label
+    return line_html(re.sub(r'\{set:(\d+)(?:\|([^}]*))?\}', part, n['combined']))
 
 # a source's own list marks: "- ", "-Text" (12.2.7, 15.9), "* " (17.10.2), and the sub-items under an item: "-- "
 # (18.4.5), "o " (11.1, 11.3), and "§ " under an "o " (11.3)
@@ -286,6 +306,8 @@ def version_body(v):
     if j['date']:
         o.append(f'<p class="date">{esc(nice(j["date"]))} <span class="why">({esc(date_why(v, how))})</span></p>')
         note(f'date: {LINES.get(v, {}).get("date_note") and v or how}', v, f'{nice(j["date"])} ({date_why(v, how)})')
+    for x in ON.get(v, []):
+        o.append(f'<p class="match">{line_html(LINES[x]["text"])}</p>'); note('a number never live', v, LINES[x]['text'])
     if not own and v in LINES:
         o.append(f'<p class="none">{line_html(LINES[v]["text"])}</p>')
     for i, n in enumerate(own):
@@ -318,8 +340,9 @@ def version_body(v):
                      + funcom(text_html('\n'.join(lines[m:]), n['date'] or j['date'], (SN[id(n)], m + 1))) + '</details>')
         else:
             o.append(funcom(h + text_html('\n'.join(lines[k:]), n['date'] or j['date'], (SN[id(n)], k + 1))))
-        o.append(source_line(n['sources']))
-        note('source line' + (', also' if ' Also ' in o[-1] else ''), v, re.sub(r'<[^>]+>', '', html.unescape(o[-1])))
+        o.append(source_line(n['sources'], n))
+        note('source line' + (', also' if ' Also ' in o[-1] else '') + (', combined: ' + n['combined'][:30] if n.get('combined') else ''),
+             v, re.sub(r'<[^>]+>', '', html.unescape(o[-1])))
         if copy: o.append('</details>')
     for n in builds:
         o.append(funcom(f'<h2>{esc(n["heading"] or v + "." + n["build"])}</h2>' + text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1))))
@@ -337,11 +360,8 @@ def version_body(v):
                 continue
             prev = n['heading']
             o.append(funcom(f'<h3>{esc(n["heading"])}</h3>' + text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1)))); o.append(source_line(n['sources']))
-    if UNDER.get(v):
-        o.append(f'<h2 class="later">{TEST_HEAD}</h2><ul>')
-        for t in UNDER[v]: o.append(f'<li>{esc(t)}: {line_html(LINES[t]["text"])}</li>')
-        o.append('</ul>')
-        note('test builds', v, f'{TEST_HEAD} / {UNDER[v][0]}: {LINES[UNDER[v][0]]["text"]}')
+    # (test builds, public_lines.tsv "under:", are no longer listed on the page they belong to: owner, 5 Dec 2026, the
+    # list "doesn't seem particularly useful, just confusing"; the "under:" stays so their threads go to that page)
     return o
 
 for v in order:
@@ -379,8 +399,9 @@ with open(os.path.join(out, 'copies.csv'), 'w', encoding='utf-8', newline='') as
     w.writerow(['version', 'notes heading', 'where', 'date', 'link'])
     for v in order:
         for n in J[v]['notes']:
-            for s in sorted(n['sources'], key=lambda s: s['date'] or '9999'):
-                w.writerow([v, n['heading'], place(s)[1], s['date'], s.get('url', '')])
+            for p in [n] + n.get('combined_from', []):          # (and the copies a combined note was made from)
+                for s in sorted(p['sources'], key=lambda s: s['date'] or '9999'):
+                    w.writerow([v, p['heading'], place(s)[1], s['date'], s.get('url', '')])
 SOURCES = [
     ('h1', 'How these notes were found'),
     ('p', "Funcom published Anarchy Online's patch notes in several places over the years: on its website, on the "
@@ -393,7 +414,7 @@ SOURCES = [
     ('p', "The same notes often appeared in several places, and were saved many times. Each set is shown once: from "
           "Funcom's own copy where there is one, else from the fullest. The source line under it names the earliest copy, "
           "links to a saved copy of it where one exists, and says where else the same notes appeared. Where two copies "
-          "differ, the other one is folded away beneath."),
+          "differ, the lines only one of them has are added to the one shown, and the source line says so."),
     ('h2', 'Dates'),
     ('p', "A version's date is the day it went live, as closely as the sources show: usually the day Funcom put the "
           'patch on its download server, or the day it posted the notes. Funcom\'s FTP server, ftp.funcom.com, still lists '
@@ -405,8 +426,8 @@ SOURCES = [
     ('p', 'Funcom often changed the game servers between patches without a new version number. Those changes are '
           'listed on the page of the version that was live at the time.'),
     ('h2', 'Left out'),
-    ('p', "Notes for the test server were left out, since they often changed before going live (unless they are all "
-          "there is, as for 12.6), as were Funcom's German translations of the notes, and its forum posts announcing downtime."),
+    ('p', "Notes for the test server were left out, since they often changed before going live, except where they are "
+          "the only record of what went live (12.5 and 12.6). Also left out: Funcom's German translations of the notes, and its forum posts announcing downtime."),
     ('h2', 'Every copy'),
     ('p', 'Every copy of the notes shown here, with its date and link where known, is listed in [copies.csv](copies.csv), '
           'for anyone who wants to check the work.'),
@@ -429,9 +450,9 @@ o.append('<h2>Versions without notes</h2>')
 bykind = collections.OrderedDict()
 for v in order:
     if v in LINES and LINES[v]['show'] != 'hidden': bykind.setdefault(LINES[v]['kind'], []).append(v)
-SHOWN = {'page': 'its own page', 'list': 'a line in the version list only'}
+SHOWN = {'page': 'its own page', 'list': 'a line in the version list only', 'on': "a line under the date of the next live version's page"}
 for kind, vs in bykind.items():
-    where = SHOWN.get(LINES[vs[0]]['show'], "a line on its version's page, under 'Test builds'")
+    where = SHOWN.get(LINES[vs[0]]['show'].split(':')[0], "not shown: its threads go to its version's page")
     o.append(f'<h3>{esc(kind)} ({len(vs)}): {esc(where)}</h3><table>')
     for v in vs: o.append(f'<tr><td>{vlink(v)}</td><td>{line_html(LINES[v]["text"])}</td></tr>')
     o.append('</table>')

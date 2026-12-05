@@ -1,0 +1,9 @@
+{
+ "version": "11.5.1",
+ "date": "2001-06-30",
+ "date_from": "decisions.tsv, on or before",
+ "decision": "keep: known from the next notes",
+ "note": "A live version known only from 11.5.2's notes, \"Changes from 11.5.1 to 11.5.2\" (ao.drtwister.com, saved August 2001); its own notes and date are unknown: after 11.5 (26 June 2001), on or before 11.5.2 (owner, 5 Dec 2026: a patch version gets its own row).",
+ "inventory_notes_in": "",
+ "notes": []
+}

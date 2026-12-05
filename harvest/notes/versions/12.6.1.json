@@ -1,9 +1,9 @@
 {
  "version": "12.6.1",
- "date": "2001-09-26",
- "date_from": "funcom, saved by, before 12.7",
- "decision": "test build of 12.6",
- "note": "Funcom's 12.61, a test-server step of 12.6 (rintrah, 25 Sep 2001: \"12.6 is identical with 12.63\"); its notes are shown on 12.6's page (owner, 30 Nov 2026).",
+ "date": "2001-09-24",
+ "date_from": "decisions.tsv, on or before",
+ "decision": "keep: known from the next notes",
+ "note": "The live servers' 12.6.1, known only from 12.6.2's notes, \"Changes 12.6.1-12.6.2\" (ao.stratics.com news, 24 September 2001); after 12.6 (21 September 2001). Funcom's test step 12.61 shares the number; its notes are part of 12.6's (owner, 5 Dec 2026: a patch version gets its own row).",
  "inventory_notes_in": "funcom",
  "notes": []
 }

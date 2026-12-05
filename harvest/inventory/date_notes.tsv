@@ -11,6 +11,7 @@ version	date_note
 12.4	the day of Funcom's own update about it, as a fan site copied it
 12.5	the day a fan site reported it going up
 12.5.3	the day a fan site reported it
+12.6.2	the day a fan site reported it
 12.7.1	the day a fan site reported it
 12.7.4	the day a fan site reported it
 11.0	the day beta 4 went out, which was 11.0
@@ -23,3 +24,8 @@ version	date_note
 15.0.1	the day Funcom put the patch on its download server
 15.0.4	the day a fan site reported it going up
 15.0.5	the day a fan site reported a client patch
+11.5.1	estimate: it came out on or before this day, since 11.5.2 came after it
+11.5.4	estimate: it came out on or before this day, since 11.5.5 came after it
+12.5.2	estimate: it came out on or before this day, since 12.5.3 came after it
+12.6.1	estimate: it came out on or before this day, since 12.6.2 came after it
+12.7.3	estimate: it came out on or before this day, since 12.7.4 came after it

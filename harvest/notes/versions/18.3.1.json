@@ -9,7 +9,7 @@
   {
    "heading": "18.3.1 Update Release Notes",
    "date": "",
-   "text": "Christmas is here! This year's Christmas fun will be running to the 5th of January.\n- 12 Days of Christmas Questline offering many exciting new unique rewards.\n- Christmas Edition Phasefront Hoverboard added to the Paid Points Vendor.\n**Other Changes:**\n- Amazing new music created by popular artist **Ayria**added to \"The Grind\" Nightclub.\n- Veteran Leet Nano can no longer be used on the Battle Station.\n- Victory Points cost reduced for Victory Tokens and more when bought in larger amounts.\n- Engineer Mines should no longer be placeable in the Decontamination Room.\n- Reload button should no longer disappear after un-equipping one ammo-using gun out of two.\n- Mercenary Camp Bosses should now be able to path out of their arena.\n- Mail Terminal added to luxurary orbital apartments.\n- Priest Fontain should now update the Soulbound Information quest properly\n**LoX Loot Table Changes**- Technomaster Sinuh's loot table adjusted to be similar to Vortexx loot table.\n- Deranged Xan's loot table adjusted to encourage larger teams.\n**Token Gun Quest Changes**\n- Quests/NPC Dialogue Streamlined to minimize user errors.\n- 3rd \"tokengun\" now gives token. Tower reward coming in the future.\n- DCSD's no longer nodrop or unique for safer trading.\n- Respawn time shortened on Quest NPCs to minimize waiting time.\n**Sector 10 Bosses Loot Table Changes**- Viral Bots and S10 Tradeskill items should now be restored to the previous drop rate. Really this time.\n**The Mail System**\n- Reclaim terminals are now mail terminals. Reclaim is now /reclaim.\n- Free Accounts can not send mail, but can receive. Froobs can buy sending abilities (one time fee). - Inbox size is 30 mails. If inbox is full, you can not receive more mail.\n- Standard delivery: 2000 credits, 30-35 minutes.\n- Express delivery: 200000 credits, 2-7 minutes.\n- Rate limit is one mail per minute.\n- Minimum credit amount to send is 4000 credits.\n- Can not send nodrops, backpacks or temporary items.\n- COD fee is 5% + normal send fee.\n- COD mail will return after the timeout period (2days) and stay in your inbox for 2 days after that.\n- Normal mail timeout is 14 days.\n- Any mail that times out will be deleted and items/credits will be lost (will not be reimbursed).\n- Mail can not be deleted unless all attachments are taken.\n- Right click in friends window when inbox is open to send mail to a friend.\n- A big icon will appear when you have new mail. The icon can be moved.\n**Sector 10 Changes**\n- Bosses are now spawned using a pocketboss system using parts looted in the playfield from regular aliens.\n- Health of some aliens has been decreased.\n- Alien Regeneration Conduits have been adjusted.\n- Bonus AXP has been added to repeatable missions.\n- Mini-map improved to better show the playfield structure during night and day cycles.\n**Other Changes**\n- Mercenary Bosses should no longer summon. Further updates to this area will be in the next update.\n- Various Reload issues should no longer occur.\n- LOX instances: Mitaar Hero, Vortexx and Elder Hall no longer require complete LOX mission lines for access.\n- Chain death should now function correctly for Neutral players.\n- The Grind Nightclub is now permanently open. Speaking with the bouncer is no longer necessary for entrance.\n- The Grind VIP item should no longer vanish when used incorrectly.\n- Visual issue with multiple hotbars becoming active should no longer occur.",
+   "text": "Christmas is here! This year's Christmas fun will be running to the 5th of January.\n- 12 Days of Christmas Questline offering many exciting new unique rewards.\n- Christmas Edition Phasefront Hoverboard added to the Paid Points Vendor.\n**Other Changes:**\n- Amazing new music created by popular artist **Ayria**added to \"The Grind\" Nightclub.\n- Veteran Leet Nano can no longer be used on the Battle Station.\n- Victory Points cost reduced for Victory Tokens and more when bought in larger amounts.\n- Engineer Mines should no longer be placeable in the Decontamination Room.\n- Reload button should no longer disappear after un-equipping one ammo-using gun out of two.\n- Mercenary Camp Bosses should now be able to path out of their arena.\n- Mail Terminal added to luxurary orbital apartments.\n- Priest Fontain should now update the Soulbound Information quest properly\n**LoX Loot Table Changes**\n- Technomaster Sinuh's loot table adjusted to be similar to Vortexx loot table.\n- Deranged Xan's loot table adjusted to encourage larger teams.\n**Token Gun Quest Changes**\n- Quests/NPC Dialogue Streamlined to minimize user errors.\n- 3rd \"tokengun\" now gives token. Tower reward coming in the future.\n- DCSD's no longer nodrop or unique for safer trading.\n- Respawn time shortened on Quest NPCs to minimize waiting time.\n**Sector 10 Bosses Loot Table Changes**\n- Viral Bots and S10 Tradeskill items should now be restored to the previous drop rate. Really this time.\n**The Mail System**\n- Reclaim terminals are now mail terminals. Reclaim is now /reclaim.\n- Free Accounts can not send mail, but can receive. Froobs can buy sending abilities (one time fee). - Inbox size is 30 mails. If inbox is full, you can not receive more mail.\n- Standard delivery: 2000 credits, 30-35 minutes.\n- Express delivery: 200000 credits, 2-7 minutes.\n- Rate limit is one mail per minute.\n- Minimum credit amount to send is 4000 credits.\n- Can not send nodrops, backpacks or temporary items.\n- COD fee is 5% + normal send fee.\n- COD mail will return after the timeout period (2days) and stay in your inbox for 2 days after that.\n- Normal mail timeout is 14 days.\n- Any mail that times out will be deleted and items/credits will be lost (will not be reimbursed).\n- Mail can not be deleted unless all attachments are taken.\n- Right click in friends window when inbox is open to send mail to a friend.\n- A big icon will appear when you have new mail. The icon can be moved.\n**Sector 10 Changes**\n- Bosses are now spawned using a pocketboss system using parts looted in the playfield from regular aliens.\n- Health of some aliens has been decreased.\n- Alien Regeneration Conduits have been adjusted.\n- Bonus AXP has been added to repeatable missions.\n- Mini-map improved to better show the playfield structure during night and day cycles.\n**Other Changes**\n- Mercenary Bosses should no longer summon. Further updates to this area will be in the next update.\n- Various Reload issues should no longer occur.\n- LOX instances: Mitaar Hero, Vortexx and Elder Hall no longer require complete LOX mission lines for access.\n- Chain death should now function correctly for Neutral players.\n- The Grind Nightclub is now permanently open. Speaking with the bouncer is no longer necessary for entrance.\n- The Grind VIP item should no longer vanish when used incorrectly.\n- Visual issue with multiple hotbars becoming active should no longer occur.",
    "filed": "named",
    "build": "",
    "sources": [
@@ -48,35 +48,35 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
     }
-   ]
-  },
-  {
-   "heading": "18.3.1 Update Release Notes",
-   "date": "",
-   "text": "Christmas is here! This year's Christmas fun will be running to the 5th of January.\n- 12 Days of Christmas Questline offering many exciting new unique rewards.\n- Christmas Edition Phasefront Hoverboard added to the Paid Points Vendor.\n**Other Changes:**\n- Amazing new music created by popular artist **Ayria**added to \"The Grind\" Nightclub.\n- Veteran Leet Nano can no longer be used on the Battle Station.\n- Victory Points cost reduced for Victory Tokens and more when bought in larger amounts.\n- Engineer Mines should no longer be placeable in the Decontamination Room.\n- Reload button should no longer disappear after un-equipping one ammo-using gun out of two.\n- Mercenary Camp Bosses should now be able to path out of their arena.\n- Mail Terminal added to luxurary orbital apartments.\n- Priest Fontain should now update the *Soulbound Information* quest properly\n**LoX Loot Table Changes**\n- Technomaster Sinuh's loot table adjusted to be similar to Vortexx loot table.\n- Deranged Xan's loot table adjusted to encourage larger teams.\n**Token Gun Quest Changes**\n- Quests/NPC Dialogue Streamlined to minimize user errors.\n- 3rd \"tokengun\" now gives token. Tower reward coming in the future.\n- DCSD's no longer nodrop or unique for safer trading.\n- Respawn time shortened on Quest NPCs to minimize waiting time.\n**Sector 10 Bosses Loot Table Changes**\n- Viral Bots and S10 Tradeskill items should now be restored to the previous drop rate. Really this time.",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 566557 post 5684998 (18.3 Update Forum, means): 18.3.1 Update Release Notes",
-     "date": "2009-12-14",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250604094142/https://forums-archive.anarchy-online.com/showthread.php?566557-18-3-1-Update-Release-Notes"
-    },
-    {
-     "source": "forum",
-     "where": "thread 566558 post 5685003 (Update Notes, means): 18.3.1 Update Release Notes",
-     "date": "2009-12-14",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250603180720/https://forums-archive.anarchy-online.com/showthread.php?566558-18-3-1-Update-Release-Notes"
-    },
-    {
-     "source": "grey",
-     "where": "grey article 2562: Version 18.3 Release Notes",
-     "date": "2009-12-14",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20100423134051/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2562&table=CONTENT"
+     "set": 2,
+     "heading": "18.3.1 Update Release Notes",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 566557 post 5684998 (18.3 Update Forum, means): 18.3.1 Update Release Notes",
+       "date": "2009-12-14",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250604094142/https://forums-archive.anarchy-online.com/showthread.php?566557-18-3-1-Update-Release-Notes"
+      },
+      {
+       "source": "forum",
+       "where": "thread 566558 post 5685003 (Update Notes, means): 18.3.1 Update Release Notes",
+       "date": "2009-12-14",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250603180720/https://forums-archive.anarchy-online.com/showthread.php?566558-18-3-1-Update-Release-Notes"
+      },
+      {
+       "source": "grey",
+       "where": "grey article 2562: Version 18.3 Release Notes",
+       "date": "2009-12-14",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20100423134051/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2562&table=CONTENT"
+      }
+     ]
     }
    ]
   }

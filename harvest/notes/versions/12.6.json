@@ -7,9 +7,9 @@
  "inventory_notes_in": "funcom",
  "notes": [
   {
-   "heading": "Changes from 12.53-12.6",
+   "heading": "",
    "date": "",
-   "text": "**Stability and performance changes:**\nClient would sometimes crash if you switched between two (large) playfields. Fixed.\nFixed a crash bug related to player-created missions.\nFixed a number of client crashes.\nOptimized client performance in crowded areas. This bug fix makes it much more enjoyable to run around in crowded locations.\n**Monster/NPC changes:**\nKilling monsters of your own side will no longer give you XP, whether you play alone or in a team. This applies only to Clan/Omni-Tek players and teams. A Neutral team with clan members will still be able to gain XP for killing Clan-affiliated monsters. Same goes for Omni-monsters.\nFixed Omni-Tek/Clan monster-detection for guards. They will no longer kill their own kind.\nMonsters will now heal themselves during combat, if they are low on health and have healing nano-formulas.\nMonsters will buff (boost) themselves when not in combat.\nRemoved a major memory leak, and several small ones.\nNPCs will no longer run while standing in one spot.\nNPCs with healing nano programs can heal friends during combat.\nNPCs with buffs can buff other NPCs of the same family, if outdoors - and all NPCs, if indoors.\nMind-controlled NPCs will not accept the /pet rename or /pet chat commands.\n**Pet changes:**\nPets now get the same run-speed as their masters.\nPets now are of the same affiliation as their masters.\nFixed it so Pets can attack Mission NPCs.\n**Other changes:**\nFixed several exploits.\nThe function of locked and trapped doors has been changed. A door can now only be trapped if it was locked in the first place. .\nFixed not getting stuck with a wrong visual Profession (i.e. using False Profession nano-program).\nWeapons and armor will now be disabled if skill criterias aren't met. The armor pieces will remain equipped, but you will not benefit from their effects. Weapons will also remain equipped, but you will be unable to attack with them. This will make debuffs much more useful.\nIf you click on yourself, you will now get info about your installed Maps and also map-reader upgrades.\nNo longer allowed for a flying character to attack anyone. NOTE: it is still possible to attack a flying character - only not the other way around.\nAll chat-messages about yourself being Attacked are now in red.\nYou must press ALT + F4 within 3 seconds to Quit the game the fast way.\nFixed a bug where you lose control of the NCU info-window after the scrollbar disappears. Also nano programs are now sorted by remaining time.\nFixed buying non-stackable items. Will be placed separately in inventory.\nFixed not opening an empty Treasure Chest after successful lock picking.\nIf you try to add an item to the inventory and there is no space left, the item is moved to the Bank. The user gets a message that the item's moved to the Bank.\nFixed start/stop fight exploit (Recharge and item delay).\nFixed joining of items found inside Chests.\nFixed feedback on targets resisting nano-formulas.\nFixed dropping items from a Chest to the ground.\nFixed display of correct loot order.\nThe Suppression-Gas level is now listed in the chat when you hit F9.\nIt is no longer possible to use sneak when attacking (or under attack).",
+   "text": "**Stability and performance changes:**\nClient would sometimes crash if you switched between two (large) playfields. Fixed.\nFixed a crash bug related to player-created missions.\nFixed a number of client crashes.\nOptimized client performance in crowded areas. This bug fix makes it much more enjoyable to run around in crowded locations.\nOptimized server performance.\nFixed the client running out of memory on a memory allocation.\nIf you were running 32-bit desktop and chose to play in 16-bit window mode, the game would run 32-bit color depth, but only 16-bit Z-buffer.\nFixed losing connection to the chat server in some rare occasions.\nMade some changes to the movement system to prevent rubberbanding.\nFixed a client crash related to the grid.\nFixed a crash when zoning in Car shape.\n**Monster/NPC changes:**\nKilling monsters of your own side will no longer give you XP, whether you play alone or in a team. This applies only to Clan/Omni-Tek players and teams. A Neutral team with clan members will still be able to gain XP for killing Clan-affiliated monsters. Same goes for Omni-monsters.\nFixed Omni-Tek/Clan monster-detection for guards. They will no longer kill their own kind.\nMonsters will now heal themselves during combat, if they are low on health and have healing nano-formulas.\nMonsters will buff (boost) themselves when not in combat.\nRemoved a major memory leak, and several small ones.\nNPCs will no longer run while standing in one spot.\nNPCs with healing nano programs can heal friends during combat.\nNPCs with buffs can buff other NPCs of the same family, if outdoors - and all NPCs, if indoors.\nMind-controlled NPCs will not accept the /pet rename or /pet chat commands.\n**Pet changes:**\nPets now get the same run-speed as their masters.\nPets now are of the same affiliation as their masters.\nFixed it so Pets can attack Mission NPCs.\n**Other changes:**\nFixed several exploits.\nFixed a nano crystal exploit.\nFixed an exploit related to character movement.\nFixed an exploit related to implants\nThe function of locked and trapped doors has been changed. A door can now only be trapped if it was locked in the first place. .\nFixed not getting stuck with a wrong visual Profession (i.e. using False Profession nano-program).\nIf you click on yourself, you will now get info about your installed Maps and also map-reader upgrades.\nNo longer allowed for a flying character to attack anyone. NOTE: it is still possible to attack a flying character - only not the other way around.\nAll chat-messages about yourself being Attacked are now in red.\nYou must press ALT + F4 within 3 seconds to Quit the game the fast way.\nFixed a bug where you lose control of the NCU info-window after the scrollbar disappears. Also nano programs are now sorted by remaining time.\nFixed buying non-stackable items. Will be placed separately in inventory.\nFixed not opening an empty Treasure Chest after successful lock picking.\nIf you try to add an item to the inventory and there is no space left, the item is moved to the Bank. The user gets a message that the item's moved to the Bank.\nFixed start/stop fight exploit (Recharge and item delay).\nFixed joining of items found inside Chests.\nFixed feedback on targets resisting nano-formulas.\nFixed dropping items from a Chest to the ground.\nFixed display of correct loot order.\nThe Suppression-Gas level is now listed in the chat when you hit F9.\nIt is no longer possible to use sneak when attacking (or under attack).\nFixed delaying effect of Wear (most noticeable if wearing a Battlesuit) until item delay has been completed.\nFixed bug related to delays in casting of nanoprograms.\nFixed using buffed initiative values.\nChanged the graphical effect on the \"Search\" action.\nFixed a bug related to items in bags in the bank.",
    "filed": "named",
    "build": "",
    "sources": [
@@ -41,132 +41,110 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
     }
-   ]
-  },
-  {
-   "heading": "Changes from 12.6-12.61",
-   "date": "",
-   "text": "**Stability and performance:**\nOptimized server performance.\nFixed the client running out of memory on a memory allocation.\nIf you were running 32-bit desktop and chose to play in 16-bit window mode, the game would run 32-bit color depth, but only 16-bit Z-buffer.\nFixed losing connection to the chat server in some rare occasions.\n**Exploits:**\nFixed a nano crystal exploit.\nFixed an exploit related to character movement.\n**Other changes:**\nThe disabling of equipment we introduced with 12.60 has now been changed to only affect weapons.\nFixed delaying effect of Wear (most noticeable if wearing a Battlesuit) until item delay has been completed.\nFixed bug related to delays in casting of nanoprograms.\nFixed using buffed initiative values.",
-   "filed": "named, step: a step of 12.6 on the test server",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "Funcom's notes for 12.60 combined with those for its test-server steps 12.61, 12.62 and 12.63, which went live as 12.6. Disabling weapons and armor whose skill requirements aren't met was added in 12.60 and taken back in 12.62, so it is left out.",
+   "combined_from": [
     {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
-     "date": "2003-01-12",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+     "set": 2,
+     "heading": "Changes from 12.6-12.61",
+     "sources": [
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+       "date": "2003-01-12",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+       "date": "2007-05-16",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+       "date": "2001-12-27",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+       "date": "2002-06-02",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      }
+     ]
     },
     {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
-     "date": "2007-05-16",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+     "set": 3,
+     "heading": "Changes from 12.61-12.62",
+     "sources": [
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+       "date": "2003-01-12",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+       "date": "2007-05-16",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+       "date": "2001-12-27",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+       "date": "2002-06-02",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      }
+     ]
     },
     {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
-     "date": "2001-12-27",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
-     "date": "2002-06-02",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    }
-   ]
-  },
-  {
-   "heading": "Changes from 12.61-12.62",
-   "date": "",
-   "text": "Made some changes to the movement system to prevent rubberbanding.\nFixed a client crash related to the grid.\nChanged the graphical effect on the \"Search\" action.\nWeapons will no longer be disabled when skill falls below the requirements.\nFixed an exploit related to implants\nFixed a bug related to items in bags in the bank.",
-   "filed": "named, step: a step of 12.6 on the test server",
-   "build": "",
-   "sources": [
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
-     "date": "2003-01-12",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
-     "date": "2007-05-16",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
-     "date": "2001-12-27",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
-     "date": "2002-06-02",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    }
-   ]
-  },
-  {
-   "heading": "Changes from 12.62-12.63",
-   "date": "",
-   "text": "Fixed a crash when zoning in Car shape.",
-   "filed": "named, step: a step of 12.6 on the test server",
-   "build": "",
-   "sources": [
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
-     "date": "2003-01-12",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
-     "date": "2007-05-16",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
-     "date": "2001-12-27",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
-     "date": "2002-06-02",
-     "filed": "named, step: a step of 12.6 on the test server",
-     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    }
-   ]
-  },
-  {
-   "heading": "Changes 12.6.1-12.6.2",
-   "date": "2001-09-24",
-   "text": "- A bug in the 12.6 patch made monsters much tougher than intended. This has now been fixed.\n- Fixed a dupe exploit.\n- Fixed a bug that prevented some players from login in under certain circumstances.\n- Fixed a server crash.",
-   "filed": "dated update, while it was the live version",
-   "build": "",
-   "sources": [
-    {
-     "source": "fansite",
-     "where": "ao.stratics.com (20021114) news of 2001-09-24",
-     "date": "2002-11-14",
-     "filed": "dated update, while it was the live version",
-     "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml"
+     "set": 4,
+     "heading": "Changes from 12.62-12.63",
+     "sources": [
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+       "date": "2003-01-12",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+       "date": "2007-05-16",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+       "date": "2001-12-27",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+       "date": "2002-06-02",
+       "filed": "named, step: a step of 12.6 on the test server",
+       "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      }
+     ]
     }
    ]
   }

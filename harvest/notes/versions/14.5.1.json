@@ -9,7 +9,7 @@
   {
    "heading": "Changes 02.10.02",
    "date": "2002-10-02",
-   "text": "**General changes:**\n- The minimum quality levels of the \"Jobe-Implants\" have been lowered from 200 to 100. The maximum quality levels of the \"Refined Jobe-implants\" have been reduced from 300 to a more realistic 220.\n- We have fixed a general problem with trade-skills. This caused certain combinations of implants and clusters to result in the wrong item.\n- Several places where people could get stuck have been fixed.\n**Monster changes:**\n- There has been added new loot to some of the monsters introduced in 14.5.0.\n- We fixed a problem that caused a few boss monsters to be hit too often by critical blows.\n- The \"Masked Commando Elites\" have had their evades lowered.\n- \"Otacustes\" will now spawn more frequently.",
+   "text": "**General changes:**\n- The minimum quality levels of the \"Jobe-Implants\" have been lowered from 200 to 100. The maximum quality levels of the \"Refined Jobe-implants\" have been reduced from 300 to a more realistic 220.\n- We have fixed a general problem with trade-skills. This caused certain combinations of implants and clusters to result in the wrong item.\n- Several places where people could get stuck have been fixed.\n**Monster changes:**\n- There has been added new loot to some of the monsters introduced in 14.5.0.\n- We fixed a problem that caused a few boss monsters to be hit too often by critical blows.\n- The \"Masked Commando Elites\" have had their evades lowered.\n- \"Otacustes\" will now spawn more frequently.\n- We have rearranged some of the spawn points in the \"Mercenary camp\", to make fighting there more interesting. The monsters there will also drop their special loot more often now.",
    "filed": "dated list, same day as its patch file",
    "build": "",
    "sources": [
@@ -104,105 +104,105 @@
      "filed": "dated list, same day as its patch file",
      "url": "https://web.archive.org/web/20180217153303/http://launcher.anarchy-online.com:80/patches?patch_id=7"
     }
-   ]
-  },
-  {
-   "heading": "Changes 03.10.02",
-   "date": "2002-10-03",
-   "text": "- We have rearranged some of the spawn points in the \"Mercenary camp\", to make fighting there more interesting. The monsters there will also drop their special loot more often now.",
-   "filed": "dated list, 1 day after its patch file",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "Combined with Funcom's list of the next day, 3 October 2002, which adds one line: {set:2}.",
+   "combined_from": [
     {
-     "source": "launcher",
-     "where": "launcher 7",
-     "date": "",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "http://launcher.anarchy-online.com/patches?patch_id=7"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/ (20021004)",
-     "date": "2002-10-04",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20021004032953/http://www.anarchy-online.com:80/content/game/inproduction/live/"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live (20021005)",
-     "date": "2002-10-05",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20021005172828/http://www.anarchy-online.com:80/content/game/inproduction/live"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/14_5.html (20021112)",
-     "date": "2002-11-12",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20021112082057/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20021204)",
-     "date": "2002-12-04",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20021204060430/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20061215)",
-     "date": "2006-12-15",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20061215144336/http://anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
-    },
-    {
-     "source": "grey",
-     "where": "grey article 2067: Version 14.5 Release Notes",
-     "date": "2007-06-03",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20080204034041/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2067&sort=RELDATE+desc&table=CONTENT"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20071028 (patch_id=7)",
-     "date": "2007-10-28",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20071028021527/http://launcher.anarchy-online.com/patches/patch.html?patch_id=7"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20081019 (patch_id=7)",
-     "date": "2008-10-19",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20081019200523/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20090501 (patch_id=7)",
-     "date": "2009-05-01",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20090501154942/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20120206 (patch_id=7)",
-     "date": "2012-02-06",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20120206145741/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20160727 (patch_id=7)",
-     "date": "2016-07-27",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20160727075023/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20180217 (patch_id=7)",
-     "date": "2018-02-17",
-     "filed": "dated list, 1 day after its patch file",
-     "url": "https://web.archive.org/web/20180217153303/http://launcher.anarchy-online.com:80/patches?patch_id=7"
+     "set": 2,
+     "heading": "Changes 03.10.02",
+     "sources": [
+      {
+       "source": "launcher",
+       "where": "launcher 7",
+       "date": "",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "http://launcher.anarchy-online.com/patches?patch_id=7"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/ (20021004)",
+       "date": "2002-10-04",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20021004032953/http://www.anarchy-online.com:80/content/game/inproduction/live/"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live (20021005)",
+       "date": "2002-10-05",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20021005172828/http://www.anarchy-online.com:80/content/game/inproduction/live"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/14_5.html (20021112)",
+       "date": "2002-11-12",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20021112082057/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20021204)",
+       "date": "2002-12-04",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20021204060430/http://www.anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/14_5_0.html (20061215)",
+       "date": "2006-12-15",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20061215144336/http://anarchy-online.com:80/content/game/inproduction/live/old/14_5_0.html"
+      },
+      {
+       "source": "grey",
+       "where": "grey article 2067: Version 14.5 Release Notes",
+       "date": "2007-06-03",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20080204034041/http://www.anarchy-online.com:80/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2067&sort=RELDATE+desc&table=CONTENT"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20071028 (patch_id=7)",
+       "date": "2007-10-28",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20071028021527/http://launcher.anarchy-online.com/patches/patch.html?patch_id=7"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20081019 (patch_id=7)",
+       "date": "2008-10-19",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20081019200523/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20090501 (patch_id=7)",
+       "date": "2009-05-01",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20090501154942/http://launcher.anarchy-online.com:80/patches/patch.html?patch_id=7"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20120206 (patch_id=7)",
+       "date": "2012-02-06",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20120206145741/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20160727 (patch_id=7)",
+       "date": "2016-07-27",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20160727075023/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=7"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20180217 (patch_id=7)",
+       "date": "2018-02-17",
+       "filed": "dated list, 1 day after its patch file",
+       "url": "https://web.archive.org/web/20180217153303/http://launcher.anarchy-online.com:80/patches?patch_id=7"
+      }
+     ]
     }
    ]
   }

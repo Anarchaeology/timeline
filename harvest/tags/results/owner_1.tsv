@@ -16,7 +16,7 @@ id	family	value	confidence	kind	reason
 13.8/1/40	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
 18.4.14/1/16	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
 17.3/1/40	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
-18.4/1/29	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
+18.4/1/30	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
 18.4.2/1/5	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
 12.8/1/88	weapons		sure		owner: NPC and mission-item weapon lines out of Weapons
 16.2/1/26	mechanics	Game mechanics	likely	speed	attack bars appear only in combat (owner: attack-timer bars are game-mechanicy)
@@ -38,7 +38,7 @@ id	family	value	confidence	kind	reason
 15.6.4/1/27	pets		sure		owner: little social pets are out of Pets
 17.10.3/1/1	pets		sure		owner: little social pets are out of Pets
 18.3.1/1/6	pets		sure		owner: little social pets are out of Pets
-18.3.1/2/6	pets		sure		owner: little social pets are out of Pets
+gone:18.3.1/2/6	pets		sure		owner: little social pets are out of Pets
 18.3.8/1/4	pets		sure		owner: little social pets are out of Pets
 18.6.5/1/10	pets		sure		owner: little social pets are out of Pets
 18.6.5/1/11	pets		sure		owner: little social pets are out of Pets

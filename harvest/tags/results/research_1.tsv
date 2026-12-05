@@ -57,8 +57,8 @@ id	family	value	confidence	kind	reason
 18.1/1/23	research	Research	sure	procs	Bureaucrat stun research procs become roots; nanodamage research procs changed
 18.2/1/8	research	Research	sure	personal	Full Auto support for Fixers through personal research lines
 18.3.2/1/22	research	Research	sure	procs	Durable Bandages Adventurer research proc now instant
-18.4.11/1/8	research	Research	likely	global	new Global Research item (Research Attunement Device - Tradeskills) at the OFAB vendor
-18.4.11/2/10	research	Research	likely	global	new Global Research item (Research Attunement Device - Tradeskills) at the OFAB vendor
+gone:18.4.11/1/8	research	Research	likely	global	new Global Research item (Research Attunement Device - Tradeskills) at the OFAB vendor
+18.4.11/1/9	research	Research	likely	global	new Global Research item (Research Attunement Device - Tradeskills) at the OFAB vendor
 18.6.1/1/5	research	Research	sure	global	global research not progressing
 18.6.16/1/13	research	Research	sure	xp	Research XP cap raised from 5% to 10%
 18.6/1/16	research	Research	sure	xp	personal research gain not affected by faction standing

@@ -1,9 +1,26 @@
 {
  "version": "12.6.2",
- "date": "2001-09-26",
- "date_from": "funcom, saved by, before 12.7",
- "decision": "test build of 12.6",
- "note": "Funcom's 12.62, a test-server step of 12.6; its notes are shown on 12.6's page (owner, 30 Nov 2026).",
- "inventory_notes_in": "funcom",
- "notes": []
+ "date": "2001-09-24",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "The live servers' 12.6.2: ao.stratics.com news archive (saved 2002; harvest/lostnotes/stratics), 24 September 2001, \"Today's patch is for the following: Changes 12.6.1-12.6.2\", the fixes after 12.6 (monsters much tougher than intended). Funcom's test step 12.62 shares the number; its notes are part of 12.6's (owner, 5 Dec 2026: a patch version gets its own row).",
+ "inventory_notes_in": "fansite, funcom",
+ "notes": [
+  {
+   "heading": "Changes 12.6.1-12.6.2",
+   "date": "2001-09-24",
+   "text": "- A bug in the 12.6 patch made monsters much tougher than intended. This has now been fixed.\n- Fixed a dupe exploit.\n- Fixed a bug that prevented some players from login in under certain circumstances.\n- Fixed a server crash.",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.stratics.com (20021114) news of 2001-09-24",
+     "date": "2002-11-14",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml"
+    }
+   ]
+  }
+ ]
 }

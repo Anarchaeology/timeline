@@ -1,9 +1,9 @@
 {
  "version": "12.5.2",
  "date": "2001-09-07",
- "date_from": "funcom, saved by, before 12.5.3",
- "decision": "test build of 12.5",
- "note": "Funcom's 12.52, a step of 12.5: its changes are in the message of 23 August 2001, when 12.5 went live (ao.stratics.com news archive); its notes are shown on 12.5's page. A live 12.5.2 may have existed under the same number (12.5.3 replaced 12.5.2 on 7 September), but its notes aren't known (owner, 2 Dec 2026: fold them).",
+ "date_from": "decisions.tsv, on or before",
+ "decision": "keep: known from the next notes",
+ "note": "The live servers' 12.5.2, known only from 12.5.3's notes, \"Changes from 12.5.2-12.5.3\" (ao.stratics.com news, 7 September 2001); after 12.5 (23 August 2001). Funcom's test steps 12.52 and 12.52.1 share the number; their notes are part of 12.5's (owner, 5 Dec 2026: a patch version gets its own row).",
  "inventory_notes_in": "funcom",
  "notes": []
 }

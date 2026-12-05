@@ -4,20 +4,20 @@ version	show	kind	text	date_note
 11.5	page	notes lost	Funcom's download page of 3 July 2001 offers the patch to 11.5, but its notes haven't been found. A fan site reported it out on the evening of 26 June 2001 ([news](https://web.archive.org/web/20020818175905/http://ao.stratics.com:80/content/news/archive/arc5-2001.shtml)), the day before launch, and a screenshot put up that day shows the game's launcher at 11.5 on both the player's computer and Funcom's servers ([picture](https://anarchaeology.github.io/photos/#3571818ee5)). Its follow-up builds, 11.5.1 to 11.5.12, were server patches: the game's launcher showed 11.5 throughout, until the client patch to [12.1](12.1). Notes survive for some of them, from [11.5.2](11.5.2) to [11.5.12](11.5.12).	
 12.0	page	notes lost	Funcom offered patches from 12.0 to [12.1](12.1) and to later versions, but its notes haven't been found, and on 6 July 2001 the live servers went from 11.5 straight to 12.1.	
 12.4	page	notes lost	Its notes haven't been found: Funcom's own notes archive goes from 12.31 straight to 12.50. Funcom's update of 10 August 2001 explains the number. 12.4 was its own name for a larger patch that wasn't ready; when Funcom found the bug that disconnected players while zoning, it released that fix on its own on 9 August as 12.4, and "renamed the data patch to [12.5](12.5)". The update of 9 August says 12.4 "should solve most of the problems people have had with disconnects" and nearly all of the client crashes ([fan site's copy of both](https://web.archive.org/web/20020818174620/http://ao.stratics.com:80/content/news/archive/arc7-2001.shtml)).
-13.3	list	skipped number	Never released. Funcom explained that the main patches went up in steps of two, leaving the odd numbers free for releases in between.
+13.3	on:13.4	skipped number	There was no 13.3. Funcom explained that the main patches went up in steps of two, leaving the odd numbers free for releases in between.
 14.0.4	under:14.0	test build	Test-server build before 14.0 went live; never live under this number.
 14.0.5	under:14.0	test build	Test-server build before 14.0 went live; never live under this number.
-14.2	list	series name	There was no live 14.2: the live servers went from 14.1 straight to [14.2.1](14.2.1).
-14.3	list	skipped number	No 14.3 has been found: the live servers went from 14.2.2 to [14.4.2](14.4.2).
-14.4	list	series name	There was no live 14.4: the live servers went from 14.2.2 straight to [14.4.2](14.4.2).
+14.2	on:14.2.1	series name	There was no live 14.2: the live servers went from 14.1 straight to 14.2.1.
+14.3	on:14.4.2	skipped number	
+14.4	on:14.4.2	series name	There was no live 14.3 or 14.4: the live servers went from 14.2.2 straight to 14.4.2.
 14.4.1	under:14.4.2	test build	Probably a test-server build: the live servers went from 14.2.2 straight to 14.4.2.
 14.6.2	hidden	drop
-14.7	list	series name	There was no live 14.7: the live servers went from 14.6.1 straight to [14.7.1](14.7.1).
+14.7	on:14.7.1	series name	There was no live 14.7: the live servers went from 14.6.1 straight to 14.7.1.
 14.21	hidden	drop
 15.0	page	box client	The version in the Shadowlands box. The live servers went from 14.9.1 straight to [15.0.1](15.0.1) on 4 September 2003, and Shadowlands opened on 9 September, on [15.0.4](15.0.4).	
 15.0.4	page	notes lost	15.0.4's own notes haven't been found.	
 15.3.1	page	notes lost	Its notes haven't been found. It came out the day after [15.3](15.3), so it was probably a quick fix.
-15.6	list	series name	There was no live 15.6: the live servers went from 15.5.6 straight to [15.6.1](15.6.1), at the launch of Alien Invasion.
+15.6	on:15.6.1	series name	There was no live 15.6: the live servers went from 15.5.6 straight to 15.6.1, at the launch of Alien Invasion.
 15.8.7	page	notes lost	Its notes haven't been found. It came out the same day as [15.8.6](15.8.6), so it was probably a quick fix for that update.
 16.3.1	page	same-day step	It came out the same day as [16.3](16.3). No notes of its own have been found; 16.3's notes probably cover it.
 16.3.10	hidden	drop
@@ -48,7 +48,9 @@ version	show	kind	text	date_note
 18.8.58	page	announced, no notes	Funcom announced this update on its forum ("[Server Downtime: June 16, 2021](https://forums.funcom.com/t/server-downtime-june-16-2021/170924)") but posted no notes. It was the 20th anniversary update; Funcom's announcement of the event ("[Zomg AO 20th anniversary event: June 16 - July 19!](https://forums.funcom.com/t/zomg-ao-20th-anniversary-event-june-16-july-19/170912)") names what was new: the Desert Nomad Arena, a single-team raid for level 201 and up, and Abmouth, Zaal, T.A.M., Cerubin and Atma as world bosses on Rubi-Ka 2019.
 18.8.62	page	announced, no notes	Funcom announced this update on its forum as server maintenance ("[Server Maintenance: June 8, 2023](https://forums.funcom.com/t/server-maintenance-june-8-2023/230691)") but posted no notes. Its announcement says the game "has been updated to address a serious issue related to a server crash", with some database cleanup. Players remember it bringing the yearly anniversary loot; Funcom's 22nd-anniversary announcement followed on 26 June 2023.
 12.5.1	under:12.5	test build	Funcom's 12.51, a step on the way to 12.5; its notes are on this page.	
-12.5.2	under:12.5	test build	Funcom's 12.52 and 12.52.1, steps on the way to 12.5; their notes are on this page. A live 12.5.2 also existed by 7 September 2001, but its notes haven't been found.	
-12.6.1	under:12.6	test build	Funcom's 12.61, a test-server step; its notes are on this page.
-12.6.2	under:12.6	test build	Funcom's 12.62, a test-server step; its notes are on this page. The live servers' own 12.6.2, the fixes of 24 September 2001, is a different patch, listed under the later updates.
 12.6.3	under:12.6	test build	Funcom's 12.63, the last test-server step, put live as 12.6; its notes are on this page.
+11.5.1	page	known from the next notes	Its notes haven't been found. It is known from the notes of [11.5.2](11.5.2), headed "Changes from 11.5.1 to 11.5.2".	
+11.5.4	page	known from the next notes	Its notes haven't been found. It is known from the notes of [11.5.5](11.5.5), headed "Changes from 11.5.4 to 11.5.5".	
+12.5.2	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.5.3](12.5.3), headed "Changes from 12.5.2-12.5.3".	
+12.6.1	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.6.2](12.6.2), headed "Changes 12.6.1-12.6.2".	
+12.7.3	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.7.4](12.7.4), headed "Changes 12.7.3-12.7.4".	

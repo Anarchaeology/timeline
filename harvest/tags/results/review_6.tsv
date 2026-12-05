@@ -1,41 +1,41 @@
 id	family	value	confidence	kind	reason
-12.5/1/22	professions	Martial Artist	sure		Martial Arts skill damage
-12.5/1/23	professions	Martial Artist	sure		nano-like skills locking Martial Arts
-12.5/1/25	professions	Adventurer	sure		named
-12.5/1/39	professions	Trader	sure		named; mind-control nanos
-12.5/1/40	professions	Trader	sure		under "Trader nano-programs"
-12.5/1/41	professions	Trader	sure		under "Trader nano-programs"
-12.5/1/42	professions	Trader	sure		under "Trader nano-programs"
-12.5/1/43	professions	Trader	sure		under "Trader nano-programs"
-12.5/1/45	professions	Doctor;Agent;Nano-Technician	sure		under "Doctor, Agent, Nanotechnician nano programs"
-12.5/1/47	professions	Nano-Technician	sure		under "Nanotechnician nano-programs"
-12.5/1/49	professions	Enforcer	sure		Rage nanos, under "Enforcer nano-programs"
-12.5/1/50	professions	Enforcer	sure		Mongo buff
-12.5/1/51	professions	Enforcer	sure		Challenger nanos
-12.5/1/53	professions	Martial Artist	sure		under "Martial Artist nano-programs"
-12.5/1/55	professions	Adventurer	sure		named
-12.5/1/57	professions	Soldier	sure		named, Mirror Shields
-12.5/1/59	professions	Fixer;Doctor;Trader	sure		named; Grid access nanos
-12.5/1/16	mechanics	Game mechanics	sure	combat	The way monsters fight redefined
-12.5/1/17	mechanics	Game mechanics	sure	combat	Ranged monsters no longer melee
-12.5/1/18	mechanics	Game mechanics	sure	combat	High-level monsters have more hit points
-12.5/1/19	mechanics	Game mechanics	sure	combat	Monster attack speed by level difference
-12.5/1/20	mechanics	Game mechanics	sure	progression	More experience for killing monsters
-12.5/1/21	mechanics	Game mechanics	sure	combat	Monsters' minimum damage down, maximum up
-12.5/1/27	mechanics	Game mechanics	sure	other	Slower movement when seriously injured
-12.5/1/28	mechanics	Game mechanics	sure	speed	Skill lock timers were too slow
-12.5/1/24	utilities	Utilities	sure	item	Flurry of Blows (game data: utility slot, open)
-12.5/1/26	armour	Armour	sure	set	Some armour tweaked; Omni-Tek labelled armour for Omni-Tek employees only
-12.5/1/26	side	Omni	sure	items	Omni-Tek labelled armour for Omni-Tek employees only
-12.5/1/31	tradeskills	Tradeskills	sure	item	Trade-skill items for melee weapons
-12.5/1/32	weapons	Weapons	sure	family	New melee and distance weapons
-12.5/1/33	weapons	Weapons	sure	item	Breathing Space weapon line
-12.5/1/34	weapons	Weapons	sure	item	Seburo weapon line
-12.5/1/35	bosses	Bosses	likely	other	Unique monsters with unique items
-12.5/1/36	weapons	Weapons	sure	mechanics	One-handed weapons: Multi Ranged requirement
-12.5/1/37	weapons	Weapons	sure	mechanics	Dual Wield skill on lower quality weapons
-12.5/1/39	pets	Pets	sure	charm	Trader mind-control (charm) nanos
-12.6/5/1	mechanics	Game mechanics	likely	combat	Monsters were tougher than intended
+12.5/1/25	professions	Martial Artist	sure		Martial Arts skill damage
+12.5/1/26	professions	Martial Artist	sure		nano-like skills locking Martial Arts
+12.5/1/28	professions	Adventurer	sure		named
+12.5/1/49	professions	Trader	sure		named; mind-control nanos
+12.5/1/50	professions	Trader	sure		under "Trader nano-programs"
+12.5/1/51	professions	Trader	sure		under "Trader nano-programs"
+12.5/1/52	professions	Trader	sure		under "Trader nano-programs"
+12.5/1/53	professions	Trader	sure		under "Trader nano-programs"
+12.5/1/55	professions	Doctor;Agent;Nano-Technician	sure		under "Doctor, Agent, Nanotechnician nano programs"
+12.5/1/57	professions	Nano-Technician	sure		under "Nanotechnician nano-programs"
+12.5/1/59	professions	Enforcer	sure		Rage nanos, under "Enforcer nano-programs"
+12.5/1/60	professions	Enforcer	sure		Mongo buff
+12.5/1/61	professions	Enforcer	sure		Challenger nanos
+12.5/1/63	professions	Martial Artist	sure		under "Martial Artist nano-programs"
+12.5/1/65	professions	Adventurer	sure		named
+12.5/1/67	professions	Soldier	sure		named, Mirror Shields
+12.5/1/69	professions	Fixer;Doctor;Trader	sure		named; Grid access nanos
+12.5/1/19	mechanics	Game mechanics	sure	combat	The way monsters fight redefined
+12.5/1/20	mechanics	Game mechanics	sure	combat	Ranged monsters no longer melee
+12.5/1/21	mechanics	Game mechanics	sure	combat	High-level monsters have more hit points
+12.5/1/22	mechanics	Game mechanics	sure	combat	Monster attack speed by level difference
+12.5/1/23	mechanics	Game mechanics	sure	progression	More experience for killing monsters
+12.5/1/24	mechanics	Game mechanics	sure	combat	Monsters' minimum damage down, maximum up
+12.5/1/30	mechanics	Game mechanics	sure	other	Slower movement when seriously injured
+12.5/1/31	mechanics	Game mechanics	sure	speed	Skill lock timers were too slow
+12.5/1/27	utilities	Utilities	sure	item	Flurry of Blows (game data: utility slot, open)
+12.5/1/29	armour	Armour	sure	set	Some armour tweaked; Omni-Tek labelled armour for Omni-Tek employees only
+12.5/1/29	side	Omni	sure	items	Omni-Tek labelled armour for Omni-Tek employees only
+12.5/1/34	tradeskills	Tradeskills	sure	item	Trade-skill items for melee weapons
+12.5/1/35	weapons	Weapons	sure	family	New melee and distance weapons
+12.5/1/36	weapons	Weapons	sure	item	Breathing Space weapon line
+12.5/1/37	weapons	Weapons	sure	item	Seburo weapon line
+12.5/1/38	bosses	Bosses	likely	other	Unique monsters with unique items
+12.5/1/39	weapons	Weapons	sure	mechanics	One-handed weapons: Multi Ranged requirement
+12.5/1/40	weapons	Weapons	sure	mechanics	Dual Wield skill on lower quality weapons
+12.5/1/49	pets	Pets	sure	charm	Trader mind-control (charm) nanos
+12.6.2/1/1	mechanics	Game mechanics	likely	combat	Monsters were tougher than intended
 12.7.1/1/1	armour	Armour	sure	set	Knight, Sentinel and Divaad's Armor removed
 12.7.1/1/2	mechanics	Game mechanics	sure	combat	Critical hit chance on red monsters
 12.7.1/1/4	mechanics	Game mechanics	sure	nanos	Area of effect nanos no longer work through closed doors

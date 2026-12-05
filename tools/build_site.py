@@ -137,7 +137,7 @@ FORUM = json.load(open(_fl, encoding='utf-8')) if os.path.exists(_fl) else {}
 # threads about a number with no page of its own go to the page that covers it: a series name to its live release
 # (14.2 -> 14.2.1, the line's own link), a test build to the version it is listed under (12.6.3 -> 12.6)
 for _v, _r in P.LINES.items():
-    _to = (_r['show'][6:] if _r['show'].startswith('under:') else
+    _to = (_r['show'][6:] if _r['show'].startswith('under:') else _r['show'][3:] if _r['show'].startswith('on:') else
            (re.search(r'\]\(([\d.]+)\)', _r['text']) or [None, None])[1] if _r['show'] == 'list' and _r['kind'] == 'series name' else None)
     if _to and _v in FORUM:
         _have = {x[1] for x in FORUM.get(_to, [])}
@@ -494,6 +494,10 @@ TAG_VERSIONS = collections.Counter(k for v in TAGS if v in _shown_set for k in s
 LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['events'] = len(events)
 # "Patches" beside it (owner, 2 Dec 2026): the same switch for the versions; its number is how many versions there are
 LABEL['patches'] = 'Patches'; GROUP['Topics'].insert(1, 'patches'); TAG_VERSIONS['patches'] = len(shown)
+# "No notes" after them (owner, 5 Dec 2026): the same switch for the versions whose notes haven't been found (a row
+# with data-has="page"); its number is how many there are
+LABEL['nonotes'] = 'No notes'; GROUP['Topics'].insert(2, 'nonotes')
+TAG_VERSIONS['nonotes'] = sum(1 for v in shown if v in P.PAGE and not own_notes(v))
 # a line's tags go on the element showing it (plain_pages.tidy): a line joined into the one before adds its tags to
 # that row ("data-also"), and each part of a line shown as several items carries the line's tags ("1/29.2")
 # Tags a shown part doesn't hold the words for (code review, 3 Dec 2026): 11.1's line 1/27 starts with the end of

@@ -4,9 +4,9 @@ id	family	value	confidence	kind	reason
 11.3/1/42	side	Omni;Clan	sure	pvp	conflict PvP ranking, only for Omni-Tek employees and clan rebels
 11.3/1/46	side	Omni;Clan;Neutral	likely	pvp	mixed-side teams count as neutral and cannot engage in conflict combat
 12.3/1/26	side	Omni;Clan	likely	items	mission tokens given if your side deems you worthy
-12.5/2/6	side	Omni	sure	items	Omni-Tek labelled armour now for Omni-Tek employees only
-12.6/1/7	side	Omni;Clan;Neutral	sure	other	no XP for killing monsters of your own side; neutral teams with clan members
-12.6/1/8	side	Omni;Clan	likely	other	Omni-Tek and Clan guards no longer kill their own kind
+12.5/1/29	side	Omni	sure	items	Omni-Tek labelled armour now for Omni-Tek employees only
+12.6/1/14	side	Omni;Clan;Neutral	sure	other	no XP for killing monsters of your own side; neutral teams with clan members
+12.6/1/15	side	Omni;Clan	likely	other	Omni-Tek and Clan guards no longer kill their own kind
 12.8/1/17	side	Omni	likely	places	Rompa Bar opens in Omni-1 Entertainment
 12.8/1/22	side	Omni;Clan;Neutral	likely	other	space-folding warp to the hometown of your faction, separate nanos per side
 12.8/1/76	side	Clan	sure	items	more higher-level tools for the Clan side
@@ -174,21 +174,21 @@ id	family	value	confidence	kind	reason
 17.7/1/47	side	Omni;Clan	likely	other	Dreadloch bosses punish attackers of their own side
 17.8/1/98	side	Omni	sure	items	Omni version of Keeper wrath nanos
 17.9/1/62	side	Neutral	likely	other	neutrals buffed by their chosen side on the battlestation
-18.0.4/1/8	side	Omni;Clan;Neutral	likely	other	Dust Brigade codes return you to a city of your side
+18.0.4/1/10	side	Omni;Clan;Neutral	likely	other	Dust Brigade codes return you to a city of your side
 18.1.2/1/10	side	Omni;Clan	sure	other	Adonis key note drops equally for Redeemed and Unredeemed; Redeemed -> Clan, Unredeemed -> Omni
 18.2.1/1/3	side	Omni;Clan;Neutral	sure	items	formerly neutral sided players can use sided shadowbreeds
 18.2/1/11	side	Neutral	sure	faction	level 200+ Neutral side change forms
-18.3.1/1/46	side	Neutral	likely	other	chain death fixed for Neutral players
+18.3.1/1/48	side	Neutral	likely	other	chain death fixed for Neutral players
 18.3.12/1/6	side	Neutral	likely	other	Crypt of Home monsters no longer neutral-sided, tab-selectable by Neutrals
 18.3.2/1/6	side	Omni;Clan	likely	places	daily missions from sided agencies in Old Athens and Rome Blue
 18.3.2/1/20	side	Clan	sure	items	Clan players get two shoulderpads from start-up quests
 18.3.6/1/9	side	Omni;Clan	likely	faction	escort NPCs return the Clan/Omni application form
 18.3/1/27	side	Neutral	likely	other	chain death fixed for Neutral players (repeat)
-18.4.11/1/14	side	Omni;Clan	unsure	places	NPCs added in Omni-Trade and Old Athen
-18.4.11/1/17	side	Omni;Clan	unsure	items	texture update incl. Sentinels and Omni-Pol armour
-18.4.11/2/17	side	Omni;Clan	unsure	places	NPCs added in Omni-Trade and Old Athen (repeat)
+gone:18.4.11/1/14	side	Omni;Clan	unsure	places	NPCs added in Omni-Trade and Old Athen
+18.4.11/1/19	side	Omni;Clan	unsure	items	texture update incl. Sentinels and Omni-Pol armour
+18.4.11/1/16	side	Omni;Clan	unsure	places	NPCs added in Omni-Trade and Old Athen (repeat)
 18.4.13/1/8	side	Omni;Clan	likely	other	Omni-Tek and Clan propaganda signs in a daily mission
-18.4.6/1/8	side	Omni;Clan	sure	items	Redeemed Gilthar drops match Unredeemed Dalja; Redeemed -> Clan, Unredeemed -> Omni
+18.4.6/1/9	side	Omni;Clan	sure	items	Redeemed Gilthar drops match Unredeemed Dalja; Redeemed -> Clan, Unredeemed -> Omni
 18.4.8/1/36	side	Omni;Clan	sure	other	Scheol pocket boss pattern drops equally for Omni and Clan
 18.4.8/1/37	side	Omni	sure	places	Unredeemed Visionist in the Unredeemed Temple; Unredeemed -> Omni
 18.4.8/1/39	side	Omni;Clan	likely	items	pattern no longer drops from SL sided monsters; Redeemed -> Clan, Unredeemed -> Omni
@@ -211,7 +211,7 @@ id	family	value	confidence	kind	reason
 18.6.17/1/18	side	Omni;Clan;Neutral	sure	items	Clan and Omni-Tek weapon shops, open to Neutrals
 18.6.17/1/19	side	Omni;Clan;Neutral	sure	items	Clan and Omni-Tek armour shops, open to Neutrals
 18.6.20/1/6	side	Omni;Clan	likely	items	higher level sided monsters drop correct weapons
-18.6.20/2/8	side	Omni;Clan	likely	items	higher level sided monsters drop correct weapons (repeat)
+gone:18.6.20/2/8	side	Omni;Clan	likely	items	higher level sided monsters drop correct weapons (repeat)
 18.6.3/1/6	side	Omni	likely	other	Omni-Tek Tailor quest accepts Nanomage flesh
 18.6.6/1/6	side	Omni	sure	pvp	Omni PvP mission giver in Omni-Trade replaced
 18.6.8/1/20	side	Omni	unsure	items	Omni-Tek prisoner outfit

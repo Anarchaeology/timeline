@@ -751,6 +751,24 @@ for k in range(len(allv) - 1, -1, -1):
         # (named after the version whose own date it is: 11.5.2 to 11.5.12 all "before 12.1")
         if ', before ' in DATE_FROM[by]: by = DATE_FROM[by].rsplit(', before ', 1)[1]
         DATE[v], DATE_FROM[v] = d, f'{DATE_FROM[v]}, before {by}'
+# One note per version (owner, 5 Dec 2026: "users expect one note per patch number"): where a version had a second copy
+# of its notes that differs, Funcom's notes for its test-server steps, a list of the next day or a client build's notes,
+# inventory/combined_notes.json holds the one note shown instead, written by hand from all of them and reviewed by the
+# owner: the fullest copy, with the lines only the others have put where they belong. The other sets are kept under
+# "combined_from" (their sources still listed in copies.csv), and "note" says on the page what was combined. "base" is a
+# fingerprint of the notes it was written from: if they change, the build stops until the combined note is redone.
+import hashlib
+COMBINED = json.load(open(os.path.join(harvest, 'inventory', 'combined_notes.json'), encoding='utf-8'))
+def combine(v, notes):
+    c = COMBINED[v]
+    own = [n for n in notes if not n['filed'].startswith('dated update')]
+    base = hashlib.sha1('\n\n'.join(n['text'] for n in own).encode()).hexdigest()[:12]
+    if base != c['base']:
+        sys.exit(f'extract_notes.py: the notes of {v} changed since its combined note was written (inventory/combined_notes.json); redo it')
+    main = dict(own[0], text=c['text'], heading=c.get('heading', own[0]['heading']), combined=c['note'],
+                combined_from=[dict(set=k, heading=n['heading'], sources=n['sources']) for k, n in enumerate(notes, 1) if any(n is o for o in own[1:])])
+    main.pop('extra', None)
+    return [main] + [n for n in notes if n['filed'].startswith('dated update')]
 summary = []
 for v in allv:
     r = inv.get(v, {})
@@ -761,6 +779,7 @@ for v in allv:
     gs.sort(key=lambda g: (later(g['how']), not g['how'].startswith('named'), g['d'] or '9999'))
     notes = [dict(heading=g['head'], date=g['d'], text='\n'.join(g['lines']), filed=g['how'],
                   build=g['build'], sources=g['sources'], **({'extra': True} if g.get('extra') else {})) for g in gs]
+    if v in COMBINED: notes = combine(v, notes)
     doc = dict(version=v, date=DATE[v], date_from=DATE_FROM[v], decision=dec, note=note,
                inventory_notes_in=r.get('notes in', ''), notes=notes)
     json.dump(doc, open(os.path.join(out, 'versions', f'{v}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

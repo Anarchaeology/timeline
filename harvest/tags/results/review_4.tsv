@@ -84,12 +84,12 @@ id	family	value	confidence	kind	reason
 18.2/1/8	weapons	Weapons	likely	special attack	Full Auto support for Fixers
 18.2/1/9	professions	Fixer	sure		Experienced Survivor: nano, Fixer (game data)
 18.3.1/1/9	weapons	Weapons	sure	mechanics	reload button with two ammo-using guns
-18.3.1/1/44	weapons	Weapons	likely	mechanics	reload issues
-18.3.1/2/9	weapons	Weapons	sure	mechanics	reload button with two ammo-using guns
+18.3.1/1/46	weapons	Weapons	likely	mechanics	reload issues
+gone:18.3.1/2/9	weapons	Weapons	sure	mechanics	reload button with two ammo-using guns
 18.3/1/25	weapons	Weapons	likely	mechanics	reload issues
 18.3.12/1/1	professions	Doctor	likely		UBT (Uncontrollable Body Tremors): nano, Doctor (game data), not Meta-Physicist; only an example in a general pet-debuff change
-18.3.14/1/1	weapons	Weapons	likely	special attack	Martial Arts special attacks
-18.3.14/2/2	breeds	Atrox	sure		names Atrox (shirt for Atrox PvPers), passing mention
+18.3.14/1/7	weapons	Weapons	likely	special attack	Martial Arts special attacks
+18.3.14/1/2	breeds	Atrox	sure		names Atrox (shirt for Atrox PvPers), passing mention
 18.3.6/1/4	weapons	Weapons	likely	special attack	multiple AS (Aimed Shot) attacks in teams and raids
 18.4.10/1/4	professions	Adventurer;Agent;Bureaucrat;Doctor;Engineer;Fixer;Keeper;Martial Artist;Meta-Physicist;Nano-Technician;Shade;Soldier;Trader	likely		Dust Brigade modules (game data): Creator: Bureaucrat, Doctor, Engineer, Meta-Physicist, Nano-Technician, Trader; Escape: Adventurer, Bureaucrat, Fixer, Keeper, Martial Artist, Shade; Assault: Adventurer, Agent, Fixer, Soldier; Assistance: open
 18.4.10/1/4	weapons	Weapons	likely	skill buff	Dust Brigade modules now also modify Bow
@@ -99,7 +99,7 @@ id	family	value	confidence	kind	reason
 18.4.15/1/14	professions	Agent;Doctor	sure		the line names Agents; Improved Nano Repulsor, Improved Instinctive Control: nano, Doctor (game data)
 18.4.15/1/15	weapons	Weapons	sure	item	Cerset Zapper Rifle range (game data: weapon, open)
 18.4.2/1/5	weapons	Weapons	likely	other	mission items called weapon parts, not real weapons
-18.4/1/29	weapons	Weapons	likely	other	mission item called Ammunition, not real ammunition
+18.4/1/30	weapons	Weapons	likely	other	mission item called Ammunition, not real ammunition
 18.4.8/1/27	breeds	Atrox	sure		names Atroxes (shoulder pad display)
 18.5/1/41	professions	Shade	sure		Nippy John Stiletto: weapon, Shade (game data)
 18.5/1/41	weapons	Weapons	sure	item	Nippy John Stiletto drop rate

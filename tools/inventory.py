@@ -417,6 +417,13 @@ for v in sorted(byv, key=vkey):
 # (version, decision, note, date): a date there overrides the sources' best date ("decided", e.g. a re-uploaded
 # patch file's date replaced by the list it matches)
 decisions = {r[0]: (r + [''])[1:4] for r in rows(os.path.join(out, 'decisions.tsv'))[1:] if len(r) >= 3}
+# a live version no source names on its own, known only because the next one's notes start from it ("Changes from
+# 11.5.1 to 11.5.2"): listed from its decision (owner, 5 Dec 2026: "if it's a patch version it needs its own row")
+for v, (dec, _, _) in decisions.items():
+    if v not in byv and dec.startswith('keep: known from the next notes'):
+        vrows.append(dict(v=v, series='.'.join(v.split('.')[:2]), notes=[], d='', how='', fullhow='', where='', in_notes=[],
+                          forum='', saved='', test='', builds=[], counts='', flag='', es=[], lo='', hi='', order=''))
+vrows.sort(key=lambda r: vkey(r['v']))
 for r in vrows:
     r['decision'], r['dnote'], dd = decisions.get(r['v'], ('', '', ''))
     if dd.startswith('<'):    # "<2001-06-11": only a bound is known (11.0 came before 11.1)

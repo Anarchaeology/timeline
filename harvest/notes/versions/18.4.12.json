@@ -9,7 +9,7 @@
   {
    "heading": "18.4.12 Update Release Notes",
    "date": "",
-   "text": "**Content Alterations:**\n- The Gauntlet: Adds for each boss now begin spawning only after the boss has been first attacked - No more zoning up a floor to get ganked by an army of Shadows.\n- The Gauntlet: Vizaresh now announces his arrival, and has a ten-minute window in which he cannot be attacked.\n- The Gauntlet: Feedback added to the entrance portal stating that your team must not be in a raid in the final open area. Portal to the open area will not allow you to teleport if you are in a raid, and offers feedback.\n- The Gauntlet: Some texture brushups and general mob tweaks.\n- The Gauntlet: The \"Dark Energy\" item may now be turned in to the related NPCs for the proper reward.\n- The Collector: Team members may now speak to the Secretary again to rejoin their team mates within the final boss area.\n- The Collector: All team members may now use the special \"Gravity Shift\" action within the Collector area with impunity - All previous profession restrictions have been removed.\n- Dust Brigade 3: Module items should now be returned to their proper drop rates.\n**Item Alterations:**\n- SSC \"Bastion\" Armour set now has lowered requirements (1000 abilities for all three levels of the armour piece).\n- SSC \"Bastion\" Armour set now correctly gives -%Nanocost instead of +%Nanocost\n- Infused Hardcore CPU Upgrade now correctly gives -%Nanocost instead of +%Nanocost\n- Jet trail effect from the Phasefront Besom - Sky Sweeper removed and no longer jutting out of the character's head\n**NPC & Mob Alterations:**\n- Unicorn Trooper NPCs should no longer summon players that attack them.\n- Daily Mission - Emergency Call: The \"distressed\" NPC should now be immune to AoE attacks.\n**GUI, Art & Code Alterations:**\n- Textures for Sentinel Chest/Helmet and Senpai Gloves/Helmet should now display correctly and with their updated, sezmra-fied textures.",
+   "text": "**Content Alterations:**\n- The Gauntlet: Adds for each boss now begin spawning only after the boss has been first attacked - No more zoning up a floor to get ganked by an army of Shadows.\n- The Gauntlet: Vizaresh now announces his arrival, and has a ten-minute window in which he cannot be attacked.\n- The Gauntlet: Feedback added to the entrance portal stating that your team must not be in a raid in the final open area. Portal to the open area will not allow you to teleport if you are in a raid, and offers feedback.\n- The Gauntlet: Some texture brushups and general mob tweaks.\n- The Gauntlet: The \"Dark Energy\" item may now be turned in to the related NPCs for the proper reward.\n- The Collector: Team members may now speak to the Secretary again to rejoin their team mates within the final boss area.\n- The Collector: All team members may now use the special \"Gravity Shift\" action within the Collector area with impunity - All previous profession restrictions have been removed.\n- Dust Brigade 3: Module items should now be returned to their proper drop rates.\n**Item Alterations:**\n- SSC \"Bastion\" Armour set now has lowered requirements (1000 abilities for all three levels of the armour piece).\n- SSC \"Bastion\" Armour set now correctly gives -%Nanocost instead of +%Nanocost\n- Infused Hardcore CPU Upgrade now correctly gives -%Nanocost instead of +%Nanocost\n- Jet trail effect from the Phasefront Besom - Sky Sweeper removed and no longer jutting out of the character's head\n**NPC & Mob Alterations:**\n- Unicorn Trooper NPCs should no longer summon players that attack them.\n- Daily Mission - Emergency Call: The \"distressed\" NPC should now be immune to AoE attacks.\n- Daily Mission - Foreman's Grafitti: Propaganda signs in 4 Holes should now be placed correctly. Seriously.\n**GUI, Art & Code Alterations:**\n- Textures for Sentinel Chest/Helmet and Senpai Gloves/Helmet should now display correctly and with their updated, sezmra-fied textures.",
    "filed": "named",
    "build": "",
    "sources": [
@@ -48,28 +48,28 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
     }
-   ]
-  },
-  {
-   "heading": "18.4.12 Preliminary Update Release Notes",
-   "date": "",
-   "text": "**Content Alterations:**\n- **The Gauntlet**:\n  - Adds for each boss now begin spawning only after the boss has been first attacked - No more zoning up a floor to get ganked by an army of Shadows.\n  - Vizaresh now announces his arrival, and has a ten-minute window in which he cannot be attacked.\n  - Feedback added to the entrance portal stating that your team must not be in a raid in the final 'open' area. Portal to the open area will not allow you to teleport if you are in a raid, and offers feedback.\n  - Some texture brushups and general mob tweaks.\n  - The \"Dark Energy\" item may now be turned in to the related NPCs for the proper reward.\n- **The Collector**:\n  - Team members may now speak to the Secretary again to rejoin their team mates within the final boss area.\n  - All team members may now use the special \"Gravity Shift\" action within the Collector area with impunity - All previous profession restrictions have been removed.\n- **Dust Brigade 3**:\n  - Module items should now be returned to their proper drop rates.\n**Item Alterations:**\n- SSC \"Bastion\" Armour set now has lowered requirements (1000 abilities for all three levels of the armour piece).\n- SSC \"Bastion\" Armour set now correctly gives -%Nanocost instead of +%Nanocost\n- Infused Hardcore CPU Upgrade now correctly gives -%Nanocost instead of +%Nanocost\n- Jet trail effect from the Phasefront Besom - Sky Sweeper removed and no longer jutting out of the character's head\n**NPC & Mob Alterations:**\n- Unicorn Trooper NPCs should no longer summon players that attack them.\n- **Daily Mission - Emergency Call**: The \"distressed\" NPC should now be immune to AoE attacks.\n- **Daily Mission - Foreman's Grafitti**: Propaganda signs in 4 Holes should now be placed correctly. Seriously.\n**GUI, Art & Code Alterations:**\n- Textures for Sentinel Chest/Helmet and Senpai Gloves/Helmet should now display correctly and with their updated, sezmra-fied textures.",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "Combined with Funcom's preliminary notes on its forum, which add one line: {set:2}.",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 595051 post 6021601 (18.4 Update Forum, kintaii): 18.4.12 Update Release Notes",
-     "date": "2011-11-02",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250602093122/https://forums-archive.anarchy-online.com/showthread.php?595051-18-4-12-Update-Release-Notes"
-    },
-    {
-     "source": "forum",
-     "where": "thread 595063 post 6021838 (Update Notes, kintaii): 18.4.12 Update Release Notes",
-     "date": "2011-11-03",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250530091137/https://forums-archive.anarchy-online.com/showthread.php?595063-18-4-12-Update-Release-Notes"
+     "set": 2,
+     "heading": "18.4.12 Preliminary Update Release Notes",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 595051 post 6021601 (18.4 Update Forum, kintaii): 18.4.12 Update Release Notes",
+       "date": "2011-11-02",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250602093122/https://forums-archive.anarchy-online.com/showthread.php?595051-18-4-12-Update-Release-Notes"
+      },
+      {
+       "source": "forum",
+       "where": "thread 595063 post 6021838 (Update Notes, kintaii): 18.4.12 Update Release Notes",
+       "date": "2011-11-03",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250530091137/https://forums-archive.anarchy-online.com/showthread.php?595063-18-4-12-Update-Release-Notes"
+      }
+     ]
     }
    ]
   }
