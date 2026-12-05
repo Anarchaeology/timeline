@@ -537,4 +537,71 @@ with open(os.path.join(harvest, 'inventory', 'tidied.tsv'), 'w', encoding='utf-8
     for v in ALL:
         for (w, lid), (how, words) in P.TIDIED.items():
             if w == v: f.write(f'{v}\t{lid}\t{how}\t{words[:150]}\n')
+# --- links to our own copies (owner, 5 Dec 2026) -----------------------------------------------------------------------
+# A link on the timeline's own pages (the timeline, the events page, the version pages) to an individual posting we host
+# (a forum thread, an article, a letter, a Community News issue) goes to our copy, not the Wayback Machine or the original
+# address: the thread pages keep the outside link ("The saved copy", "the original"). List pages and other sites, which
+# we don't host, keep their outside links. Old-forum threads still linked outside are listed at the end of the build.
+import html as _html
+_FORUMS = os.path.join(os.path.dirname(os.path.abspath(harvest)), '..', 'anarchaeology-forums', 'thread')
+def _key(u):
+    u = _html.unescape(u).split('#', 1)[0]
+    u = re.sub(r'^https?://web\.archive\.org/web/[^/]+/', '', u)
+    u = re.sub(r'^https?://', '', u).replace('www.', '', 1)
+    u = re.sub(r'^([^/]*):80/', r'\1/', u)
+    m = re.match(r'(?i)forums?(?:-archive)?\.anarchy-online\.com/showthread\.php\?(?:t=|threadid=)?(\d+)[^/&]*(?:/page(\d+)|.*?&page=(\d+))?', u)
+    if m: return ('thread', m.group(1), int(m.group(2) or m.group(3) or 1))
+    m = re.match(r'(?i)forums?(?:-archive)?\.anarchy-online\.com/showthread\.php\?p=(\d+)', u)
+    if m: return ('post', m.group(1))
+    m = re.match(r'(?i)forums\.funcom\.com/t/[^/]+/(\d+)', u)
+    if m: return ('topic', m.group(1))
+    m = re.search(r'func_id=(\d+)', u)
+    if m and 'anarchy-online.com' in u: return ('func', m.group(1))
+    host, _, rest = u.partition('/')
+    return ('url', host.lower() + '/' + rest.rstrip('/'))
+_OWN, _POSTS, _IDS = {}, {}, {}
+for _f in sorted(os.listdir(os.path.join(out, 't'))):
+    if not _f.endswith('.html'): continue
+    _s = open(os.path.join(out, 't', _f), encoding='utf-8').read()
+    _m = re.search(r'<a href="([^"]+)">(?:The saved copy|the original|The original)</a>', _s)
+    if _m: _OWN.setdefault(_key(_m.group(1)), 't/' + _f)
+    _IDS['t/' + _f] = set(re.findall(r'\bid="(p\d+)"', _s))
+    for _p in _IDS['t/' + _f]: _POSTS.setdefault(_p[1:], 't/' + _f)
+def _base(t): return re.sub(r'(-\d+)?\.html$', '', t)
+def _own(u, up):
+    """our copy of address u as a link from a page `up` folders down, or None"""
+    k = _key(u); frag = u.split('#', 1)[1] if '#' in u else ''
+    t = _OWN.get(k)
+    if not t and k[0] == 'post': t = _POSTS.get(k[1]); frag = 'p' + k[1]
+    if not t and k[0] == 'thread' and k[2] > 1:              # our copy pages a thread its own way: its first page,
+        t = _OWN.get(('thread', k[1], 1))                   # and a post anchor, if any, finds the right one
+    if t:
+        m = re.match(r'post(\d+)$|p(\d+)$', frag)
+        pid = m and (m.group(1) or m.group(2))
+        if pid and f'p{pid}' not in _IDS.get(t, ()):          # the post is on another page of the same thread
+            t2 = _POSTS.get(pid); t = t2 if t2 and _base(t2) == _base(t) else t
+        frag = f'p{pid}' if pid and f'p{pid}' in _IDS.get(t, ()) else ''
+        return '../' * up + t + ('#' + frag if frag else '')
+    if k[0] == 'thread':                                       # the 2001-03 forum archive, our own too
+        name = f'{k[1]}.html' if k[2] == 1 else f'{k[1]}-{k[2]}.html'
+        if os.path.exists(os.path.join(_FORUMS, name)):
+            m = re.match(r'post(\d+)$', frag)
+            return 'https://anarchaeology.github.io/forums/thread/' + name + (f'#post{m.group(1)}' if m else '')
+    return None
+_outside, _swapped = [], 0
+def _fix(path, up):
+    global _swapped
+    s = open(path, encoding='utf-8').read()
+    def rep(m):
+        global _swapped
+        u = _html.unescape(m.group(1)); o = _own(u, up)
+        if o: _swapped += 1; return 'href="' + esc(o) + '"'
+        if _key(u)[0] in ('thread', 'post'): _outside.append((os.path.relpath(path, out), u))
+        return m.group(0)
+    s2 = re.sub(r'href="(https?://[^"]+)"', rep, s)
+    if s2 != s: open(path, 'w', encoding='utf-8', newline='\n').write(s2)
+for _p in ('index.html', 'events.html'): _fix(os.path.join(out, _p), 0)
+for _v in ALL: _fix(os.path.join(out, 'v', f'{_v}.html'), 1)
+print('links to our own copies:', _swapped, '; old-forum threads still linked outside:', len(_outside))
+for _p, _u in sorted(set(_outside)): print('  outside:', _p, _u)
 print('wrote', len(ALL), 'version pages and a timeline of', len(shown), 'versions and', len(events), 'events to', out)

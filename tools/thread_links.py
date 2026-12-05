@@ -55,7 +55,9 @@ for _r in csv.DictReader(open(_dt, encoding='utf-8'), delimiter='	') if os.path.
 # forum copy of Friday with Means of 7 Jan 2011, all 7 pages; 585852, whole), and Funcom's leadership changes, whole
 # (harvest/events/staff: Silirrion as game director 484060, Pharamond as community manager 501572, Silirrion to Means
 # 537176, Means to Lindelu 595958 and 595960, Genele and Macrosun leaving 612052, Odonoptera as community manager
-# 615254, Kintaii's farewell 601510), from the 2025 copies; and DoctorSmooth's level 1 Cure for Baldness (harvest/events/twink/496417, whole)
+# 615254, Kintaii's farewell 601510), from the 2025 copies; and DoctorSmooth's level 1 Cure for Baldness (harvest/events/twink/496417, whole); then the other threads the timeline's own pages
+# linked on the Wayback Machine (owner, 5 Dec 2026: link our own copy): Dredd's recipe, IronCircle and Stexer threads (twink),
+# the milestones list, the Fixer PvP thread and the Sector 42 raid thread (players), and the threads Funcom's notes link (funcomlinks)
 EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester'),
          '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible'),
          '412347': ('events/grass/412347', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
@@ -71,7 +73,25 @@ EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/2019091520
          '612052': ('events/staff/612052', 'https://web.archive.org/web/20250816040808/https://forums-archive.anarchy-online.com/showthread.php?612052-Important-Community-Announcement'),
          '615254': ('events/staff/615254', 'https://web.archive.org/web/20250527222440/https://forums-archive.anarchy-online.com/showthread.php?615254-Welcome-our-new-Community-Manager!'),
          '601510': ('events/staff/601510', 'https://web.archive.org/web/20250529170347/https://forums-archive.anarchy-online.com/showthread.php?601510-Hanging-Up-the-Hat-Goodbye-from-Kintaii'),
-         '496417': ('events/twink/496417', 'https://web.archive.org/web/20250530051656/https://forums-archive.anarchy-online.com/showthread.php?496417-Cure-for-Baldness-on-level-1-Doc-quot-DoctorSmooth-quot')}
+         '496417': ('events/twink/496417', 'https://web.archive.org/web/20250530051656/https://forums-archive.anarchy-online.com/showthread.php?496417-Cure-for-Baldness-on-level-1-Doc-quot-DoctorSmooth-quot'),
+         '440968': ('events/twink/440968', 'https://web.archive.org/web/20251021173727/https://forums-archive.anarchy-online.com/showthread.php?440968-Twinking-Cure-for-Baldness-on-with-36-PharmaTech'),
+         '495576': ('events/twink/495576', 'https://web.archive.org/web/20251021173801/https://forums-archive.anarchy-online.com/showthread.php?495576-GTA-on-level-7-doc-quot-IronCircle-quot'),
+         '496846': ('events/twink/496846', 'https://web.archive.org/web/20240722132923/https://forums-archive.anarchy-online.com/showthread.php?496846-Level-1-Trader-quot-Stexer-quot-vs-Abmouth'),
+         '607802': ('events/players/607802', 'https://web.archive.org/web/20250818144059/http://forums-archive.anarchy-online.com/showthread.php?607802-Anarchy-Online-Milestones'),
+         '405200': ('events/players/405200', 'https://web.archive.org/web/20240722145445/https://forums-archive.anarchy-online.com/showthread.php?405200-Opifex-or-Solitus-fixers-in-PvP'),
+         '463522': ('events/players/463522', 'https://web.archive.org/web/20160411102605/http://forums.anarchy-online.com/showthread.php?463522-Sector-42-Psycho-Raid-O-thon-2006'),
+         '447377': ('events/funcomlinks/447377', 'https://web.archive.org/web/20060615154802/http://forums.anarchy-online.com/showthread.php?t=447377'),
+         '447381': ('events/funcomlinks/447381', 'https://web.archive.org/web/20060615154816/http://forums.anarchy-online.com/showthread.php?t=447381'),
+         '447385': ('events/funcomlinks/447385', 'https://web.archive.org/web/20060615154751/http://forums.anarchy-online.com/showthread.php?t=447385'),
+         '449582': ('events/funcomlinks/449582', 'https://web.archive.org/web/20250608130902/https://forums-archive.anarchy-online.com/showthread.php?449582-Omni-Tek-Press-Release-Operational-Update-on-Situation-in-Borealis'),
+         '449583': ('events/funcomlinks/449583', 'https://web.archive.org/web/20250602003456/https://forums-archive.anarchy-online.com/showthread.php?449583-Omni-Tek-Operational-Directive-Increased-Unionist-activity-in-4-Holes'),
+         '473750': ('events/funcomlinks/473750', 'https://web.archive.org/web/20190904204004/http://forums-archive.anarchy-online.com/showthread.php?473750-Lost-Eden-FAQ-1-Using-the-New-Research-System-and-GUI'),
+         '473758': ('events/funcomlinks/473758', 'https://web.archive.org/web/20061218043123/http://forums.anarchy-online.com/showthread.php?t=473758'),
+         '473765': ('events/funcomlinks/473765', 'https://web.archive.org/web/20070125052642/http://forums.anarchy-online.com/showthread.php?t=473765'),
+         '473768': ('events/funcomlinks/473768', 'https://web.archive.org/web/20070125052718/http://forums.anarchy-online.com/showthread.php?t=473768'),
+         '473772': ('events/funcomlinks/473772', 'https://web.archive.org/web/20061218044008/http://forums.anarchy-online.com/showthread.php?t=473772'),
+         '473775': ('events/funcomlinks/473775', 'https://web.archive.org/web/20070125052630/http://forums.anarchy-online.com/showthread.php?t=473775'),
+         '473814': ('events/funcomlinks/473814', 'https://web.archive.org/web/20070125052729/http://forums.anarchy-online.com/showthread.php?t=473814')}
 for tid, (folder, wb) in EXTRA.items():
     d = os.path.join(harvest, folder)
     for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
