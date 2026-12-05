@@ -66,6 +66,8 @@ def date_short(v):
 
 events = list(csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t'))
 def event_date(e, column=False):
+    # "month and on": something that began that month and is still going (owner, 4 Dec 2026: "October 2026 and on")
+    if e['certainty'].startswith('month and on'): return nice(e['date']).split(' ', 1)[1] + ' and on'
     if e['certainty'].startswith('month'): return nice(e['date']).split(' ', 1)[1]          # "November 2013"
     # known from a later report: "by" in prose, a plain date in the timeline's date column like the versions' (owner, 1 Dec 2026)
     if e['certainty'].startswith('by'): return ('' if column else 'by ') + nice(e['date'])
