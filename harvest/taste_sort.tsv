@@ -2794,7 +2794,7 @@ later	435485	funcom	Funcom notes, announcement or column	16.2 16.2.1 16.2.2	7	1	
 later	436938	cut	no patch version named		0	1	1	2006-03-09	Atlantean Buzz	Roller Rat Ball Season II Update!
 later	438585	funcom	Funcom notes, announcement or column	16.1 16.2 16.2.1	8	14	20	2006-03-21	Update Series 16.2.x	Update on Pet Issues
 later	447972	cut	no patch version named		0	1	2	2006-06-02	Rimor Buzz	Newland News update
-later	449582	cut	tech support, bug reports, editor news or a general guide (round 3)		7	56	145	2006-06-14	Editor News	Omni-Tek Press Release: Operational Update on Situation in Borealis
+later	449582	funcom	linked from Funcom's notes (was: tech support, bug reports, editor news or a general guide (round 3))	16.2.9	7	56	145	2006-06-14	Editor News	Omni-Tek Press Release: Operational Update on Situation in Borealis
 later	449595	keep	patch version, mechanics talk, discussion	16.2.9	22	38	67	2006-06-14	Update Series 16.2.x	Unionist Foreman in 16.2.9
 later	450461	funcom	Funcom notes, announcement or column	16.3	7	1	1	2006-06-21	Pre-update Archive and General Chat	Preliminary 16.3 Update notes
 later	450692	cut	owner marked drop: wishlist [rules said cut: wish for a change, no version named]		56	34	43	2006-06-22	Game Suggestions	Things that SHOULD be in the patch notes
@@ -4216,7 +4216,7 @@ funcom	76049	cut	tech support, bug reports, editor news or a general guide (roun
 funcom	76596	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	2	2019-06-20	Bug Reports	Dimension error anniversary bug
 funcom	77135	cut	no patch version named		12	1	20	2019-06-22	Knowledge Database	Bebot infos & updates
 funcom	77494	cut	database-update thread		2	2	3	2019-06-24	Support	Final DB Quest "Rewind" Bugged out
-funcom	78042	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	1	2019-06-27	Announcements	Server Update: June 27 @ 9:00 AM EDT
+funcom	78042	funcom	the source of that version's notes (was: downtime/maintenance notice, no change list (dating evidence only))	18.8.43	0	1	1	2019-06-27	Announcements	Server Update: June 27 @ 9:00 AM EDT
 funcom	79075	cut	tech support, bug reports, editor news or a general guide (round 3)		9	2	5	2019-07-03	Bug Reports	[OTHER] Sneak Attack and Deflect interaction is broken
 funcom	80029	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	1	2019-07-10	Announcements	Server restart: July 10
 funcom	80093	cut	tech support, bug reports, editor news or a general guide (round 3)		1	1	1	2019-07-10	Bug Reports	Bug PB The Enrapt One
@@ -4234,7 +4234,7 @@ funcom	93707	cut	downtime/maintenance notice, no change list (dating evidence on
 funcom	94410	cut	tech support, bug reports, editor news or a general guide (round 3)		7	1	2	2019-11-21	Bug Reports	[NANO] [ITEM] Glory proc is broken
 funcom	94411	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	2	2019-11-21	Bug Reports	[FORUM] The Bug Reports formatting guidelines are not pinned
 funcom	97365	cut	tech support, bug reports, editor news or a general guide (round 3)		0	1	2	2019-12-09	Support	Testlive: Cannot log in
-funcom	98744	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	1	2019-12-16	Announcements	Server Update: December 17 @ 9:00 AM EST / 14:00 GMT / 15:00 CET
+funcom	98744	funcom	the source of that version's notes (was: downtime/maintenance notice, no change list (dating evidence only))	18.8.45	0	1	1	2019-12-16	Announcements	Server Update: December 17 @ 9:00 AM EST / 14:00 GMT / 15:00 CET
 funcom	101305	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	2	2020-01-07	Announcements	RK2019 Server Restart: January 8th @ 9:00 AM EST
 funcom	102758	cut	tech support, bug reports, editor news or a general guide (round 3)		0	1	1	2020-01-20	Support	Error - Player is already logged in bug please help
 funcom	107190	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	2	2020-02-24	Announcements	Server Update: February 25 @ 9:00 AM EST / 14:00 GMT
@@ -4245,7 +4245,7 @@ funcom	109474	cut	tech support, bug reports, editor news or a general guide (rou
 funcom	109883	cut	wish for a change, no version named		0	3	6	2020-03-22	General Discussion	*Need Help* Patch Issue
 funcom	111690	cut	tech support, bug reports, editor news or a general guide (round 3)		0	3	6	2020-04-06	Bug Reports	Bugged org contracts
 funcom	112328	cut	wish for a change, no version named		2	9	11	2020-04-11	General Discussion	Funcom —- please update us on your plans for RK19
-funcom	118620	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	2	2020-05-11	Announcements	Server update: May 12, 2020 @ 9:00 AM EDT / 13:00 GMT
+funcom	118620	funcom	the source of that version's notes (was: downtime/maintenance notice, no change list (dating evidence only))	18.8.49	0	1	2	2020-05-11	Announcements	Server update: May 12, 2020 @ 9:00 AM EDT / 13:00 GMT
 funcom	120640	cut	presort: incidental "patch"		5	2	3	2020-05-21	Bug Reports	BUG shell pets since last patch of may 12th
 funcom	123054	cut	tech support, bug reports, editor news or a general guide (round 3)		0	3	3	2020-06-04	Support	Cant Update on Steam? New client
 funcom	124864	cut	no patch version named		3	2	3	2020-06-15	Testlive Discussion	TestLIve Character copied from live to test?
@@ -4256,7 +4256,7 @@ funcom	126996	cut	downtime/maintenance notice, no change list (dating evidence o
 funcom	127591	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	2	2020-06-26	Support	Error check summing file i cant patch the game properly
 funcom	129997	cut	no patch version named		3	4	4	2020-07-12	General Discussion	Old player main character lvl 214 trader. what has changed what do i need to know and JEEZE! Ive forgotten A LOT!
 funcom	130074	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	3	2020-07-13	Support	[Funcom #1144974] I get "player already logged in" even though I can log into my account page and I changed my password
-funcom	130201	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	1	2020-07-14	Announcements	Hotfix: July 14 @ 1:00 PM EDT
+funcom	130201	funcom	the source of that version's notes (was: downtime/maintenance notice, no change list (dating evidence only))	18.8.53	0	1	1	2020-07-14	Announcements	Hotfix: July 14 @ 1:00 PM EDT
 funcom	130202	cut	no patch version named		0	1	1	2020-07-14	Testlive Discussion	Who wants to play test
 funcom	130553	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	2	2020-07-17	Support	Guarding the Source Questline Help, DID NOT update
 funcom	131352	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	2	2020-07-23	Announcements	Server Restart: July 23 @ 1:00 PM EDT
@@ -4278,7 +4278,7 @@ funcom	157828	cut	downtime/maintenance notice, no change list (dating evidence o
 funcom	161437	cut	no patch version named		2	1	1	2021-04-09	General Discussion	Dyna loot nerfed?
 funcom	170579	cut	tech support, bug reports, editor news or a general guide (round 3)		1	1	1	2021-06-14	Bug Reports	NW Tower plant bug
 funcom	170874	cut	no patch version named		19	12	13	2021-06-15	General Discussion	New Items (Anniversary Patch?)
-funcom	170924	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	1	2021-06-16	Announcements	Server Downtime: June 16, 2021
+funcom	170924	funcom	the source of that version's notes (was: downtime/maintenance notice, no change list (dating evidence only))	18.8.58	0	1	1	2021-06-16	Announcements	Server Downtime: June 16, 2021
 funcom	171375	cut	tech support, bug reports, editor news or a general guide (round 3)		0	1	1	2021-06-19	Bug Reports	Account creation broken ("Email address is invalid")
 funcom	171376	cut	tech support, bug reports, editor news or a general guide (round 3)		0	1	1	2021-06-19	Bug Reports	Can't patch new engine client
 funcom	171744	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	2	2021-06-23	Announcements	Hotfix: June 23, 2021
@@ -4307,7 +4307,7 @@ funcom	222774	cut	tech support, bug reports, editor news or a general guide (rou
 funcom	229983	cut	tech support, bug reports, editor news or a general guide (round 3)		1	2	2	2023-05-28	Support	Download + Patch speeds terribly low
 funcom	230004	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	3	2023-05-29	Bug Reports	Dark Ruins bug?
 funcom	230495	cut	tech support, bug reports, editor news or a general guide (round 3)		0	5	6	2023-06-05	Support	Name change help
-funcom	230691	cut	downtime/maintenance notice, no change list (dating evidence only)		0	1	2	2023-06-08	Announcements	Server Maintenance: June 8, 2023
+funcom	230691	funcom	the source of that version's notes (was: downtime/maintenance notice, no change list (dating evidence only))	18.8.62	0	1	2	2023-06-08	Announcements	Server Maintenance: June 8, 2023
 funcom	232761	cut	tech support, bug reports, editor news or a general guide (round 3)		0	1	1	2023-06-26	Bug Reports	Is atma bugged?
 funcom	233052	cut	tech support, bug reports, editor news or a general guide (round 3)		2	3	4	2023-06-27	Bug Reports	Fixer grid bug - Data receptacle
 funcom	235430	cut	no patch version named		1	1	1	2023-07-16	General Discussion	Permanent Gaunt Buff
@@ -4320,3 +4320,16 @@ funcom	269137	cut	tech support, bug reports, editor news or a general guide (rou
 funcom	291857	cut	no patch version named		0	4	5	2025-10-05	Testlive Discussion	TestLive, Login issue
 funcom	295989	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	2	2026-04-13	Support	Need Help to change Mail Adresse for my Accounts
 funcom	303887	cut	tech support, bug reports, editor news or a general guide (round 3)		0	2	2	2026-11-15	Support	Daily Rewards broken again
+later	447377	funcom	linked from Funcom's notes	16.2.6	0	73	200	2006-05-30	Editor News	OTPC: Priority Omni-Tek Press Release
+later	447381	funcom	linked from Funcom's notes	16.2.6	0	25	39	2006-05-30	Editor News	FJRK: Unionists Sieze 4 Holes
+later	447385	funcom	linked from Funcom's notes	16.2.6	0	8	8	2006-05-30	Editor News	FJRK: Vanguard Expand Security cordon to West Athen
+later	449583	funcom	linked from Funcom's notes	16.2.9	0	30	50	2006-06-14	Editor News	Omni-Tek Operational Directive - Increased Unionist activity in 4 Holes
+later	473750	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-13	Knowledge Database	Lost Eden FAQ 1 - Using the New Research System and GUI
+later	473758	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-13	General Discussion	Lost Eden FAQ 2 - Global research and how it works
+later	473765	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-13	General Discussion	Lost Eden FAQ 3 - Battlestations!
+later	473768	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-13	General Discussion	Lost Eden FAQ 4 - Victory Points
+later	473772	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-13	General Discussion	Lost Eden FAQ 5 - Personal Research Actions
+later	473775	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-14	General Discussion	Lost Eden FAQ 6 - Alien Mothership Missions
+later	473814	funcom	linked from Funcom's notes	17.0	0	1	1	2006-12-14	General Discussion	Lost Eden FAQ 7 - Notum Wars Additions
+funcom	98840	funcom	linked from Funcom's notes	18.8.45	0	1	1	2019-12-17	Announcements	Winter Event 2019: December 17 - January 6
+funcom	170912	funcom	linked from Funcom's notes	18.8.58	0	1	2	2021-06-15	Announcements	Zomg AO 20th anniversary event: June 16 - July 19! :leet:

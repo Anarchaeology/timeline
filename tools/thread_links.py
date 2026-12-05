@@ -48,22 +48,50 @@ for _r in csv.DictReader(open(_dt, encoding='utf-8'), delimiter='	') if os.path.
     _f = os.path.join(harvest, 'events', 'dungeons', _r['thread id'] + '.html')
     _w = re.findall(r'https://web\.archive\.org/\S+', _r['saved locally'])
     if os.path.exists(_f) and _r['thread id'] not in pages: pages[_r['thread id']].append((1, _f, _w[0] if _w else ''))
-# Funcom's announcement of Genele and Macrosun leaving (612052): page 1 of 8, saved from the Wayback Machine in 2014's layout
-_ann = os.path.join(harvest, 'events', 'directors', 't612052_20140831015512.html')
-if os.path.exists(_ann) and '612052' not in pages:
-    pages['612052'].append((1, _ann, 'https://web.archive.org/web/20140831015512/http://forums.anarchy-online.com/showthread.php?t=612052'))
 # threads saved whole or in part by other research, page by page as <folder>/p<n>.html: Lilgatester's 6-slot belt
 # (560681); Nichi's level 60 Slayerdroid (371994: pages 1, 5 and 6 only, from the 2025, 2013 and 2016 copies; the 2006
 # copies of pages 2-4 are forum error pages); 16.0's green grass (412347 whole; 412357 page 1 of 10) and AO-Universe's
 # recruiting thread (411508, page 1 of 3, the only page saved), and the January 2011 GM incident's threads (585947, the
-# forum copy of Friday with Means of 7 Jan 2011, all 7 pages; 585852, whole), from the 2025 copies
+# forum copy of Friday with Means of 7 Jan 2011, all 7 pages; 585852, whole), and Funcom's leadership changes, whole
+# (harvest/events/staff: Silirrion as game director 484060, Pharamond as community manager 501572, Silirrion to Means
+# 537176, Means to Lindelu 595958 and 595960, Genele and Macrosun leaving 612052, Odonoptera as community manager
+# 615254, Kintaii's farewell 601510), from the 2025 copies; and DoctorSmooth's level 1 Cure for Baldness (harvest/events/twink/496417, whole); then the other threads the timeline's own pages
+# linked on the Wayback Machine (owner, 5 Dec 2026: link our own copy): Dredd's recipe, IronCircle and Stexer threads (twink),
+# the milestones list, the Fixer PvP thread and the Sector 42 raid thread (players), and the threads Funcom's notes link (funcomlinks)
 EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester'),
          '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible'),
-         '412347': ('events/grass/412347', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
-         '412357': ('events/grass/412357', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412357-Feedback-Thread-Ground-Textures-Upgade'),
+         '412347': ('events/grass/412347', 'https://web.archive.org/web/20250603015600/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
+         '412357': ('events/grass/412357', 'https://web.archive.org/web/20250604014926/https://forums-archive.anarchy-online.com/showthread.php?412357-Feedback-Thread-Ground-Textures-Upgade'),
          '411508': ('events/aou/411508', 'https://web.archive.org/web/20250518123037/https://forums-archive.anarchy-online.com/showthread.php?411508-Project-AO-Universe!'),
          '585947': ('events/gm2011/585947', 'https://web.archive.org/web/20250527081759/https://forums-archive.anarchy-online.com/showthread.php?585947-Friday-with-Means-January-7th-2011-Unplanned-But-Exciting-Event'),
-         '585852': ('events/gm2011/585852', 'https://web.archive.org/web/20250530091301/https://forums-archive.anarchy-online.com/showthread.php?585852-Can-t-attack-anything-since-hack-action')}
+         '585852': ('events/gm2011/585852', 'https://web.archive.org/web/20250530091301/https://forums-archive.anarchy-online.com/showthread.php?585852-Can-t-attack-anything-since-hack-action'),
+         '484060': ('events/staff/484060', 'https://web.archive.org/web/20250529152955/https://forums-archive.anarchy-online.com/showthread.php?484060-New-Game-Director-for-Anarchy-Online'),
+         '501572': ('events/staff/501572', 'https://web.archive.org/web/20250529180332/https://forums-archive.anarchy-online.com/showthread.php?501572-A-New-Community-Manager-Approaches!'),
+         '537176': ('events/staff/537176', 'https://web.archive.org/web/20250601062454/https://forums-archive.anarchy-online.com/showthread.php?537176-Letter-from-the-Game-Director-%C2%96-Passing-on-the-torch'),
+         '595958': ('events/staff/595958', 'https://web.archive.org/web/20250823020759/https://forums-archive.anarchy-online.com/showthread.php?595958-Letter-from-the-Game-Director-December-16th-2011-Passing-the-Torch'),
+         '595960': ('events/staff/595960', 'https://web.archive.org/web/20250530091126/https://forums-archive.anarchy-online.com/showthread.php?595960-Letter-from-the-game-director-Hi-guys!'),
+         '612052': ('events/staff/612052', 'https://web.archive.org/web/20250816040808/https://forums-archive.anarchy-online.com/showthread.php?612052-Important-Community-Announcement'),
+         '615254': ('events/staff/615254', 'https://web.archive.org/web/20250527222440/https://forums-archive.anarchy-online.com/showthread.php?615254-Welcome-our-new-Community-Manager!'),
+         '601510': ('events/staff/601510', 'https://web.archive.org/web/20250529170347/https://forums-archive.anarchy-online.com/showthread.php?601510-Hanging-Up-the-Hat-Goodbye-from-Kintaii'),
+         '496417': ('events/twink/496417', 'https://web.archive.org/web/20250530051656/https://forums-archive.anarchy-online.com/showthread.php?496417-Cure-for-Baldness-on-level-1-Doc-quot-DoctorSmooth-quot'),
+         '440968': ('events/twink/440968', 'https://web.archive.org/web/20251021173727/https://forums-archive.anarchy-online.com/showthread.php?440968-Twinking-Cure-for-Baldness-on-with-36-PharmaTech'),
+         '495576': ('events/twink/495576', 'https://web.archive.org/web/20251021173801/https://forums-archive.anarchy-online.com/showthread.php?495576-GTA-on-level-7-doc-quot-IronCircle-quot'),
+         '496846': ('events/twink/496846', 'https://web.archive.org/web/20240722132923/https://forums-archive.anarchy-online.com/showthread.php?496846-Level-1-Trader-quot-Stexer-quot-vs-Abmouth'),
+         '607802': ('events/players/607802', 'https://web.archive.org/web/20250818144059/http://forums-archive.anarchy-online.com/showthread.php?607802-Anarchy-Online-Milestones'),
+         '405200': ('events/players/405200', 'https://web.archive.org/web/20240722145445/https://forums-archive.anarchy-online.com/showthread.php?405200-Opifex-or-Solitus-fixers-in-PvP'),
+         '463522': ('events/players/463522', 'https://web.archive.org/web/20160411102605/http://forums.anarchy-online.com/showthread.php?463522-Sector-42-Psycho-Raid-O-thon-2006'),
+         '447377': ('events/funcomlinks/447377', 'https://web.archive.org/web/20060615154802/http://forums.anarchy-online.com/showthread.php?t=447377'),
+         '447381': ('events/funcomlinks/447381', 'https://web.archive.org/web/20060615154816/http://forums.anarchy-online.com/showthread.php?t=447381'),
+         '447385': ('events/funcomlinks/447385', 'https://web.archive.org/web/20060615154751/http://forums.anarchy-online.com/showthread.php?t=447385'),
+         '449582': ('events/funcomlinks/449582', 'https://web.archive.org/web/20250608130902/https://forums-archive.anarchy-online.com/showthread.php?449582-Omni-Tek-Press-Release-Operational-Update-on-Situation-in-Borealis'),
+         '449583': ('events/funcomlinks/449583', 'https://web.archive.org/web/20250602003456/https://forums-archive.anarchy-online.com/showthread.php?449583-Omni-Tek-Operational-Directive-Increased-Unionist-activity-in-4-Holes'),
+         '473750': ('events/funcomlinks/473750', 'https://web.archive.org/web/20190904204004/http://forums-archive.anarchy-online.com/showthread.php?473750-Lost-Eden-FAQ-1-Using-the-New-Research-System-and-GUI'),
+         '473758': ('events/funcomlinks/473758', 'https://web.archive.org/web/20061218043123/http://forums.anarchy-online.com/showthread.php?t=473758'),
+         '473765': ('events/funcomlinks/473765', 'https://web.archive.org/web/20070125052642/http://forums.anarchy-online.com/showthread.php?t=473765'),
+         '473768': ('events/funcomlinks/473768', 'https://web.archive.org/web/20070125052718/http://forums.anarchy-online.com/showthread.php?t=473768'),
+         '473772': ('events/funcomlinks/473772', 'https://web.archive.org/web/20061218044008/http://forums.anarchy-online.com/showthread.php?t=473772'),
+         '473775': ('events/funcomlinks/473775', 'https://web.archive.org/web/20070125052630/http://forums.anarchy-online.com/showthread.php?t=473775'),
+         '473814': ('events/funcomlinks/473814', 'https://web.archive.org/web/20070125052729/http://forums.anarchy-online.com/showthread.php?t=473814')}
 for tid, (folder, wb) in EXTRA.items():
     d = os.path.join(harvest, folder)
     for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
@@ -188,7 +216,7 @@ def funcom_thread(tid, slug):
     t['title'] = j.get('title', '')
     # its links and pictures are root-relative (/uploads/..., /c/...): to forums.funcom.com
     absol = lambda h: re.sub(r'(href|src)="/(?!/)', r'\1="https://forums.funcom.com/', h or '')
-    t['posts'] = [dict(a=x.get('username', '?'), ut='', d=(x.get('created_at') or '')[:16].replace('T', ' '), h=absol(x.get('cooked', '')))
+    t['posts'] = [dict(a=x.get('username', '?'), ut='', d=(x.get('created_at') or '')[:16].replace('T', ' '), h=absol(x.get('cooked', '')), pid=f"{tid}-{x.get('post_number')}")
                   for x in (j.get('post_stream') or {}).get('posts') or [] if x.get('post_type') != 3 and (x.get('cooked') or '').strip()]
     return t
 
@@ -262,7 +290,7 @@ def added_note(pid):
 # the events each thread is about (HARVEST/inventory/event_threads.tsv), by its page key, for the bar above its first post
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')        # as build_site.py
 EVENT_OF = collections.defaultdict(list)
-for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='	'):
+for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='	', quoting=csv.QUOTE_NONE):
     _k = ('O' if _r['started'].lstrip('~') < '2004' else 'N' if 'forums.funcom.com' in _r['saved copy'] else 'F') + _r['thread']
     if _r['event'] not in EVENT_OF[_k]: EVENT_OF[_k].append(_r['event'])
 # The Timeline forum's two boards (owner, 2 Dec 2026): the forum threads the timeline links, and Funcom's own articles
@@ -278,7 +306,9 @@ def filters(board, started):
             + (f'<span data-pagefind-filter="year:{esc(started[:4])}" hidden></span>' if started[:4].isdigit() else ''))
 def crumbs(board, title):
     return [('Timeline forum', '../forum/index.html'), (BOARDS[board][0], f'../forum/{board}.html'), (title, None)]
+POST_PAGES = {}       # page name: [[post id, its page on the forum]], for links to an original's page N (build_site.py)
 def capsule(t, versions, key, cur=1, n=1, total=0):
+    if cur == 1 and any(p.get('pg') for p in t['posts']): POST_PAGES[key] = [[p['pid'], p['pg']] for p in t['posts'] if p.get('pid') and p.get('pg')]
     t = dict(t, original=t['original'] or ORIGINALS.get(key[1:], ''))
     board = board_of(key)
     vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in versions)
@@ -436,7 +466,7 @@ def live_at(d):
     return best
 _want = {r['id'] for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t')
          if r['bin'] in ('keep', 'funcom') and r['source'] == 'legacy'}
-_want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t')
+_want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)
           if r['saved copy'] and r['started'].lstrip('~') < '2004'}
 load_archive(_want)
 HOSTED_OLD = set(ARCHIVE)
@@ -544,11 +574,17 @@ for nid, path, wb in NEWS:
 # threads (one per profession), else ''. A thread known only from a board listing (no saved copy) is left out.
 from aoprof import PROF
 ev, ev_counts = collections.defaultdict(list), collections.Counter()
-for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t'):
+# an event's threads are listed on the version page the event is on too (owner, 5 Dec 2026: the over-equipping threads
+# belong on 14.2.1), and their pages name that version
+EV_PAGE = {r['marker']: r['page'].strip() for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
+def _thread_id(u): m = re.findall(r'(?:\bt/[A-Z]+|/forums/thread/)(\d+)', u); return m[0] if m else u
+for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
     if not r['saved copy']: ev_counts['no saved copy'] += 1; continue
+    pg = EV_PAGE.get(r['event'], '')
+    vs = [pg] if pg in version_pages else []
     tid, label = r['thread'], (r['note'].split(';')[0].strip() if r['note'].split(';')[0].strip() in PROF else '')
     if r['started'].lstrip('~') < '2004' and tid in HOSTED_OLD:
-        key, posts = host_old(tid, [])
+        key, posts = host_old(tid, vs)
         u = f't/{key}.html'
     elif r['started'].lstrip('~') < '2004':
         u, posts = f'https://anarchaeology.github.io/forums/thread/{tid}.html', int(r['posts'] or 0)
@@ -563,12 +599,18 @@ for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.t
         if not os.path.exists(os.path.join(out_t, key + '.html')):
             for i in range(1, n + 1):
                 open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
-                    capsule(t, [], key, i, n, total))
+                    capsule(t, vs, key, i, n, total))
         u, posts = f't/{key}.html', max(total, len(t['posts']))
     ev[r['event']].append([r['title'], u, posts, label])
+    if vs and _thread_id(u) not in {_thread_id(x[1]) for x in links.get(pg, [])}:
+        links.setdefault(pg, []).append([r['title'], ('../' + u) if u.startswith('t/') else u, posts, r['started'].lstrip('~')[:10]])
+        ev_counts['also on its version page'] += 1
     ev_counts['linked'] += 1
 for k in ev: ev[k].sort(key=lambda x: (x[3] != '', x[3], -x[2]))     # a general thread first, then by profession
 json.dump(ev, open(os.path.join(site, 'data', 'event_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(POST_PAGES, open(os.path.join(site, 'data', 'post_pages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+for v in links: links[v].sort(key=lambda x: -x[2])
+json.dump(links, open(os.path.join(site, 'data', 'forum_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('event threads:', dict(ev_counts), '- events with threads:', len(ev))
 
 # ---------- links between threads (owner, 1 Dec 2026: as the forum archive does) ----------
