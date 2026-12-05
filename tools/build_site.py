@@ -516,6 +516,37 @@ def shown_tags(v):
     return out
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+# --- every line of the notes as one table: data/notes.csv, for anyone (or anyone's AI) working through the history
+# without the pages (owner, 5 Dec 2026). One row per line as the version pages number them (line "1/23": set 1, line
+# 23, the anchor of its link); a heading line isn't a row but the "section" of the lines under it; "tags" as the filter
+# names them; "source" is the copy the notes are shown from (a combined note's others are in copies.csv).
+with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline='') as _fh:
+    _w = csv.writer(_fh)
+    _w.writerow(['version', 'date', 'date_how', 'part', 'part_date', 'set_heading', 'section', 'line', 'text', 'tags', 'source', 'source_url', 'url'])
+    _rows = 0
+    for v in shown:
+        if v not in P.PAGE: continue
+        j = P.J[v]
+        _how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
+        for si, n in enumerate(j['notes'], 1):
+            _src = sorted(n['sources'], key=lambda s: s['date'] or '9999')[0]
+            _later = n['filed'].startswith('dated update')
+            _sec = ''
+            for li, l in enumerate(n['text'].split('\n'), 1):
+                t = l.strip()
+                if not t: continue
+                _h = re.fullmatch(r'\*\*(.+?)\*\*', t)
+                if _h: _sec = _h.group(1).strip().rstrip(':'); continue
+                text = t
+                while (_m := P.MARK.match(text)): text = text[_m.end():].lstrip()     # the source's own list marks ("- - " too)
+                text = text.replace('**', '').strip()
+                _tags = '; '.join(sorted(LABEL.get(k, k) for k in TAGS.get(v, {}).get(f'{si}/{li}', ())))
+                _w.writerow([v, j['date'], _how, 'later update' if _later else 'notes', n['date'] if _later else '',
+                             n['heading'], _sec, f'{si}/{li}', text, _tags, P.place(_src)[1], _src.get('url', ''),
+                             f'https://anarchaeology.github.io/timeline/v/{v}.html#{si}/{li}'])
+                _rows += 1
+print('notes.csv:', _rows, 'lines')
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
