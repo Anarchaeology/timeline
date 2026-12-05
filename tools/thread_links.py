@@ -60,8 +60,8 @@ for _r in csv.DictReader(open(_dt, encoding='utf-8'), delimiter='	') if os.path.
 # the milestones list, the Fixer PvP thread and the Sector 42 raid thread (players), and the threads Funcom's notes link (funcomlinks)
 EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester'),
          '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible'),
-         '412347': ('events/grass/412347', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
-         '412357': ('events/grass/412357', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?412357-Feedback-Thread-Ground-Textures-Upgade'),
+         '412347': ('events/grass/412347', 'https://web.archive.org/web/20250603015600/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
+         '412357': ('events/grass/412357', 'https://web.archive.org/web/20250604014926/https://forums-archive.anarchy-online.com/showthread.php?412357-Feedback-Thread-Ground-Textures-Upgade'),
          '411508': ('events/aou/411508', 'https://web.archive.org/web/20250518123037/https://forums-archive.anarchy-online.com/showthread.php?411508-Project-AO-Universe!'),
          '585947': ('events/gm2011/585947', 'https://web.archive.org/web/20250527081759/https://forums-archive.anarchy-online.com/showthread.php?585947-Friday-with-Means-January-7th-2011-Unplanned-But-Exciting-Event'),
          '585852': ('events/gm2011/585852', 'https://web.archive.org/web/20250530091301/https://forums-archive.anarchy-online.com/showthread.php?585852-Can-t-attack-anything-since-hack-action'),
