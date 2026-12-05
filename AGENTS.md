@@ -10,14 +10,16 @@ To answer a question about the game's history, start from the data files below r
 |---|---|
 | `docs/data/versions.csv` | **Every version number, one row each:** the 357 on the timeline with their dates, and the test builds and numbers that never went live. The place to list patches or find a date. |
 | `docs/data/notes.csv` | **Every line of every version's notes, one row each.** The place to search, filter or count changes. |
-| `harvest/inventory/events.tsv` and `event_sources.tsv` | The timeline's events, and each one's published note (described below). |
+| `docs/data/events.csv` | **Every event, one row each**, with its published note in plain text (described below). |
+| `harvest/inventory/events.tsv` and `event_sources.tsv` | The events as kept by hand: research notes, and each one's published note in Markdown. |
 | `harvest/notes/versions/<version>.json` | One file per version: its date and how it was worked out, its notes, and every copy found (with links). |
 | `docs/copies.csv` | Every copy of the notes that was found, with its date and link. |
 
 The same data files are published with the site, so they can be read without a clone:
-`https://anarchaeology.github.io/timeline/data/versions.csv`, `…/data/notes.csv`, `…/copies.csv`, `…/events.html`.
+`https://anarchaeology.github.io/timeline/data/versions.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
+The site's Sources page links the first two.
 
-Both CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
+The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
 pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter it rather than reading it whole.
 
 ### `docs/data/versions.csv`
@@ -27,7 +29,7 @@ pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter i
 | `version` | the version number (`12.6.2`) |
 | `status` | `live` (a row on the timeline, with a page); `test build` (a test-server build with no page; `see` names the version covering it); `never live` (a number that was skipped or only a series name, like 13.3 or 14.2; `see` names the first live version after it) |
 | `date`, `date_how` | as in `notes.csv`; empty for test builds and numbers never live |
-| `notes` | `yes` if notes were found for it, `no` if not (34 live versions have none) |
+| `notes` | `yes` if notes were found for it, `no` if not (34 live versions have none of their own, though two of them, 15.0.4 and 18.8.35, have later updates) |
 | `note_lines` | how many rows of its own it has in `notes.csv` (part `notes` only) |
 | `combined` | `yes` if its notes were put together by hand from several copies |
 | `see` | for a test build or a number never live: the version whose page covers it |
@@ -52,20 +54,34 @@ and items run together on one line are rows of their own. Written by `tools/buil
 | `text` | the line as plain text: no list marks, bold or link markup |
 | `tags` | the site's tags for the line (professions, breeds, side, topics), `; `-separated; empty if none |
 | `source` | the copy the text was taken from ("Funcom's launcher", "the fan site ao.stratics.com"); the version page's Source line names the earliest copy found, which can be another |
-| `source_url` | a link to that copy, usually a Wayback Machine capture; empty for the few with no address (Funcom's Discord posts, copied by hand) |
+| `source_url` | a link to that copy, usually a Wayback Machine capture; empty for the few with no address (Funcom's Discord posts, copied by hand, and two forum posts known without one, 13.9.2's and 14.9.1's) |
 | `combined` | `yes` if the version's notes were put together by hand from several copies (see below) |
 | `url` | the line on the site (`https://anarchaeology.github.io/timeline/v/12.6.html#1/35`) |
 
 ### The events
 
-`harvest/inventory/events.tsv` has one row per event on the timeline (152), tab-separated:
+`docs/data/events.csv` has one row per event on the timeline (152):
+
+| Column | Meaning |
+|---|---|
+| `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
+| `date_shown` | the date as the site shows it ("by 24 September 2001", "November 2013", "2026") |
+| `certainty` | how firm the date is (as in `events.tsv` below) |
+| `event` | its title on the timeline |
+| `version` | the version page that lists it; empty for the 8 events before 11.0 |
+| `kind` | `staff` for changes in Funcom's staff |
+| `note` | its note as the events page publishes it, links written out after their words ("press release (https://…)") |
+| `link` | the one page the timeline row links, where it has one (as a full address) |
+| `url` | its place on the events page |
+
+The same events as kept by hand: `harvest/inventory/events.tsv` has one row per event, tab-separated:
 
 | Column | Meaning |
 |---|---|
 | `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
 | `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (`versions.csv` and the events page both show it) |
 | `page` | the version it came with, where it did (a dungeon opening with a patch); empty for most others |
-| `certainty` | how firm the date is: `firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
+| `certainty` | how firm the date is: `firm`, `fairly firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
 | `marker` | the event's name, as on the timeline: **the key that joins the files** |
 | `sources` | private research notes on where it came from: not the published note, which is in `event_sources.tsv` |
 | `link` | the one page the timeline row links, where it has one |
@@ -88,8 +104,8 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 - **Dates vary in certainty.** `date_how` (or `date_from` in the JSON) says how each is known. "Saved by" and "on or
   before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
 - **Some versions have no notes** (34): versions known to have gone live, from a patch file, an announcement, or the next
-  version's notes starting "Changes from X". They have no rows in `notes.csv`; `versions.csv` lists them with what the
-  site says about each.
+  version's notes starting "Changes from X". They have no `notes` rows in `notes.csv` (two have `later update` rows);
+  `versions.csv` lists them with what the site says about each.
 - **Test-server notes are left out**, except where they are the only record of what went live (12.5 and 12.6). Test
   builds (12.6.3, 14.0.4…) have no page of their own; `versions.csv` lists them, with the version covering each.
 - **Tags are readings, not facts from Funcom.** They were assigned line by line and are being reviewed; a line without a

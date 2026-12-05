@@ -682,6 +682,23 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
     + '<main class="wrap text">'
     f'{ev_html}</main></body></html>')
 
+# --- the events as one table: data/events.csv, so the events can be read without a clone (code review of #11): each
+# one's date as the timeline shows it, its title, the version page that lists it, and its published note in plain text,
+# links written out after their words ("press release (https://...)"); the research notes in events.tsv stay out
+def _abs(t):
+    if not t or t.startswith(('http://', 'https://')): return t
+    path, _, frag = t.partition('#')
+    if path.startswith(('v/', 't/')) and not path.endswith('.html'): path += '.html'
+    return f'https://anarchaeology.github.io/timeline/{path}' + (f'#{frag}' if frag else '')
+with open(os.path.join(out, 'data', 'events.csv'), 'w', encoding='utf-8', newline='') as _fh:
+    _w = csv.writer(_fh)
+    _w.writerow(['date', 'date_shown', 'certainty', 'event', 'version', 'kind', 'note', 'link', 'url'])
+    for e in sorted(events, key=lambda e: e['date']):
+        note_ = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'{m.group(1)} ({_abs(m.group(2))})', EV_SRC.get(e['marker'], ''))
+        _w.writerow([e['date'], event_date(e), e['certainty'], e['marker'], EV_VER.get(e['marker'], ''), e.get('kind', ''),
+                     note_, _abs(e.get('link', '')), f'https://anarchaeology.github.io/timeline/events.html#{ev_slug(e["marker"])}'])
+print('events.csv:', len(events), 'events')
+
 # --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
 search = {}
 class Shown(HTMLParser):
