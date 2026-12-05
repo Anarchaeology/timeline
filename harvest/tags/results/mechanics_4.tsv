@@ -47,7 +47,7 @@ id	family	value	confidence	kind	reason
 18.3.2/1/30	mechanics	Game mechanics	likely	combat	Players summoned by a boss get a 5-second root with a 37% chance to break on hit
 18.3.2/1/39	mechanics	Game mechanics	likely	other	Stealth: Concealment/Perception checks now made on the server, not the client
 18.3.6/1/4	mechanics	Game mechanics	likely	combat	Concealment vs Perception checked on each use attempt in PvM, so repeated Aimed Shots work in teams
-18.3.9/1/1	mechanics	Game mechanics	likely	other	Loot rights: NPCs forget damage done to them over time, so a later full kill gets the loot
+gone:18.3.9/1/1	mechanics	Game mechanics	likely	other	Loot rights: NPCs forget damage done to them over time, so a later full kill gets the loot
 18.3/1/27	mechanics	Game mechanics	unsure	progression	Chain death now works correctly for neutral players
 18.4.13/1/19	mechanics	Game mechanics	unsure	other	Treatment kits can be used on pets out of combat
 18.4.3/1/1	mechanics	Game mechanics	likely	pvp	Battlestation ranges 151-174 and 175-214 become 151-200 and 201-214

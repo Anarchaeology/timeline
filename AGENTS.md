@@ -1,0 +1,152 @@
+# A guide for AI agents (and people) exploring this repository
+
+This repository holds Anarchy Online's patch history from 2001 on: every version, its patch notes as Funcom wrote them,
+how each was dated, the major events, and the tools that build the site at https://anarchaeology.github.io/timeline/.
+To answer a question about the game's history, start from the data files below rather than the HTML pages.
+
+## Start here
+
+| File | What it is |
+|---|---|
+| `docs/data/versions.csv` | **Every version number, one row each:** the 357 on the timeline with their dates, and the test builds and numbers that never went live. The place to list patches or find a date. |
+| `docs/data/notes.csv` | **Every line of every version's notes, one row each.** The place to search, filter or count changes. |
+| `docs/data/events.csv` | **Every event, one row each**, with its published note in plain text (described below). |
+| `harvest/inventory/events.tsv` and `event_sources.tsv` | The events as kept by hand: research notes, and each one's published note in Markdown. |
+| `harvest/notes/versions/<version>.json` | One file per version: its date and how it was worked out, its notes, and every copy found (with links). |
+| `docs/copies.csv` | Every copy of the notes that was found, with its date and link. |
+
+The same data files are published with the site, so they can be read without a clone:
+`https://anarchaeology.github.io/timeline/data/versions.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
+The site's Sources page links the first two.
+
+The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
+pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter it rather than reading it whole.
+
+### `docs/data/versions.csv`
+
+| Column | Meaning |
+|---|---|
+| `version` | the version number (`12.6.2`) |
+| `status` | `live` (a row on the timeline, with a page); `test build` (a test-server build with no page; `see` names the version covering it); `never live` (a number that was skipped or only a series name, like 13.3 or 14.2; `see` names the first live version after it) |
+| `date`, `date_how` | as in `notes.csv`; empty for test builds and numbers never live |
+| `notes` | `yes` if notes were found for it, `no` if not (35 live versions have none of their own, though two of them, 15.0.4 and 18.8.35, have later updates) |
+| `note_lines` | how many rows of its own it has in `notes.csv` (part `notes` only) |
+| `combined` | `yes` if its notes were put together by hand from several copies |
+| `see` | for a test build or a number never live: the version whose page covers it |
+| `line` | for a version without notes, a test build or a number never live: what the site says about it |
+| `url` | its page on the site (for a test build or number never live, the covering version's page) |
+
+### `docs/data/notes.csv`
+
+One row per line of the notes, as the version pages show them: a sentence the source broke over two lines is one row,
+and items run together on one line are rows of their own. Written by `tools/build_site.py` on every build.
+
+| Column | Meaning |
+|---|---|
+| `version` | the version number, as the site names it (`12.6.2`) |
+| `date` | the version's date (`YYYY-MM-DD`) |
+| `date_how` | how that date is known, in words ("the day Funcom put the patch on its download server"; "estimate: on or before…") |
+| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own. Where Funcom's list for a version goes on to repeat another version's notes (17.5.1 repeats 17.5, 18.3.1 repeats 18.3), the repeat is left out, here and on the page |
+| `part_date` | a later update's own date |
+| `set_heading` | the heading Funcom gave the notes ("Changes from 12.5-12.6") |
+| `section` | the heading inside the notes that the line falls under ("Pet changes"); a heading is not a row of its own |
+| `line` | the line's id within the version: set / line (`1/23`), or a part of a line (`1/29.2`); also the anchor of its link |
+| `text` | the line as plain text: no list marks, bold or link markup |
+| `tags` | the site's tags for the line (professions, breeds, side, topics), `; `-separated; empty if none |
+| `source` | the copy the text was taken from ("Funcom's launcher", "the fan site ao.stratics.com"); the version page's Source line names the earliest copy found, which can be another |
+| `source_url` | a link to that copy, usually a Wayback Machine capture; empty for the few with no address (Funcom's Discord posts, copied by hand, and two forum posts known without one, 13.9.2's and 14.9.1's) |
+| `combined` | `yes` if the version's notes were put together by hand from several copies (see below) |
+| `url` | the line on the site (`https://anarchaeology.github.io/timeline/v/12.6.html#1/35`) |
+
+### The events
+
+`docs/data/events.csv` has one row per event on the timeline (152):
+
+| Column | Meaning |
+|---|---|
+| `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
+| `date_shown` | the date as the site shows it ("by 24 September 2001", "November 2013", "2026") |
+| `certainty` | how firm the date is (as in `events.tsv` below) |
+| `event` | its title on the timeline |
+| `version` | the version page that lists it; empty for the 8 events before 11.0 |
+| `kind` | `staff` for changes in Funcom's staff |
+| `note` | its note as the events page publishes it, links written out after their words ("press release (https://…)") |
+| `link` | the one page the timeline row links, where it has one (as a full address) |
+| `url` | its place on the events page |
+
+The same events as kept by hand: `harvest/inventory/events.tsv` has one row per event, tab-separated:
+
+| Column | Meaning |
+|---|---|
+| `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
+| `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (`versions.csv` and the events page both show it) |
+| `page` | the version it came with, where it did (a dungeon opening with a patch); empty for most others |
+| `certainty` | how firm the date is: `firm`, `fairly firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
+| `marker` | the event's name, as on the timeline: **the key that joins the files** |
+| `sources` | private research notes on where it came from: not the published note, which is in `event_sources.tsv` |
+| `link` | the one page the timeline row links, where it has one |
+| `kind` | `staff` for changes in Funcom's staff; empty for the rest |
+
+`harvest/inventory/event_sources.tsv` (`marker`, `sources`) holds each event's **published note**, as the events page
+shows it, in Markdown with links (its column is also called `sources`, but this is the public text); `event_threads.tsv` lists the forum threads linked from events (column `event` is the marker).
+An event's place on the events page is `events.html#<id>`, the id being its marker in lower case with every run of
+other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/build_site.py`, `ev_slug`).
+
+## Things to know before drawing conclusions
+
+- **Counting changes per version: filter on `part`.** `notes` rows are the version's own; `later update` rows came
+  while it was live, without a number. Funcom also sometimes listed the same change twice in one list (15.4's "The Battlegroup Heal 3
+  action icon…" at 1/110 and 1/173); to count changes rather than lines, drop rows of a version with identical text.
+- **The text is Funcom's words, as saved**, typos included, but arranged as the site shows it: lines are joined and split
+  as described above, and for the versions marked `combined`, the note was put together by hand from several copies,
+  with lines that only repeat others (or never went live) left out. `harvest/inventory/combined_notes.json` holds each
+  combined note and what it says about it, and each version page explains it under the notes.
+- **Dates vary in certainty.** `date_how` (or `date_from` in the JSON) says how each is known. "Saved by" and "on or
+  before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
+- **Some versions have no notes** (35): versions known to have gone live, from a patch file, an announcement, or the next
+  version's notes starting "Changes from X". They have no `notes` rows in `notes.csv` (two have `later update` rows);
+  `versions.csv` lists them with what the site says about each.
+- **Test-server notes are left out**, except where they are the only record of what went live (12.5 and 12.6). Test
+  builds (12.6.3, 14.0.4…) have no page of their own; `versions.csv` lists them, with the version covering each.
+- **Tags are readings, not facts from Funcom.** They were assigned line by line and are being reviewed; a line without a
+  tag isn't necessarily unrelated.
+
+## Where everything else is
+
+| Path | What it is |
+|---|---|
+| `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found) |
+| `docs/data/` | besides the two CSV files: `search.json` (each version's text as the timeline searches it), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
+| `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages). Page names: `F` 2004-15 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `A` Funcom's articles |
+| `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
+| `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
+| `harvest/tags/results/` | the tag readings (line id, tag, confidence, reason), merged by `tools/tags_merge.py`; `line_ids.tsv` keeps a fingerprint of each line so readings follow their text |
+| `harvest/launcher/` | Funcom's in-game launcher pages (51 update series), as saved |
+| `harvest/ftp/` | Funcom's FTP and patch-server listings, the source of many dates |
+| `tools/` | the Python that gathers, files, tags and builds; each script starts with a comment saying what it does |
+
+**Internal working files.** `harvest/taste_*.tsv`, `harvest/*presort*.tsv`, `harvest/*_marks_*.tsv`,
+`harvest/calibration_*` and `harvest/legacy_patch_threads.tsv` record how forum threads were sorted for the Timeline
+forum. They are not patch history; skip them.
+
+## Searching the repository
+
+- Leave out `docs/t/` and `docs/forum/` unless you want the forum copies: they are most of the repository's size, and a
+  broad search drowns in them.
+- For the notes, search `docs/data/notes.csv` or `harvest/notes/versions/`; for a version's whole page as published,
+  `docs/v/<version>.html`.
+
+## Building
+
+From a clone, these rebuild the timeline, the version pages and `docs/data/` (including both CSV files), after a change
+to events, tags or the front end:
+
+```
+python -I tools/note_lines.py harvest
+python -I tools/tags_merge.py harvest
+python -I tools/build_site.py harvest docs
+```
+
+The full build (`python -I tools/build_all.py harvest docs`, with `--notes` after changing the notes themselves) also
+needs the raw downloads (hundreds of megabytes of saved pages, not in the repository), the forum archive's repository
+and Node.js, and stops with a list of what is missing; see README.md.

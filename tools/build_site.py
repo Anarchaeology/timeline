@@ -34,7 +34,8 @@ os.makedirs(os.path.join(out, 'data'), exist_ok=True)
 def plain(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
 def md_plain(t):
     t = re.sub(r'"([^"]+)":(?:https?:|email:|/)\S+?(?=[.,;)]?(?:\s|$))', r'\1', t)      # the launcher's "words":link
-    return re.sub(r'\*\*|^' + P.MARK.pattern, '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
+    t = P.STAR_BOLD.sub(r'\1', t.replace('**', ''))           # bold, in two stars or the launcher's one: the words only
+    return re.sub(r'^' + P.MARK.pattern, '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
 
 def snippet(v):
     j = P.J[v]
@@ -207,6 +208,13 @@ def letters_html(v):
     li = lambda r: (f'<li><a href="{esc(("../" + r["link"]) if r["link"].startswith("t/") else r["link"])}">{esc(r["title"])}</a> '
                     f'<span class="why">{"by " if r["how"].startswith(("first saved", "month")) else ""}{esc(nice(r["date"]))}</span></li>')
     return f'<section class="forum-links"><h2>From the developers</h2><ul>{"".join(li(r) for r in ls)}</ul></section>'
+# the timeline's foot: the two pages on where it all comes from, the Timeline forum, and the source code on GitHub, with
+# the arrow the site uses for a link that leaves it (owner, 5 Dec 2026: on the timeline itself, not its other pages)
+def foot(up=''):
+    sep = '<span class="sep" aria-hidden="true"> · </span>'
+    return (f'<footer class="wrap foot"><a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
+            f'<a href="{up}forum/index.html">Timeline forum</a>{sep}'
+            '<a href="https://github.com/Anarchaeology/timeline">GitHub<span aria-hidden="true"> ↗</span></a></footer>')
 # the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the header's links and the
 # pinned bar's do (the bar's copies have no rel, so these find the header's); not with a modifier key held, and not
 # while typing in a box
@@ -528,10 +536,87 @@ def shown_tags(v):
         if ts: out[el] = ts
     shown_ids = {k.split('.')[0] for k in out}
     for sl, ts in have.items():          # a line on no element of its own (a preamble the timeline hides) keeps its tags
-        if sl not in shown_ids: out.setdefault(sl, ts)
+        if sl not in shown_ids and sl not in P.DROPPED.get(v, ()): out.setdefault(sl, ts)     # (not one dropped as a repeat)
     return out
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for v in TAGS if v in _shown_set}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+# --- every line of the notes as one table: data/notes.csv, for anyone (or anyone's AI) working through the history
+# without the pages (owner, 5 Dec 2026). One row per line as the version pages show it (plain_pages.tidy: a sentence
+# the source broke over two lines is one row, items run together on one line are rows of their own, "1/29.2"), with
+# the id of its link ("1/23": set 1, line 23) and the page's own tags for it. A short bold line is a heading: not a row,
+# but the "section" of the lines under it; a bold sentence is a row like any other (code review of #11). "source" is the
+# copy the text was taken from. The part of Funcom's list that only repeats another version's notes (17.5.1, 18.3.1) is
+# left out, as on the page.
+_HEAD = re.compile(r'\*\*([^*]+?)\*\*:?|\*([A-Za-z][^*]{0,58}[^*.!?])\*:?')     # (as plain_pages.text_html reads them)
+def _heading(words):
+    w = words.strip()
+    if w.count('**') == 1 and (w.startswith('**') or w.endswith('**')): w = f"**{w.strip('*')}**"    # a bold left open (11.3, 18.8.16)
+    m = _HEAD.fullmatch(w)
+    if not m: return None
+    h = (m.group(1) or m.group(2)).strip().rstrip(':').strip()
+    # short, and not a sentence: a full stop only on a short one ("RPG, Balance etc."), as the pages show them
+    return h if len(h) <= 70 and not re.search(r'[!?]$', h) and not (h.endswith('.') and len(h) > 40) else None
+def _plain(words):
+    t = md_plain(words)
+    while (m := P.MARK.match(t)): t = t[m.end():].lstrip()       # a mark inside the bold ("**- Mouse turn added!**")
+    return t.strip()
+with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline='') as _fh:
+    _w = csv.writer(_fh)
+    _w.writerow(['version', 'date', 'date_how', 'part', 'part_date', 'set_heading', 'section', 'line', 'text', 'tags', 'source', 'source_url',
+                 'combined', 'url'])
+    _rows, _count = 0, collections.Counter()
+    for v in shown:
+        if v not in P.PAGE: continue
+        j = P.J[v]
+        _how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
+        _st = shown_tags(v) if v in TAGS else {}
+        for si, n in enumerate(j['notes'], 1):
+            _src = n['sources'][0]
+            _comb = 'yes' if n.get('combined_from') else ''      # made by hand from several copies (inventory/combined_notes.json)
+            _later = n['filed'].startswith('dated update')
+            _rep = P.REPEATS.get(v) if si == 1 and not _later else None
+            _from = (P.lead_lines(n['text'], v, n['date']) + _rep[0]) if _rep else None     # where the repeat starts
+            _sec = ''
+            for ln, _ind, _item, words, part, also, _took in P.tidy(n['text']):
+                if not words.strip(): continue
+                h = None if _item else _heading(words)
+                if h: _sec = h; continue
+                text = _plain(words)
+                if not text: continue
+                lid = f'{si}/{ln + 1}' + (f'.{part}' if part > 1 else '')
+                if _rep and ln >= _from: continue          # the repeat of another version's notes: not shown, not a row
+                _part = 'later update' if _later else 'notes'
+                _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'], _sec, lid, text,
+                             '; '.join(sorted(LABEL.get(k, k) for k in _st.get(lid, ()))), P.place(_src)[1], _src.get('url', ''),
+                             _comb, f'https://anarchaeology.github.io/timeline/v/{v}.html#{lid}'])
+                _rows += 1
+                if _part == 'notes': _count[v] += 1
+print('notes.csv:', _rows, 'lines')
+# --- every version number in one table: data/versions.csv (code review of #11: "list every patch and its date" can't
+# be answered from notes.csv, which has no rows for versions without notes). The timeline's versions, then the numbers
+# that have no row: test builds, and numbers never live, with the version whose page covers them.
+with open(os.path.join(out, 'data', 'versions.csv'), 'w', encoding='utf-8', newline='') as _fh:
+    _w = csv.writer(_fh)
+    _w.writerow(['version', 'status', 'date', 'date_how', 'notes', 'note_lines', 'combined', 'see', 'line', 'url'])
+    _n = collections.Counter()
+    for v in P.order:
+        r = P.LINES.get(v, {}); show = r.get('show', '')
+        j = P.J[v]
+        if v in ALL:
+            status = 'live'
+            how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
+            comb = 'yes' if any(n.get('combined_from') for n in j['notes']) else ''
+            _w.writerow([v, status, j['date'], how, 'yes' if own_notes(v) else 'no', _count[v], comb, '',
+                         md_plain(r.get('text', '')) if not own_notes(v) else '', f'https://anarchaeology.github.io/timeline/v/{v}.html'])
+        elif show.startswith(('under:', 'on:')):
+            status = 'test build' if show.startswith('under:') else 'never live'
+            see = show.split(':', 1)[1]
+            text = md_plain(r.get('text', '') or P.LINES.get(next((x for x, y in P.LINES.items() if y.get('show') == show and y.get('text')), ''), {}).get('text', ''))
+            _w.writerow([v, status, '', '', 'no', 0, '', see, text, f'https://anarchaeology.github.io/timeline/v/{see}.html'])
+        else: continue
+        _n[status] += 1
+print('versions.csv:', dict(_n))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
@@ -551,10 +636,7 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '</div><div id="chips" class="chips" hidden></div>'
          '<p id="count" class="count" aria-live="polite"></p></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
-         # the two pages on where it all comes from, side by side at the foot (owner, 1 Dec 2026: unobtrusive)
-         '<footer class="wrap foot"><a href="sources.html">Sources</a><span class="sep" aria-hidden="true"> · </span>'
-         '<a href="events.html">Events</a><span class="sep" aria-hidden="true"> · </span>'
-         '<a href="forum/index.html">Timeline forum</a></footer>'      # its threads and Funcom's articles (owner, 2 Dec 2026)
+         + foot() +      # (the two pages on where it all comes from: owner, 1 Dec 2026, unobtrusive; the forum: 2 Dec)
          f'<script src="{ASSET["site.js"]}" defer></script></body></html>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(index)
 
@@ -603,6 +685,23 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
     + text_top('Events', 'Every event on the timeline with where it comes from and how its date is known.')
     + '<main class="wrap text">'
     f'{ev_html}</main></body></html>')
+
+# --- the events as one table: data/events.csv, so the events can be read without a clone (code review of #11): each
+# one's date as the timeline shows it, its title, the version page that lists it, and its published note in plain text,
+# links written out after their words ("press release (https://...)"); the research notes in events.tsv stay out
+def _abs(t):
+    if not t or t.startswith(('http://', 'https://')): return t
+    path, _, frag = t.partition('#')
+    if path.startswith(('v/', 't/')) and not path.endswith('.html'): path += '.html'
+    return f'https://anarchaeology.github.io/timeline/{path}' + (f'#{frag}' if frag else '')
+with open(os.path.join(out, 'data', 'events.csv'), 'w', encoding='utf-8', newline='') as _fh:
+    _w = csv.writer(_fh)
+    _w.writerow(['date', 'date_shown', 'certainty', 'event', 'version', 'kind', 'note', 'link', 'url'])
+    for e in sorted(events, key=lambda e: e['date']):
+        note_ = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'{m.group(1)} ({_abs(m.group(2))})', EV_SRC.get(e['marker'], ''))
+        _w.writerow([e['date'], event_date(e), e['certainty'], e['marker'], EV_VER.get(e['marker'], ''), e.get('kind', ''),
+                     note_, _abs(e.get('link', '')), f'https://anarchaeology.github.io/timeline/events.html#{ev_slug(e["marker"])}'])
+print('events.csv:', len(events), 'events')
 
 # --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
 search = {}

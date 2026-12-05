@@ -758,6 +758,9 @@ for k in range(len(allv) - 1, -1, -1):
 # "combined_from" (their sources still listed in copies.csv), and "note" says on the page what was combined. "base" is a
 # fingerprint of the notes it was written from: if they change, the build stops until the combined note is redone.
 import hashlib
+# Funcom's one list for two versions of the same day ("18.3.9/18.3.10 Update Notes") is shown once, on the later version;
+# the earlier one's page has a line saying so, as 18.6.7's does (owner, 5 Dec 2026: every change once)
+SHARED_WITH = {'18.3.9': '18.3.10'}
 COMBINED = json.load(open(os.path.join(harvest, 'inventory', 'combined_notes.json'), encoding='utf-8'))
 _unknown = sorted(set(COMBINED) - set(notes_by_v))
 if _unknown: sys.exit('extract_notes.py: combined_notes.json has notes for versions with none: ' + ', '.join(_unknown))
@@ -784,6 +787,7 @@ for v in allv:
     notes = [dict(heading=g['head'], date=g['d'], text='\n'.join(g['lines']), filed=g['how'],
                   build=g['build'], sources=g['sources'], **({'extra': True} if g.get('extra') else {})) for g in gs]
     if v in COMBINED: notes = combine(v, notes)
+    if v in SHARED_WITH: notes = [n for n in notes if n['filed'].startswith('dated update')]     # (its line says whose)
     doc = dict(version=v, date=DATE[v], date_from=DATE_FROM[v], decision=dec, note=note,
                inventory_notes_in=r.get('notes in', ''), notes=notes)
     json.dump(doc, open(os.path.join(out, 'versions', f'{v}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
