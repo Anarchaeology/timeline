@@ -64,6 +64,9 @@ def inline(t, literal=False):
     if literal: t = t.replace('**', '\\*\\*')                                    # stars the game showed: characters
     elif t.count('**') % 2: t = t.replace('**', '')                               # a stray, unpaired: dropped
     t = STAR.sub(r'**\1**', t)
+    # bold run into the word after or before it ("**Ayria**added", 18.3.1): a space the scrape lost
+    t = re.sub(r'(\*\*[^*\s][^*]*?\*\*)(?=[A-Za-z0-9(])', r'\1 ', t)
+    t = re.sub(r'(?<=[A-Za-z0-9,.;:])(\*\*[^*\s][^*]*?\*\*)', r' \1', t)
     t = LINK.sub(lambda m: f'[{m.group(1)}]({m.group(2)})', t)
     t = DEADLINK.sub(r'\1', t)
     return re.sub(r'\s+', ' ', t).strip()
@@ -106,7 +109,7 @@ def clean(v, j):
                 out.append(f'{lid:<10} h    {cap(inline(m.group(1).rstrip(":")))}')
                 out.append(f'{lid.split("+")[0] + ".2":<10} -    {cap(inline(m.group(2)))}'); continue
             literal = w.count('**') % 2 == 1 and not (w.startswith('**') or w.endswith('**'))
-            if literal: review.append((v, lid, 'stars', 'The stars in this line look like characters (shown as stars), not bold. Right?', 'characters', w))
+            if literal: review.append((v, lid.split('+')[0], 'stars', 'The stars in this line look like characters (shown as stars), not bold. Right?', 'characters', w))
             t = w
             if not literal and t.count('**') % 2 and t.startswith('**'): t = t[2:]      # a stray opening pair (11.3)
             while (m := MARK.match(t)) and not item: t = t[m.end():].lstrip(); item = True    # a mark inside the stars
@@ -123,7 +126,7 @@ def clean(v, j):
                 if short and nxt and nxt[2]: sug, q = 'h', 'A short plain line before a list: a heading the source lost?'
                 elif CHANGE.match(t) and len(t) < 300: sug, q = '-', 'A plain line among bullets: a change (bullet) or a paragraph?'
                 else: sug, q = 'p', 'A plain line among bullets: a paragraph of explanation, or a change (bullet)?'
-                review.append((v, lid, 'line', q, sug, t))
+                review.append((v, lid.split('+')[0], 'line', q, sug, t))
                 out.append(f'{lid:<10} {sug if sug != "-" else "-":<4} {t}' if sug != 'h' else f'{lid:<10} h    {t}')
         out.append('')
     return '\n'.join(out), review
