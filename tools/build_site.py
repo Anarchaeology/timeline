@@ -255,7 +255,7 @@ def link_icon(u):
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], [])
-    tid = lambda u: (re.findall(r'(?:showthread\.php\?(?:[^#]*?[?&])?(?:t=|threadid=)?|/t/[^/]*/|\bt/[A-Z])(\d{3,})', u) or [u])[0]
+    tid = lambda u: (re.findall(r'(?:showthread\.php\?(?:[^#]*?[?&])?(?:t=|threadid=)?|/t/[^/]*/|\bt/[A-Z]|/forums/thread/)(\d{3,})', u) or [u])[0]
     if e.get('link') and tid(e['link']) not in {tid(x[1]) for x in ls}: ls = ls + [['', e['link'], 0, '']]     # not twice when it is one of its threads
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
     # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
