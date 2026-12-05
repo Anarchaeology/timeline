@@ -257,6 +257,11 @@ def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], [])
     tid = lambda u: (re.findall(r'(?:showthread\.php\?(?:[^#]*?[?&])?(?:t=|threadid=)?|/t/[^/]*/|\bt/[A-Z]|/forums/thread/)(\d{3,})', u) or [u])[0]
     if e.get('link') and tid(e['link']) not in {tid(x[1]) for x in ls}: ls = ls + [['', e['link'], 0, '']]     # not twice when it is one of its threads
+    # one link a row, the source that best supports the claim: the event's own link, or its one thread; the note on the
+    # events page carries the rest (owner, 5 Dec 2026). The one exception is a list by profession (the 18.7 rebalance).
+    if not (ls and all(x[3] in PROF for x in ls)):
+        if e.get('link'): ls = [x for x in ls if tid(x[1]) == tid(e['link'])][:1]
+        elif len(ls) > 1: sys.exit(f'event with several threads and no link of its own: {e["marker"]}')
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
     # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
     # patch), linking that version's page; empty for events no one patch brought
@@ -290,9 +295,8 @@ def event_row(e):
     if all(x[3] in PROF for x in ls):
         rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
                                          for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
-    # the summary names everything the list holds: "3 threads and the note in 13.0" (owner, 5 Dec 2026: "says 3 and shows 4")
-    nt = len(ls) - len(own)
-    summ = f'{nt} thread{"" if nt == 1 else "s"}' + ''.join(f' and {what(x[1])}' for x in own)
+    # the summary counts every link the list holds (owner, 5 Dec 2026: "says 3 and shows 4"; just "n links")
+    summ = f'{len(ls)} link{"" if len(ls) == 1 else "s"}'
     return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{esc(summ)}</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
