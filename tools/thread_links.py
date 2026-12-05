@@ -216,7 +216,7 @@ def funcom_thread(tid, slug):
     t['title'] = j.get('title', '')
     # its links and pictures are root-relative (/uploads/..., /c/...): to forums.funcom.com
     absol = lambda h: re.sub(r'(href|src)="/(?!/)', r'\1="https://forums.funcom.com/', h or '')
-    t['posts'] = [dict(a=x.get('username', '?'), ut='', d=(x.get('created_at') or '')[:16].replace('T', ' '), h=absol(x.get('cooked', '')))
+    t['posts'] = [dict(a=x.get('username', '?'), ut='', d=(x.get('created_at') or '')[:16].replace('T', ' '), h=absol(x.get('cooked', '')), pid=f"{tid}-{x.get('post_number')}")
                   for x in (j.get('post_stream') or {}).get('posts') or [] if x.get('post_type') != 3 and (x.get('cooked') or '').strip()]
     return t
 
@@ -306,7 +306,9 @@ def filters(board, started):
             + (f'<span data-pagefind-filter="year:{esc(started[:4])}" hidden></span>' if started[:4].isdigit() else ''))
 def crumbs(board, title):
     return [('Timeline forum', '../forum/index.html'), (BOARDS[board][0], f'../forum/{board}.html'), (title, None)]
+POST_PAGES = {}       # page name: [[post id, its page on the forum]], for links to an original's page N (build_site.py)
 def capsule(t, versions, key, cur=1, n=1, total=0):
+    if cur == 1 and any(p.get('pg') for p in t['posts']): POST_PAGES[key] = [[p['pid'], p['pg']] for p in t['posts'] if p.get('pid') and p.get('pg')]
     t = dict(t, original=t['original'] or ORIGINALS.get(key[1:], ''))
     board = board_of(key)
     vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in versions)
@@ -606,6 +608,7 @@ for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.t
     ev_counts['linked'] += 1
 for k in ev: ev[k].sort(key=lambda x: (x[3] != '', x[3], -x[2]))     # a general thread first, then by profession
 json.dump(ev, open(os.path.join(site, 'data', 'event_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(POST_PAGES, open(os.path.join(site, 'data', 'post_pages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 for v in links: links[v].sort(key=lambda x: -x[2])
 json.dump(links, open(os.path.join(site, 'data', 'forum_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('event threads:', dict(ev_counts), '- events with threads:', len(ev))
