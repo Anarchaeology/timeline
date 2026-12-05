@@ -86,8 +86,18 @@ const D=/*DATA*/null;
 const KEY='tagcheck-v1';
 const GROUP={};D.groups.forEach(([g,ls],i)=>ls.forEach(l=>GROUP[l]=i));
 const ALLTAGS=D.groups.flatMap(([g,ls])=>ls);
-let S={edits:{},done:{},dismiss:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+// Saved marks are kept by line id, and an id is a place: when the notes are rebuilt a line can move (code review of
+// #9). Each mark keeps a fingerprint of its line's words; one whose line now says something else is dropped, not moved.
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const fp=t=>{let h=5381;for(const ch of norm(t))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36)};
+let S={edits:{},done:{},dismiss:{},fp:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const marked=()=>new Set([...Object.keys(S.done),...Object.keys(S.edits),...Object.keys(S.dismiss||{})]);
+const save=()=>{S.fp=S.fp||{};const m=marked();for(const id of m)if(BYID[id])S.fp[id]=fp(BYID[id].t);for(const id in S.fp)if(!m.has(id))delete S.fp[id];
+  localStorage.setItem(KEY,JSON.stringify(S))};
+function reconcile(){S.fp=S.fp||{};S.dismiss=S.dismiss||{};let n=0;
+  for(const id of marked()){const r=BYID[id];
+    if(!r||(S.fp[id]&&S.fp[id]!==fp(r.t))){delete S.done[id];delete S.edits[id];delete S.dismiss[id];n++}}
+  save();if(n)setTimeout(()=>toast(`${n} saved mark${n===1?'':'s'} dropped: ${n===1?'its line has':'their lines have'} changed since`),300)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const orig=r=>Object.keys(r.tags);
@@ -189,6 +199,7 @@ list.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{if(panel.style.display==='block'&&!panel.contains(e.target)&&!e.target.closest('[data-edit]'))closePanel()});
 document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;              // the browser's own shortcuts (Ctrl+A, Ctrl+C...): code review of #9
   if(e.target.matches&&e.target.matches('input[type=search],input#from,select'))return;
   if(e.key==='Escape'){closePanel();return}
   if(panel.style.display==='block'&&!['Escape'].includes(e.key))return;
@@ -208,10 +219,11 @@ document.getElementById('export').onclick=()=>{
   const blob=new Blob([rowsOut.join('\n')+'\n'],{type:'text/tab-separated-values'});const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='tag_check_results.tsv';a.click();toast(`Saved ${rowsOut.length-1} lines to tag_check_results.tsv (your Downloads folder)`)};
 document.getElementById('importb').onclick=()=>document.getElementById('importf').click();
-document.getElementById('importf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();let n=0;
-  for(const line of txt.split('\n').slice(1)){const c=line.split('\t');if(c.length<6||!BYID[c[0]])continue;
+document.getElementById('importf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text();let n=0,skip=0;
+  for(const line of txt.split('\n').slice(1)){const c=line.split('\t');if(c.length<6)continue;
+    if(!BYID[c[0]]||(c.length>8&&fp(c[8])!==fp(BYID[c[0]].t))){skip++;continue}      // the line moved or changed since
     if(c[3]==='yes')S.done[c[0]]=1;const after=c[5].split(';').map(s=>s.trim()).filter(Boolean).map(s=>s.replace(/^[^:]*:/,''));setTags(c[0],after);n++}
-  save();render();toast(`Loaded ${n} lines from ${f.name}`)};
-loadView();render();resume();
-addEventListener('pageshow',e=>{if(e.persisted){S=Object.assign({edits:{},done:{},dismiss:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));render();resume()}});
+  save();render();toast(`Loaded ${n} lines from ${f.name}`+(skip?`; ${skip} skipped, their lines have changed since`:''))};
+reconcile();loadView();render();resume();
+addEventListener('pageshow',e=>{if(e.persisted){S=Object.assign({edits:{},done:{},dismiss:{},fp:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));reconcile();render();resume()}});
 </script></body></html>

@@ -71,9 +71,11 @@ for v in VERS:
     p = Items(); p.feed(open(os.path.join(site, 'v', f'{v}.html'), encoding='utf-8').read())
     items = [dict(i, text=re.sub(r'\s+', ' ', ''.join(i['text'])).strip()) for i in p.items]
     pos = {i['el']: n for n, i in enumerate(items)}
+    joined = {a for i in items for a in i['also']}     # lines shown joined into the one before (code review of #9)
     def order(el): return (pos.get(el, 10 ** 6), [float(x) for x in el.split('/')])
     for el in sorted(set(TAGS.get(v, {})) | set(pos), key=order):
         n = pos.get(el)
+        if n is None and el.split('.')[0] in joined: continue
         if n is not None and not items[n]['text']: continue
         base = el.split('.')[0]; srcs = [f'{v}/{base}'] + ([f'{v}/{a}' for a in items[n]['also']] if n is not None else [])
         labs = [label[k] for k in TAGS.get(v, {}).get(el, []) if k in label]
@@ -84,7 +86,7 @@ for v in VERS:
                          hidden=n is None, joined=items[n]['also'] if n is not None else [],
                          p=items[n - 1]['text'] if n else '', n=items[n + 1]['text'] if n is not None and n + 1 < len(items) else '',
                          tags={t: pick(conf, t) or 'sure' for t in labs}, why={t: pick(why, t) for t in labs},
-                         sug=[[t, w] for t, w in SUG.get(f'{v}/{base}', []) if t not in labs]))
+                         sug=list({t: [t, w] for s in srcs for t, w in SUG.get(s, []) if t not in labs}.values())))
 data = dict(rows=rows, groups=[[g, groups[g]] for g in ('Professions', 'Breeds', 'Side', 'Topics')], fam=fam_of, up=UP)
 os.makedirs(out, exist_ok=True)
 page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tag_check.html'), encoding='utf-8').read()

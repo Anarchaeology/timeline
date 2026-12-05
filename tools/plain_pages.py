@@ -38,6 +38,9 @@ for v, r in LINES.items():
 ON = collections.defaultdict(list)
 for v, r in LINES.items():
     if r['show'].startswith('on:') and r['text']: ON[r['show'][3:]].append(v)
+_lost = [f"{v} ({LINES[v]['show']})" for v in LINES if LINES[v]['show'].startswith(('on:', 'under:'))
+         and LINES[v]['show'].split(':', 1)[1] not in PAGE]
+if _lost: sys.exit('plain_pages.py: public_lines.tsv sends these to a version with no page: ' + ', '.join(_lost))
 
 launcher_title = {}
 for n in range(1, 52):
@@ -104,12 +107,17 @@ def source_line(srcs, n=None):
 def combined_html(n):
     """A combined note's line saying what it was made from: "{set:N}" names set N's first copy, linked;
     "{set:N|words}" links those words to it instead."""
+    links = {}
     def part(m):
-        p = next(p for p in n['combined_from'] if p['set'] == int(m.group(1)))
+        p = next((p for p in n['combined_from'] if p['set'] == int(m.group(1))), None)
+        if p is None: sys.exit(f'plain_pages.py: {SHOWING[0]}\'s combined note names {m.group(0)}, which is not one of the sets it was made from')
         s = sorted(p['sources'], key=lambda s: s['date'] or '9999')[0]
         label = m.group(2) or place(s)[1]
-        return f'[{label}]({s["url"]})' if s.get('url') else label
-    return line_html(re.sub(r'\{set:(\d+)(?:\|([^}]*))?\}', part, n['combined']))
+        if not s.get('url'): return label
+        k = f'\x00{len(links)}\x00'; links[k] = f'<a href="{esc(s["url"])}">{esc(label)}</a>'; return k
+    h = line_html(re.sub(r'\{set:(\d+)(?:\|([^}]*))?\}', part, n['combined']))
+    for k, a in links.items(): h = h.replace(esc(k), a)
+    return h
 
 # a source's own list marks: "- ", "-Text" (12.2.7, 15.9), "* " (17.10.2), and the sub-items under an item: "-- "
 # (18.4.5), "o " (11.1, 11.3), and "§ " under an "o " (11.3)
@@ -377,7 +385,7 @@ note('version list intro', 'index', INDEX_INTRO)
 major = None
 for v in order:
     r = LINES.get(v, {})
-    if r.get('show') == 'hidden' or r.get('show', '').startswith('under:'): continue
+    if r.get('show') == 'hidden' or r.get('show', '').startswith(('under:', 'on:')): continue
     if v.split('.')[0] != major:
         if major: o.append('</ul>')
         major = v.split('.')[0]; o.append(f'<h2>{esc(major)}</h2><ul class="versions">')
@@ -454,7 +462,8 @@ SHOWN = {'page': 'its own page', 'list': 'a line in the version list only', 'on'
 for kind, vs in bykind.items():
     where = SHOWN.get(LINES[vs[0]]['show'].split(':')[0], "not shown: its threads go to its version's page")
     o.append(f'<h3>{esc(kind)} ({len(vs)}): {esc(where)}</h3><table>')
-    for v in vs: o.append(f'<tr><td>{vlink(v)}</td><td>{line_html(LINES[v]["text"])}</td></tr>')
+    for v in vs:
+        if LINES[v]['text']: o.append(f'<tr><td>{vlink(v)}</td><td>{line_html(LINES[v]["text"])}</td></tr>')
     o.append('</table>')
 hidden = [v for v in order if LINES.get(v, {}).get('show') == 'hidden']
 o.append(f'<h3>Not shown at all ({len(hidden)})</h3><p>{esc(", ".join(hidden))}: never versions (typos, guesses, '
