@@ -99,10 +99,11 @@ for e in events:
     EV_AFTER.setdefault(a, []).append(e)
 # the version page each event is listed on (the version it follows on the timeline), for the events page's link back
 EV_VER = {e['marker']: v for v, es in EV_AFTER.items() if v for e in es}
-EV_PAGE = {}
-for e in events: EV_PAGE.setdefault(e['page'], []).append(e)
 # an event's id, from its name: on the timeline (ev-...), on the events page and in links to it from the version pages
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
+# two names that begin alike would share an id, and a link to the second would open the first (code review of #10)
+_same = [k for k, n in collections.Counter(ev_slug(e['marker']) for e in events).items() if n > 1]
+if _same: sys.exit('build_site.py: events whose names give the same id: ' + ', '.join(_same))
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
@@ -170,6 +171,10 @@ BADGE = {'page': 'No notes', 'line': 'Not released'}
 def own_notes(v): return any(not n['filed'].startswith('dated update') for n in P.J[v]['notes'])
 
 ALL = [v for v in P.order if v in P.PAGE]
+# an event follows a row with a page of its own, the page that lists it (code review of #10: a row shown only as a
+# line would leave it on no page, and the events page linking to a page never written)
+_nopage = [f"{e['marker']} (after {a})" for a, es in EV_AFTER.items() if a and a not in ALL for e in es]
+if _nopage: sys.exit('build_site.py: events placed after a row with no page of its own: ' + '; '.join(_nopage))
 
 # --- one line of a version's notes, named by quoting it (owner, 2 Dec 2026): the line's number is a place and shifts when
 # the notes are edited, so the data holds the words and the build finds the line
@@ -202,8 +207,9 @@ def letters_html(v):
     li = lambda r: (f'<li><a href="{esc(("../" + r["link"]) if r["link"].startswith("t/") else r["link"])}">{esc(r["title"])}</a> '
                     f'<span class="why">{"by " if r["how"].startswith(("first saved", "month")) else ""}{esc(nice(r["date"]))}</span></li>')
     return f'<section class="forum-links"><h2>From the developers</h2><ul>{"".join(li(r) for r in ls)}</ul></section>'
-# the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the links at the top and
-# bottom do; not with a modifier key held, and not while typing in a box
+# the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the header's links and the
+# pinned bar's do (the bar's copies have no rel, so these find the header's); not with a modifier key held, and not
+# while typing in a box
 ARROWS = ('<script>addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;'
           'const t=document.activeElement;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;'
           'const r=e.key==="ArrowLeft"?"prev":e.key==="ArrowRight"?"next":"";const a=r&&document.querySelector("a[rel="+r+"]");'

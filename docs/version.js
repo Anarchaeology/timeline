@@ -66,17 +66,21 @@
   const prev = nav.querySelector('a[rel=prev]'), next = nav.querySelector('a[rel=next]');
   const page = bar.querySelector('.masthead .page'), date = bar.querySelector('.masthead .date');
   const day = date && date.firstChild && date.firstChild.nodeType === 3 ? date.firstChild.textContent.trim() : '';
-  const link = a => { if (!a) return '<span></span>'; const c = a.cloneNode(true); c.removeAttribute('rel'); return c.outerHTML; };
-  const mini = document.createElement('div');
-  mini.className = 'minibar';
-  mini.innerHTML = `<div class="wrap"><span class="mp">${link(prev)}</span>`
-    + `<a class="mv" href="#" title="Back to the top">${page ? page.textContent : ''}${day ? `<span class="md"> · ${day}</span>` : ''}</a>`
-    + `<span class="mn">${link(next)}</span></div>`;
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const side = (cls, a) => { const s = el('span', cls); if (a) { const c = a.cloneNode(true); c.removeAttribute('rel'); s.append(c); } return s; };
+  const mini = el('div', 'minibar'), wrap = el('div', 'wrap'), mv = el('a', 'mv', page ? page.textContent : '');
+  mv.href = '#'; mv.title = 'Back to the top';
+  if (day) mv.append(el('span', 'md', ` · ${day}`));
+  wrap.append(side('mp', prev), mv, side('mn', next)); mini.append(wrap);
   const show = on => { mini.classList.toggle('on', on); mini.inert = !on; on ? mini.removeAttribute('aria-hidden') : mini.setAttribute('aria-hidden', 'true'); };
   show(false);
-  mini.querySelector('.mv').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  mv.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); });
   document.body.append(mini);
   // as soon as the header's ← → links start to go off the top (the version number above them is gone by then), not
   // only once the whole header has (owner, 5 Dec 2026: one turn of the wheel hid them before the bar came)
-  new IntersectionObserver(([e]) => show(e.intersectionRatio < 1 && e.boundingClientRect.top < 40), { threshold: [0, 1], rootMargin: '-40px 0px 0px 0px' }).observe(nav);   // (the bar's own height: it takes over as they reach it)
+  // (40px, the bar's own height: it takes over as they reach it). A late callback can bring several entries: the last
+  // is the current state (code review of #10)
+  new IntersectionObserver(es => { const e = es[es.length - 1]; show(e.intersectionRatio < 1 && e.boundingClientRect.top < 40); },
+    { threshold: [0, 1], rootMargin: '-40px 0px 0px 0px' }).observe(nav);
 })();
