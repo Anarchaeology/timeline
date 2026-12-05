@@ -285,13 +285,15 @@ def event_row(e):
     def label(u): w = what(u); return w[0].upper() + w[1:] if w.startswith('the ') else w
     item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '')
                       + (f'<a href="{esc(x[1])}">{esc(label(x[1]))}</a></li>' if not x[0] else
-                         f'<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">· {x[2]} posts</span></li>'))
+                         f'<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">· {x[2]} post{"" if str(x[2]) == "1" else "s"}</span></li>'))
     rows_ = [item(x) for x in ls]
     if all(x[3] in PROF for x in ls):
         rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
                                          for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
+    # the summary names everything the list holds: "3 threads and the note in 13.0" (owner, 5 Dec 2026: "says 3 and shows 4")
     nt = len(ls) - len(own)
-    return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{nt} thread{"" if nt == 1 else "s"}</span></summary>'
+    summ = f'{nt} thread{"" if nt == 1 else "s"}' + ''.join(f' and {what(x[1])}' for x in own)
+    return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{esc(summ)}</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
 # events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
