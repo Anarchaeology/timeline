@@ -76,5 +76,7 @@
   show(false);
   mini.querySelector('.mv').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
   document.body.append(mini);
-  new IntersectionObserver(([e]) => show(!e.isIntersecting)).observe(bar);
+  // as soon as the header's ← → links start to go off the top (the version number above them is gone by then), not
+  // only once the whole header has (owner, 5 Dec 2026: one turn of the wheel hid them before the bar came)
+  new IntersectionObserver(([e]) => show(e.intersectionRatio < 1 && e.boundingClientRect.top < 40), { threshold: [0, 1], rootMargin: '-40px 0px 0px 0px' }).observe(nav);   // (the bar's own height: it takes over as they reach it)
 })();
