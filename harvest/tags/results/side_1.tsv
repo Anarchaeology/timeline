@@ -5,8 +5,8 @@ id	family	value	confidence	kind	reason
 11.3/1/46	side	Omni;Clan;Neutral	likely	pvp	mixed-side teams count as neutral and cannot engage in conflict combat
 12.3/1/26	side	Omni;Clan	likely	items	mission tokens given if your side deems you worthy
 12.5/1/29	side	Omni	sure	items	Omni-Tek labelled armour now for Omni-Tek employees only
-12.6/1/14	side	Omni;Clan;Neutral	sure	other	no XP for killing monsters of your own side; neutral teams with clan members
-12.6/1/15	side	Omni;Clan	likely	other	Omni-Tek and Clan guards no longer kill their own kind
+12.6/1/19	side	Omni;Clan;Neutral	sure	other	no XP for killing monsters of your own side; neutral teams with clan members
+12.6/1/20	side	Omni;Clan	likely	other	Omni-Tek and Clan guards no longer kill their own kind
 12.8/1/17	side	Omni	likely	places	Rompa Bar opens in Omni-1 Entertainment
 12.8/1/22	side	Omni;Clan;Neutral	likely	other	space-folding warp to the hometown of your faction, separate nanos per side
 12.8/1/76	side	Clan	sure	items	more higher-level tools for the Clan side

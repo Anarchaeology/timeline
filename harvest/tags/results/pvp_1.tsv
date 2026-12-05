@@ -7,7 +7,7 @@ id	family	value	confidence	kind	reason
 11.3/1/45	pvp	PvP	sure	other	Team rule for conflict PvP contests
 11.3/1/46	pvp	PvP	sure	flags	Who may engage in conflict combat in 25% gas areas
 12.3/1/27	pvp	PvP	sure	other	Pet behaviour in PvP when the master dies
-12.6/1/47	pvp	PvP	likely	flags	Suppression gas level (sets where PvP is allowed) shown in chat
+12.6/1/49	pvp	PvP	likely	flags	Suppression gas level (sets where PvP is allowed) shown in chat
 12.8/1/7	pvp	PvP	likely	flags	Gas level changed around grid entrances against zone-camping
 12.8/1/11	pvp	PvP	likely	flags	Insurance and reclaim terminals moved to higher gas areas
 12.8/1/79	pvp	PvP	sure	other	Vehicle equip times changed to stop getaways in PvP areas

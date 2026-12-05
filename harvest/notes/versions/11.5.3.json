@@ -1,0 +1,26 @@
+{
+ "version": "11.5.3",
+ "date": "2001-06-30",
+ "date_from": "decisions.tsv, on or before",
+ "decision": "keep: notes from a fan site",
+ "note": "AO Stratics' \"Patches\" page (last modified 21 August 2001, saved 18 December 2001) has \"Changes from 11.5.2 to 11.5.3\"; the fan site the other 11.5 builds came from skips it. Undated: on or before 11.5.5 (owner, 5 Dec 2026: found by the 2001 search).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 11.5.2 to 11.5.3",
+   "date": "",
+   "text": "- Fixed bug with NPCs not fighting back in some situations inside mission areas.\n- Improved stability\n- Fixed merging with stacked items when picking up an item",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "ao.stratics.com (20011218) patches page",
+     "date": "2001-12-18",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20011218010925/http://ao.stratics.com:80/content/tools/patches.shtml"
+    }
+   ]
+  }
+ ]
+}

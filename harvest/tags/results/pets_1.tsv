@@ -3,11 +3,11 @@ id	family	value	confidence	kind	reason
 11.1/1/33	pets	Pets	sure	pet	Meta-Physicist "Calling of" pet nanos not done yet
 12.2.8/1/1	pets	Pets	sure	pet buff	Trimmers could be used on targets other than pets
 12.3/1/27	pets	Pets	sure	system	PvP: pets turn into monsters when the master dies
-12.6/1/22	pets	Pets	sure	charm	Mind-controlled NPCs refuse /pet rename and /pet chat
-12.6/1/23	pets	Pets	sure	other	Pet changes section heading
-12.6/1/24	pets	Pets	sure	system	Pets get their master's run speed
-12.6/1/25	pets	Pets	sure	system	Pets share their master's affiliation
-12.6/1/26	pets	Pets	sure	system	Pets can attack mission NPCs
+12.6/1/27	pets	Pets	sure	charm	Mind-controlled NPCs refuse /pet rename and /pet chat
+12.6/1/28	pets	Pets	sure	other	Pet changes section heading
+12.6/1/29	pets	Pets	sure	system	Pets get their master's run speed
+12.6/1/30	pets	Pets	sure	system	Pets share their master's affiliation
+12.6/1/31	pets	Pets	sure	system	Pets can attack mission NPCs
 12.8.1/1/1	pets	Pets	sure	system	Zoning enabled for MP and Bureaucrat pets
 12.8.1/1/5	pets	Pets	sure	pet buff	MP pet buffs fixed
 12.8.1/1/6	pets	Pets	sure	charm	Bureaucrat charm nanos adjusted

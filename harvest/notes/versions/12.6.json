@@ -4,48 +4,61 @@
  "date_from": "decisions.tsv, decided",
  "decision": "keep: date fixed",
  "note": "Funcom's rintrah, launch forum \"Daily Update September 24th\" (Monday 24 Sep 2001): \"The reactions to our patch on Friday have been massive\", so 12.6 went live Friday 21 September; 25 Sep is the FTP file's date. He adds (25 Sep) \"12.6 is identical with 12.63\": 12.6.1-12.6.3 were test-server steps.",
- "inventory_notes_in": "funcom",
+ "inventory_notes_in": "fansite, funcom",
  "notes": [
   {
-   "heading": "",
-   "date": "",
-   "text": "**Stability and performance changes:**\nClient would sometimes crash if you switched between two (large) playfields. Fixed.\nFixed a crash bug related to player-created missions.\nFixed a number of client crashes.\nOptimized client performance in crowded areas. This bug fix makes it much more enjoyable to run around in crowded locations.\nOptimized server performance.\nFixed the client running out of memory on a memory allocation.\nIf you were running 32-bit desktop and chose to play in 16-bit window mode, the game would run 32-bit color depth, but only 16-bit Z-buffer.\nFixed losing connection to the chat server in some rare occasions.\nMade some changes to the movement system to prevent rubberbanding.\nFixed a client crash related to the grid.\nFixed a crash when zoning in Car shape.\n**Monster/NPC changes:**\nKilling monsters of your own side will no longer give you XP, whether you play alone or in a team. This applies only to Clan/Omni-Tek players and teams. A Neutral team with clan members will still be able to gain XP for killing Clan-affiliated monsters. Same goes for Omni-monsters.\nFixed Omni-Tek/Clan monster-detection for guards. They will no longer kill their own kind.\nMonsters will now heal themselves during combat, if they are low on health and have healing nano-formulas.\nMonsters will buff (boost) themselves when not in combat.\nRemoved a major memory leak, and several small ones.\nNPCs will no longer run while standing in one spot.\nNPCs with healing nano programs can heal friends during combat.\nNPCs with buffs can buff other NPCs of the same family, if outdoors - and all NPCs, if indoors.\nMind-controlled NPCs will not accept the /pet rename or /pet chat commands.\n**Pet changes:**\nPets now get the same run-speed as their masters.\nPets now are of the same affiliation as their masters.\nFixed it so Pets can attack Mission NPCs.\n**Other changes:**\nFixed several exploits.\nFixed a nano crystal exploit.\nFixed an exploit related to character movement.\nFixed an exploit related to implants\nThe function of locked and trapped doors has been changed. A door can now only be trapped if it was locked in the first place. .\nFixed not getting stuck with a wrong visual Profession (i.e. using False Profession nano-program).\nIf you click on yourself, you will now get info about your installed Maps and also map-reader upgrades.\nNo longer allowed for a flying character to attack anyone. NOTE: it is still possible to attack a flying character - only not the other way around.\nAll chat-messages about yourself being Attacked are now in red.\nYou must press ALT + F4 within 3 seconds to Quit the game the fast way.\nFixed a bug where you lose control of the NCU info-window after the scrollbar disappears. Also nano programs are now sorted by remaining time.\nFixed buying non-stackable items. Will be placed separately in inventory.\nFixed not opening an empty Treasure Chest after successful lock picking.\nIf you try to add an item to the inventory and there is no space left, the item is moved to the Bank. The user gets a message that the item's moved to the Bank.\nFixed start/stop fight exploit (Recharge and item delay).\nFixed joining of items found inside Chests.\nFixed feedback on targets resisting nano-formulas.\nFixed dropping items from a Chest to the ground.\nFixed display of correct loot order.\nThe Suppression-Gas level is now listed in the chat when you hit F9.\nIt is no longer possible to use sneak when attacking (or under attack).\nFixed delaying effect of Wear (most noticeable if wearing a Battlesuit) until item delay has been completed.\nFixed bug related to delays in casting of nanoprograms.\nFixed using buffed initiative values.\nChanged the graphical effect on the \"Search\" action.\nFixed a bug related to items in bags in the bank.",
+   "heading": "Changes from 12.5-12.6",
+   "date": "2001-09-21",
+   "text": "**Stability and performance changes:**\n- Client would sometimes crash if you switched between two (large) playfields. Fixed.\n- Fixed a crash bug related to player-created missions.\n- Fixed a number of client crashes.\n- Optimized client performance in crowded areas. This bug fix makes it much more enjoyable to run around in crowded locations.\n- Optimized server performance.\n- Fixed the client running out of memory on a memory allocation.\n- If you were running 32-bit desktop and chose to play in 16-bit window mode, the game would run 32-bit color depth, but only 16-bit Z-buffer.\n- Fixed losing connection to the chat server in some rare occasions.\n- Made some changes to the movement system to prevent rubberbanding.\n- Fixed a client crash related to the grid.\n- Fixed a crash when zoning in Car shape.\n**Exploits:**\n- Fixed a nano crystal exploit.\n- Fixed an exploit related to implants.\n- Fixed an exploit related to character movement.\n- Fixed a few more exploits that we are unwilling to describe in detail.\n**Monster/NPC changes:**\n- Killing monsters of your own side will no longer give you XP, whether you play alone or in a team. This applies only to Clan/Omni-Tek players and teams. A Neutral team with Clan members will still be able to gain XP for killing Clan-affiliated monsters. Same goes for Omni-monsters.\n- Fixed Omni-Tek/Clan monster-detection for guards. They will no longer kill their own kind.\n- Monsters will now heal themselves during combat, if they are low on health and have healing nano programs.\n- Monsters will buff (boost) themselves when not in combat.\n- Removed a major memory leak, and several small ones.\n- NPCs will no longer run while standing in one spot.\n- NPCs with healing nano programs can heal 'friends' during combat.\n- NPCs with buffs can buff other NPCs of the same family, if outdoors - and all NPCs, if indoors.\n- Mind-controlled NPCs will not accept the '/pet rename' or '/pet chat' commands.\n**Pet changes:**\n- Pets now get the same run-speed as their masters.\n- Pets now are of the same affiliation as their masters. The same attack rules apply to pets as their master.\n- Fixed it so Pets can attack Mission NPCs.\n**Other changes:**\n- Tweaked the damage output of Burst, Full Auto, Aimed Shot and Sneak Attack. Sneak Attack and Aimed Shot have had their chance of doing critical damage increased. The normal damage of Aimed Shot has been reduced. A bug in the system caused it to do 20 times more damage than intended. The chance for Burst and Full Auto to do critical damage has been reduced.\n- The function of locked and trapped doors has been changed. A door can now only be trapped if it was locked in the first place.\n- Fixed not getting stuck with a wrong 'visual' Profession (i.e. using 'False Profession' nano program).\n- If you click on yourself, you will now get info about your installed Maps and also map-reader upgrades.\n- No longer allowed for a flying character to attack anyone. NOTE: it is still possible to attack a flying character - only not the other way around.\n- All chat-messages about you being Attacked are now in red.\n- You must press ALT + F4 within 3 seconds to Quit the game the fast way.\n- Fixed a bug where you lose control of the NCU info-window after the scrollbar disappears. Also nano programs will now be sorted by remaining time.\n- Non-stackable items will now be placed separately in the Inventory when you buy them.\n- Fixed not opening an empty Treasure Chest after successful lock picking.\n- If you try to add an item to the Inventory and there is no space left, the item is moved to the Bank. The user gets a message that the item's moved to the Bank.\n- Fixed start/stop fight exploit (Recharge and item delay).\n- Fixed joining of items found inside Chests.\n- Added chat feedback when targets resist nano programs.\n- Fixed dropping items from a Chest to the ground.\n- Fixed display of correct loot order.\n- The Suppression-Gas level is now listed in the chat when you hit F9.\n- It is no longer possible to use Sneak when attacking (or under attack).\n- Fixed a bug related to delays in the execution of nano programs.\n- Fixed using buffed initiative values.\n- Changed the graphical effect on the \"Search\" action.\n- Fixed delaying effect of Wear (most noticeable if wearing a Battlesuit) until item delay has been completed.\n- Fixed a bug related to items in bags in the bank.\n**Added chat channels:**\nTrading and Looking for Group channels will now be available in all playfield.",
    "filed": "named",
    "build": "",
    "sources": [
     {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
-     "date": "2003-01-12",
+     "source": "fansite",
+     "where": "ao.stratics.com (20021114) news of 2001-09-21",
+     "date": "2002-11-14",
      "filed": "named",
-     "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
-     "date": "2007-05-16",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
-     "date": "2001-12-27",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
-    },
-    {
-     "source": "funcom",
-     "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
-     "date": "2002-06-02",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+     "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml"
     }
    ],
-   "combined": "Funcom's notes for 12.60 combined with those for its test-server steps 12.61, 12.62 and 12.63, which went live as 12.6. Disabling weapons and armor whose skill requirements aren't met was added in 12.60 and taken back in 12.62, so it is left out.",
+   "combined": "Combined with Funcom's notes for the test-server steps 12.60 to 12.63, which went live as 12.6; they add 5 lines: {set:2}.",
    "combined_from": [
     {
      "set": 2,
+     "heading": "Changes from 12.53-12.6",
+     "sources": [
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20030112)",
+       "date": "2003-01-12",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20030112124737/http://www.anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/archive.html (20070516)",
+       "date": "2007-05-16",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20070516081430/http://anarchy-online.com:80/content/game/inproduction/live/old/archive.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20011227)",
+       "date": "2001-12-27",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20011227202001/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      },
+      {
+       "source": "funcom",
+       "where": "funcom /content/game/inproduction/live/old/index.html (20020602)",
+       "date": "2002-06-02",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20020602123949/http://www.anarchy-online.com:80/content/game/inproduction/live/old/index.html"
+      }
+     ]
+    },
+    {
+     "set": 3,
      "heading": "Changes from 12.6-12.61",
      "sources": [
       {
@@ -79,7 +92,7 @@
      ]
     },
     {
-     "set": 3,
+     "set": 4,
      "heading": "Changes from 12.61-12.62",
      "sources": [
       {
@@ -113,7 +126,7 @@
      ]
     },
     {
-     "set": 4,
+     "set": 5,
      "heading": "Changes from 12.62-12.63",
      "sources": [
       {

@@ -7,7 +7,8 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 11.5	0	0	0			keep: notes not found	
 11.5.1	0	0	0			keep: known from the next notes	
 11.5.2	1	0	102	fansite	fansite	keep: date fixed	
-11.5.4	0	0	0			keep: known from the next notes	
+11.5.3	1	0	160	fansite	fansite	keep: notes from a fan site	
+11.5.4	1	0	83	fansite	fansite	keep: notes from a fan site	
 11.5.5	1	0	230	fansite	fansite	keep: date fixed	
 11.5.9	1	0	70	fansite	fansite		
 11.5.10	1	0	117	fansite	fansite		
@@ -28,13 +29,16 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 12.3	1	0	2778	fansite, funcom	fansite, funcom		
 12.3.1	1	0	188	funcom	funcom		
 12.3.2	1	0	179	fansite	fansite	keep: date fixed	
-12.4	0	0	0			keep: notes not found	
+12.3.5	0	0	0			keep: known from the next notes	
+12.4	1	0	67	fansite	fansite	keep: date fixed	
 12.5	1	0	5829	fansite	fansite, funcom	keep: date fixed	
 12.5.1	0	0	0		funcom	test build of 12.5	inventory has notes, none pulled
 12.5.2	0	0	0		funcom	keep: known from the next notes	inventory has notes, none pulled
 12.5.3	1	0	95	fansite	fansite, funcom	keep: date fixed	
-12.6	1	0	3765	funcom	funcom	keep: date fixed	
-12.6.1	0	0	0		funcom	keep: known from the next notes	inventory has notes, none pulled
+12.5.4	0	0	0			keep: known from the next notes	
+12.5.5	1	0	265	fansite	fansite	keep: date fixed	
+12.6	1	0	4475	fansite	fansite, funcom	keep: date fixed	
+12.6.1	1	0	65	fansite	fansite, funcom	keep: date fixed	
 12.6.2	1	0	225	fansite	fansite, funcom	keep: date fixed	
 12.6.3	0	0	0		funcom	test build of 12.6	inventory has notes, none pulled
 12.7	1	0	362	funcom	funcom		
