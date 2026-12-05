@@ -34,7 +34,8 @@ os.makedirs(os.path.join(out, 'data'), exist_ok=True)
 def plain(t): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
 def md_plain(t):
     t = re.sub(r'"([^"]+)":(?:https?:|email:|/)\S+?(?=[.,;)]?(?:\s|$))', r'\1', t)      # the launcher's "words":link
-    return re.sub(r'\*\*|^' + P.MARK.pattern, '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
+    t = P.STAR_BOLD.sub(r'\1', t.replace('**', ''))           # bold, in two stars or the launcher's one: the words only
+    return re.sub(r'^' + P.MARK.pattern, '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
 
 def snippet(v):
     j = P.J[v]
@@ -549,10 +550,13 @@ json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for
 # left out, as on the page.
 _HEAD = re.compile(r'\*\*([^*]+?)\*\*:?|\*([A-Za-z][^*]{0,58}[^*.!?])\*:?')     # (as plain_pages.text_html reads them)
 def _heading(words):
-    m = _HEAD.fullmatch(words.strip())
+    w = words.strip()
+    if w.count('**') == 1 and (w.startswith('**') or w.endswith('**')): w = f"**{w.strip('*')}**"    # a bold left open (11.3, 18.8.16)
+    m = _HEAD.fullmatch(w)
     if not m: return None
     h = (m.group(1) or m.group(2)).strip().rstrip(':').strip()
-    return h if len(h) <= 70 and not re.search(r'[.!?]$', h) else None
+    # short, and not a sentence: a full stop only on a short one ("RPG, Balance etc."), as the pages show them
+    return h if len(h) <= 70 and not re.search(r'[!?]$', h) and not (h.endswith('.') and len(h) > 40) else None
 def _plain(words):
     t = md_plain(words)
     while (m := P.MARK.match(t)): t = t[m.end():].lstrip()       # a mark inside the bold ("**- Mouse turn added!**")

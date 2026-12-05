@@ -166,7 +166,12 @@ def text_html(text, date='', at=None):
                                                    + ([f'part {part} of {lid.split(".")[0]}'] if part > 1 else [])), re.sub(r'\*\*', '', l))
         l = re.sub(r'^\*([A-Za-z][^*]{0,58}[^*.!?])\*(:?)$', r'**\1**\2', l)   # a heading in single asterisks (18.3's "*The Mail System*"),
         # not an example command in them (14.0's "*/org startvote ...*": code review of #11)
+        if l.count('**') == 1 and (l.startswith('**') or l.endswith('**')):   # a bold opened and never closed (11.3), or
+            rest = l.strip('*')                                       # closed and never opened (18.8.16's "Holiday Update:**"):
+            # a short line is a heading ("Graphics, Sound and Gui."), else the stars go
+            l = f'**{rest}**' if len(rest) <= 40 else MARK.sub('', rest, count=1) if MARK.match(rest) else rest
         body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l))
+        body = STAR_BOLD.sub(r'<b>\1</b>', body)                # the launcher's bold in single asterisks ("*Note*:")
         # the launcher's own link markup ("here":http://...): a link to the Wayback Machine's copy nearest the notes'
         # date (the pages it names are gone), else just its words ("player feedback":email:..., relative links)
         wb = f"https://web.archive.org/web/{date.replace('-', '')}/" if date else 'https://web.archive.org/web/'
@@ -243,6 +248,9 @@ EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
 # rest repeats (content audit; owner, 1 Dec 2026: the launcher lists 17.5's whole content list under 17.5.1's two fixes)
 REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3')}       # (18.3.1: owner, 5 Dec 2026)
 REPEAT_NOTE = "The rest of Funcom's list repeats the notes of {v}"
+# Funcom's launcher marked bold with single asterisks ("*Note*: This is only the changes...", a nano's name in 17.7.1):
+# shown bold, as the launcher did, not with its stars (owner, 5 Dec 2026)
+STAR_BOLD = re.compile(r'(?<![*\w])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![*\w])')
 DROPPED = {}         # version -> the ids of the lines left out as a repeat (build_site.py: no tags, no rows for them)
 TEST_HEAD = 'Test builds'
 

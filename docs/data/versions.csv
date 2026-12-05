@@ -1,8 +1,8 @@
 version,status,date,date_how,notes,note_lines,combined,see,line,url
 11.0,live,2001-06-01,"the day beta 4 went out, which was 11.0",no,0,,,"The oldest version Funcom's patches start from: its download pages offered patches from 11.0 to later versions, and the oldest notes that survive are for the step from 11.0 to 11.1. It went out on 1 June 2001, with the fourth phase of the beta. It was also the version on the CD at launch: Funcom's patching FAQ of August 2001 says ""The CD is version 11.0"" (FAQ).",https://anarchaeology.github.io/timeline/v/11.0.html
-11.1,live,2001-06-07,the day a fan site reported it going up,yes,41,,,,https://anarchaeology.github.io/timeline/v/11.1.html
+11.1,live,2001-06-07,the day a fan site reported it going up,yes,40,,,,https://anarchaeology.github.io/timeline/v/11.1.html
 11.2,live,2001-06-14,the day a fan site reported a client patch; the next day players had 11.2,yes,1,,,,https://anarchaeology.github.io/timeline/v/11.2.html
-11.3,live,2001-06-25,"estimate: it came out on or before this day, the date of the earliest saved copy of its notes",yes,117,,,,https://anarchaeology.github.io/timeline/v/11.3.html
+11.3,live,2001-06-25,"estimate: it came out on or before this day, the date of the earliest saved copy of its notes",yes,115,,,,https://anarchaeology.github.io/timeline/v/11.3.html
 11.4,live,2001-06-25,"estimate: about this day, from a fan site's news post",no,0,,,"A beta patch shortly before launch. Its notes haven't been found. Funcom's in-game message called it ""the launch patch"": a rehearsal for the 27 June launch that wiped every character, followed by a beta event that raised everyone to level 75. (The message is quoted in a news post on the fan site the Vault.)",https://anarchaeology.github.io/timeline/v/11.4.html
 11.5,live,2001-06-26,the day a fan site reported it,no,0,,,"Funcom's download page of 3 July 2001 offers the patch to 11.5, but its notes haven't been found. A fan site reported it out on the evening of 26 June 2001 (news), the day before launch, and a screenshot put up that day shows the game's launcher at 11.5 on both the player's computer and Funcom's servers (picture). Its follow-up builds, 11.5.1 to 11.5.12, were server patches: the game's launcher showed 11.5 throughout, until the client patch to 12.1. Notes survive for some of them, from 11.5.2 to 11.5.12.",https://anarchaeology.github.io/timeline/v/11.5.html
 11.5.1,live,2001-06-30,"estimate: it came out on or before this day, since 11.5.2 came after it",no,0,,,"Its notes haven't been found. It is known from the notes of 11.5.2, headed ""Changes from 11.5.1 to 11.5.2"".",https://anarchaeology.github.io/timeline/v/11.5.1.html
@@ -216,7 +216,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 17.7.1,live,2007-12-13,the day Funcom posted the notes,yes,8,,,,https://anarchaeology.github.io/timeline/v/17.7.1.html
 17.7.2,live,2007-12-19,the day Funcom posted the notes,yes,7,,,,https://anarchaeology.github.io/timeline/v/17.7.2.html
 17.7.3,live,2008-01-30,the day Funcom posted the notes,yes,1,,,,https://anarchaeology.github.io/timeline/v/17.7.3.html
-17.8,live,2008-03-12,the day Funcom put the patch on its download server,yes,110,,,,https://anarchaeology.github.io/timeline/v/17.8.html
+17.8,live,2008-03-12,the day Funcom put the patch on its download server,yes,109,,,,https://anarchaeology.github.io/timeline/v/17.8.html
 17.8.1,live,2008-03-18,the date of Funcom's news post,yes,13,,,,https://anarchaeology.github.io/timeline/v/17.8.1.html
 17.8.2,live,2008-05-07,worked out from several sources,yes,4,,,,https://anarchaeology.github.io/timeline/v/17.8.2.html
 17.9,live,2008-06-18,the day Funcom put the patch on its download server,yes,55,,,,https://anarchaeology.github.io/timeline/v/17.9.html
@@ -322,7 +322,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.8.13,live,2016-04-14,the date in Funcom's notes,yes,11,,,,https://anarchaeology.github.io/timeline/v/18.8.13.html
 18.8.14,live,2016-05-16,the date in Funcom's notes,yes,8,,,,https://anarchaeology.github.io/timeline/v/18.8.14.html
 18.8.15,live,2016-06-23,the date in Funcom's notes,yes,67,,,,https://anarchaeology.github.io/timeline/v/18.8.15.html
-18.8.16,live,2016-10-11,the day Funcom put the patch on its download server,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.16.html
+18.8.16,live,2016-10-11,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.16.html
 18.8.17,live,2016-11-17,worked out from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.17.html
 18.8.18,live,2016-12-19,the day Funcom put the patch on its download server,yes,16,,,,https://anarchaeology.github.io/timeline/v/18.8.18.html
 18.8.19,live,2017-01-11,the date in Funcom's notes,yes,5,,,,https://anarchaeology.github.io/timeline/v/18.8.19.html
