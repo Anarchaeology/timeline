@@ -97,6 +97,8 @@ for e in events:
             k += 1
         a = shown[k]
     EV_AFTER.setdefault(a, []).append(e)
+# the version page each event is listed on (the version it follows on the timeline), for the events page's link back
+EV_VER = {e['marker']: v for v, es in EV_AFTER.items() if v for e in es}
 EV_PAGE = {}
 for e in events: EV_PAGE.setdefault(e['page'], []).append(e)
 # an event's id, from its name: on the timeline (ev-...), on the events page and in links to it from the version pages
@@ -583,7 +585,10 @@ def ev_link(e):
         return f'<a href="{esc(target)}">{label}</a>'
     return f
 ev_html = ''.join(
-    f'<section class="ev-src" id="{ev_slug(e["marker"])}"><h2><span class="when">{esc(event_date(e))}</span>{esc(e["marker"])}</h2>'
+    f'<section class="ev-src" id="{ev_slug(e["marker"])}"><h2><span class="when">{esc(event_date(e))}'
+    # back to the version page that lists it, the one live at the time (owner, 5 Dec 2026)
+    + (f' · <a href="v/{esc(EV_VER[e["marker"]])}.html">{esc(EV_VER[e["marker"]])}</a>' if e['marker'] in EV_VER else '')
+    + f'</span>{esc(e["marker"])}</h2>'
     f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link(e), esc(EV_SRC.get(e["marker"], "")))}</p></section>'
     for e in sorted(events, key=lambda e: e['date']))   # each section's id is its event's own name, as on the timeline, so a
     # shared link keeps its event when others are added (code review of #6: the ids were e1, e2... by place)
