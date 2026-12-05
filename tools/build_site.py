@@ -342,11 +342,11 @@ if _breaks: sys.exit('The timeline is out of order:\n  ' + '\n  '.join(_breaks))
 # filter beside the year). Every version and event gets its era; year headings show when anything under them does.
 ERAS = [('beta', 'Beta', None), ('launch', 'Launch', 'AO launches in North America and the Nordic countries'),
         ('nw', 'Notum Wars', 'Notum Wars launches'), ('sl', 'Shadowlands', 'Shadowlands launches'),
-        ('ai', 'Alien Invasion', 'Alien Invasion launches'), ('le', 'Lost Eden', 'Lost Eden launches'),
+        ('ai', 'Alien Invasion', 'Alien Invasion launches'), ('le', 'Lost Eden', 'Lost Eden launches, introducing battlestations and research levels'),
         ('lox', 'Legacy of the Xan', 'Legacy of the Xan launches'),
         ('rebalance', 'Post-rebalance', 'The profession rebalance goes live with 18.7')]     # owner, 1 Dec 2026: LoX's breakpoint
 for _k, _n, _m in ERAS[1:]:
-    if not any(e['marker'] == _m for e in events): print('era starts at an unknown event:', _m)
+    if not any(e['marker'] == _m for e in events): sys.exit('era starts at an unknown event: ' + _m)
 era, era_years, _era_of = ERAS[0][0], {}, []
 _edate = {e['marker']: e['date'] for e in events}
 for i, r in enumerate(rows):

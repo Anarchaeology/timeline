@@ -12,7 +12,7 @@ NEEDS = {
              'rebuild them from files in git: python -I tools/note_lines.py harvest, then python -I tools/tags_merge.py harvest'),
     'downloads': (['forum/done.tsv', 'forum_retry/done.tsv', 'later/articles/done.tsv', 'later/grey_articles.tsv',
                    'later/pages/done.tsv', 'events/beast', 'events/belt/pages', 'events/slayer/pages', 'events/grass', 'events/aou',
-                   'events/gm2011', 'funcomforum/topics', 'announcements/topics', 'teal/assets/files',
+                   'events/gm2011', 'events/staff', 'events/twink', 'funcomforum/topics', 'announcements/topics', 'teal/assets/files',
                    'avatars'], BACKUP),
     'forum_harvest': (['../../ao_forum_harvest/threads.jsonl.gz'],
                       BACKUP),
