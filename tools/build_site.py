@@ -64,10 +64,10 @@ def date_short(v):
     fmt = '{d}'
     return fmt.format(d=nice(j['date']))
 
-events = list(csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t'))
+events = list(csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE))
 def event_date(e, column=False):
-    # "month and on": something that began that month and is still going (owner, 4 Dec 2026: "October 2026 and on")
-    if e['certainty'].startswith('month and on'): return nice(e['date']).split(' ', 1)[1] + ' and on'
+    # "year": shown as the year alone, sorted by its date (owner, 4 Dec 2026: the AI emulator event as "2026", last in its year)
+    if e['certainty'].startswith('year'): return e['date'][:4]
     if e['certainty'].startswith('month'): return nice(e['date']).split(' ', 1)[1]          # "November 2013"
     # known from a later report: "by" in prose, a plain date in the timeline's date column like the versions' (owner, 1 Dec 2026)
     if e['certainty'].startswith('by'): return ('' if column else 'by ') + nice(e['date'])
@@ -213,7 +213,7 @@ for v in ALL:
     how = j['date_from'].split(', ')[-1]
     date = f'{nice(j["date"])} <span class="why">({esc(P.date_why(v, how))})</span>' if j['date'] else ''
     evs = ''.join(f'<p class="event-line{" staff" if e.get("kind") == "staff" else ""}"><span class="dot"></span>{esc(e["page_line"])}</p>'
-                  for e in EV_PAGE.get(v, []))
+                  for e in EV_PAGE.get(v, []) if e['page_line'])
     nav = (f'<nav class="prevnext">' + (f'<a href="{esc(prev_v)}.html" rel="prev">← {esc(prev_v)}</a>' if prev_v else '<span></span>')
            + (f'<a href="{esc(next_v)}.html" rel="next">{esc(next_v)} →</a>' if next_v else '') + '</nav>')
     badge = '' if own_notes(v) else f' <span class="badge">{BADGE["page"]}</span>'
@@ -458,7 +458,7 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
 # HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a
 # version's page ("v/12.9"; at the line the entry quotes, when it quotes one), or a page hosted here ("t/...") ---
 EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_sources.tsv'),
-                                                                    encoding='utf-8'), delimiter='\t')}
+                                                                    encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
 for e in events:
     if e['marker'] not in EV_SRC: print('event with no sources entry:', e['marker'])
 def quoted_line(v, text):

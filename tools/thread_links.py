@@ -63,15 +63,15 @@ EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/2019091520
          '411508': ('events/aou/411508', 'https://web.archive.org/web/20250518123037/https://forums-archive.anarchy-online.com/showthread.php?411508-Project-AO-Universe!'),
          '585947': ('events/gm2011/585947', 'https://web.archive.org/web/20250527081759/https://forums-archive.anarchy-online.com/showthread.php?585947-Friday-with-Means-January-7th-2011-Unplanned-But-Exciting-Event'),
          '585852': ('events/gm2011/585852', 'https://web.archive.org/web/20250530091301/https://forums-archive.anarchy-online.com/showthread.php?585852-Can-t-attack-anything-since-hack-action'),
-         '484060': ('events/staff/484060', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?484060-New-Game-Director-for-Anarchy-Online'),
-         '501572': ('events/staff/501572', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?501572-A-New-Community-Manager-Approaches!'),
-         '537176': ('events/staff/537176', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?537176-Letter-from-the-Game-Director-%C2%96-Passing-on-the-torch'),
-         '595958': ('events/staff/595958', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?595958-Letter-from-the-Game-Director-December-16th-2011-Passing-the-Torch'),
-         '595960': ('events/staff/595960', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?595960-Letter-from-the-game-director-Hi-guys!'),
-         '612052': ('events/staff/612052', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?612052-Important-Community-Announcement'),
-         '615254': ('events/staff/615254', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?615254-Welcome-our-new-Community-Manager!'),
-         '601510': ('events/staff/601510', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?601510-Hanging-Up-the-Hat-Goodbye-from-Kintaii'),
-         '496417': ('events/twink/496417', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?496417-Cure-for-Baldness-on-level-1-Doc-quot-DoctorSmooth-quot')}
+         '484060': ('events/staff/484060', 'https://web.archive.org/web/20250529152955/https://forums-archive.anarchy-online.com/showthread.php?484060-New-Game-Director-for-Anarchy-Online'),
+         '501572': ('events/staff/501572', 'https://web.archive.org/web/20250529180332/https://forums-archive.anarchy-online.com/showthread.php?501572-A-New-Community-Manager-Approaches!'),
+         '537176': ('events/staff/537176', 'https://web.archive.org/web/20250601062454/https://forums-archive.anarchy-online.com/showthread.php?537176-Letter-from-the-Game-Director-%C2%96-Passing-on-the-torch'),
+         '595958': ('events/staff/595958', 'https://web.archive.org/web/20250823020759/https://forums-archive.anarchy-online.com/showthread.php?595958-Letter-from-the-Game-Director-December-16th-2011-Passing-the-Torch'),
+         '595960': ('events/staff/595960', 'https://web.archive.org/web/20250530091126/https://forums-archive.anarchy-online.com/showthread.php?595960-Letter-from-the-game-director-Hi-guys!'),
+         '612052': ('events/staff/612052', 'https://web.archive.org/web/20250816040808/https://forums-archive.anarchy-online.com/showthread.php?612052-Important-Community-Announcement'),
+         '615254': ('events/staff/615254', 'https://web.archive.org/web/20250527222440/https://forums-archive.anarchy-online.com/showthread.php?615254-Welcome-our-new-Community-Manager!'),
+         '601510': ('events/staff/601510', 'https://web.archive.org/web/20250529170347/https://forums-archive.anarchy-online.com/showthread.php?601510-Hanging-Up-the-Hat-Goodbye-from-Kintaii'),
+         '496417': ('events/twink/496417', 'https://web.archive.org/web/20250530051656/https://forums-archive.anarchy-online.com/showthread.php?496417-Cure-for-Baldness-on-level-1-Doc-quot-DoctorSmooth-quot')}
 for tid, (folder, wb) in EXTRA.items():
     d = os.path.join(harvest, folder)
     for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
@@ -270,7 +270,7 @@ def added_note(pid):
 # the events each thread is about (HARVEST/inventory/event_threads.tsv), by its page key, for the bar above its first post
 def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')        # as build_site.py
 EVENT_OF = collections.defaultdict(list)
-for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='	'):
+for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='	', quoting=csv.QUOTE_NONE):
     _k = ('O' if _r['started'].lstrip('~') < '2004' else 'N' if 'forums.funcom.com' in _r['saved copy'] else 'F') + _r['thread']
     if _r['event'] not in EVENT_OF[_k]: EVENT_OF[_k].append(_r['event'])
 # The Timeline forum's two boards (owner, 2 Dec 2026): the forum threads the timeline links, and Funcom's own articles
@@ -444,7 +444,7 @@ def live_at(d):
     return best
 _want = {r['id'] for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='utf-8'), delimiter='\t')
          if r['bin'] in ('keep', 'funcom') and r['source'] == 'legacy'}
-_want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t')
+_want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)
           if r['saved copy'] and r['started'].lstrip('~') < '2004'}
 load_archive(_want)
 HOSTED_OLD = set(ARCHIVE)
@@ -552,7 +552,7 @@ for nid, path, wb in NEWS:
 # threads (one per profession), else ''. A thread known only from a board listing (no saved copy) is left out.
 from aoprof import PROF
 ev, ev_counts = collections.defaultdict(list), collections.Counter()
-for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t'):
+for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
     if not r['saved copy']: ev_counts['no saved copy'] += 1; continue
     tid, label = r['thread'], (r['note'].split(';')[0].strip() if r['note'].split(';')[0].strip() in PROF else '')
     if r['started'].lstrip('~') < '2004' and tid in HOSTED_OLD:
