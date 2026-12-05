@@ -171,7 +171,9 @@ def text_html(text, date='', at=None):
             # a short line is a heading ("Graphics, Sound and Gui."), else the stars go
             l = f'**{rest}**' if len(rest) <= 40 else MARK.sub('', rest, count=1) if MARK.match(rest) else rest
         body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l))
-        body = STAR_BOLD.sub(r'<b>\1</b>', body)                # the launcher's bold in single asterisks ("*Note*:")
+        # the launcher's bold in single asterisks ("*Note*:"), as <strong>: bold, but never taken for a heading the way a
+        # whole line in <b> is (code review of #11: 14.0's example commands and 14.4.2's command notes looked like headings)
+        body = STAR_BOLD.sub(r'<strong>\1</strong>', body)
         # the launcher's own link markup ("here":http://...): a link to the Wayback Machine's copy nearest the notes'
         # date (the pages it names are gone), else just its words ("player feedback":email:..., relative links)
         wb = f"https://web.archive.org/web/{date.replace('-', '')}/" if date else 'https://web.archive.org/web/'
