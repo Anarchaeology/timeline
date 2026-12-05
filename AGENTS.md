@@ -16,21 +16,22 @@ To answer a question about the game's history, start from the data files below r
 
 ### `docs/data/notes.csv`
 
-One row per line of the notes, as the version pages show them. Written by `tools/build_site.py` on every build.
+One row per line of the notes, as the version pages show them: a sentence the source broke over two lines is one row,
+and items run together on one line are rows of their own. Written by `tools/build_site.py` on every build.
 
 | Column | Meaning |
 |---|---|
 | `version` | the version number, as the site names it (`12.6.2`) |
 | `date` | the version's date (`YYYY-MM-DD`) |
 | `date_how` | how that date is known, in words ("the day Funcom put the patch on its download server"; "estimate: on or before…") |
-| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own |
+| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own; `repeat of X` for the part of Funcom's list that only repeats version X's notes (17.5.1) |
 | `part_date` | a later update's own date |
 | `set_heading` | the heading Funcom gave the notes ("Changes from 12.5-12.6") |
-| `section` | the heading inside the notes that the line falls under ("Pet changes") |
-| `line` | the line's id within the version: set / line (`1/23`); also the anchor of its link |
-| `text` | the line, without its list mark |
+| `section` | the heading inside the notes that the line falls under ("Pet changes"); a heading is not a row of its own |
+| `line` | the line's id within the version: set / line (`1/23`), or a part of a line (`1/29.2`); also the anchor of its link |
+| `text` | the line as plain text: no list marks, bold or link markup |
 | `tags` | the site's tags for the line (professions, breeds, side, topics), `; `-separated; empty if none |
-| `source` | where the notes shown come from ("Funcom's launcher", "the fan site ao.stratics.com") |
+| `source` | the copy the text was taken from ("Funcom's launcher", "the fan site ao.stratics.com"); the version page's Source line names the earliest copy found, which can be another |
 | `source_url` | a link to that copy, usually a Wayback Machine capture |
 | `url` | the line on the site (`https://anarchaeology.github.io/timeline/v/12.6.html#1/35`) |
 
@@ -75,10 +76,15 @@ forum. They are not patch history; skip them.
 
 ## Building
 
+From a clone, these rebuild the timeline, the version pages and `docs/data/` (including `notes.csv`), after a change to
+events, tags or the front end:
+
 ```
-python -I tools/build_all.py harvest docs            # the whole site
-python -I tools/build_all.py harvest docs --notes    # after changing notes or tags
+python -I tools/note_lines.py harvest
+python -I tools/tags_merge.py harvest
+python -I tools/build_site.py harvest docs
 ```
 
-The raw downloads the tools read (hundreds of megabytes of saved pages) are not in the repository, so only the
-timeline and version pages rebuild from it alone; see README.md.
+The full build (`python -I tools/build_all.py harvest docs`, with `--notes` after changing the notes themselves) also
+needs the raw downloads (hundreds of megabytes of saved pages, not in the repository), the forum archive's repository
+and Node.js, and stops with a list of what is missing; see README.md.

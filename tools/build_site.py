@@ -534,9 +534,21 @@ json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 # --- every line of the notes as one table: data/notes.csv, for anyone (or anyone's AI) working through the history
-# without the pages (owner, 5 Dec 2026). One row per line as the version pages number them (line "1/23": set 1, line
-# 23, the anchor of its link); a heading line isn't a row but the "section" of the lines under it; "tags" as the filter
-# names them; "source" is the copy the notes are shown from (a combined note's others are in copies.csv).
+# without the pages (owner, 5 Dec 2026). One row per line as the version pages show it (plain_pages.tidy: a sentence
+# the source broke over two lines is one row, items run together on one line are rows of their own, "1/29.2"), with
+# the id of its link ("1/23": set 1, line 23) and the page's own tags for it. A short bold line is a heading: not a row,
+# but the "section" of the lines under it; a bold sentence is a row like any other (code review of #11). "source" is the
+# copy the text was taken from. Funcom's list that only repeats another version's notes (17.5.1) is marked as such.
+_HEAD = re.compile(r'\*\*([^*]+?)\*\*:?')
+def _heading(words):
+    m = _HEAD.fullmatch(words.strip())
+    if not m: return None
+    h = m.group(1).strip().rstrip(':').strip()
+    return h if len(h) <= 70 and not re.search(r'[.!?]$', h) else None
+def _plain(words):
+    t = md_plain(words)
+    while (m := P.MARK.match(t)): t = t[m.end():].lstrip()       # a mark inside the bold ("**- Mouse turn added!**")
+    return t.strip()
 with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline='') as _fh:
     _w = csv.writer(_fh)
     _w.writerow(['version', 'date', 'date_how', 'part', 'part_date', 'set_heading', 'section', 'line', 'text', 'tags', 'source', 'source_url', 'url'])
@@ -545,22 +557,24 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
         if v not in P.PAGE: continue
         j = P.J[v]
         _how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
+        _st = shown_tags(v) if v in TAGS else {}
         for si, n in enumerate(j['notes'], 1):
-            _src = sorted(n['sources'], key=lambda s: s['date'] or '9999')[0]
+            _src = n['sources'][0]
             _later = n['filed'].startswith('dated update')
+            _rep = P.REPEATS.get(v) if si == 1 and not _later else None
+            _from = (P.lead_lines(n['text'], v, n['date']) + _rep[0]) if _rep else None     # where the repeat starts
             _sec = ''
-            for li, l in enumerate(n['text'].split('\n'), 1):
-                t = l.strip()
-                if not t: continue
-                _h = re.fullmatch(r'\*\*(.+?)\*\*', t)
-                if _h: _sec = _h.group(1).strip().rstrip(':'); continue
-                text = t
-                while (_m := P.MARK.match(text)): text = text[_m.end():].lstrip()     # the source's own list marks ("- - " too)
-                text = text.replace('**', '').strip()
-                _tags = '; '.join(sorted(LABEL.get(k, k) for k in TAGS.get(v, {}).get(f'{si}/{li}', ())))
-                _w.writerow([v, j['date'], _how, 'later update' if _later else 'notes', n['date'] if _later else '',
-                             n['heading'], _sec, f'{si}/{li}', text, _tags, P.place(_src)[1], _src.get('url', ''),
-                             f'https://anarchaeology.github.io/timeline/v/{v}.html#{si}/{li}'])
+            for ln, _ind, _item, words, part, also, _took in P.tidy(n['text']):
+                if not words.strip(): continue
+                h = None if _item else _heading(words)
+                if h: _sec = h; continue
+                text = _plain(words)
+                if not text: continue
+                lid = f'{si}/{ln + 1}' + (f'.{part}' if part > 1 else '')
+                _part = ('later update' if _later else f'repeat of {_rep[1]}' if _rep and ln >= _from else 'notes')
+                _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'], _sec, lid, text,
+                             '; '.join(sorted(LABEL.get(k, k) for k in _st.get(lid, ()))), P.place(_src)[1], _src.get('url', ''),
+                             f'https://anarchaeology.github.io/timeline/v/{v}.html#{lid}'])
                 _rows += 1
 print('notes.csv:', _rows, 'lines')
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
