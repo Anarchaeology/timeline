@@ -9,7 +9,7 @@
   {
    "heading": "18.4.5 Update Release Notes",
    "date": "",
-   "text": "- Shades are now able to use many, many items they were unable to use before.\n- New advertising system is now live but should function exactly as before.\n- New icons added to many items.\n- Many 10th Anniversary items added that will become available closer to the event.",
+   "text": "- Shades are now able to use many, many items they were unable to use before.\n- New advertising system is now live but should function exactly as before.\n- New icons added to many items and nanos.\n- The following items may now be tradeskilled with a screwdriver to allow the item to be placed in your character's shoulder slots:\n  - Captain Enno's Pirate Parrot\n  - Floating Angel\n  - Floating Devil\n  - Rollerrat Balloon\n- Players below level 150 who are progressing through the Elysium Civilization Quest Line should no longer become stuck in said quest line if levelling above 150 while on the chain.\n- Many 10th Anniversary items added that will become available closer to the event.",
    "filed": "named",
    "build": "",
    "sources": [
@@ -48,35 +48,35 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
     }
-   ]
-  },
-  {
-   "heading": "18.4.5 Update Release Notes",
-   "date": "",
-   "text": "- Shades are now able to use many, many items they were unable to use before.\n- New advertising system is now live but should function exactly as before.\n- New icons added to many items and nanos.\n- The following items may now be tradeskilled with a screwdriver to allow the item to be placed in your character's shoulder slots:\n-- Captain Enno's Pirate Parrot\n-- Floating Angel\n-- Floating Devil\n-- Rollerrat Balloon\n- Players below level 150 who are progressing through the Elysium Civilization Quest Line should no longer become stuck in said quest line if levelling above 150 while on the chain.\n**Known Issues:**\n- Players experiencing difficulties logging in should delete their \"DXDiagOutput.txt\" file from their Anarchy Online client install directory.",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "Combined with the copy on Funcom's forum, which adds 6 lines: {set:2}.",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 590720 post 5977941 (Update Notes, means): 18.4.5 Update Release Notes",
-     "date": "2011-06-08",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250529134309/https://forums-archive.anarchy-online.com/showthread.php?590720-18-4-5-Update-Release-Notes"
-    },
-    {
-     "source": "forum",
-     "where": "thread 590747 post 5978209 (18.4 Update Forum, kintaii): 18.4.5 Update Release Notes",
-     "date": "2011-06-09",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250607191224/https://forums-archive.anarchy-online.com/showthread.php?590747-18-4-5-Update-Release-Notes"
-    },
-    {
-     "source": "grey",
-     "where": "grey article 2650: Version 18.4 Release Notes",
-     "date": "2011-08-02",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+     "set": 2,
+     "heading": "18.4.5 Update Release Notes",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 590720 post 5977941 (Update Notes, means): 18.4.5 Update Release Notes",
+       "date": "2011-06-08",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250529134309/https://forums-archive.anarchy-online.com/showthread.php?590720-18-4-5-Update-Release-Notes"
+      },
+      {
+       "source": "forum",
+       "where": "thread 590747 post 5978209 (18.4 Update Forum, kintaii): 18.4.5 Update Release Notes",
+       "date": "2011-06-09",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250607191224/https://forums-archive.anarchy-online.com/showthread.php?590747-18-4-5-Update-Release-Notes"
+      },
+      {
+       "source": "grey",
+       "where": "grey article 2650: Version 18.4 Release Notes",
+       "date": "2011-08-02",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20111207203157/http://www.anarchy-online.com/wsp/anarchy/frontend.cgi?func=publish.show&template=content&func_id=2650&sort=RELDATE%20desc&table=CONTENT"
+      }
+     ]
     }
    ]
   }

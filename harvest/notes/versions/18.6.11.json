@@ -55,21 +55,21 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20250828173720/http://launcher.anarchy-online.com/patches/patch?patch_id=49"
     }
-   ]
-  },
-  {
-   "heading": "18.6.11 Update Release Notes",
-   "date": "",
-   "text": "Patch date: Nov 27th 2013\nMarket Updates\n- A stats page should now be added to the Market.\nItem Updates\n- Carrier Craft now comes in travel size.\n- Treedress (The picture speaks for itself...)\nSeasonal Updates\nWe have now finalized this year's Winter holiday content. Featuring a new loot system for social items which will now come out of gifts that you loot from winter themed leets. This means that the old school winter holiday items are possible to obtain this year.\nMore information will be provided later!",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 608326 post 6159675 (Update Notes, genele): 18.6.11 Update Release Notes",
-     "date": "2013-11-27",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250527212413/https://forums-archive.anarchy-online.com/showthread.php?608326-18-6-11-Update-Release-Notes"
+     "set": 2,
+     "heading": "18.6.11 Update Release Notes",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 608326 post 6159675 (Update Notes, genele): 18.6.11 Update Release Notes",
+       "date": "2013-11-27",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250527212413/https://forums-archive.anarchy-online.com/showthread.php?608326-18-6-11-Update-Release-Notes"
+      }
+     ]
     }
    ]
   }

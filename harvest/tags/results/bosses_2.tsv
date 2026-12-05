@@ -23,7 +23,7 @@ id	family	value	confidence	kind	reason
 18.0.3/1/3	bosses	Bosses	sure	raid	Xan 12-man raid loot and mechanics
 18.0.4/1/2	bosses	Bosses	sure	raid	Elder Hall (Xan 12-man) bosses Boss-Calmable again (AO-Universe: the-xan-12-man)
 18.0.4/1/3	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) spawn no longer triggers an NCU wipe
-18.0.4/2/2	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) loot table
+18.0.4/1/7	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) loot table
 18.0/1/18	bosses	Bosses	likely	raid	Xan 12-man final raid held back from the update
 18.1.2/1/8	bosses	Bosses	sure	raid	Beast room raid locks
 18.1.2/1/9	bosses	Bosses	sure	raid	boss respawn (the Beast, Zodiacs) in locked instances
@@ -32,22 +32,22 @@ id	family	value	confidence	kind	reason
 18.1/1/3	bosses	Bosses	sure	raid	new instanced Pandemonium raid
 18.2.2/1/17	bosses	Bosses	sure	raid	Tarasque given additional health
 18.3.1/1/10	bosses	Bosses	sure	camp	Mercenary Camp bosses pathing out of their arena
-18.3.1/1/13	bosses	Bosses	sure	raid	Technomaster Sinuh (LoX) loot table made like Vortexx's (AO-Universe: the-alien-threat)
-18.3.1/1/14	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) loot table
-18.3.1/1/20	bosses	Bosses	sure	pocket	Sector 10 boss loot drop rates (bosses pattern-spawned from 18.3)
-18.3.1/1/37	bosses	Bosses	sure	pocket	Sector 10 bosses now spawned with a pocket boss system
-18.3.1/1/43	bosses	Bosses	sure	camp	Mercenary (camp) bosses no longer summon
-18.3.1/1/45	bosses	Bosses	sure	raid	access to LoX instances Mitaar Hero, Vortexx, Elder Hall
-18.3.1/2/10	bosses	Bosses	sure	camp	Mercenary Camp bosses pathing out of their arena
-18.3.1/2/14	bosses	Bosses	sure	raid	Technomaster Sinuh (LoX) loot table made like Vortexx's (AO-Universe: the-alien-threat)
-18.3.1/2/15	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) loot table
-18.3.1/2/21	bosses	Bosses	likely	pocket	heading: Sector 10 bosses loot table changes
-18.3.1/2/22	bosses	Bosses	sure	pocket	Sector 10 boss loot drop rates (bosses pattern-spawned from 18.3)
+gone:18.3.1/1/13	bosses	Bosses	sure	raid	Technomaster Sinuh (LoX) loot table made like Vortexx's (AO-Universe: the-alien-threat)
+18.3.1/1/15	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) loot table
+gone:18.3.1/1/20	bosses	Bosses	sure	pocket	Sector 10 boss loot drop rates (bosses pattern-spawned from 18.3)
+18.3.1/1/39	bosses	Bosses	sure	pocket	Sector 10 bosses now spawned with a pocket boss system
+18.3.1/1/45	bosses	Bosses	sure	camp	Mercenary (camp) bosses no longer summon
+18.3.1/1/47	bosses	Bosses	sure	raid	access to LoX instances Mitaar Hero, Vortexx, Elder Hall
+gone:18.3.1/2/10	bosses	Bosses	sure	camp	Mercenary Camp bosses pathing out of their arena
+18.3.1/1/14	bosses	Bosses	sure	raid	Technomaster Sinuh (LoX) loot table made like Vortexx's (AO-Universe: the-alien-threat)
+gone:18.3.1/2/15	bosses	Bosses	sure	raid	Deranged Xan (Xan 12-man boss) loot table
+18.3.1/1/21	bosses	Bosses	likely	pocket	heading: Sector 10 bosses loot table changes
+18.3.1/1/22	bosses	Bosses	sure	pocket	Sector 10 boss loot drop rates (bosses pattern-spawned from 18.3)
 18.3.10/1/1	bosses	Bosses	likely	other	loot rights: monsters forget old damage; a boss kill is the case given
 18.3.12/1/4	bosses	Bosses	sure	dungeon	Master of Psy-Mod, Lost Eden alien mothership boss, toned down (AO-Universe: le-missions---alien-motherships)
 18.3.13/1/4	bosses	Bosses	unsure	raid	Pandemonium protection rings requirement (raid-zone item)
 18.3.13/1/6	bosses	Bosses	sure	pocket	tradeskill requirements for Sector 10 boss patterns
-18.3.14/2/4	bosses	Bosses	sure	dungeon	Sector 7 single-team instance with new bosses
+18.3.14/1/4	bosses	Bosses	sure	dungeon	Sector 7 single-team instance with new bosses
 18.3.2/1/2	bosses	Bosses	likely	raid	heading: The Collector instance
 18.3.2/1/3	bosses	Bosses	sure	raid	new Collector instance at Pandemonium with three encounters
 18.3.2/1/8	bosses	Bosses	unsure	raid	Artillery Commanders respond in Sector 42 (alien raid sector); not sure they are bosses
@@ -69,18 +69,18 @@ id	family	value	confidence	kind	reason
 18.4.10/1/2	bosses	Bosses	sure	raid	Flame Boss room in DB3 (Dust Brigade)
 18.4.10/1/6	bosses	Bosses	sure	raid	crates in the second DB3 boss room
 18.4.11/1/2	bosses	Bosses	sure	raid	new Gauntlet encounter in Pandemonium
-18.4.11/2/3	bosses	Bosses	sure	raid	new Gauntlet encounter in Pandemonium
+gone:18.4.11/2/3	bosses	Bosses	sure	raid	new Gauntlet encounter in Pandemonium
 18.4.12/1/2	bosses	Bosses	sure	raid	Gauntlet: boss adds spawn only after the boss is attacked
 18.4.12/1/4	bosses	Bosses	sure	raid	Gauntlet: entrance portal to the final area (access)
 18.4.12/1/5	bosses	Bosses	likely	raid	Gauntlet: texture and mob tweaks
 18.4.12/1/7	bosses	Bosses	sure	raid	Collector: rejoin team in the final boss area
 18.4.12/1/8	bosses	Bosses	sure	raid	Collector: Gravity Shift action open to all professions
-18.4.12/2/3	bosses	Bosses	sure	raid	Gauntlet: boss adds spawn only after the boss is attacked
-18.4.12/2/5	bosses	Bosses	sure	raid	Gauntlet: entrance portal to the final area (access)
-18.4.12/2/6	bosses	Bosses	likely	raid	Gauntlet: texture and mob tweaks
-18.4.12/2/8	bosses	Bosses	likely	raid	heading: The Collector
-18.4.12/2/9	bosses	Bosses	sure	raid	Collector: rejoin team in the final boss area
-18.4.12/2/10	bosses	Bosses	sure	raid	Collector: Gravity Shift action open to all professions
+gone:18.4.12/2/3	bosses	Bosses	sure	raid	Gauntlet: boss adds spawn only after the boss is attacked
+gone:18.4.12/2/5	bosses	Bosses	sure	raid	Gauntlet: entrance portal to the final area (access)
+gone:18.4.12/2/6	bosses	Bosses	likely	raid	Gauntlet: texture and mob tweaks
+gone:18.4.12/2/8	bosses	Bosses	likely	raid	heading: The Collector
+gone:18.4.12/2/9	bosses	Bosses	sure	raid	Collector: rejoin team in the final boss area
+gone:18.4.12/2/10	bosses	Bosses	sure	raid	Collector: Gravity Shift action open to all professions
 18.4.13/1/4	bosses	Bosses	sure	pocket	pocket bosses no longer remove most of your health
 18.4.13/1/5	bosses	Bosses	sure	raid	Gauntlet multiple boss spawns
 18.4.13/1/11	bosses	Bosses	sure	pocket	new Shadowlands pocket boss for shade spirits
@@ -91,9 +91,9 @@ id	family	value	confidence	kind	reason
 18.4.14/1/2	bosses	Bosses	likely	pocket	Sector 10 private team and solo (boss) instances
 18.4.15/1/4	bosses	Bosses	sure	raid	Amesha Vizaresh (Gauntlet boss) announces spawn timer
 18.4.15/1/10	bosses	Bosses	sure	pocket	solo instance of the Sector 10 boss area
-18.4.6/1/8	bosses	Bosses	sure	dungeon	temple bosses Gilthar and Dalja drop chances (AO-Universe: redeemed/unredeemed-temple-bosses)
-18.4.6/1/20	bosses	Bosses	likely	dungeon	Mantis Hive daily mission built around defeating the Mantis Queen (AO-Universe: the-mantis-and-smugglers-den)
-18.4.6/1/21	bosses	Bosses	likely	dungeon	Hollow Island daily mission: Brood Champions (AO-Universe: hollow-island)
+18.4.6/1/9	bosses	Bosses	sure	dungeon	temple bosses Gilthar and Dalja drop chances (AO-Universe: redeemed/unredeemed-temple-bosses)
+18.4.6/1/21	bosses	Bosses	likely	dungeon	Mantis Hive daily mission built around defeating the Mantis Queen (AO-Universe: the-mantis-and-smugglers-den)
+18.4.6/1/22	bosses	Bosses	likely	dungeon	Hollow Island daily mission: Brood Champions (AO-Universe: hollow-island)
 18.4.8/1/32	bosses	Bosses	sure	raid	Dust Brigade boss Aune summon behaviour
 18.4.8/1/36	bosses	Bosses	sure	pocket	Scheol Garden quest pocket boss pattern drop
 gone:18.4/3/14	bosses	Bosses	unsure	raid	Pandemonium (raid zone) DoT protection rings
@@ -111,7 +111,7 @@ gone:18.4/3/14	bosses	Bosses	unsure	raid	Pandemonium (raid zone) DoT protection 
 18.6.2/1/8	bosses	Bosses	sure	pocket	Sector 10 bosses drop ICE and Untuned Relay
 18.6.2/1/10	bosses	Bosses	sure	raid	spirit tells whether you are immune to Vortexx's attacks
 18.6.20/1/8	bosses	Bosses	sure	raid	Dust Brigade generals Kronillis, Nirtox, Vivyan loot (AO-Universe: dust-brigade-generals)
-18.6.20/2/10	bosses	Bosses	sure	raid	Dust Brigade generals Kronillis, Nirtox, Vivyan loot (AO-Universe: dust-brigade-generals)
+gone:18.6.20/2/10	bosses	Bosses	sure	raid	Dust Brigade generals Kronillis, Nirtox, Vivyan loot (AO-Universe: dust-brigade-generals)
 18.6.5/1/3	bosses	Bosses	likely	event	anniversary Tinker raid start items
 18.6.8/1/15	bosses	Bosses	sure	raid	Collector instance walls
 18.6.9/1/3	bosses	Bosses	sure	raid	Collector bug killing himself
@@ -132,7 +132,7 @@ gone:18.4/3/14	bosses	Bosses	unsure	raid	Pandemonium (raid zone) DoT protection 
 18.8.6/1/12	bosses	Bosses	likely	raid	Pyramid of Home raid access requirements (AO-Universe: pyramid-of-home---dark-pyramid-below)
 18.8.6/1/13	bosses	Bosses	likely	raid	Pyramid of Home raid access requirements (AO-Universe: pyramid-of-home---dark-pyramid-below)
 18.8.7/1/4	bosses	Bosses	sure	raid	Collector gold chest loot
-18.8.7/2/13	bosses	Bosses	sure	raid	Collector gold chest loot
+gone:18.8.7/2/13	bosses	Bosses	sure	raid	Collector gold chest loot
 18.8.8/1/6	bosses	Bosses	sure	raid	Corrupted Lord of Chaos, Pyramid of Home boss (AO-Universe: pyramid-of-home---dark-pyramid-below)
 18.8.8/1/8	bosses	Bosses	likely	raid	heading: The Collector
 18.8.9/1/2	bosses	Bosses	sure	raid	the Collector open again

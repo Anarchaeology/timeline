@@ -20,11 +20,11 @@ id	family	value	confidence	kind	reason
 18.6.2/1/20	professions	Keeper	likely		Excalibur: every copy/replica in the game data is a Keeper-only weapon (plain Excalibur not found, listed); Snake Tamer Shield: weapon, open
 18.6.2/1/20	weapons	Weapons	sure	item	Excalibur and Snake Tamer Shield (both weapons in game data): tracers removed
 18.6.20/1/6	weapons	Weapons	likely	other	sided monsters dropping the correct weapons (weapon loot)
-18.6.20/1/10	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
-18.6.20/1/10	weapons	Weapons	sure	item	Nippy John Stilettos: weapon (game data), title level requirement
-18.6.20/2/8	weapons	Weapons	likely	other	sided monsters dropping the correct weapons (weapon loot)
-18.6.20/2/11	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
-18.6.20/2/11	weapons	Weapons	sure	item	Nippy John Stiletto update postponed
+gone:18.6.20/1/10	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
+gone:18.6.20/1/10	weapons	Weapons	sure	item	Nippy John Stilettos: weapon (game data), title level requirement
+gone:18.6.20/2/8	weapons	Weapons	likely	other	sided monsters dropping the correct weapons (weapon loot)
+gone:18.6.20/2/11	professions	Shade	likely		Nippy John Stiletto: weapon, Shade (game data)
+gone:18.6.20/2/11	weapons	Weapons	sure	item	Nippy John Stiletto update postponed
 18.6.3/1/6	breeds	Nanomage	sure		names Nanomage characters
 18.7.1/1/4	weapons	Weapons	sure	item	Surge Baseball Bat: melee energy weapon
 18.7.1/1/19	weapons	Weapons	likely	other	Restock Special Ammo: Fixer nano that supplies ammunition, added to shops

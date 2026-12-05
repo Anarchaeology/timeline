@@ -9,7 +9,7 @@
   {
    "heading": "18.4.11 Update Release Notes",
    "date": "",
-   "text": "**New Content:**\n- The Gauntlet is now available! This high-level encounter may be accessed in Pandemonium every seventeen hours\n- Halloween has come to Rubi-Ka once more! Uncle Pumpkinhead can be found all across the planet, spreading his special brand of tricks and treats to all comers\n- The Entvined have decided to assault the Enigmas this Halloween and only you can stop them! Speak to Frankenleet in any major city to see how you can help the poor Enigma Grove Sage\n**Daily Mission changes:**\n- Daily Mission: Foreman's Grafitti: Propaganda signs in 4 Holes should now be placed correctly - Daily Mission: Famous Last Words[/B]: \"Phil and the Gofles page 1457\" now correctly states that it is not from the manuscript needed for the mission\n**Item & Nano Changes:**\n- New Global Research \"Research Attunement Device - Tradeskills\" item has been added to the OFAB vendor\n- Engineer Trimmer items no longer use or require nanopool\n**Mission, Encounter & NPC Changes:**\n- Damage from the warning shot fire spheres in DB3 instance reduced - DOJA chips now have a minimum/maximum level at which they may be turned in\n**World Changes:**\n- The Vanguards in Old Athens have fancy new armour and brand new signage to show off\n- NPCs Elliot Fairlane added to Omni-Trade, Stella Barnes added to Old Athen. These NPCs are very interested in a particular item you might stumble across in The Gauntlet...\n**GUI, Art & Code Changes:**\n- Boatloads of new hand-crafted Docaholic icon shininess\n- First run of new sezmra-fied armour texture changes (Sentinels, Omni-Pol, Senpai Primus/Secundus/Tertius, Cyber Armor, the old Cloaks)\n- Shadowlands main zone portals (IE: Portal to Scheol) should now display correctly\n- Notum Wars towers should explode again - We mean it this time",
+   "text": "**New Content:**\n- The Gauntlet is now available! This high-level encounter may be accessed in Pandemonium every seventeen hours\n- Halloween has come to Rubi-Ka once more! Uncle Pumpkinhead can be found all across the planet, spreading his special brand of tricks and treats to all comers\n- The Entvined have decided to assault the Enigmas this Halloween and only you can stop them! Speak to Frankenleet in any major city to see how you can help the poor Enigma Grove Sage\n**Daily Mission changes:**\n- Daily Mission: Foreman's Grafitti: Propaganda signs in 4 Holes should now be placed correctly.\n- Daily Mission: Famous Last Words: \"Phil and the Gofles page 1457\" now correctly states that it is not from the manuscript needed for the mission.\n**Item & Nano Changes:**\n- New Global Research \"Research Attunement Device - Tradeskills\" item has been added to the OFAB vendor\n- Engineer Trimmer items no longer use or require nanopool\n**Mission, Encounter & NPC Changes:**\n- Damage from the warning shot fire spheres in DB3 instance reduced.\n- DOJA chips now have a minimum/maximum level at which they may be turned in.\n**World Changes:**\n- The Vanguards in Old Athens have fancy new armour and brand new signage to show off\n- NPCs Elliot Fairlane added to Omni-Trade, Stella Barnes added to Old Athen. These NPCs are very interested in a particular item you might stumble across in The Gauntlet...\n**GUI, Art & Code Changes:**\n- Boatloads of new hand-crafted Docaholic icon shininess\n- First run of new sezmra-fied armour texture changes (Sentinels, Omni-Pol, Senpai Primus/Secundus/Tertius, Cyber Armor, the old Cloaks)\n- Shadowlands main zone portals (IE: Portal to Scheol) should now display correctly\n- Notum Wars towers should explode again - We mean it this time",
    "filed": "named",
    "build": "",
    "sources": [
@@ -48,28 +48,28 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20180217153206/http://launcher.anarchy-online.com:80/patches?patch_id=47"
     }
-   ]
-  },
-  {
-   "heading": "18.4.11 Update Release Notes",
-   "date": "",
-   "text": "**New Content:**\nThe new content for the 18.4.11 update may be previewed on our main page at our annual Halloween Preview article. =)\n- **The Gauntlet**is now available! This high-level encounter may be accessed in Pandemonium every seventeen hours.\n- **Halloween**has come to Rubi-Ka once more! Uncle Pumpkinhead can be found all across the planet, spreading his special brand of tricks and treats to all comers.\n- The Entvined have decided to assault the Enigmas this Halloween and only you can stop them! Speak to Frankenleet in any major city to see how you can help the poor Enigma Grove Sage in **Enigmas vs. Entvined!**\n**Daily Mission changes:**\n- **Daily Mission: Foreman's Grafitti**: Propaganda signs in 4 Holes should now be placed correctly.\n- **Daily Mission: Famous Last Words**: \"Phil and the Gofles page 1457\" now correctly states that it is not from the manuscript needed for the mission.\n**Item & Nano Changes:**\n- New Global Research \"Research Attunement Device - Tradeskills\" item has been added to the OFAB vendor.\n- Engineer Trimmer items no longer use or require nanopool.\n**Mission, Encounter & NPC Changes:**\n- Damage from the 'warning shot' fire spheres in DB3 instance reduced.\n- DOJA chips now have a minimum/maximum level at which they may be turned in.\n**World Changes:**\n- The Vanguards in Old Athens have fancy new armour and brand new signage to show off.\n- NPCs Elliot Fairlane added to Omni-Trade, Stella Barnes added to Old Athen. These NPCs are very interested in a particular item you might stumble across in The Gauntlet...\n**GUI, Art & Code Changes:**\n- A boatload of new hand-crafted Docaholic icon shininess.\n- First run of new sezmra-fied armour texture updates.\n- Shadowlands 'main zone' portals (IE: Portal to Scheol) should now display correctly.\n- Seriously, Notum Wars towers should explode again - We mean it this time.",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 594809 post 6018484 (18.4 Update Forum, kintaii): 18.4.11 Update Release Notes",
-     "date": "2011-10-25",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250607191239/https://forums-archive.anarchy-online.com/showthread.php?594809-18-4-11-Update-Release-Notes"
-    },
-    {
-     "source": "forum",
-     "where": "thread 594814 post 6018524 (Update Notes, means): 18.4.11 Update Release Notes",
-     "date": "2011-10-25",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250530091136/https://forums-archive.anarchy-online.com/showthread.php?594814-18-4-11-Update-Release-Notes"
+     "set": 2,
+     "heading": "18.4.11 Update Release Notes",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 594809 post 6018484 (18.4 Update Forum, kintaii): 18.4.11 Update Release Notes",
+       "date": "2011-10-25",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250607191239/https://forums-archive.anarchy-online.com/showthread.php?594809-18-4-11-Update-Release-Notes"
+      },
+      {
+       "source": "forum",
+       "where": "thread 594814 post 6018524 (Update Notes, means): 18.4.11 Update Release Notes",
+       "date": "2011-10-25",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250530091136/https://forums-archive.anarchy-online.com/showthread.php?594814-18-4-11-Update-Release-Notes"
+      }
+     ]
     }
    ]
   }

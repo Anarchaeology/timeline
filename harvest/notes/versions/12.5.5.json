@@ -1,0 +1,26 @@
+{
+ "version": "12.5.5",
+ "date": "2001-09-13",
+ "date_from": "decisions.tsv, decided",
+ "decision": "keep: date fixed",
+ "note": "A server patch: AnarchyLore news of 13 September 2001 quotes Funcom's message, servers down at 11:30 GMT that day, with \"Changes from 12.5.4-12.5.5\"; matches Funcom's Daily Update of 13 September (owner, 5 Dec 2026: found by the 2001 search).",
+ "inventory_notes_in": "fansite",
+ "notes": [
+  {
+   "heading": "Changes from 12.5.4-12.5.5",
+   "date": "2001-09-13",
+   "text": "- Fixed a rare server crash\n- Fixed a bug that caused false profession spells to fail\n- Fixed an exploit where you could charm a monster fighting another player and then attack the player in 75% gas supression areas\n- Normal pet commands now work on charmed monster",
+   "filed": "named",
+   "build": "",
+   "sources": [
+    {
+     "source": "fansite",
+     "where": "anarchylore.com (20020531) news of 2001-09-13",
+     "date": "2002-05-31",
+     "filed": "named",
+     "url": "https://web.archive.org/web/20020531131155/http://anarchylore.com:80/newsarchives.asp?action=%3e%3e&currentpage=1&submitsearch=MMYY&MM=9&YY=2001"
+    }
+   ]
+  }
+ ]
+}

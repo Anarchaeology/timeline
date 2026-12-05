@@ -7,9 +7,9 @@
  "inventory_notes_in": "forum later, launcher, snapshot, grey (preliminary)",
  "notes": [
   {
-   "heading": "New Changes with 18.3.14",
+   "heading": "18.3.14 Update Notes",
    "date": "",
-   "text": "- Martial Arts special attacks will no longer put the MA in nano-recharge after use.\n- After a great deal of constructive feedback HHAB will once again be wearable at TL6 but without the full NR modifier.\n- The \"Rats!\" daily mission finally has the highly requested counter to let you know how many more vermin to kill.\n- The time limits on Adonis Yuttos quest line (ado brain) are removed for all kill and return type missions.\n- Grid exit in ICC has been moved closer to the Grid terminal\n- Application Form in the Extraction Daily Mission, can no longer be used by accident.\n- Tibor Rocketman Nagy added to BS signup hub and removed from Andromeda\n- Fixed Three Craters Map\n- Sign posts added to Unicorn Outpost \"Neretva C\" and \"Arid Rift\"\n- The following daily missions all including kill objectives have been moved from the normal mission handler to the elite handler (different blocker missions so you can do one regular AND one elite daily mission): The Subway, Temple of Three Winds, Biomare (Foreman's), Crypt of Home, Mantis Hive, Smuggler's Den, Deeps of the Mantis Hive\n**The following playfields have been exported without floating objects (like trees and rocks and buildings)**\n- Aegean\n- Wailing Wastes\n- Milky Way\n- Clondyke\n- Coast of Peace\n- Andromeda",
+   "text": "**Happy Halloween!**\nHalloween is always a special time of year for Anarchy Online, and 29484 (or 2010, whichever you prefer) is no exception! This year brings all sorts of special new goodies to the world of Rubi-Ka, but beware! Our old friend Uncle Pumpkinhead is back as well, and he won't be parting with his treats easily! A bevvy of new t-shirts have hit the planet this year, including the amazing E.C.A.B.B.A.G.E. shirt for all the dedicated Atrox PvPers out there! You can also look stylish in your official QL 1 T-Shirt (or the astounding QL 300 T-Shirt!), proudly wear a badly-drawn spider, or even display the cutest Shadowleet you've ever (not) seen on your chest!\n**Sector 7 and the new Alien Daily Missions are here!**\n- Sector 7 introduces a new challenging single-team instance for players level 151-200. New bosses, missions and loot should make for an interesting new experience at this level range.\n- Alien Daily missions are available for all level ranges! The Alien Daily Missions may be found at either of the main Freelancers Inc. branches, located in both Old Athen and Rome Blue. Speak with the Alien Agency Handlers at either location to receive your daily mission and get to bug stompin'!\n**New Changes with 18.3.14**\n- Martial Arts special attacks will no longer put the MA in nano-recharge after use.\n- After a great deal of constructive feedback HHAB will once again be wearable at TL6 but without the full NR modifier.\n- The \"Rats!\" daily mission finally has the highly requested counter to let you know how many more vermin to kill.\n- The time limits on Adonis Yuttos quest line (ado brain) are removed for all kill and return type missions.\n- Grid exit in ICC has been moved closer to the Grid terminal\n- Application Form in the Extraction Daily Mission, can no longer be used by accident.\n- Tibor Rocketman Nagy added to BS signup hub and removed from Andromeda\n- Fixed Three Craters Map\n- Sign posts added to Unicorn Outpost \"Neretva C\" and \"Arid Rift\"\n- The following daily missions all including kill objectives have been moved from the normal mission handler to the elite handler (different blocker missions so you can do one regular AND one elite daily mission): The Subway, Temple of Three Winds, Biomare (Foreman's), Crypt of Home, Mantis Hive, Smuggler's Den, Deeps of the Mantis Hive\n**The following playfields have been exported without floating objects (like trees and rocks and buildings)**\n- Aegean\n- Wailing Wastes\n- Milky Way\n- Clondyke\n- Coast of Peace\n- Andromeda",
    "filed": "named",
    "build": "",
    "sources": [
@@ -55,56 +55,56 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
     }
-   ]
-  },
-  {
-   "heading": "18.3.14 Update Notes",
-   "date": "",
-   "text": "**Happy Halloween!**\nHalloween is always a special time of year for Anarchy Online, and 29484 (or 2010, whichever you prefer) is no exception! This year brings all sorts of special new goodies to the world of Rubi-Ka, but beware! Our old friend Uncle Pumpkinhead is back as well, and he won't be parting with his treats easily! A bevvy of new t-shirts have hit the planet this year, including the amazing E.C.A.B.B.A.G.E. shirt for all the dedicated Atrox PvPers out there! You can also look stylish in your official QL 1 T-Shirt (or the astounding QL 300 T-Shirt!), proudly wear a badly-drawn spider, or even display the cutest Shadowleet you've ever (not) seen on your chest!\n**Sector 7 and the new Alien Daily Missions are here!**\n- Sector 7 introduces a new challenging single-team instance for players level 151-200. New bosses, missions and loot should make for an interesting new experience at this level range.\n- Alien Daily missions are available for all level ranges! The Alien Daily Missions may be found at either of the main Freelancers Inc. branches, located in both Old Athen and Rome Blue. Speak with the Alien Agency Handlers at either location to receive your daily mission and get to bug stompin'!",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "",
+   "combined_from": [
     {
-     "source": "launcher",
-     "where": "launcher 46",
-     "date": "",
-     "filed": "named",
-     "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
-    },
-    {
-     "source": "forum",
-     "where": "thread 582950 post 5880421 (Update Notes, means): 18.3.14 Update Release Notes",
-     "date": "2010-10-26",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250529134322/https://forums-archive.anarchy-online.com/showthread.php?582950-18-3-14-Update-Release-Notes"
-    },
-    {
-     "source": "forum",
-     "where": "thread 582952 post 5880424 (18.3 Update Forum, means): 18.3.14 Update Release Notes",
-     "date": "2010-10-26",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250602084313/https://forums-archive.anarchy-online.com/showthread.php?582952-18-3-14-Update-Release-Notes"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20120206 (patch_id=46)",
-     "date": "2012-02-06",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20160727 (patch_id=46)",
-     "date": "2016-07-27",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
-    },
-    {
-     "source": "snapshot",
-     "where": "launcher copy 20180217 (patch_id=46)",
-     "date": "2018-02-17",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+     "set": 2,
+     "heading": "18.3.14 Update Notes",
+     "sources": [
+      {
+       "source": "launcher",
+       "where": "launcher 46",
+       "date": "",
+       "filed": "named",
+       "url": "http://launcher.anarchy-online.com/patches?patch_id=46"
+      },
+      {
+       "source": "forum",
+       "where": "thread 582950 post 5880421 (Update Notes, means): 18.3.14 Update Release Notes",
+       "date": "2010-10-26",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250529134322/https://forums-archive.anarchy-online.com/showthread.php?582950-18-3-14-Update-Release-Notes"
+      },
+      {
+       "source": "forum",
+       "where": "thread 582952 post 5880424 (18.3 Update Forum, means): 18.3.14 Update Release Notes",
+       "date": "2010-10-26",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250602084313/https://forums-archive.anarchy-online.com/showthread.php?582952-18-3-14-Update-Release-Notes"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20120206 (patch_id=46)",
+       "date": "2012-02-06",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20120206173654/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20160727 (patch_id=46)",
+       "date": "2016-07-27",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20160727082410/http://launcher.anarchy-online.com:80/patches/index_html?patch_id=46"
+      },
+      {
+       "source": "snapshot",
+       "where": "launcher copy 20180217 (patch_id=46)",
+       "date": "2018-02-17",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
+      }
+     ]
     }
    ]
   }

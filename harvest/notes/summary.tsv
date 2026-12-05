@@ -5,7 +5,10 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 11.3	1	0	13973	fansite, funcom	fansite, funcom		
 11.4	0	0	0			keep: notes not found; content known	
 11.5	0	0	0			keep: notes not found	
+11.5.1	0	0	0			keep: known from the next notes	
 11.5.2	1	0	102	fansite	fansite	keep: date fixed	
+11.5.3	1	0	160	fansite	fansite	keep: notes from a fan site	
+11.5.4	1	0	83	fansite	fansite	keep: notes from a fan site	
 11.5.5	1	0	230	fansite	fansite	keep: date fixed	
 11.5.9	1	0	70	fansite	fansite		
 11.5.10	1	0	117	fansite	fansite		
@@ -23,20 +26,24 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 12.2.7	1	0	216	fansite	fansite	keep: date fixed	
 12.2.8	1	0	82	fansite	fansite, funcom		
 12.2.9	1	0	34	fansite	fansite		
-12.3	2	0	2779	fansite, funcom	fansite, funcom		
+12.3	1	0	2778	fansite, funcom	fansite, funcom		
 12.3.1	1	0	188	funcom	funcom		
 12.3.2	1	0	179	fansite	fansite	keep: date fixed	
-12.4	0	0	0			keep: notes not found	
-12.5	5	0	7833	fansite, funcom	fansite, funcom	keep: date fixed	
+12.3.5	0	0	0			keep: known from the next notes	
+12.4	1	0	67	fansite	fansite	keep: date fixed	
+12.5	1	0	5829	fansite, funcom	fansite, funcom	keep: date fixed	
 12.5.1	0	0	0		funcom	test build of 12.5	inventory has notes, none pulled
-12.5.2	0	0	0		funcom	test build of 12.5	inventory has notes, none pulled
-12.5.3	2	0	113	fansite, funcom	fansite, funcom	keep: date fixed	
-12.6	4	1	4273	funcom	funcom	keep: date fixed	
-12.6.1	0	0	0		funcom	test build of 12.6	inventory has notes, none pulled
-12.6.2	0	0	0		funcom	test build of 12.6	inventory has notes, none pulled
+12.5.2	0	0	0		funcom	keep: known from the next notes	inventory has notes, none pulled
+12.5.3	1	0	95	fansite, funcom	fansite, funcom	keep: date fixed	
+12.5.4	0	0	0			keep: known from the next notes	
+12.5.5	1	0	265	fansite	fansite	keep: date fixed	
+12.6	1	0	4475	fansite, funcom	fansite, funcom	keep: date fixed	
+12.6.1	1	0	65	fansite	fansite, funcom	keep: date fixed	
+12.6.2	1	0	225	fansite	fansite, funcom	keep: date fixed	
 12.6.3	0	0	0		funcom	test build of 12.6	inventory has notes, none pulled
 12.7	1	0	362	funcom	funcom		
 12.7.1	1	0	953	fansite	fansite	keep: date fixed	
+12.7.3	0	0	0			keep: known from the next notes	
 12.7.4	1	0	90	fansite	fansite	keep: date fixed	
 12.8	1	0	11671	funcom	funcom		
 12.8.1	1	0	507	funcom	funcom		
@@ -64,7 +71,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 13.8	1	0	7090	funcom, grey, launcher, snapshot	forum 2001-03, funcom, grey, launcher, snapshot		
 13.9	1	0	475	funcom, grey, launcher, snapshot		keep: notes in a dated list	
 13.9.1	1	0	239	funcom, grey, launcher, snapshot		keep: notes in a dated list	
-13.9.2	2	0	1244	forum, funcom, grey, launcher, snapshot	forum 2001-03		
+13.9.2	1	0	745	forum, funcom, grey, launcher, snapshot	forum 2001-03		
 14.0	1	0	8608	funcom, grey, launcher, snapshot	funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)	keep: date fixed	
 14.0.4	0	0	0			test build of 14.0	
 14.0.5	0	0	0			test build of 14.0	
@@ -78,7 +85,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 14.4.2	1	4	16288	funcom, grey, launcher, snapshot	funcom, launcher, snapshot		
 14.4.3	1	1	171	funcom, grey, launcher, snapshot		keep: notes in a dated list	
 14.5	1	1	4173	funcom, grey, launcher, snapshot	funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)		
-14.5.1	2	0	899	funcom, grey, launcher, snapshot		keep: notes in a dated list	
+14.5.1	1	0	900	funcom, grey, launcher, snapshot		keep: notes in a dated list	
 14.6	1	1	19773	funcom, grey, launcher, snapshot	funcom, grey, launcher, snapshot, forum 2001-03 (preliminary)		
 14.6.1	1	1	1664	funcom, grey, launcher, snapshot		keep: notes in a dated list	
 14.6.2	0	0	0			drop	
@@ -233,7 +240,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.0.1	1	0	661	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.0.2	1	0	1015	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.0.3	1	0	462	forum, launcher, snapshot	forum later, launcher, snapshot		
-18.0.4	2	0	1236	forum, launcher, snapshot	forum later, launcher, snapshot		
+18.0.4	1	0	1237	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.0.5	0	0	0			keep: same-day step	
 18.1	1	0	4079	forum, grey, launcher, snapshot	forum later, grey, launcher, snapshot		
 18.1.1	1	0	269	launcher, snapshot	snapshot		
@@ -244,7 +251,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.2.2	1	0	2222	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
 18.2.3	1	0	234	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.3	1	0	1936	forum, grey	forum later, grey, launcher, snapshot		
-18.3.1	2	0	4857	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
+18.3.1	1	0	3400	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
 18.3.2	1	0	3589	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.3.3	1	0	685	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.3.4	1	0	561	forum, launcher, snapshot	forum later, launcher, snapshot		
@@ -254,23 +261,23 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.3.8	1	0	797	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.3.9	1	0	810	forum, launcher, snapshot	forum later, snapshot		
 18.3.10	1	0	810	forum, launcher, snapshot	forum later, snapshot	keep: date fixed	
-18.3.11	2	0	2416	forum, launcher, snapshot	forum later, launcher, snapshot		
+18.3.11	1	0	1234	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.3.12	1	0	1119	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.3.13	1	0	1252	forum, launcher, snapshot	forum later, launcher, snapshot		
-18.3.14	2	0	2485	forum, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
-18.4	2	0	3453	forum, grey, launcher, snapshot	forum later, grey, launcher, snapshot		
+18.3.14	1	0	2515	forum, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
+18.4	1	0	3454	forum, grey, launcher, snapshot	forum later, grey, launcher, snapshot		
 18.4.1	1	0	1194	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
 18.4.2	1	0	465	forum, grey, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
 18.4.3	1	0	1185	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
 18.4.4	1	0	334	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
-18.4.5	2	0	1030	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
-18.4.6	2	0	2473	forum, grey, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
+18.4.5	1	0	687	forum, grey, launcher, snapshot	forum later, launcher, snapshot		
+18.4.6	1	0	2474	forum, grey, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
 18.4.7	1	0	204	grey, launcher, snapshot	forum later, launcher, snapshot		
 18.4.8	1	0	4962	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.4.9	1	0	101	launcher, snapshot	launcher, snapshot		
 18.4.10	1	0	989	forum, launcher, snapshot	forum later, launcher, snapshot		
-18.4.11	2	0	3636	forum, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
-18.4.12	2	0	3778	forum, launcher, snapshot	forum later, launcher, snapshot		
+18.4.11	1	0	1767	forum, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
+18.4.12	1	0	1957	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.4.13	1	0	2175	forum, launcher, snapshot	forum later, launcher, snapshot, grey (preliminary)		
 18.4.14	1	0	1201	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.4.15	1	0	1738	forum, launcher, snapshot	forum later, launcher, snapshot		
@@ -290,7 +297,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.6.8	1	0	2032	forum, launcher, snapshot	forum later, snapshot		
 18.6.9	1	0	109	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.6.10	1	0	2314	forum, launcher, snapshot	forum later, launcher, snapshot		
-18.6.11	2	0	1043	forum, launcher, snapshot	forum later, launcher, snapshot		
+18.6.11	1	0	531	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.6.12	1	0	2208	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.6.13	1	0	1044	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.6.14	1	0	538	forum, launcher, snapshot	forum later, launcher, snapshot		
@@ -299,7 +306,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.6.17	1	0	1636	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.6.18	0	0	0			keep: same-day step	
 18.6.19	1	0	569	forum, launcher, snapshot	forum later, launcher, snapshot		
-18.6.20	2	0	1128	forum, launcher, snapshot	forum later, launcher, snapshot		
+18.6.20	1	0	473	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.7	1	0	50997	forum, launcher, snapshot	forum later, launcher, snapshot	keep: date fixed	
 18.7.1	1	0	2562	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.7.2	1	0	1160	forum, launcher, snapshot	forum later, launcher, snapshot		
@@ -313,7 +320,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.8.4	1	0	774	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.8.5	1	0	541	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.8.6	1	0	875	forum, launcher, snapshot	forum later, launcher, snapshot		
-18.8.7	2	0	1554	forum, launcher, snapshot	forum later, launcher, snapshot		
+18.8.7	1	0	691	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.8.8	1	0	475	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.8.9	1	0	381	forum, launcher, snapshot	forum later, launcher, snapshot		
 18.8.10	1	0	226	forum, launcher, snapshot	forum later, launcher, snapshot		
@@ -338,7 +345,7 @@ version	sets of notes	later dated updates	characters	pulled from	inventory notes
 18.8.29	1	0	39	discord		keep: notes from Funcom's Discord	
 18.8.30	1	0	111	discord		keep: notes from Funcom's Discord	
 18.8.31	0	0	0			keep: no notes published; AOItems summary	
-18.8.32	2	0	637	forum, launcher, snapshot	launcher, snapshot		
+18.8.32	1	0	349	forum, launcher, snapshot	launcher, snapshot		
 18.8.33	1	0	34	launcher, snapshot	launcher, snapshot		
 18.8.34	0	0	0			keep: no notes published; AOItems summary	
 18.8.35	0	1	0			keep: no notes published; AOItems summary	

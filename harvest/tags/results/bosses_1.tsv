@@ -33,7 +33,7 @@ id	family	value	confidence	kind	reason
 14.4.2/1/113	bosses	Bosses	likely	other	new Adventurer nanos; points to boss monsters as the drop source
 14.4.2/1/114	bosses	Bosses	likely	other	new Adventurer nanos; points to boss monsters as the drop source
 14.5.1/1/7	bosses	Bosses	sure	other	fix for a few boss monsters being critted too often
-14.5.1/2/1	bosses	Bosses	sure	camp	Mercenary Camp spawn points rearranged, special loot drops more often
+14.5.1/1/10	bosses	Bosses	sure	camp	Mercenary Camp spawn points rearranged, special loot drops more often
 14.5/1/4	bosses	Bosses	likely	dyna	heading of the 14.5 Dynacamps section
 14.5/1/5	bosses	Bosses	sure	dyna	150 new dynacamps with bosses, special loot and more XP
 14.5/1/9	bosses	Bosses	sure	camp	new special boss camps, bosses up to level 300 with unique loot and new tricks

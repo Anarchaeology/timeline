@@ -7,7 +7,7 @@ id	family	value	confidence	kind	reason
 11.3/1/45	pvp	PvP	sure	other	Team rule for conflict PvP contests
 11.3/1/46	pvp	PvP	sure	flags	Who may engage in conflict combat in 25% gas areas
 12.3/1/27	pvp	PvP	sure	other	Pet behaviour in PvP when the master dies
-12.6/1/38	pvp	PvP	likely	flags	Suppression gas level (sets where PvP is allowed) shown in chat
+12.6/1/49	pvp	PvP	likely	flags	Suppression gas level (sets where PvP is allowed) shown in chat
 12.8/1/7	pvp	PvP	likely	flags	Gas level changed around grid entrances against zone-camping
 12.8/1/11	pvp	PvP	likely	flags	Insurance and reclaim terminals moved to higher gas areas
 12.8/1/79	pvp	PvP	sure	other	Vehicle equip times changed to stop getaways in PvP areas
@@ -227,23 +227,23 @@ id	family	value	confidence	kind	reason
 18.1/1/14	pvp	PvP	sure	duel	Duel draw
 18.2.2/1/15	pvp	PvP	sure	rewards	Kill-bonus victory point rewards on battlestations
 18.3.1/1/6	pvp	PvP	sure	battlestation	Nano banned on the battlestation
-18.3.1/2/6	pvp	PvP	sure	battlestation	Nano banned on the battlestation
+gone:18.3.1/2/6	pvp	PvP	sure	battlestation	Nano banned on the battlestation
 18.3.11/1/10	pvp	PvP	sure	duel	Friendly AoE no longer helps duel opponents
 18.3.12/1/2	pvp	PvP	sure	other	New version of the Mine PvP area
 18.3.13/1/1	pvp	PvP	sure	other	Always-open PvP area for level ranges
 18.3.13/1/2	pvp	PvP	sure	battlestation	Battlestation level ranges and common sign-up room
 18.3.13/1/5	pvp	PvP	sure	other	No unsaved XP lost from PvP deaths
-18.3.14/1/7	pvp	PvP	likely	battlestation	NPC moved to the battlestation sign-up hub
+18.3.14/1/13	pvp	PvP	likely	battlestation	NPC moved to the battlestation sign-up hub
 18.3.2/1/6	pvp	PvP	likely	rewards	Daily missions include a PvP mission and victory points
 18.3.2/1/11	pvp	PvP	sure	notum wars	SAM batteries take normal damage
 18.4.1/1/13	pvp	PvP	sure	battlestation	Battlestation daily mission
-18.4.11/1/19	pvp	PvP	sure	notum wars	Notum Wars towers explode again
-18.4.11/2/22	pvp	PvP	sure	notum wars	Notum Wars towers explode again
+18.4.11/1/21	pvp	PvP	sure	notum wars	Notum Wars towers explode again
+gone:18.4.11/2/22	pvp	PvP	sure	notum wars	Notum Wars towers explode again
 18.4.13/1/6	pvp	PvP	sure	battlestation	Battlestation daily missions per day
 18.4.14/1/4	pvp	PvP	sure	rewards	PvP missions give SK at level 200+
 18.4.3/1/1	pvp	PvP	sure	battlestation	Battlestation level ranges
-18.4.6/1/5	pvp	PvP	sure	battlestation	Battlestation collision and transport
-18.4.6/1/7	pvp	PvP	sure	duel	Duels can't be rejected after they begin
+18.4.6/1/6	pvp	PvP	sure	battlestation	Battlestation collision and transport
+18.4.6/1/8	pvp	PvP	sure	duel	Duels can't be rejected after they begin
 18.4.8/1/10	pvp	PvP	sure	battlestation	Battlestation Changes heading
 18.4.8/1/11	pvp	PvP	sure	battlestation	Battlestation decontamination time
 18.4.8/1/12	pvp	PvP	sure	battlestation	Control points not capturable during grace

@@ -3,11 +3,11 @@ id	family	value	confidence	kind	reason
 11.1/1/33	pets	Pets	sure	pet	Meta-Physicist "Calling of" pet nanos not done yet
 12.2.8/1/1	pets	Pets	sure	pet buff	Trimmers could be used on targets other than pets
 12.3/1/27	pets	Pets	sure	system	PvP: pets turn into monsters when the master dies
-12.6/1/15	pets	Pets	sure	charm	Mind-controlled NPCs refuse /pet rename and /pet chat
-12.6/1/16	pets	Pets	sure	other	Pet changes section heading
-12.6/1/17	pets	Pets	sure	system	Pets get their master's run speed
-12.6/1/18	pets	Pets	sure	system	Pets share their master's affiliation
-12.6/1/19	pets	Pets	sure	system	Pets can attack mission NPCs
+12.6/1/27	pets	Pets	sure	charm	Mind-controlled NPCs refuse /pet rename and /pet chat
+12.6/1/28	pets	Pets	sure	other	Pet changes section heading
+12.6/1/29	pets	Pets	sure	system	Pets get their master's run speed
+12.6/1/30	pets	Pets	sure	system	Pets share their master's affiliation
+12.6/1/31	pets	Pets	sure	system	Pets can attack mission NPCs
 12.8.1/1/1	pets	Pets	sure	system	Zoning enabled for MP and Bureaucrat pets
 12.8.1/1/5	pets	Pets	sure	pet buff	MP pet buffs fixed
 12.8.1/1/6	pets	Pets	sure	charm	Bureaucrat charm nanos adjusted
@@ -224,7 +224,7 @@ id	family	value	confidence	kind	reason
 18.0/1/9	pets	Pets	sure	pet	MP pets and Carlo Pinnetti last 2 hours
 18.2.2/1/18	pets	Pets	sure	charm	Aliens no longer keep breaking charms
 18.3.1/1/6	pets	Pets	likely	cosmetic	Veteran Leet nano barred from the battlestation
-18.3.1/2/6	pets	Pets	likely	cosmetic	Veteran Leet nano barred from the battlestation
+gone:18.3.1/2/6	pets	Pets	likely	cosmetic	Veteran Leet nano barred from the battlestation
 18.3.10/1/3	pets	Pets	likely	other	Zix NPC pets in Lost Eden alien missions closer to their masters' level
 18.3.12/1/1	pets	Pets	sure	system	Hostile nanos removed from pets when the master dies
 18.3.13/1/11	pets	Pets	sure	charm	Crash with charmed pets
@@ -234,11 +234,11 @@ id	family	value	confidence	kind	reason
 18.3.6/1/10	pets	Pets	unsure	charm	Daily mission charm attempt on an Enigma dog; a mission, not charm nanos
 18.3.8/1/4	pets	Pets	likely	cosmetic	New social pet at the Paid Point vendors
 18.3.9/1/3	pets	Pets	likely	other	Zix NPC pets in Lost Eden alien missions closer to their masters' level
-18.4.11/1/9	pets	Pets	sure	pet buff	Engineer trimmers no longer use nanopool
-18.4.11/2/11	pets	Pets	sure	pet buff	Engineer trimmers no longer use nanopool
+gone:18.4.11/1/9	pets	Pets	sure	pet buff	Engineer trimmers no longer use nanopool
+18.4.11/1/10	pets	Pets	sure	pet buff	Engineer trimmers no longer use nanopool
 18.4.13/1/19	pets	Pets	sure	pet buff	Treatment kits usable on pets out of combat
-18.4/1/23	pets	Pets	sure	system	Fixed Pet Buttons option in the pet window
-18.4/1/24	pets	Pets	sure	system	Automatic renaming of pets on respawn
+18.4/1/24	pets	Pets	sure	system	Fixed Pet Buttons option in the pet window
+18.4/1/25	pets	Pets	sure	system	Automatic renaming of pets on respawn
 18.5.2/1/29	pets	Pets	sure	system	Pets resist Shadowlands spirit DOTs better
 18.5.2/1/34	pets	Pets	sure	system	Frozen Steps no longer affect pets
 18.5.2/1/83	pets	Pets	sure	system	PvP flag no longer lets teammates hurt each other through pets
@@ -250,7 +250,7 @@ id	family	value	confidence	kind	reason
 18.5/1/70	pets	Pets	sure	system	/pet hunt disabled
 18.6.1/1/4	pets	Pets	sure	system	Pet renaming fixed
 18.6.20/1/5	pets	Pets	likely	other	Mission Guardian Spirits now defend against player pets
-18.6.20/2/7	pets	Pets	likely	other	Mission Guardian Spirits now defend against player pets
+gone:18.6.20/2/7	pets	Pets	likely	other	Mission Guardian Spirits now defend against player pets
 18.6.5/1/10	pets	Pets	likely	cosmetic	Pink silvertail social pet
 18.6.5/1/11	pets	Pets	likely	cosmetic	Balloons! social pet icons
 18.6.8/1/19	pets	Pets	likely	cosmetic	Uncle Pumpkin-head social pet

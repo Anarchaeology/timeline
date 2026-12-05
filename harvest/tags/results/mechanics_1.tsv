@@ -26,17 +26,17 @@ id	family	value	confidence	kind	reason
 12.3/1/24	mechanics	Game mechanics	likely	combat	Line of sight now required for combat, indoors and outdoors, players and monsters
 12.3/1/33	mechanics	Game mechanics	sure	combat	Special attacks only need the right-hand weapon's requirements met
 12.3/1/34	mechanics	Game mechanics	likely	other	Encumbrance: worn and equipped items (and worn backpack contents) no longer count
-12.5/5/1	mechanics	Game mechanics	sure	progression	XP from killing monsters increased
-12.6/1/7	mechanics	Game mechanics	sure	progression	No XP for killing monsters of your own side (Clan/Omni); neutrals still get it
-12.6/1/17	mechanics	Game mechanics	unsure	other	Pets: run speed now matches the master's
-12.6/1/24	mechanics	Game mechanics	sure	stats	Weapons and armour disabled when skill requirements aren't met (armour gives no effects, weapon can't attack)
-12.6/1/26	mechanics	Game mechanics	likely	combat	Flying characters can't attack (but can be attacked)
-12.6/1/33	mechanics	Game mechanics	unsure	speed	Exploit fixed: starting and stopping fight to skip recharge and item delay
-12.6/1/39	mechanics	Game mechanics	likely	other	Sneak can't be used while attacking or under attack
-12.6/2/10	mechanics	Game mechanics	sure	stats	Disabling for unmet requirements now applies to weapons only
-12.6/2/11	mechanics	Game mechanics	likely	speed	Worn item effects wait until the item delay has completed
-12.6/2/13	mechanics	Game mechanics	likely	speed	Buffed initiative values now used
-12.6/3/4	mechanics	Game mechanics	sure	stats	Weapons no longer disabled when skill falls below requirements
+12.5/1/23	mechanics	Game mechanics	sure	progression	XP from killing monsters increased
+12.6/1/19	mechanics	Game mechanics	sure	progression	No XP for killing monsters of your own side (Clan/Omni); neutrals still get it
+12.6/1/29	mechanics	Game mechanics	unsure	other	Pets: run speed now matches the master's
+gone:12.6/1/24	mechanics	Game mechanics	sure	stats	Weapons and armour disabled when skill requirements aren't met (armour gives no effects, weapon can't attack)
+12.6/1/37	mechanics	Game mechanics	likely	combat	Flying characters can't attack (but can be attacked)
+12.6/1/44	mechanics	Game mechanics	unsure	speed	Exploit fixed: starting and stopping fight to skip recharge and item delay
+12.6/1/50	mechanics	Game mechanics	likely	other	Sneak can't be used while attacking or under attack
+gone:12.6/2/10	mechanics	Game mechanics	sure	stats	Disabling for unmet requirements now applies to weapons only
+12.6/1/54	mechanics	Game mechanics	likely	speed	Worn item effects wait until the item delay has completed
+12.6/1/52	mechanics	Game mechanics	likely	speed	Buffed initiative values now used
+gone:12.6/3/4	mechanics	Game mechanics	sure	stats	Weapons no longer disabled when skill falls below requirements
 12.8/1/4	mechanics	Game mechanics	sure	progression	Mission XP only with a token; token chance = share of mission mobs killed; kill XP raised, more for higher-level mobs
 12.8/1/41	mechanics	Game mechanics	unsure	nanos	Some nano effects rechecked on every zone (outdoor-only nanos dropped indoors)
 12.8/1/43	mechanics	Game mechanics	unsure	nanos	MA big damage buffs now stack with fist damage buffs

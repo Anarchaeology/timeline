@@ -48,21 +48,21 @@
      "filed": "named",
      "url": "https://web.archive.org/web/20180217153200/http://launcher.anarchy-online.com:80/patches?patch_id=46"
     }
-   ]
-  },
-  {
-   "heading": "18.3.11 Update Notes",
-   "date": "",
-   "text": "* A new default and more detailed default map created by members of the community is now a part of the AO client.\n* The new birthday buidling is now revealed. If the door to yours does not work please contact Customer Service who will remove the building with you and supply you with a new one. Do NOT remove the building yourself.\n* Daily missions now scale exactly according to your level. Missions include: Extraction, A Contigent Spy, One Green Hill, One Foggy Hill.\n* Prototype Formula can now be cancelled by the user. Doing this will fail the mission.\n* Monsters for Missions: Slum Town, Nomad Camp, Crash Site and System Intrusion have been tweaked down to make them easier to complete for people at the beginning for the level range.\n* One Green Hill and Foggy Hill now have obvious visual indicators of where the event can be triggered.\n* The escort NPC for \"Extraction\" now stops further away from the exit to avoid players running outside by mistake.\n* Significant rewards have now been added to the remaining Key Quests and Civilization mission lines (Scheol, Adonis, Penumbra and Inferno) in Shadowlands.\n* Silium's Combined Mercenary Headwear is now usable by Shades.",
-   "filed": "named",
-   "build": "",
-   "sources": [
+   ],
+   "combined": "",
+   "combined_from": [
     {
-     "source": "forum",
-     "where": "thread 579436 post 5834932 (Update Notes, means): 18.3.11 Update Release Notes",
-     "date": "2010-08-05",
-     "filed": "named",
-     "url": "https://web.archive.org/web/20250529134323/https://forums-archive.anarchy-online.com/showthread.php?579436-18-3-11-Update-Release-Notes"
+     "set": 2,
+     "heading": "18.3.11 Update Notes",
+     "sources": [
+      {
+       "source": "forum",
+       "where": "thread 579436 post 5834932 (Update Notes, means): 18.3.11 Update Release Notes",
+       "date": "2010-08-05",
+       "filed": "named",
+       "url": "https://web.archive.org/web/20250529134323/https://forums-archive.anarchy-online.com/showthread.php?579436-18-3-11-Update-Release-Notes"
+      }
+     ]
     }
    ]
   }

@@ -28,14 +28,14 @@ id	family	value	confidence	kind	reason
 12.2/1/2	professions		sure		"Rage Pro, Rage 128" are ATI graphics chipsets, not the Enforcer Rage nano
 12.3/1/32	weapons	Weapons	sure	mechanics	Ammo display after zoning
 12.3/1/33	weapons	Weapons	sure	mechanics	Special attack requirements now from the right-hand weapon only
-12.5/2/2	weapons	Weapons	sure	family	New melee and distance weapons
-12.5/2/7	weapons	Weapons	likely	other	Aggression Enhancer (taunt item; weapon in game data)
-12.5/2/8	weapons	Weapons	sure	item	Breathing Space weapon line skill fixed (Breathing Space: weapon, open)
-12.5/2/9	weapons	Weapons	sure	item	Seburo weapon line; one-handed weapons dual-wield cost (Seburo: weapon, open)
-12.5/2/10	weapons	Weapons	sure	mechanics	Dual wield skill on lower quality weapons
-12.6/1/24	weapons	Weapons	sure	mechanics	Weapons disabled when skill requirements are not met
-12.6/2/10	weapons	Weapons	sure	mechanics	Equipment disabling now only affects weapons
-12.6/3/4	weapons	Weapons	sure	mechanics	Weapons no longer disabled below requirements
+12.5/1/35	weapons	Weapons	sure	family	New melee and distance weapons
+12.5/1/32	weapons	Weapons	likely	other	Aggression Enhancer (taunt item; weapon in game data)
+12.5/1/36	weapons	Weapons	sure	item	Breathing Space weapon line skill fixed (Breathing Space: weapon, open)
+12.5/1/37	weapons	Weapons	sure	item	Seburo weapon line; one-handed weapons dual-wield cost (Seburo: weapon, open)
+12.5/1/40	weapons	Weapons	sure	mechanics	Dual wield skill on lower quality weapons
+gone:12.6/1/24	weapons	Weapons	sure	mechanics	Weapons disabled when skill requirements are not met
+gone:12.6/2/10	weapons	Weapons	sure	mechanics	Equipment disabling now only affects weapons
+gone:12.6/3/4	weapons	Weapons	sure	mechanics	Weapons no longer disabled below requirements
 12.8/1/20	breeds	Nanomage	unsure		"two Nano Mage professions": means NT and MP, not the breed; word match only
 12.8/1/53	weapons	Weapons	likely	skill buff	Soldier Pistol Mastery buff
 12.8/1/55	weapons	Weapons	likely	skill buff	General nanos buffing Heavy Weapon skill

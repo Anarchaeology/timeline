@@ -7,8 +7,8 @@ id	family	value	confidence	kind	reason
 11.3/1/79	armour	Armour	sure	other	Boots and glows now shown under a trench-coat
 11.3/1/112	armour	Armour	sure	jewellery	Unremovable worn items like the luck ring can be traded or sold
 12.3/1/34	armour	Armour	likely	rules	Worn and equipped items, including worn backpacks, no longer count toward encumbrance
-12.5/2/6	armour	Armour	sure	set	Some armour tweaked; Omni-Tek labelled armour for Omni-Tek employees only
-12.6/1/24	armour	Armour	sure	rules	Armour and weapons disabled when skill requirements are not met
+12.5/1/29	armour	Armour	sure	set	Some armour tweaked; Omni-Tek labelled armour for Omni-Tek employees only
+gone:12.6/1/24	armour	Armour	sure	rules	Armour and weapons disabled when skill requirements are not met
 12.7/1/5	armour	Armour	likely	rules	Visual AC display bug fixed
 12.8/1/75	armour	Armour	sure	jewellery	Arul Saba bracelets added
 12.8/1/76	armour	Armour	sure	utility	Better availability of QL 90+ NCU belts

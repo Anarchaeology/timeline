@@ -5,9 +5,9 @@ id	family	value	confidence	kind	reason
 11.3/1/48	utilities	Utilities	unsure	NCU	maximum NCU count comes from NCU memory items; could also be read as a nano/stat bug
 11.3/1/49	utilities	Utilities	sure	belt	available belt (deck) slots
 11.3/1/49	armor		sure		belt slots are utility, not armour
-12.5/4/5	utilities	Utilities	sure	NCU	CPU Upgrade: NCU item (game data)
-12.5/2/7	utilities	Utilities	sure	util	Aggression Enhancer: util/NCU item (game data)
-12.5/2/7	weapons		sure		Weapons only from Aggression Enhancer, a utility
+12.5/1/47	utilities	Utilities	sure	NCU	CPU Upgrade: NCU item (game data)
+12.5/1/32	utilities	Utilities	sure	util	Aggression Enhancer: util/NCU item (game data)
+gone:12.5/2/7	weapons		sure		Weapons only from Aggression Enhancer, a utility
 12.8/1/76	utilities	Utilities	sure	belt	NCU belts
 12.8/1/76	armor		sure		Armor only from NCU belts, a belt item
 12.8/1/78	armor	Armor	likely	back	Mission Merits (merit boards, back slot) named as the example
@@ -128,14 +128,14 @@ id	family	value	confidence	kind	reason
 18.2/1/13	armor	Armor	sure	back	Xan merit board (back slot)
 18.3.13/1/12	armor	Armor	sure	back	XL backpacks (back slot)
 18.3.2/1/25	utilities	Utilities	sure	HUD	NCU Hacker Interface: HUD item (game data)
-18.4.11/1/8	utilities	Utilities	sure	HUD	Research Attunement Device - Tradeskill: HUD item (game data); stays Research too
-18.4.11/2/10	utilities	Utilities	sure	HUD	Research Attunement Device - Tradeskill: HUD item (game data); stays Research too
+gone:18.4.11/1/8	utilities	Utilities	sure	HUD	Research Attunement Device - Tradeskill: HUD item (game data); stays Research too
+18.4.11/1/9	utilities	Utilities	sure	HUD	Research Attunement Device - Tradeskill: HUD item (game data); stays Research too
 18.4.12/1/13	utilities	Utilities	sure	NCU	Infused Hardcore CPU Upgrade: NCU item (game data)
-18.4.12/2/16	utilities	Utilities	sure	NCU	Infused Hardcore CPU Upgrade: NCU item (game data)
-18.4.5/2/6	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
-18.4.5/2/7	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
-18.4.5/2/8	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
-18.4.6/1/10	utilities	Utilities	sure	NCU	Morphing Memory: NCU item (game data)
+gone:18.4.12/2/16	utilities	Utilities	sure	NCU	Infused Hardcore CPU Upgrade: NCU item (game data)
+18.4.5/1/6	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
+18.4.5/1/7	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
+18.4.5/1/8	utilities	Utilities	likely	util	util item (game data) made wearable in the shoulder slot with a screwdriver; Armor (social) stays
+18.4.6/1/11	utilities	Utilities	sure	NCU	Morphing Memory: NCU item (game data)
 18.5.2/1/42	utilities	Utilities	sure	HUD	Advanced Scent Sensor: HUD item (game data)
 18.5.2/1/46	utilities	Utilities	sure	HUD	Alien Augmentation Devices (HUD) and Finely Refined Notum (util) in the list; Armor stays for the armour items
 18.5.3/1/15	utilities	Utilities	sure	HUD	Alien Augmentation Devices: HUD items (game data)
@@ -147,7 +147,7 @@ id	family	value	confidence	kind	reason
 18.6.10/1/17	utilities	Utilities	sure	util	Hollow Orange Torch: util item (game data)
 18.6.10/1/17	weapons		likely		Weapons only from Hollow Orange Torch, a utility; Shield AC is a defence stat
 18.6.11/1/4	utilities	Utilities	sure	HUD	Carrier Craft: HUD item (game data)
-18.6.11/2/5	utilities	Utilities	sure	HUD	Carrier Craft: HUD item (game data)
+gone:18.6.11/2/5	utilities	Utilities	sure	HUD	Carrier Craft: HUD item (game data)
 18.6.12/1/9	utilities	Utilities	sure	HUD	Ganimedes Personal Jetpack: HUD item (game data)
 18.6.12/1/10	utilities	Utilities	likely	util	Floating Angel back to its original (util) form
 18.6.19/1/4	armor	Armor	unsure	back	Pre-Universe Storage Device: armour-tab storage item (game data), slot not shown; read as a back container

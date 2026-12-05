@@ -84,10 +84,10 @@
   ]
  },
  {
-  "version": "12.6",
+  "version": "12.6.2",
   "heading": "Changes 12.6.1-12.6.2",
   "date": "2001-09-24",
-  "filed": "dated update, while it was the live version",
+  "filed": "named",
   "where": "ao.stratics.com (20021114) news of 2001-09-24",
   "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml",
   "saved": "20021114",
@@ -127,6 +127,148 @@
   "lines": [
    "- Fixed a number of exploits.",
    "- Fixed Treatment clinics. They should now work as intended."
+  ]
+ },
+ {
+  "version": "12.6",
+  "heading": "Changes from 12.5-12.6",
+  "date": "2001-09-21",
+  "filed": "named",
+  "where": "ao.stratics.com (20021114) news of 2001-09-21",
+  "url": "https://web.archive.org/web/20021114085855/http://ao.stratics.com:80/content/news/archive/arc8-2001.shtml",
+  "saved": "20021114",
+  "lines": [
+   "**Stability and performance changes:**",
+   "- Client would sometimes crash if you switched between two (large) playfields. Fixed.",
+   "- Fixed a crash bug related to player-created missions.",
+   "- Fixed a number of client crashes.",
+   "- Optimized client performance in crowded areas. This bug fix makes it much more enjoyable to run around in crowded locations.",
+   "- Optimized server performance.",
+   "- Fixed the client running out of memory on a memory allocation.",
+   "- If you were running 32-bit desktop and chose to play in 16-bit window mode, the game would run 32-bit color depth, but only 16-bit Z-buffer.",
+   "- Fixed losing connection to the chat server in some rare occasions.",
+   "**Exploits:**",
+   "- Fixed a nano crystal exploit.",
+   "- Fixed an exploit related to implants.",
+   "- Fixed an exploit related to character movement.",
+   "- Fixed a few more exploits that we are unwilling to describe in detail.",
+   "**Monster/NPC changes:**",
+   "- Killing monsters of your own side will no longer give you XP, whether you play alone or in a team. This applies only to Clan/Omni-Tek players and teams. A Neutral team with Clan members will still be able to gain XP for killing Clan-affiliated monsters. Same goes for Omni-monsters.",
+   "- Fixed Omni-Tek/Clan monster-detection for guards. They will no longer kill their own kind.",
+   "- Monsters will now heal themselves during combat, if they are low on health and have healing nano programs.",
+   "- Monsters will buff (boost) themselves when not in combat.",
+   "- Removed a major memory leak, and several small ones.",
+   "- NPCs will no longer run while standing in one spot.",
+   "- NPCs with healing nano programs can heal 'friends' during combat.",
+   "- NPCs with buffs can buff other NPCs of the same family, if outdoors - and all NPCs, if indoors.",
+   "- Mind-controlled NPCs will not accept the '/pet rename' or '/pet chat' commands.",
+   "**Pet changes:**",
+   "- Pets now get the same run-speed as their masters.",
+   "- Pets now are of the same affiliation as their masters. The same attack rules apply to pets as their master.",
+   "- Fixed it so Pets can attack Mission NPCs.",
+   "**Other changes:**",
+   "- Tweaked the damage output of Burst, Full Auto, Aimed Shot and Sneak Attack. Sneak Attack and Aimed Shot have had their chance of doing critical damage increased. The normal damage of Aimed Shot has been reduced. A bug in the system caused it to do 20 times more damage than intended. The chance for Burst and Full Auto to do critical damage has been reduced.",
+   "- The function of locked and trapped doors has been changed. A door can now only be trapped if it was locked in the first place.",
+   "- Fixed not getting stuck with a wrong 'visual' Profession (i.e. using 'False Profession' nano program).",
+   "- If you click on yourself, you will now get info about your installed Maps and also map-reader upgrades.",
+   "- No longer allowed for a flying character to attack anyone. NOTE: it is still possible to attack a flying character - only not the other way around.",
+   "- All chat-messages about you being Attacked are now in red.",
+   "- You must press ALT + F4 within 3 seconds to Quit the game the fast way.",
+   "- Fixed a bug where you lose control of the NCU info-window after the scrollbar disappears. Also nano programs will now be sorted by remaining time.",
+   "- Non-stackable items will now be placed separately in the Inventory when you buy them.",
+   "- Fixed not opening an empty Treasure Chest after successful lock picking.",
+   "- If you try to add an item to the Inventory and there is no space left, the item is moved to the Bank. The user gets a message that the item's moved to the Bank.",
+   "- Fixed start/stop fight exploit (Recharge and item delay).",
+   "- Fixed joining of items found inside Chests.",
+   "- Added chat feedback when targets resist nano programs.",
+   "- Fixed dropping items from a Chest to the ground.",
+   "- Fixed display of correct loot order.",
+   "- The Suppression-Gas level is now listed in the chat when you hit F9.",
+   "- It is no longer possible to use Sneak when attacking (or under attack).",
+   "- Fixed a bug related to delays in the execution of nano programs.",
+   "- Fixed using buffed initiative values.",
+   "- Changed the graphical effect on the \"Search\" action.",
+   "**Added chat channels:**",
+   "Trading and Looking for Group channels will now be available in all playfield."
+  ]
+ },
+ {
+  "version": "12.6.1",
+  "heading": "Changes from 12.6-12.6.1",
+  "date": "2001-09-21",
+  "filed": "named",
+  "where": "www.aodata.net (20010922) news of 2001-09-21",
+  "url": "https://web.archive.org/web/20010922081820/http://www.aodata.net:80/",
+  "saved": "20010922",
+  "lines": [
+   "- Fixed an issue with monster spawning. Spawn rates were too low."
+  ]
+ },
+ {
+  "version": "11.5.3",
+  "heading": "Changes from 11.5.2 to 11.5.3",
+  "date": "",
+  "filed": "named",
+  "where": "ao.stratics.com (20011218) patches page",
+  "url": "https://web.archive.org/web/20011218010925/http://ao.stratics.com:80/content/tools/patches.shtml",
+  "saved": "20011218",
+  "lines": [
+   "- Fixed bug with NPCs not fighting back in some situations inside mission areas.",
+   "- Improved stability",
+   "- Fixed merging with stacked items when picking up an item"
+  ]
+ },
+ {
+  "version": "11.5.4",
+  "heading": "Changes from 11.5.3 to 11.5.4",
+  "date": "",
+  "filed": "named",
+  "where": "ao.stratics.com (20011218) patches page",
+  "url": "https://web.archive.org/web/20011218010925/http://ao.stratics.com:80/content/tools/patches.shtml",
+  "saved": "20011218",
+  "lines": [
+   "- Fixed a bug that made it possible to duplicate items under certain circumstances."
+  ]
+ },
+ {
+  "version": "12.4",
+  "heading": "Changes from 12.3.5 to 12.4",
+  "date": "2001-08-09",
+  "filed": "named",
+  "where": "aovault.ign.com (20011020) news of 2001-08-09",
+  "url": "https://web.archive.org/web/20011020035403/http://aovault.ign.com:80/archive/arc7-2001.shtml",
+  "saved": "20011020",
+  "lines": [
+   "- Increased stability on client.",
+   "- Fixed problems with disconnects."
+  ]
+ },
+ {
+  "version": "12.4",
+  "heading": "Changes from 12.3.5 to 12.4",
+  "date": "2001-08-09",
+  "filed": "named",
+  "where": "www.thepunchingbag.net (20011103) news of 2001-08-09",
+  "url": "https://web.archive.org/web/20011103051707/http://www.thepunchingbag.net:80/archives/index.php?month=8&year=2001",
+  "saved": "20011103",
+  "lines": [
+   "- Increased stability on client.",
+   "- Fixed problems with disconnects."
+  ]
+ },
+ {
+  "version": "12.5.5",
+  "heading": "Changes from 12.5.4-12.5.5",
+  "date": "2001-09-13",
+  "filed": "named",
+  "where": "anarchylore.com (20020531) news of 2001-09-13",
+  "url": "https://web.archive.org/web/20020531131155/http://anarchylore.com:80/newsarchives.asp?action=%3e%3e&currentpage=1&submitsearch=MMYY&MM=9&YY=2001",
+  "saved": "20020531",
+  "lines": [
+   "- Fixed a rare server crash",
+   "- Fixed a bug that caused false profession spells to fail",
+   "- Fixed an exploit where you could charm a monster fighting another player and then attack the player in 75% gas supression areas",
+   "- Normal pet commands now work on charmed monster"
   ]
  }
 ]
