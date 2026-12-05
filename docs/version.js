@@ -56,3 +56,31 @@
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   });
 })();
+
+// Once the page's own header has scrolled away, a slim bar pinned to the top keeps the version, its date and the ← →
+// links in reach (owner, 5 Dec 2026: in place of the links at the foot of the page). The header itself never moves
+// or changes size, so nothing on the page jumps as the bar comes and goes.
+(() => {
+  const bar = document.querySelector('header.bar'), nav = bar && bar.querySelector('.prevnext');
+  if (!bar || !nav || !('IntersectionObserver' in window)) return;
+  const prev = nav.querySelector('a[rel=prev]'), next = nav.querySelector('a[rel=next]');
+  const page = bar.querySelector('.masthead .page'), date = bar.querySelector('.masthead .date');
+  const day = date && date.firstChild && date.firstChild.nodeType === 3 ? date.firstChild.textContent.trim() : '';
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const side = (cls, a) => { const s = el('span', cls); if (a) { const c = a.cloneNode(true); c.removeAttribute('rel'); s.append(c); } return s; };
+  const mini = el('div', 'minibar'), wrap = el('div', 'wrap'), mv = el('a', 'mv', page ? page.textContent : '');
+  mv.href = '#'; mv.title = 'Back to the top';
+  if (day) mv.append(el('span', 'md', ` · ${day}`));
+  wrap.append(side('mp', prev), mv, side('mn', next)); mini.append(wrap);
+  const show = on => { mini.classList.toggle('on', on); mini.inert = !on; on ? mini.removeAttribute('aria-hidden') : mini.setAttribute('aria-hidden', 'true'); };
+  show(false);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  mv.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); });
+  document.body.append(mini);
+  // as soon as the header's ← → links start to go off the top (the version number above them is gone by then), not
+  // only once the whole header has (owner, 5 Dec 2026: one turn of the wheel hid them before the bar came)
+  // (40px, the bar's own height: it takes over as they reach it). A late callback can bring several entries: the last
+  // is the current state (code review of #10)
+  new IntersectionObserver(es => { const e = es[es.length - 1]; show(e.intersectionRatio < 1 && e.boundingClientRect.top < 40); },
+    { threshold: [0, 1], rootMargin: '-40px 0px 0px 0px' }).observe(nav);
+})();
