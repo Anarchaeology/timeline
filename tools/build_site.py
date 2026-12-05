@@ -99,6 +99,8 @@ for e in events:
     EV_AFTER.setdefault(a, []).append(e)
 EV_PAGE = {}
 for e in events: EV_PAGE.setdefault(e['page'], []).append(e)
+# an event's id, from its name: on the timeline (ev-...), on the events page and in links to it from the version pages
+def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
@@ -212,17 +214,24 @@ for v in ALL:
     j = P.J[v]
     how = j['date_from'].split(', ')[-1]
     date = f'{nice(j["date"])} <span class="why">({esc(P.date_why(v, how))})</span>' if j['date'] else ''
-    evs = ''.join(f'<p class="event-line{" staff" if e.get("kind") == "staff" else ""}"><span class="dot"></span>{esc(e["page_line"])}</p>'
-                  for e in EV_PAGE.get(v, []) if e['page_line'])
+    # the events of the version's stretch of the timeline, the ones that follow it there (owner, 5 Dec 2026: what happened
+    # while it was live), each by its title and date, linked to its note on the events page, where the people, tools and
+    # events the timeline doesn't name get their mention; no separate line written for the page any more
+    evs = ''.join(f'<p class="event-line{" staff" if e.get("kind") == "staff" else ""}"><span class="dot"></span>'
+                  f'<span class="when">{esc(event_date(e))}</span> <a href="../events.html#{ev_slug(e["marker"])}">{esc(e["marker"])}</a></p>'
+                  for e in EV_AFTER.get(v, []))
+    # in one block, dates in a column of their own so the titles line up, below the bar, above the notes and the grey
+    # lines over them (owner, 5 Dec 2026: the bar had too much going on); the timeline shows its own events, not these
+    if evs: evs = f'<div class="events">{evs}</div>'
     nav = (f'<nav class="prevnext">' + (f'<a href="{esc(prev_v)}.html" rel="prev">← {esc(prev_v)}</a>' if prev_v else '<span></span>')
            + (f'<a href="{esc(next_v)}.html" rel="next">{esc(next_v)} →</a>' if next_v else '') + '</nav>')
     badge = '' if own_notes(v) else f' <span class="badge">{BADGE["page"]}</span>'
     # the version number as the page's name, its date as the line under it: no big "Anarchy Online" title (owner, 1 Dec 2026)
     bar = (f'<header class="bar"><div class="wrap"><div class="masthead">'
            + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
-           + f'</div>{evs}{nav}</div></header>')
+           + f'</div>{nav}</div></header>')
     page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
-            + f'<body class="version">{bar}<main class="wrap"><div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
+            + f'<body class="version">{bar}<main class="wrap">{evs}<div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}{nav}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
 # --- the landing page: the timeline, rendered here; site.js filters, searches and opens versions in place ---
@@ -333,7 +342,6 @@ def _own(u, up):
     return None
 _outside, _dropped, _swapped = [], [], 0
 
-def ev_slug(m): return re.sub(r'[^a-z0-9]+', '-', m.lower()).strip('-')[:60].rstrip('-')
 def event_row(e):
     ls = EVENT_LINKS.get(e['marker'], [])
     ls = [[x[0], _own(x[1], 0) or x[1], x[2], x[3]] for x in ls]
