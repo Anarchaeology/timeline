@@ -164,7 +164,8 @@ def text_html(text, date='', at=None):
             TIDIED[(SHOWING[0], lid)] = ('; '.join([f'joined {at[0]}/{at[1] + x}' for x in also]
                                                    + [f'the start of {at[0]}/{at[1] + x} joined' for x in took]
                                                    + ([f'part {part} of {lid.split(".")[0]}'] if part > 1 else [])), re.sub(r'\*\*', '', l))
-        l = re.sub(r'^\*([^*]+)\*(:?)$', r'**\1**\2', l)        # a heading in single asterisks (18.3's "*The Mail System*")
+        l = re.sub(r'^\*([A-Za-z][^*]{0,58}[^*.!?])\*(:?)$', r'**\1**\2', l)   # a heading in single asterisks (18.3's "*The Mail System*"),
+        # not an example command in them (14.0's "*/org startvote ...*": code review of #11)
         body = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(l))
         # the launcher's own link markup ("here":http://...): a link to the Wayback Machine's copy nearest the notes'
         # date (the pages it names are gone), else just its words ("player feedback":email:..., relative links)

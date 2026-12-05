@@ -29,7 +29,7 @@ pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter i
 | `version` | the version number (`12.6.2`) |
 | `status` | `live` (a row on the timeline, with a page); `test build` (a test-server build with no page; `see` names the version covering it); `never live` (a number that was skipped or only a series name, like 13.3 or 14.2; `see` names the first live version after it) |
 | `date`, `date_how` | as in `notes.csv`; empty for test builds and numbers never live |
-| `notes` | `yes` if notes were found for it, `no` if not (34 live versions have none of their own, though two of them, 15.0.4 and 18.8.35, have later updates) |
+| `notes` | `yes` if notes were found for it, `no` if not (35 live versions have none of their own, though two of them, 15.0.4 and 18.8.35, have later updates) |
 | `note_lines` | how many rows of its own it has in `notes.csv` (part `notes` only) |
 | `combined` | `yes` if its notes were put together by hand from several copies |
 | `see` | for a test build or a number never live: the version whose page covers it |
@@ -103,7 +103,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
   combined note and what it says about it, and each version page explains it under the notes.
 - **Dates vary in certainty.** `date_how` (or `date_from` in the JSON) says how each is known. "Saved by" and "on or
   before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
-- **Some versions have no notes** (34): versions known to have gone live, from a patch file, an announcement, or the next
+- **Some versions have no notes** (35): versions known to have gone live, from a patch file, an announcement, or the next
   version's notes starting "Changes from X". They have no `notes` rows in `notes.csv` (two have `later update` rows);
   `versions.csv` lists them with what the site says about each.
 - **Test-server notes are left out**, except where they are the only record of what went live (12.5 and 12.6). Test

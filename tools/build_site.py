@@ -547,7 +547,7 @@ json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for
 # but the "section" of the lines under it; a bold sentence is a row like any other (code review of #11). "source" is the
 # copy the text was taken from. The part of Funcom's list that only repeats another version's notes (17.5.1, 18.3.1) is
 # left out, as on the page.
-_HEAD = re.compile(r'\*\*([^*]+?)\*\*:?|\*([^*]+?)\*:?')
+_HEAD = re.compile(r'\*\*([^*]+?)\*\*:?|\*([A-Za-z][^*]{0,58}[^*.!?])\*:?')     # (as plain_pages.text_html reads them)
 def _heading(words):
     m = _HEAD.fullmatch(words.strip())
     if not m: return None
