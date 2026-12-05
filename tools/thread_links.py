@@ -572,11 +572,17 @@ for nid, path, wb in NEWS:
 # threads (one per profession), else ''. A thread known only from a board listing (no saved copy) is left out.
 from aoprof import PROF
 ev, ev_counts = collections.defaultdict(list), collections.Counter()
+# an event's threads are listed on the version page the event is on too (owner, 5 Dec 2026: the over-equipping threads
+# belong on 14.2.1), and their pages name that version
+EV_PAGE = {r['marker']: r['page'].strip() for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
+def _thread_id(u): m = re.findall(r'(?:\bt/[A-Z]+|/forums/thread/)(\d+)', u); return m[0] if m else u
 for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
     if not r['saved copy']: ev_counts['no saved copy'] += 1; continue
+    pg = EV_PAGE.get(r['event'], '')
+    vs = [pg] if pg in version_pages else []
     tid, label = r['thread'], (r['note'].split(';')[0].strip() if r['note'].split(';')[0].strip() in PROF else '')
     if r['started'].lstrip('~') < '2004' and tid in HOSTED_OLD:
-        key, posts = host_old(tid, [])
+        key, posts = host_old(tid, vs)
         u = f't/{key}.html'
     elif r['started'].lstrip('~') < '2004':
         u, posts = f'https://anarchaeology.github.io/forums/thread/{tid}.html', int(r['posts'] or 0)
@@ -591,12 +597,17 @@ for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.t
         if not os.path.exists(os.path.join(out_t, key + '.html')):
             for i in range(1, n + 1):
                 open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
-                    capsule(t, [], key, i, n, total))
+                    capsule(t, vs, key, i, n, total))
         u, posts = f't/{key}.html', max(total, len(t['posts']))
     ev[r['event']].append([r['title'], u, posts, label])
+    if vs and _thread_id(u) not in {_thread_id(x[1]) for x in links.get(pg, [])}:
+        links.setdefault(pg, []).append([r['title'], ('../' + u) if u.startswith('t/') else u, posts, r['started'].lstrip('~')[:10]])
+        ev_counts['also on its version page'] += 1
     ev_counts['linked'] += 1
 for k in ev: ev[k].sort(key=lambda x: (x[3] != '', x[3], -x[2]))     # a general thread first, then by profession
 json.dump(ev, open(os.path.join(site, 'data', 'event_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+for v in links: links[v].sort(key=lambda x: -x[2])
+json.dump(links, open(os.path.join(site, 'data', 'forum_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('event threads:', dict(ev_counts), '- events with threads:', len(ev))
 
 # ---------- links between threads (owner, 1 Dec 2026: as the forum archive does) ----------
