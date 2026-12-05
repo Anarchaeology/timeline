@@ -380,8 +380,8 @@ def event_row(e):
     if all(x[3] in PROF for x in ls):
         rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
                                          for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
-    # the summary counts every link the list holds (owner, 5 Dec 2026: "says 3 and shows 4"; just "n links")
-    summ = f'{len(ls)} link{"" if len(ls) == 1 else "s"}'
+    # the summary counts the threads listed (owner, 5 Dec 2026: "11 threads", the rebalance's list being the only one)
+    summ = f'{len(ls)} thread{"" if len(ls) == 1 else "s"}'
     return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{esc(summ)}</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
