@@ -21,6 +21,7 @@ Not affiliated with Funcom. Anarchy Online is a trademark of Funcom.
 | Path | What it is |
 |---|---|
 | `docs/` | the built site, served by GitHub Pages |
+| `docs/data/versions.csv` | every version number in one table: the timeline's versions with their dates, and the test builds and numbers never live |
 | `docs/data/notes.csv` | every line of every version's notes in one table, with dates, tags and sources (see AGENTS.md) |
 | `docs/site.js`, `docs/version.js`, `docs/site.css` | the timeline's hand-written front end |
 | `tools/` | the Python that gathers, files, tags and builds (and `forum.css`, the forum's look) |

@@ -551,8 +551,9 @@ def _plain(words):
     return t.strip()
 with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline='') as _fh:
     _w = csv.writer(_fh)
-    _w.writerow(['version', 'date', 'date_how', 'part', 'part_date', 'set_heading', 'section', 'line', 'text', 'tags', 'source', 'source_url', 'url'])
-    _rows = 0
+    _w.writerow(['version', 'date', 'date_how', 'part', 'part_date', 'set_heading', 'section', 'line', 'text', 'tags', 'source', 'source_url',
+                 'combined', 'url'])
+    _rows, _count = 0, collections.Counter()
     for v in shown:
         if v not in P.PAGE: continue
         j = P.J[v]
@@ -560,6 +561,7 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
         _st = shown_tags(v) if v in TAGS else {}
         for si, n in enumerate(j['notes'], 1):
             _src = n['sources'][0]
+            _comb = 'yes' if n.get('combined_from') else ''      # made by hand from several copies (inventory/combined_notes.json)
             _later = n['filed'].startswith('dated update')
             _rep = P.REPEATS.get(v) if si == 1 and not _later else None
             _from = (P.lead_lines(n['text'], v, n['date']) + _rep[0]) if _rep else None     # where the repeat starts
@@ -574,9 +576,34 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
                 _part = ('later update' if _later else f'repeat of {_rep[1]}' if _rep and ln >= _from else 'notes')
                 _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'], _sec, lid, text,
                              '; '.join(sorted(LABEL.get(k, k) for k in _st.get(lid, ()))), P.place(_src)[1], _src.get('url', ''),
-                             f'https://anarchaeology.github.io/timeline/v/{v}.html#{lid}'])
+                             _comb, f'https://anarchaeology.github.io/timeline/v/{v}.html#{lid}'])
                 _rows += 1
+                if _part == 'notes': _count[v] += 1
 print('notes.csv:', _rows, 'lines')
+# --- every version number in one table: data/versions.csv (code review of #11: "list every patch and its date" can't
+# be answered from notes.csv, which has no rows for versions without notes). The timeline's versions, then the numbers
+# that have no row: test builds, and numbers never live, with the version whose page covers them.
+with open(os.path.join(out, 'data', 'versions.csv'), 'w', encoding='utf-8', newline='') as _fh:
+    _w = csv.writer(_fh)
+    _w.writerow(['version', 'status', 'date', 'date_how', 'notes', 'note_lines', 'combined', 'see', 'line', 'url'])
+    _n = collections.Counter()
+    for v in P.order:
+        r = P.LINES.get(v, {}); show = r.get('show', '')
+        j = P.J[v]
+        if v in ALL:
+            status = 'live'
+            how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
+            comb = 'yes' if any(n.get('combined_from') for n in j['notes']) else ''
+            _w.writerow([v, status, j['date'], how, 'yes' if own_notes(v) else 'no', _count[v], comb, '',
+                         md_plain(r.get('text', '')) if not own_notes(v) else '', f'https://anarchaeology.github.io/timeline/v/{v}.html'])
+        elif show.startswith(('under:', 'on:')):
+            status = 'test build' if show.startswith('under:') else 'never live'
+            see = show.split(':', 1)[1]
+            text = md_plain(r.get('text', '') or P.LINES.get(next((x for x, y in P.LINES.items() if y.get('show') == show and y.get('text')), ''), {}).get('text', ''))
+            _w.writerow([v, status, '', '', 'no', 0, '', see, text, f'https://anarchaeology.github.io/timeline/v/{see}.html'])
+        else: continue
+        _n[status] += 1
+print('versions.csv:', dict(_n))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
