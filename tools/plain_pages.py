@@ -438,8 +438,8 @@ def version_body(v):
             C = CLEAN.get(v, {}).get(SN[id(n)])
             body = clean_html(C['rows'], n['date'] or j['date']) if C else text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1))
             # headed by its date as the site writes dates, not Funcom's line ("Changes 28.06.02", "Update 11.15.01",
-            # "Server side only update Thursday September 11th 2003"), which is only a date (owner, 6 Dec 2026);
-            # notes.csv keeps Funcom's heading in set_heading
+            # "Server side only update Thursday September 11th 2003"): a date, at most with words the section's intro
+            # already says (owner, 6 Dec 2026); notes.csv keeps Funcom's heading in set_heading
             o.append(funcom(f'<h3>{esc(nice(n["date"]) if n["date"] else n["heading"])}</h3>' + body)); o.append(source_line(n['sources']))
     # (test builds, public_lines.tsv "under:", are no longer listed on the page they belong to: owner, 5 Dec 2026, the
     # list "doesn't seem particularly useful, just confusing"; the "under:" stays so their threads go to that page)
