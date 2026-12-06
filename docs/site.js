@@ -352,11 +352,12 @@
     if (li && e.target.closest('.open') && !e.target.closest('a') && here !== li.dataset.v) { goTo(li.dataset.v, e.target); syncUrl(); }
     // on a screen without a pointer to hover with, a tapped event shows its link icon
     const ev = e.target.closest('li.event');
-    if (ev && !e.target.closest('a, summary') && matchMedia('(hover: none)').matches) {
-      for (const x of list.querySelectorAll('.event.picked')) if (x !== ev) x.classList.remove('picked');
-      ev.classList.toggle('picked');
-    }
+    if (ev && !e.target.closest('a, summary') && matchMedia('(hover: none)').matches) ev.classList.toggle('picked');
   });
+  // ...until a tap anywhere else, a version opened included (owner, 6 Dec 2026: it stayed on)
+  document.addEventListener('click', e => {
+    for (const x of list.querySelectorAll('.event.picked')) if (!x.contains(e.target)) x.classList.remove('picked');
+  }, true);       // (first, so a link icon's copy, which stops the click, still counts)
 
   // --- links: the address says what the reader is looking for and where they are, so copying it shares both ---
   // ?q=search&tags=pets,engineer&all=1&era=..&only=1 then #: the version the reader is on (#18.7), a line of it
