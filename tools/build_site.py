@@ -343,7 +343,8 @@ PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
 THREAD_ICON = icon('M2.5 3h11v8H7.5L4.5 13.5V11h-2Z')
 OUTSIDE_ICON = icon('M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5')
 LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1')
-# a link to a row of the timeline, left of the row's own icon, shown on hover and on an opened row (owner, 6 Dec 2026):
+# a link to a row of the timeline, left of the row's own icon, shown while the pointer is on the row's own line, and on
+# a phone on an opened version (owner, 6 Dec 2026; site.css):
 # a click copies it (site.js). "./#..." so it is the row alone, not the search the page was opened with; not a tab stop
 # until shown (site.js gives an opened version's one back to the keyboard)
 # (named, as the pop-out is; an event's is a tab stop, since it has no opened state to wait for: code review of #13)

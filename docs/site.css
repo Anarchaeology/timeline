@@ -126,8 +126,10 @@ button.row:hover { background: var(--surface); }
   text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.1s; }
 .v > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
 .v > .rowlink:hover { color: var(--notum); background: var(--raised); }
-.v:has(> .row:hover, > .popout:hover, > .rowlink:hover) > .rowlink, .event:hover .rowlink, .event.picked .rowlink, .event:has(:focus-visible) .rowlink,
+.v > .row:hover + .rowlink, .v > .rowlink:hover, .event:hover .rowlink, .event.picked .rowlink,
 .event details[open] .rowlink, .rowlink:focus-visible, .rowlink.copied { opacity: 1; pointer-events: auto; }
+/* (apart, so a browser without :has() keeps the rule above: code review of #13) */
+.v:has(> .popout:hover) > .rowlink, .event:has(:focus-visible) .rowlink { opacity: 1; pointer-events: auto; }
 @media (hover: none) { .v.is-open > .rowlink { opacity: 1; pointer-events: auto; } }
 .event .rowlink { align-self: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0;
   color: color-mix(in srgb, var(--amber) 70%, var(--muted)); }

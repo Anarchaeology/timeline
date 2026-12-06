@@ -476,6 +476,18 @@
     const el = e.target.closest('.notes [data-l]');
     if (el) putLink(el);
   });
+  // and gone when the pointer leaves the line, as a row's icon goes (owner, 6 Dec 2026: the last line hovered kept it
+  // after the pointer left the notes); kept while it says "Link copied", on the line stepped to with the arrows, and
+  // while the keyboard is on it
+  function dropLink(left) {
+    const el = lbtn.parentElement;
+    if (!el || lbtn.classList.contains('copied') || el.classList.contains('cur') || lbtn.matches(':focus-visible')) return;
+    if (left || !el.matches(':hover')) lbtn.remove();
+  }
+  list.addEventListener('mouseout', e => {
+    const el = lbtn.parentElement;
+    if (el && e.target.closest('.notes [data-l]') && !(e.relatedTarget && el.contains(e.relatedTarget))) dropLink(true);
+  });
   // a click copies the link and the icon says so (a check, "Link copied"); a new tab or window is the browser's
   function copyLink(e, a, what, copied) {
     e.stopPropagation();
@@ -493,7 +505,7 @@
   }
   lbtn.addEventListener('click', e => copyLink(e, lbtn, 'line', () => {
     lbtn.classList.add('copied'); lbtn.innerHTML = CHECK_SVG;
-    clearTimeout(copiedTimer); copiedTimer = setTimeout(unCopied, 1800);
+    clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { unCopied(); dropLink(); }, 1800);
   }));
   // a version's or event's own link, left of the row's icon (owner, 6 Dec 2026): the row alone ("./#14.4.2"), not
   // this view's search or filters
@@ -545,7 +557,12 @@
     for (const v of open) { const li = rowOf(v); if (li) await openVersion(li, true, true); }
     const was = linked, el = markLinked();
     if (linked && !el) linked = '';           // the line isn't there (an old link): its version is shown instead
-    const row = (!k || k.mark) && markRow(), toV = row && row.matches('.v') ? row.dataset.v : '';
+    // a row is marked only when the address's own # named it, not one the reader opened before the page had loaded
+    // (code review of #13)
+    let h0 = location.hash.slice(1);
+    try { h0 = decodeURIComponent(h0); } catch (err) {}
+    const named = !!h0 && (h0 === here || h0 === anchor);
+    const row = (!k || k.mark) && named && markRow(), toV = row && row.matches('.v') ? row.dataset.v : '';
     ready = true; syncUrl();
     const toRow = v => { const li = v && rowOf(v);
       // (room above a linked row for its label)
