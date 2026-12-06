@@ -117,8 +117,35 @@ button.row:hover { background: var(--surface); }
 /* the version's own page, at the right end of its row as on the event rows (the row's text stops short of it) */
 .v > .popout { display: grid; position: absolute; right: 0.3rem; top: 0.15rem; place-items: center; width: 2rem; height: 1.85rem;
   color: var(--muted); border-radius: 4px; }
-.v > button.row { padding-right: 2.7rem; }
+.v > button.row { padding-right: 4.9rem; }
 .v > .popout:hover { color: var(--notum); background: var(--raised); }
+/* a row's own link, left of its icon (owner, 6 Dec 2026): shown while the pointer is on the row and while a version is
+   open (on a phone, a tapped row); a click copies it */
+.rowlink { display: grid; place-items: center; width: 2rem; height: 1.85rem; color: var(--muted); border-radius: 4px;
+  text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.1s; }
+.v > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
+.v > .rowlink:hover { color: var(--notum); background: var(--raised); }
+.v:hover > .rowlink, .v.is-open > .rowlink, .event:hover .rowlink, .event.picked .rowlink, .event:focus-within .rowlink,
+.event details[open] .rowlink, .rowlink:focus-visible, .rowlink.copied { opacity: 1; pointer-events: auto; }
+.event .rowlink { align-self: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0;
+  color: color-mix(in srgb, var(--amber) 70%, var(--muted)); }
+.event .rowlink:hover { color: var(--amber); background: var(--surface); }
+.event.staff .rowlink { color: color-mix(in srgb, var(--violet) 70%, var(--muted)); }
+.event.staff .rowlink:hover { color: var(--violet); }
+.rowlink.copied { color: var(--bg); background: var(--notum); position: relative; }
+.v > .rowlink.copied { position: absolute; }
+.event .rowlink.copied, .event.staff .rowlink.copied { color: var(--bg); background: var(--notum); }
+.rowlink.copied::after { content: "Link copied"; position: absolute; right: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%);
+  padding: 0.1rem 0.45rem; font: 500 0.72rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 4px;
+  white-space: nowrap; pointer-events: none; }
+/* the version or event a link went to: teal and labelled, as a linked line is */
+.v.linkedrow, .event.linkedrow { margin-top: 1.5rem; }
+.v.linkedrow > .row { outline: 2px solid var(--notum); outline-offset: 1px; }
+.event.linkedrow { outline: 2px solid var(--notum); outline-offset: 1px; border-radius: 4px; }
+.v.linkedrow::after, .event.linkedrow::after { position: absolute; bottom: calc(100% + 1px); padding: 0.05rem 0.4rem;
+  font: 500 0.68rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 3px 3px 0 0; white-space: nowrap; }
+.v.linkedrow::after { content: "Linked version"; left: calc(1.6rem - 1px); top: -1.15rem; bottom: auto; }
+.event.linkedrow::after { content: "Linked event"; left: -1px; }
 .open .loading { color: var(--muted); font: 0.85rem var(--mono); }
 .foot { padding-block: 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
 mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; }
@@ -319,24 +346,26 @@ a.linkline { text-decoration: none; }
 .count .retry:hover { border-color: var(--notum); }
 /* an anchor scrolled to (a year, "#y2004") lands below the pinned search area, not under it */
 .timeline [id] { scroll-margin-top: calc(var(--ctl, 0px) + 0.5rem); }
+.timeline > li.linkedrow { scroll-margin-top: calc(var(--ctl, 0px) + 1.9rem); }    /* and room for a linked row's label */
 /* Event rows on the versions' grid (owner, 1 Dec 2026: one layout at every width, not titles that sometimes sit
    beside the date and sometimes drop under it): number, date, then the title in its own column, wrapping there;
    the pop-out or thread count at the end. Content starts where a version row's does (its padding plus its button's). */
-.timeline > li.event { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto; column-gap: 0.8rem; row-gap: 0.1rem;
+.timeline > li.event { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto auto; column-gap: 0.8rem; row-gap: 0.1rem;
   align-items: baseline; padding-left: 2.1rem; }
 .event .num { margin-left: 0; }
 .event > details { grid-column: 1 / -1; }
-.event summary { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto; column-gap: 0.8rem; row-gap: 0.1rem; align-items: baseline; }
+.event summary { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto auto; column-gap: 0.8rem; row-gap: 0.1rem; align-items: baseline; }
 .event .popout { margin: -0.2rem 0; }
 @media (max-width: 640px) {
   /* as the version rows on a phone: number and date on the first line, the title under them */
-  .timeline > li.event, .event summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .timeline > li.event, .event summary { grid-template-columns: auto minmax(0, 1fr) auto auto; }
   .timeline > li.event { padding-left: 2.1rem; }
   .event .num { grid-column: 1; grid-row: 1; }
   .event .when { grid-column: 2; grid-row: 1; }
   .event .num:empty + .when, .timeline:not(.ev-on) .event .when { grid-column: 1 / 3; }
   .event .title { grid-column: 1 / -1; grid-row: 2; }
-  .event > .popout, .event summary .why { grid-column: 3; grid-row: 1; }
+  .event .rowlink { grid-column: 3; grid-row: 1; }
+  .event > .popout, .event summary .why { grid-column: 4; grid-row: 1; }
 }
 /* a note the site added to a hosted thread, after the post it belongs to: set apart from the players' posts */
 .added { margin: 0.4rem 0 1rem; padding: 0.7rem 0.9rem; border: 1px dashed var(--notum); border-radius: 6px; background: color-mix(in srgb, var(--notum) 7%, var(--surface)); }
