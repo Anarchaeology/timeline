@@ -8,7 +8,7 @@ To answer a question about the game's history, start from the data files below r
 
 | File | What it is |
 |---|---|
-| `docs/data/versions.csv` | **Every version number, one row each:** the 357 on the timeline with their dates, and the test builds and numbers that never went live. The place to list patches or find a date. |
+| `docs/data/patches.csv` | **Every patch number, one row each:** the 357 on the timeline with their dates, and the test builds and numbers that never went live. The place to list patches or find a date. |
 | `docs/data/notes.csv` | **Every line of every version's notes, one row each.** The place to search, filter or count changes. |
 | `docs/data/events.csv` | **Every event, one row each**, with its published note in plain text (described below). |
 | `harvest/inventory/events.tsv` and `event_sources.tsv` | The events as kept by hand: research notes, and each one's published note in Markdown. |
@@ -16,7 +16,7 @@ To answer a question about the game's history, start from the data files below r
 | `docs/copies.csv` | Every copy of the notes that was found, with its date and link. |
 
 The same data files are published with the site, so they can be read without a clone:
-`https://anarchaeology.github.io/timeline/data/versions.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
+`https://anarchaeology.github.io/timeline/data/patches.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
 The site's Sources page links the first two. For one version's notes without a clone, read its cleaned file straight
 from GitHub, `https://raw.githubusercontent.com/Anarchaeology/timeline/main/harvest/notes/clean/<version>.md` (for
 example `…/clean/12.6.md`): plain text, exactly what the version page shows, except that a later update's title
@@ -25,7 +25,7 @@ example `…/clean/12.6.md`): plain text, exactly what the version page shows, e
 The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
 pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter it rather than reading it whole.
 
-### `docs/data/versions.csv`
+### `docs/data/patches.csv` (named `versions.csv` until 6 December 2026)
 
 | Column | Meaning |
 |---|---|
@@ -83,7 +83,7 @@ The same events as kept by hand: `harvest/inventory/events.tsv` has one row per 
 | Column | Meaning |
 |---|---|
 | `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
-| `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (`versions.csv` and the events page both show it) |
+| `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (the `version` column of `events.csv` and the events page both show it) |
 | `page` | the version it came with, where it did (a dungeon opening with a patch); empty for most others |
 | `certainty` | how firm the date is: `firm`, `fairly firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
 | `marker` | the event's name, as on the timeline: **the key that joins the files** |
@@ -112,9 +112,9 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
   before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
 - **Some versions have no notes** (35): versions known to have gone live, from a patch file, an announcement, or the next
   version's notes starting "Changes from X". They have no `notes` rows in `notes.csv` (two have `later update` rows);
-  `versions.csv` lists them with what the site says about each.
+  `patches.csv` lists them with what the site says about each.
 - **Test-server notes are left out**, except where they are the only record of what went live (12.5 and 12.6). Test
-  builds (12.6.3, 14.0.4…) have no page of their own; `versions.csv` lists them, with the version covering each.
+  builds (12.6.3, 14.0.4…) have no page of their own; `patches.csv` lists them, with the version covering each.
 - **Tags are readings, not facts from Funcom.** They were assigned line by line and are being reviewed; a line without a
   tag isn't necessarily unrelated.
 
