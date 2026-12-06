@@ -83,7 +83,7 @@ The same events as kept by hand: `harvest/inventory/events.tsv` has one row per 
 | Column | Meaning |
 |---|---|
 | `date` | the event's date (`YYYY-MM-DD`; for a month or year only, a day within it) |
-| `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (`versions.csv` and the events page both show it) |
+| `after` | the version it is placed after on the timeline; where that number has no row of its own (14.2, never live), the build places it after the nearest row before it, moving it past rows dated no later than the event. The version page that lists it is the one it ends up after (the `version` column of `events.csv` and the events page both show it) |
 | `page` | the version it came with, where it did (a dungeon opening with a patch); empty for most others |
 | `certainty` | how firm the date is: `firm`, `fairly firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
 | `marker` | the event's name, as on the timeline: **the key that joins the files** |

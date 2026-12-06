@@ -244,7 +244,8 @@
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
-        : (shown === total ? `${total} patches` : `${shown} of ${total} patches`)     // (readers say patches: owner, 6 Dec 2026) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too
+        // (readers say patches: owner, 6 Dec 2026); the events a search finds count too
+        : (shown === total ? `${total} patches` : `${shown} of ${total} patches`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
     syncUrl();
   }

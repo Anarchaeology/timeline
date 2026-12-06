@@ -777,6 +777,9 @@ with open(os.path.join(out, 'data', 'patches.csv'), 'w', encoding='utf-8', newli
         else: continue
         _n[status] += 1
 print('patches.csv:', dict(_n))
+# (the table's old name gone from an output folder built before the rename, so it can't be published stale: code
+# review of #21)
+if os.path.exists(os.path.join(out, 'data', 'versions.csv')): os.remove(os.path.join(out, 'data', 'versions.csv'))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               f'<fieldset class="eras"><legend>Era</legend>{era_opts}</fieldset>'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
