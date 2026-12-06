@@ -21,6 +21,13 @@ if os.path.exists(_ids):
     _bad = [i for i, r in lines.items() if _k.get(i) != hashlib.sha1(re.sub(r'[^a-z0-9]+', ' ', r['text'].lower()).strip().encode()).hexdigest()[:12]]
     if _bad or len(_k) != len(lines):
         sys.exit(f'lines.tsv and line_ids.tsv disagree ({len(_bad)} ids, e.g. {_bad[:3]}): run note_lines.py first')
+# A line the site leaves out (marked "x" in its cleaned notes, harvest/notes/clean/<version>.md: 17.5.1's list repeating
+# 17.5's notes) gets no tags, as a line that is gone gets none: no reader sees it, and its version would count under
+# tags it doesn't show (owner, 6 Dec 2026: 25 tags were off by one in the Filter panel). The readings stay as they are.
+_clean = os.path.join(harvest, 'notes', 'clean')
+LEFT_OUT = {f'{f[:-3]}/{m.group(1)}' for f in (os.listdir(_clean) if os.path.isdir(_clean) else []) if f.endswith('.md')
+            for m in re.finditer(r'^(\d+/\d+)(?:\.\d+)?\s+x\s', open(os.path.join(_clean, f), encoding='utf-8').read(), re.M)}
+lines = {i: r for i, r in lines.items() if i not in LEFT_OUT}
 tags = {}
 for f in sorted(glob.glob(os.path.join(T, 'results', 'batch_*.tsv'))):
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
