@@ -216,6 +216,22 @@ for v, sets in P.CLEAN.items():
                 if k is None or not bw: _bad.append(f'{v} {cl}: correction "{b}" not found in the scraped words'); continue
                 want[k:k + len(bw)] = aw; where[k:k + len(bw)] = [where[k]] * len(aw)
         got = [x for r in C['rows'] for x in _words(r['text'].replace('\\*', ' '))]
+        # and each line where it belongs (code review of #12: in order is not enough, a shifted or swapped id would
+        # pass): its words come from the scraped lines its id and joined ids name, or from the start of the line
+        # after them (a sentence's end moved up, as 11.1's 1/26 took 1/27's first words); no id twice, none unknown
+        if got == want:
+            seen, k = set(), 0
+            for r in C['rows']:
+                if r['id'] in seen: _bad.append(f'{v} {r["id"]}: the same id twice'); continue
+                seen.add(r['id'])
+                mine = [r['id'].split('.')[0]] + [a.split('.')[0] for a in r['also']]
+                nums = [int(x.split('/')[1]) for x in mine]
+                if any(not 0 < n <= len(raw) for n in nums): _bad.append(f'{v} {r["id"]}: no such line in the scraped notes'); continue
+                ok = set(mine) | {f'{si}/{max(nums) + 1}'}
+                n = len(_words(r['text'].replace('\\*', ' ')))
+                came = set(where[k:k + n]); k += n
+                if came - ok or (n and mine[0] not in came and not came <= {f'{si}/{max(nums) + 1}'}):
+                    _bad.append(f'{v} {r["id"]}: its words are from scraped line {", ".join(sorted(came))}, not from its own id')
         if got != want:
             k = next((i for i, (x, y) in enumerate(zip(got, want)) if x != y), min(len(got), len(want)))
             at = where[min(k, len(where) - 1)] if where else f'{si}/?'
