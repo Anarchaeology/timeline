@@ -175,6 +175,7 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 .funcom::after { content: ""; display: block; clear: both; }
 .notes > .none { color: var(--muted); margin: 0.3rem 0; }
 .notes > .src { margin: -0.1rem 0 0.6rem; }
+.notes > .src + .dateline { margin-top: -0.45rem; }     /* the Date line under the Source line, one block with it */
 .notes h2.later { color: var(--muted); font-size: 1rem; margin: 1rem 0 0.1rem; }
 .notes > ul { color: var(--muted); }
 .notes h2 { font-size: 1.1rem; margin: 0.7rem 0 0.25rem; }
