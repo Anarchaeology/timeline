@@ -1,5 +1,7 @@
 // A version's own page: a link to one line ("17.8.html#1/48", set/line) scrolls to it and marks it, as the timeline
 // does, and every line has the icon that copies such a link (owner, 2 Dec 2026). Written by hand, like site.js.
+// The events page loads it too, for its notes' link icons (6 Dec 2026): each block below checks that its own part of
+// the page is there and does nothing otherwise, and anything added here must do the same.
 (() => {
   const notes = document.getElementById('notes');
   if (!notes) return;
@@ -70,13 +72,43 @@
     const url = btn.href, lastEl = btn.parentElement;
     const done = ok => {
       clearTimeout(timer);
-      toast.textContent = ok ? 'Link to this line copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      // read out; shown only on failure. Emptied first and set a frame later, so the same words are read again on the next
+      // copy (a live region whose text doesn't change is not read: code review of #19)
+      const said = ok ? 'Link to this line copied' : 'Copy this link: ' + url;
+      toast.textContent = ''; requestAnimationFrame(() => { toast.textContent = said; });
       toast.classList.toggle('on', !ok);
       if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
       if (btn.href !== url) return;      // moved to another line while copying: the check would mark the wrong one
       if (!btn.isConnected) { btn.classList.add('copied'); lastEl.append(btn); }   // gone with the pointer: back, to say so
       btn.classList.add('copied'); btn.innerHTML = CHECK_SVG;
       clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { unCopied(); drop(); }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
+  });
+})();
+
+// The events page: each note's link icon, right of its date (owner, 6 Dec 2026). A real link, so right-click "Copy link"
+// and a new tab work; a plain click copies it and the icon says so (a check and "Link copied"), as on the timeline
+(() => {
+  const links = document.querySelectorAll('a.notelink');
+  if (!links.length) return;
+  const CHECK_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast);
+  let timer;
+  for (const a of links) a.addEventListener('click', e => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;     // a new tab or window: the browser's
+    e.preventDefault();
+    const url = a.href;
+    const done = ok => {
+      clearTimeout(timer);
+      const said = ok ? 'Link to this note copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      toast.textContent = ''; requestAnimationFrame(() => { toast.textContent = said; });   // (read again on the next copy)
+      toast.classList.toggle('on', !ok);
+      if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
+      if (!a._icon) a._icon = a.innerHTML;
+      a.classList.add('copied'); a.innerHTML = CHECK_SVG;
+      clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove('copied'); a.innerHTML = a._icon; }, 1800);
     };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   });

@@ -523,7 +523,9 @@
     const full = a.href;
     const done = ok => {
       clearTimeout(toastTimer);
-      toast.textContent = ok ? `Link to this ${what} copied` : 'Copy this link: ' + full;
+      // emptied first and set a frame later, so the same words are read again on the next copy (code review of #19)
+      const said = ok ? `Link to this ${what} copied` : 'Copy this link: ' + full;
+      toast.textContent = ''; requestAnimationFrame(() => { toast.textContent = said; });
       toast.classList.toggle('on', !ok);
       if (!ok) { toastTimer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
       copied();

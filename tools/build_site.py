@@ -5,7 +5,8 @@
 #   python -I build_site.py HARVEST OUT
 # Reads what plain_pages.py reads (and builds the plain pages again: it is imported for its text, so the prototype shows
 # exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
-# OUT/v/<version>.html, OUT/data/search.json. OUT/site.css, site.js and version.js are written by hand.
+# OUT/v/<version>.html, OUT/data/search.json. OUT/site.css, site.js and version.js are written by hand (version.js
+# serves the version pages and, for its notes' link icons, the events page).
 import sys, os, re, json, html, csv, collections
 from html.parser import HTMLParser
 harvest, out = sys.argv[1], sys.argv[2]
@@ -819,6 +820,10 @@ ev_html = ''.join(
     f'<section class="ev-src" id="{ev_slug(e["marker"])}"><h2><span class="when">{esc(event_date(e))}'
     # back to the version page that lists it, the one live at the time (owner, 5 Dec 2026)
     + (f' · <a href="v/{esc(EV_VER[e["marker"]])}.html">{esc(EV_VER[e["marker"]])}</a>' if e['marker'] in EV_VER else '')
+    # a link to this note, right of the date and version, the same place on every note however its title wraps (owner,
+    # 6 Dec 2026); a click copies it (version.js), as a timeline row's link icon does
+    + f' <a class="notelink" href="#{ev_slug(e["marker"])}" title="Copy a link to this note" '
+      f'aria-label="Copy a link to this note">{LINK_ICON}</a>'     # (short: it is read as part of the heading; code review of #19)
     + f'</span>{esc(e["marker"])}</h2>'
     f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link(e), esc(EV_SRC.get(e["marker"], "")))}</p>{prof_list(e)}</section>'
     for e in sorted(events, key=lambda e: e['date']))   # each section's id is its event's own name, as on the timeline, so a
@@ -827,7 +832,7 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
     head('Events - Timeline - Anarchaeology', 0) + '<body class="prose">'
     + text_top('Events', 'Every event on the timeline with where it comes from and how its date is known.')
     + '<main class="wrap text">'
-    f'{ev_html}</main></body></html>')
+    f'{ev_html}</main><script src="{ASSET["version.js"]}" defer></script></body></html>')
 
 # --- the events as one table: data/events.csv, so the events can be read without a clone (code review of #11): each
 # one's date as the timeline shows it, its title, the version page that lists it, and its published note in plain text,
