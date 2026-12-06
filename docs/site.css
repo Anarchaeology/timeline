@@ -127,7 +127,9 @@ button.row:hover { background: var(--surface); }
 .v > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
 .v > .rowlink:hover { color: var(--notum); background: var(--raised); }
 .v > .row:hover + .rowlink, .v > .rowlink:hover, .event:hover .rowlink, .event.picked .rowlink,
-.event details[open] .rowlink, .rowlink:focus-visible, .rowlink.copied { opacity: 1; pointer-events: auto; }
+.event details[open] .rowlink, .rowlink.copied { opacity: 1; pointer-events: auto; }
+/* (apart, so a browser that doesn't know :focus-visible, Safari before 15.4, keeps the rule above: code review of #14) */
+.rowlink:focus-visible { opacity: 1; pointer-events: auto; }
 /* (apart, so a browser without :has() keeps the rule above: code review of #13) */
 .v:has(> .popout:hover) > .rowlink, .event:has(:focus-visible) .rowlink { opacity: 1; pointer-events: auto; }
 @media (hover: none) { .v.is-open > .rowlink { opacity: 1; pointer-events: auto; } }
@@ -258,6 +260,9 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 /* a date never wraps ("about 19 November 2001" fits the column) */
 .v .row .when, .event .when { white-space: nowrap; }
 @media (max-width: 640px) { .v .row .when { white-space: normal; } }
+/* right-aligned, so the years line up beside the text, as on the version pages, with more room before the text than
+   the grid's gap (owner, 6 Dec 2026); not on a phone, where the date shares its line with the version's number */
+@media not all and (max-width: 640px) {      /* exactly the phone rule's complement (a zoomed 640.5px window: code review of #14) */ .v .row .when, .timeline > li.event > .when, .event summary > .when { justify-self: end; text-align: right; margin-right: 0.7rem; } }
 /* no markers on event lines (owner, 1 Dec 2026: distracting); events read by their colour and title font */
 .event .dot, .event-line .dot { display: none; }
 .event-line { padding-left: 0; }

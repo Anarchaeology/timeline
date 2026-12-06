@@ -480,11 +480,14 @@
   // and gone when the pointer leaves the line, as a row's icon goes (owner, 6 Dec 2026: the last line hovered kept it
   // after the pointer left the notes); kept while it says "Link copied", on the line stepped to with the arrows, and
   // while the keyboard is on it
+  // (a browser that doesn't know :focus-visible, Safari before 15.4: the icon's focus is asked instead; code review of #14)
+  const keyed = a => { try { return a.matches(':focus-visible'); } catch (err) { return document.activeElement === a; } };
   function dropLink(left) {
     const el = lbtn.parentElement;
-    if (!el || lbtn.classList.contains('copied') || el.classList.contains('cur') || lbtn.matches(':focus-visible')) return;
+    if (!el || lbtn.classList.contains('copied') || el.classList.contains('cur') || keyed(lbtn)) return;
     if (left || !el.matches(':hover')) lbtn.remove();
   }
+  lbtn.addEventListener('focusout', () => setTimeout(dropLink));   // the keyboard moving on: gone unless the pointer is on it
   list.addEventListener('mouseout', e => {
     const el = lbtn.parentElement;
     if (el && e.target.closest('.notes [data-l]') && !(e.relatedTarget && el.contains(e.relatedTarget))) dropLink(true);
@@ -504,10 +507,12 @@
     };
     if (navigator.clipboard) navigator.clipboard.writeText(full).then(() => done(true), () => done(false)); else done(false);
   }
-  lbtn.addEventListener('click', e => copyLink(e, lbtn, 'line', () => {
+  lbtn.addEventListener('click', e => { const href = lbtn.href, line = lbtn.parentElement; copyLink(e, lbtn, 'line', () => {
+    if (lbtn.href !== href) return;    // moved to another line while copying: the check would mark the wrong one
+    if (!lbtn.isConnected && line) line.append(lbtn);   // gone with the pointer: back, to say so
     lbtn.classList.add('copied'); lbtn.innerHTML = CHECK_SVG;
     clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { unCopied(); dropLink(); }, 1800);
-  }));
+  }); });
   // a version's or event's own link, left of the row's icon (owner, 6 Dec 2026): the row alone ("./#14.4.2"), not
   // this view's search or filters
   list.addEventListener('click', e => {
