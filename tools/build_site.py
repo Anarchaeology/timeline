@@ -342,6 +342,15 @@ def icon(d): return ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidde
 PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
 THREAD_ICON = icon('M2.5 3h11v8H7.5L4.5 13.5V11h-2Z')
 OUTSIDE_ICON = icon('M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5')
+LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1')
+# a link to a row of the timeline, left of the row's own icon, shown while the pointer is on the row's own line, and on
+# a phone on an opened version (owner, 6 Dec 2026; site.css):
+# a click copies it (site.js). "./#..." so it is the row alone, not the search the page was opened with; not a tab stop
+# until shown (site.js gives an opened version's one back to the keyboard)
+# (named, as the pop-out is; an event's is a tab stop, since it has no opened state to wait for: code review of #13)
+def row_link(frag, name, event=False):
+    return (f'<a class="rowlink" href="./#{esc(frag)}"{"" if event else " tabindex=\"-1\""} title="Copy a link to {name}" '
+            f'aria-label="Copy a link to {name}">{LINK_ICON}</a>')
 def link_icon(u):
     # Funcom's letters and articles (t/A...) too: they are hosted in the Timeline forum (owner, 2 Dec 2026)
     if u.startswith('https://anarchaeology.github.io/forums/') or u.startswith('t/'): return THREAD_ICON
@@ -449,16 +458,17 @@ def event_row(e):
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's people and owners (owner, 2 Dec 2026: staff, not players or tools; Tencent, 3 Dec): their own colour and a round marker
     # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
+    rl = row_link('ev-' + ev_slug(e['marker']), 'this event: ' + esc(e['marker']), event=True)
     def what(u):
         return (f'the note in {u[2:].split(".html")[0].split("#")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u
                 else 'the saved page' if 'web.archive.org' in u else 'the article' if re.match('t/A', u)
                 else 'the thread' if (u.startswith('t/') or 'forum' in u) else u.split('/')[2].removeprefix('www.'))
     if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
         u = ls[0][1]
-        return li + (f'{when}<span class="title">{title}</span><a class="popout" href="{esc(ls[0][1])}" title="Open {what(u)}" '
+        return li + (f'{when}<span class="title">{title}</span>{rl}<a class="popout" href="{esc(ls[0][1])}" title="Open {what(u)}" '
                      f'aria-label="Open {what(u)}: {title}">{link_icon(u)}</a></li>')
     if not ls:
-        return li + f'{when}<span class="title">{title}</span></li>'
+        return li + f'{when}<span class="title">{title}</span>{rl}</li>'
     # the event's own link beside its threads (over-equipping: the line in 14.2.1's notes) goes first, named for what it
     # opens, with no post count; the summary counts threads only (owner, 3 Dec 2026: it showed as an empty "· 0 posts")
     own = [x for x in ls if not x[0]]
@@ -475,7 +485,7 @@ def event_row(e):
                                          for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
     # the summary counts the threads listed (owner, 5 Dec 2026: "11 threads", the rebalance's list being the only one)
     summ = f'{len(ls)} thread{"" if len(ls) == 1 else "s"}'
-    return (li + f'<details><summary>{when}<span class="title">{title}</span><span class="why">{esc(summ)}</span></summary>'
+    return (li + f'<details><summary>{when}<span class="title">{title}</span>{rl}<span class="why">{esc(summ)}</span></summary>'
             f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
 rows, year = [], None
 # events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
@@ -495,6 +505,7 @@ for v in shown:
                     + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
                        f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
                     # beside the row's button, not in it: the button opens and closes the notes
+                    + row_link(v, esc(v)) +
                     f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{PAGE_ICON}</a>'
                     f'<div class="open" hidden></div></li>')
     else:
