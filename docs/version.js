@@ -1,5 +1,7 @@
 // A version's own page: a link to one line ("17.8.html#1/48", set/line) scrolls to it and marks it, as the timeline
 // does, and every line has the icon that copies such a link (owner, 2 Dec 2026). Written by hand, like site.js.
+// The events page loads it too, for its notes' link icons (6 Dec 2026): each block below checks that its own part of
+// the page is there and does nothing otherwise, and anything added here must do the same.
 (() => {
   const notes = document.getElementById('notes');
   if (!notes) return;
@@ -70,7 +72,10 @@
     const url = btn.href, lastEl = btn.parentElement;
     const done = ok => {
       clearTimeout(timer);
-      toast.textContent = ok ? 'Link to this line copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      // read out; shown only on failure. Emptied first and set a frame later, so the same words are read again on the next
+      // copy (a live region whose text doesn't change is not read: code review of #19)
+      const said = ok ? 'Link to this line copied' : 'Copy this link: ' + url;
+      toast.textContent = ''; requestAnimationFrame(() => { toast.textContent = said; });
       toast.classList.toggle('on', !ok);
       if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
       if (btn.href !== url) return;      // moved to another line while copying: the check would mark the wrong one
@@ -97,7 +102,8 @@
     const url = a.href;
     const done = ok => {
       clearTimeout(timer);
-      toast.textContent = ok ? 'Link to this note copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      const said = ok ? 'Link to this note copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      toast.textContent = ''; requestAnimationFrame(() => { toast.textContent = said; });   // (read again on the next copy)
       toast.classList.toggle('on', !ok);
       if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
       if (!a._icon) a._icon = a.innerHTML;
