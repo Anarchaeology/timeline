@@ -30,18 +30,9 @@ J = {v: json.load(open(os.path.join(harvest, 'notes', 'versions', f'{v}.json'), 
 # HARVEST/notes/clean, its sets are shown from it as they are, one line per line with its own id and kind (h heading,
 # p paragraph, - bullet, -- one level in, x not shown); the scraped text above stays the record (build_site.py checks
 # the cleaned words against it). A version without one is shown from the scraped text by the rules below.
-def load_clean(path):
-    sets, cur = {}, None
-    for l in open(path, encoding='utf-8').read().split('\n'):
-        m = re.match(r'^## (\d+)\s+(no title|title shown: (.*)|title not shown: (.*))$', l)
-        if m:
-            cur = int(m.group(1)); sets[cur] = dict(title=m.group(3) is not None, rows=[]); continue
-        m = re.match(r'^(\d+/[\d.]+(?:\+\d+/\d+)*)\s+(h|p|x|-+)\s+(.*)$', l)
-        if m and cur is not None:
-            ids, kind = m.group(1).split('+'), m.group(2)
-            sets[cur]['rows'].append(dict(id=ids[0], also=ids[1:], kind='li' if kind[0] == '-' else kind,
-                                          ind=len(kind) - 1 if kind[0] == '-' else 0, text=m.group(3)))
-    return sets
+# (the reader, and the rule for a line left out, are shared with tags_merge.py: clean_rows.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from clean_rows import load_clean, left_out
 _cd = os.path.join(harvest, 'notes', 'clean')
 CLEAN = {f[:-3]: load_clean(os.path.join(_cd, f)) for f in os.listdir(_cd) if f.endswith('.md')} if os.path.isdir(_cd) else {}
 LINES = {r['version']: r for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'public_lines.tsv'), encoding='utf-8'), delimiter='\t')}
@@ -290,10 +281,15 @@ EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
 # rest repeats (content audit; owner, 1 Dec 2026: the launcher lists 17.5's whole content list under 17.5.1's two fixes)
 REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3')}       # (18.3.1: owner, 5 Dec 2026)
 REPEAT_NOTE = "The rest of Funcom's list repeats the notes of {v}"
+# a version cut short this way is shown from its cleaned notes, the repeated lines marked x there: so the pages and the
+# tags (tags_merge.py, which reads only the cleaned notes) agree on which lines are left out (code review of #20)
+_rep_raw = [v for v in REPEATS if v not in CLEAN]
+if _rep_raw: sys.exit(f'plain_pages.py: {", ".join(_rep_raw)} repeat another version\'s notes but have no cleaned notes: '
+                      'write them (tools/clean_notes.py), the repeated lines marked x')
 # Funcom's launcher marked bold with single asterisks ("*Note*: This is only the changes...", a nano's name in 17.7.1):
 # shown bold, as the launcher did, not with its stars (owner, 5 Dec 2026)
 STAR_BOLD = re.compile(r'(?<![*\w])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![*\w])')
-DROPPED = {}         # version -> the ids of the lines left out as a repeat (build_site.py: no tags, no rows for them)
+DROPPED = {}         # version -> the ids of the lines left out (build_site.py: no tags, no rows for them): clean_rows.left_out
 TEST_HEAD = 'Test builds'
 
 PAGE_TOP = ('<!doctype html><meta charset="utf-8"><title>{title}</title><link rel="stylesheet" href="plain.css">'
@@ -391,7 +387,7 @@ def version_body(v):
         if C:
             h = f'<h2>{esc(n["heading"])}</h2>' if C['title'] and n['heading'] else ''
             o.append(funcom(h + clean_html(C['rows'], n['date'] or j['date'])))
-            DROPPED.setdefault(v, set()).update(r['id'] for r in C['rows'] if r['kind'] == 'x')
+            DROPPED.setdefault(v, set()).update(left_out({0: C}))
             rep = REPEATS.get(v) if i == 0 else None
             if rep:
                 summ = REPEAT_NOTE.format(v=f'[{rep[1]}]({rep[1]})'); note('repeat of another version', v, summ)

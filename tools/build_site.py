@@ -716,7 +716,7 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
         if v not in P.PAGE: continue
         j = P.J[v]
         _how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
-        _st = shown_tags(v) if v in TAGS else {}
+        _st = SHOWN_TAGS.get(v, {})      # the lines' tags as tags.json and the Filter panel have them (code review of #20)
         for si, n in enumerate(j['notes'], 1):
             _src = n['sources'][0]
             _comb = 'yes' if n.get('combined_from') else ''      # made by hand from several copies (inventory/combined_notes.json)
