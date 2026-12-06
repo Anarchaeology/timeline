@@ -45,20 +45,31 @@ further requests.
    entry per step.
 5. **Loading the notes file:** quietly once the page has loaded, or at the first open, search or filter, whichever comes
    first. Nothing depends on listing every interaction that needs it.
+6. **A linked row, pinned:** its "Linked patch" label isn't pinned with it: not worth the height on a phone. The label
+   scrolls away with the top of the patch; the row's teal outline still marks it. (Code review of PR #22.)
 
 ## Phase 1 — the pinned row (PR #22, in review)
 
 - An open patch's or event's row stays pinned under the search area while its notes scroll; when its notes end it
   scrolls away and the next open row pins. A patch row and its two icons are one bar (`div.head`) so they pin together.
 - **Closing from the pinned position** keeps the row where it is on screen; the rows after it come up under it. No jump.
+  A row closed while half slid under the search area, its notes ending, comes back whole just under it.
+- **Opening a row** just under the search area keeps it where it is, even when a linked row above it gives up its
+  label's room.
 - **Look (chosen in the preview from mock-ups):** the row stays white like the notes; a thin edge each side in the row's
   colour (teal for a patch, amber or violet for an event), a hairline and a soft shadow under it. A linked row keeps
-  only its teal outline and the shadow (the edges doubled up beside the outline).
-- Until phase 3 removes it, the per-patch "matching lines" bar sits under the pinned row.
-- Keyboard: what the keyboard moves to isn't left under the pinned row (`scroll-padding-top`).
+  only its teal outline and the shadow (the edges doubled up beside the outline); the outline is drawn just inside the
+  row, so it shows whole when pinned, and the label scrolls away (settled, 6).
+- **Each open row's own height** (`--rowh`, set on the row and kept current as it wraps or the fonts load) places what
+  sits under it: until phase 3 removes it, the per-patch "matching lines" bar; the room above a focused link; in phase
+  3, the line stepped to.
+- **Keyboard:** a link the keyboard moves to in the notes stops below its pinned row (`scroll-margin-top` on the links,
+  buttons and summaries of open notes). Not `scroll-padding-top` on the page: the search area and the pinned row sit in
+  that strip for good, so the keyboard reaching them scrolled the page up a screen or two (code review of PR #22).
 - Fixed in passing: a patch reopened after the search or filters changed kept its old marks.
 - Done when: a long patch (18.7) scrolls with its row pinned; closing it from deep in its notes leaves the row in place;
-  Back and reload restore as before; it works on a phone and with the keyboard. (Checked in the preview, PR #22.)
+  Back and reload restore as before; it works on a phone and with the keyboard. (Checked in the preview, PR #22, with
+  the code review's eight findings; Chromium only.)
 
 ## Phase 2 — one notes file
 
@@ -81,7 +92,8 @@ further requests.
 - The count line becomes "418 matching lines across 109 patches" (settled, 3), with ↑ ↓, "12 of 418" and
   "Matching lines only" on the same line. The bar inside each opened patch goes away.
 - A step goes to the next matching line in timeline order: it opens that patch if closed (without moving the reader's
-  place otherwise), scrolls the line to just under the pinned row, and marks it as today's stepped line is marked.
+  place otherwise), scrolls the line to just under the pinned row (its `--rowh`, phase 1), and marks it as today's
+  stepped line is marked.
 - It closes what it opened as it leaves (see Decided), with the scroll corrected.
 - "Matching lines only" applies to every open patch, as it already does.
 - A match is a note line holding any searched word or a picked tag; a patch is shown when it matches the whole search,
