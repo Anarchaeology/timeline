@@ -336,12 +336,10 @@ _el = os.path.join(out, 'data', 'event_links.json')
 EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
 for _k in EVENT_LINKS:
     if not any(e['marker'] == _k for e in events): print('event threads for an unknown event:', _k)
-# the icon says where a link goes (owner, 2 Dec 2026): a page of ours, a thread of ours (or our forum archive), another site
+# the icons at a row's end: a page of ours (a version's page, an event's note), and the row's own link
 def icon(d): return ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" '
                      'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
-THREAD_ICON = icon('M2.5 3h11v8H7.5L4.5 13.5V11h-2Z')
-OUTSIDE_ICON = icon('M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5')
 LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1')
 # a link to a row of the timeline, left of the row's own icon, shown while the pointer is on the row's own line, and on
 # a phone on an opened version (owner, 6 Dec 2026; site.css):
@@ -351,17 +349,13 @@ LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5
 def row_link(frag, name, event=False):
     return (f'<a class="rowlink" href="./#{esc(frag)}"{"" if event else " tabindex=\"-1\""} title="Copy a link to {name}" '
             f'aria-label="Copy a link to {name}">{LINK_ICON}</a>')
-def link_icon(u):
-    # Funcom's letters and articles (t/A...) too: they are hosted in the Timeline forum (owner, 2 Dec 2026)
-    if u.startswith('https://anarchaeology.github.io/forums/') or u.startswith('t/'): return THREAD_ICON
-    return OUTSIDE_ICON if u.startswith('http') else PAGE_ICON
 # --- links to our own copies (owner, 5 Dec 2026) -----------------------------------------------------------------------
 # A link on the timeline's own pages (the timeline, the events page, the version pages) to an individual posting we host
 # (a forum thread, an article, a letter, a Community News issue) goes to our copy, not the Wayback Machine or the original
 # address: the thread pages keep the outside link ("The saved copy", "the original"). List pages and other sites, which
 # we don't host, keep their outside links. Funcom forum threads still linked outside (old forum and forums.funcom.com) are
-# listed at the end of the build. Event rows resolve their links here before they are drawn, so their icon and tooltip
-# say what actually opens (code review of #8); a last pass over the finished pages catches the links in the notes.
+# listed at the end of the build. A last pass over the finished pages catches the links in the notes; the rebalance's
+# list of threads resolves its own before it is drawn.
 import html as _html
 _FORUMS = os.path.join(os.path.dirname(os.path.abspath(harvest)), '..', 'anarchaeology-forums', 'thread')
 if not os.path.isdir(os.path.join(out, 't')):
@@ -380,6 +374,11 @@ def _key(u):
             return ('thread', t.group(1), int(pg.group(1) or pg.group(2)) if pg else 1)
         p = re.search(r'(?:^|&)p=(\d+)', q)
         if p: return ('post', p.group(1))
+    # the site's own forum archive (anarchaeology.github.io/forums/thread/3897.html, -2 for page 2): the same thread, so
+    # a link to it goes to the Timeline forum's copy where there is one (owner, 6 Dec 2026: an event's note links the
+    # copy its timeline row did, the one with the bar back to the timeline)
+    m = re.match(r'(?i)anarchaeology\.github\.io/forums/thread/(\d+)(?:-(\d+))?\.html$', u)
+    if m: return ('thread', m.group(1), int(m.group(2) or 1))
     m = re.match(r'(?i)forums\.funcom\.com/t/(?:[^/]+/)?(\d+)(?:/(\d+))?', u)
     if m: return ('topic', m.group(1), int(m.group(2) or 1))           # forums.funcom.com/t/slug/ID/N: post N of topic ID
     m = re.search(r'func_id=(\d+)', u)
@@ -437,18 +436,10 @@ def _own(u, up):
 _outside, _dropped, _swapped = [], [], 0
 
 def event_row(e):
-    ls = EVENT_LINKS.get(e['marker'], [])
-    ls = [[x[0], _own(x[1], 0) or x[1], x[2], x[3]] for x in ls]
-    if e.get('link'): e = dict(e, link=_own(e['link'], 0) or e['link'])
-    def tid(u):           # (kind, number): an article and a forum thread can share a number (code review of #8)
-        m = re.search(r'\bt/([A-Z])[a-z]*(\d+)', u) or re.search(r'/forums/thread/()(\d+)', u)
-        return ((_ns(m.group(1) or 'O'), m.group(2)) if m else u)
-    if e.get('link') and tid(e['link']) not in {tid(x[1]) for x in ls}: ls = ls + [['', e['link'], 0, '']]     # not twice when it is one of its threads
-    # one link a row, the source that best supports the claim: the event's own link, or its one thread; the note on the
-    # events page carries the rest (owner, 5 Dec 2026). The one exception is a list by profession (the 18.7 rebalance).
-    if not (ls and all(x[3] in PROF for x in ls)):
-        if e.get('link'): ls = [x for x in ls if tid(x[1]) == tid(e['link'])][:1]
-        elif len(ls) > 1: sys.exit(f'event with several threads and no link of its own: {e["marker"]}')
+    """an event's row: its version, date and title, and the icon that opens its note on the events page, the page icon a
+    version's row has (owner, 6 Dec 2026: an event's row went to one of its sources, a thread, a site, a saved page or a
+    line of notes, and not always one its note named, nor the place a version page's list of events goes; the note now
+    names every source, and every way to an event goes to its note)"""
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
     # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
     # patch), linking that version's page; empty for events no one patch brought
@@ -459,34 +450,19 @@ def event_row(e):
     # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
     rl = row_link('ev-' + ev_slug(e['marker']), 'this event: ' + esc(e['marker']), event=True)
-    def what(u):
-        return (f'the note in {u[2:].split(".html")[0].split("#")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u
-                else 'the saved page' if 'web.archive.org' in u else 'the article' if re.match('t/A', u)
-                else 'the thread' if (u.startswith('t/') or 'forum' in u) else u.split('/')[2].removeprefix('www.'))
-    if len(ls) == 1:       # the same kind of icon as a version's opened notes (owner, 1 Dec 2026: not an underline)
-        u = ls[0][1]
-        return li + (f'{when}<span class="title">{title}</span>{rl}<a class="popout" href="{esc(ls[0][1])}" title="Open {what(u)}" '
-                     f'aria-label="Open {what(u)}: {title}">{link_icon(u)}</a></li>')
-    if not ls:
-        return li + f'{when}<span class="title">{title}</span>{rl}</li>'
-    # the event's own link beside its threads (over-equipping: the line in 14.2.1's notes) goes first, named for what it
-    # opens, with no post count; the summary counts threads only (owner, 3 Dec 2026: it showed as an empty "· 0 posts")
-    own = [x for x in ls if not x[0]]
-    ls = own + [x for x in ls if x[0]]
-    # a list by profession shows every profession, the ones with no thread too (owner, 2 Dec 2026)
-    # "The note in 14.2.1", "The thread"...; a site's own address stays as written (code review of #6: "Ao-universe.com")
-    def label(u): w = what(u); return w[0].upper() + w[1:] if w.startswith('the ') else w
-    item = lambda x: ('<li>' + (f'<span class="why">{esc(x[3])}:</span> ' if x[3] else '')
-                      + (f'<a href="{esc(x[1])}">{esc(label(x[1]))}</a></li>' if not x[0] else
-                         f'<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">· {x[2]} post{"" if str(x[2]) == "1" else "s"}</span></li>'))
-    rows_ = [item(x) for x in ls]
-    if all(x[3] in PROF for x in ls):
-        rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
-                                         for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
-    # the summary counts the threads listed (owner, 5 Dec 2026: "11 threads", the rebalance's list being the only one)
-    summ = f'{len(ls)} thread{"" if len(ls) == 1 else "s"}'
-    return (li + f'<details><summary>{when}<span class="title">{title}</span>{rl}<span class="why">{esc(summ)}</span></summary>'
-            f'<ul class="ev-links">{"".join(rows_)}</ul></details></li>')
+    return li + (f'{when}<span class="title">{title}</span>{rl}<a class="popout" href="events.html#{ev_slug(e["marker"])}" '
+                 f'title="Open the event\'s note" aria-label="Open the event\'s note: {title}">{PAGE_ICON}</a></li>')
+def prof_list(e):
+    """an event's threads by profession (the 18.7 rebalance), every profession listed, the ones with no thread too
+    (owner, 2 Dec 2026): in the event's note on the events page since 6 Dec 2026, no longer a list on its timeline row"""
+    ls = [[x[0], _own(x[1], 0) or x[1], x[2], x[3]] for x in EVENT_LINKS.get(e['marker'], [])]
+    if not (ls and all(x[3] in PROF for x in ls)): return ''
+    item = lambda x: (f'<li><span class="why">{esc(x[3])}:</span> <a href="{esc(x[1])}">{esc(x[0])}</a> '
+                      f'<span class="why">· {x[2]} post{"" if str(x[2]) == "1" else "s"}</span></li>')
+    rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
+                                     for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
+    return f'<p>{esc(PROF_LEAD)}</p><ul class="ev-links">{"".join(rows_)}</ul>'
+PROF_LEAD = "Each profession's forum thread on the changes:"
 rows, year = [], None
 # events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
 for e in EV_AFTER.get('', []):
@@ -773,7 +749,7 @@ ev_html = ''.join(
     # back to the version page that lists it, the one live at the time (owner, 5 Dec 2026)
     + (f' · <a href="v/{esc(EV_VER[e["marker"]])}.html">{esc(EV_VER[e["marker"]])}</a>' if e['marker'] in EV_VER else '')
     + f'</span>{esc(e["marker"])}</h2>'
-    f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link(e), esc(EV_SRC.get(e["marker"], "")))}</p></section>'
+    f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link(e), esc(EV_SRC.get(e["marker"], "")))}</p>{prof_list(e)}</section>'
     for e in sorted(events, key=lambda e: e['date']))   # each section's id is its event's own name, as on the timeline, so a
     # shared link keeps its event when others are added (code review of #6: the ids were e1, e2... by place)
 open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').write(

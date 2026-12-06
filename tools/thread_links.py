@@ -342,8 +342,10 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
     foot = part + src
     # the bar above the first post, where the forum had "Thread Tools · Display Modes": the versions it is about on
     # the timeline (owner, 2 Dec 2026); the title only in the breadcrumbs and in the posts' own titles, as on the forum
-    # and the events it is about, linked to their place on the timeline (owner, 2 Dec 2026)
-    evs = ' · '.join(f'<a href="../index.html#ev-{ev_slug(m)}">{esc(m)}</a>' for m in EVENT_OF.get(key, []))
+    # and the events it is about (owner, 2 Dec 2026)
+    # an event to its note on the events page, as a version goes to its page: the note says why the thread matters
+    # (owner, 6 Dec 2026; it went to the event's row on the timeline)
+    evs = ' · '.join(f'<a href="../events.html#{ev_slug(m)}">{esc(m)}</a>' for m in EVENT_OF.get(key, []))
     on = ' · '.join(x for x in (vs, evs) if x)
     bar = f'<div class="thead smallfont tf-bar">On the timeline: {on}</div>' if on else ''
     foot = f'<p class="smallfont tf-source">{foot}</p>' if foot else ''
