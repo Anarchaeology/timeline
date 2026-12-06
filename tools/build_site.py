@@ -199,11 +199,20 @@ for v, sets in P.CLEAN.items():
         # the set's words in order, the scraped lines (less their list marks, with the accepted corrections) against
         # the cleaned lines: a sentence's end that moved to the line before (11.1's 1/26) still lines up
         raw = P.J[v]['notes'][si - 1]['text'].split('\n')
-        want, where = [], []
+        want, where, start = [], [], {}
         for k, l in enumerate(raw):
-            t = re.sub(r'^\s*' + P.MARK.pattern, '', l.strip())
-            for b, a in CORR.get((v, f'{si}/{k + 1}'), []): t = t.replace(b, a)
-            w = _words(t); want += w; where += [f'{si}/{k + 1}'] * len(w)
+            w = _words(re.sub(r'^\s*' + P.MARK.pattern, '', l.strip()))
+            start[f'{si}/{k + 1}'] = len(want); want += w; where += [f'{si}/{k + 1}'] * len(w)
+        # a correction, word for word, from its line on (its words may run on into a line joined to it, and the cleaned
+        # file writes links and bold its own way, so it is matched as words, not as text)
+        # (from the set's end back, so a fix that changes the number of words doesn't move the lines before it)
+        for (cv, cl), fixes in sorted(((k, f) for k, f in CORR.items() if k[0] == v and k[1].startswith(f'{si}/')),
+                                      key=lambda kf: -start.get(kf[0][1].split('.')[0], 0)):
+            for b, a in fixes:
+                bw, aw, s0 = _words(b), _words(a), start.get(cl.split('.')[0], 0)
+                k = next((i for i in range(s0, len(want) - len(bw) + 1) if want[i:i + len(bw)] == bw), None)
+                if k is None or not bw: _bad.append(f'{v} {cl}: correction "{b}" not found in the scraped words'); continue
+                want[k:k + len(bw)] = aw; where[k:k + len(bw)] = [where[k]] * len(aw)
         got = [x for r in C['rows'] for x in _words(r['text'].replace('\\*', ' '))]
         if got != want:
             k = next((i for i, (x, y) in enumerate(zip(got, want)) if x != y), min(len(got), len(want)))

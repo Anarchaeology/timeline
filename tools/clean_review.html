@@ -28,7 +28,7 @@ kbd{font:11px monospace;border:1px solid #ccc;border-radius:3px;padding:0 3px;ba
  <label>Show <select id="show"><option value="all">all</option><option value="todo">not decided yet</option><option value="line">plain lines</option><option value="typo">typos</option><option value="stars">stars</option></select></label>
  <button class="main" id="export">Save decisions file</button><button id="importb">Load decisions file</button><input type="file" id="importf" hidden>
 </header>
-<main><p class="help">Each item shows the line in its place (yellow) with the lines around it. Pick an answer; the suggested one is marked.
+<main><p class="help">Each item shows the line in its place (yellow, marked ? where its kind is the question) with the lines around it (• bullet, ¶ paragraph, H heading). Pick an answer; the suggested one is marked.
 Your choices save in this browser as you go; "Save decisions file" writes them to a file to give back. <kbd>j</kbd>/<kbd>k</kbd> next/previous ·
 <kbd>1</kbd>–<kbd>3</kbd> pick an answer · <kbd>enter</kbd> take the suggestion and move on.</p><div id="list"></div></main>
 <div id="toast"></div>
@@ -44,7 +44,7 @@ const OPTS={line:[['-','a change (bullet)'],['p','a paragraph'],['h','a heading'
 let cur=null;
 function card(it){
   const pick=S[it.key];
-  const ctx=it.ctx.map(c=>`<div class="${c.me?'me':''}"><span class="k">${c.kind==='h'?'H':c.kind==='p'?'¶':'•'}</span>${it.type==='typo'&&c.me?typoText(c.text,it):md(c.text)}</div>`).join('');
+  const ctx=it.ctx.map(c=>`<div class="${c.me?'me':''}"><span class="k">${c.me&&it.type==='line'?'?':c.kind==='h'?'H':c.kind==='p'?'¶':'•'}</span>${it.type==='typo'&&c.me?typoText(c.text,it):md(c.text)}</div>`).join('');
   const q=it.type==='typo'?`Typo (${esc(it.q||'')}): <del>${esc(it.before)}</del> → <ins>${esc(it.after)}</ins>${it.missing?' <span class="warn">(the text has changed since: check)</span>':''}`:esc(it.q);
   return `<div class="item${pick?' done':''}" id="i-${CSS.escape(it.key)}" data-key="${esc(it.key)}">
    <div class="top"><b>${esc(it.v)}</b><span>line ${esc(it.line)}</span><a href="../docs/v/${esc(it.v)}.html#${esc(it.line)}" target="_blank">open page</a></div>

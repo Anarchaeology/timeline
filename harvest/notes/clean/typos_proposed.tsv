@@ -1,213 +1,213 @@
 version	line	before	after	reason	decision
-11.1	1/2	when you where off-line	when you were off-line	wrong word	
-11.1	1/12	channels for all side,	channels for all sides,	misspelling	
-11.3	1/3	maximum has increase.	maximum has increased.	misspelling	
-11.3	1/4	can be increase each level	can be increased each level	misspelling	
-11.3	1/13	Retreive items missions	Retrieve items missions	misspelling	
-11.3	1/41	All else is since last scan	All else since last scan	extra word	
-11.3	1/49	client loosing track	client losing track	misspelling	
-11.3	1/50	if you where healed	if you were healed	wrong word	
-11.3	1/58	mean you gun would	mean your gun would	wrong word	
-11.3	1/62	you tried to changed to	you tried to change to	misspelling	
-11.3	1/78	They are found I "/teamhelp"	They are found in "/teamhelp"	wrong word	
-11.3	1/102	trying to stack to items	trying to stack two items	wrong word	
-11.3	1/105	easy inter continental communication	easy intercontinental communication	split word	
-11.3	1/111	More feed back in the client	More feedback in the client	split word	
-11.3	1/115	during an full-auto	during a full-auto	wrong word	
-11.5.2	1/3	Fixed entrence and exit doors	Fixed entrance and exit doors	misspelling	
-11.5.10	1/3	Improved NPC behavour	Improved NPC behaviour	misspelling	
-11.5.11	1/2	without them beeing able	without them being able	misspelling	
-12.1	1/1	print new copys of the cd	print new copies of the cd	misspelling	
-12.1.3	1/2	while they where fighting	while they were fighting	wrong word	
-12.2	1/1	green skin artifact experience by users	green skin artifact experienced by users	misspelling	
-12.3	1/12	should now displayed correctly	should now be displayed correctly	missing word	
-12.5	1/43	after you're leave/join	after you leave/join	wrong word	
-12.5	1/47	will longer show	will no longer show	missing word	
-12.5.5	1/3	gas supression areas	gas suppression areas	misspelling	
-12.6	1/57	available in all playfield.	available in all playfields.	misspelling	
-12.6.2	1/3	players from login in	players from logging in	misspelling	
-12.7	1/1	We belive we have fixed	We believe we have fixed	misspelling	
-12.7.1	1/1	the extremly good stats	the extremely good stats	misspelling	
-12.8	1/4	through missions(Mission Blitzing)	through missions (Mission Blitzing)	run together	
-12.8	1/28	Mind-Numb Pets.You can	Mind-Numb Pets. You can	run together	
-12.8	1/41	do not crossover into indoor areas	do not cross over into indoor areas	run together	
-12.8	1/73	not jus QL 100 items	not just QL 100 items	misspelling	
-12.8	1/78	which where designed	which were designed	wrong word	
-12.8.2	1/5	Fixed a memoryleak in the client	Fixed a memory leak in the client	run together	
-12.9	1/13	re-arrange it self!	re-arrange itself!	split word	
-13.0	1/5	Previously you where unable	Previously you were unable	wrong word	
-13.0	1/16	None of the team member can be	None of the team members can be	misspelling	
-13.0	1/52	you get will receive	you will receive	extra word	
-13.0	1/67	If target is of not from the same side	If target is not from the same side	extra word	
-13.0	1/89	from executing n hostile nano	from executing a hostile nano	wrong word	
-13.2.3	1/2	the feedback you recive	the feedback you receive	misspelling	
-13.4	1/9	that were in accessible	that were inaccessible	split word	
-13.8	1/10	after they where opened	after they were opened	wrong word	
-14.0	1/26	in Newland that where misplaced	in Newland that were misplaced	wrong word	
-14.0	1/64	This to prevent players	This is to prevent players	missing word	
-14.2.1	1/29	servers that some times lead to timeouts	servers that sometimes lead to timeouts	split word	
-14.2.1	1/48	has been twinked	has been tweaked	wrong word	
-14.2.1	1/119	They where never meant	They were never meant	wrong word	
-14.4.2	1/45	you will not as many monsters	you will not see as many monsters	missing word	
-14.4.2	1/80	and where only giving you nano	and were only giving you nano	wrong word	
-14.4.2	1/111	used every 30secs or so	used every 30 secs or so	run together	
-14.4.2	1/118	single area-affect version	single area-effect version	wrong word	
-14.4.2	1/122	These come on two types	These come in two types	wrong word	
-14.4.3	1/1	more IP then you actually had	more IP than you actually had	wrong word	
-14.5	1/10	a less chance off dropping	a less chance of dropping	wrong word	
-14.5	1/15	on all pieces the Living Dragon armor	on all pieces of the Living Dragon armor	missing word	
-14.6	1/27	improved trough trade skills	improved through trade skills	misspelling	
-14.6	1/59	harder then intended	harder than intended	wrong word	
-14.6	1/74	rather then unknown damage	rather than unknown damage	wrong word	
-14.6	1/86	still be inferior the old Shens	still be inferior to the old Shens	missing word	
-14.6	1/116	did not resolve in a higher frame-rate	did not result in a higher frame-rate	wrong word	
-14.6	1/150	Fixer a range problem	Fixed a range problem	misspelling	
-14.7.1	1/61	cast on you pet	cast on your pet	wrong word	
-14.7.1	1/68	Added a two new hostile nanos	Added two new hostile nanos	extra word	
-14.7.8	1/41	while you character is offline	while your character is offline	wrong word	
-14.8	1/50	more powerful that Divest	more powerful than Divest	wrong word	
-14.8	1/67	if you try escape by running	if you try to escape by running	missing word	
-14.8.2	1/11	in a a 75%	in a 75%	doubled word	
-14.9	1/1	discovered ob Rubi-Ka	discovered on Rubi-Ka	wrong word	
-14.9	1/20	by the authoroties	by the authorities	misspelling	
-15.0.1	1/24	select you pets	select your pets	wrong word	
-15.0.1	1/26	muted separatly	muted separately	misspelling	
-15.0.1	1/76	under he Option/Environment	under the Option/Environment	wrong word	
-15.0.8	1/8	start earning Shadowknolwedge	start earning Shadowknowledge	misspelling	
-15.2	1/28	a stash of a very sought after	a stash of very sought after	extra word	
-15.2	1/32	will not liven up	will now liven up	wrong word	
-15.2	1/54	to fond some	to find some	wrong word	
-15.2	1/76	will not correctly be given	will now correctly be given	wrong word	
-15.4.1	1/8	no longer involved the quest	no longer involved in the quest	missing word	
-15.5	1/8	if you try execute	if you try to execute	missing word	
-15.5	1/9	the items you try give him	the items you try to give him	missing word	
-15.5.4	1/50	SHIFT+lefclick	SHIFT+leftclick	misspelling	
-15.5.4	1/63	cut/past between	cut/paste between	misspelling	
-15.5.5	1/27	no longer try run away	no longer try to run away	missing word	
-15.6.4	1/8	if you try deposit more	if you try to deposit more	missing word	
-15.6.6	1/3	an informative error messages	an informative error message	wrong word	
-15.6.6	1/14	he would try camp some	he would try to camp some	missing word	
-15.7	1/73	programs where running	programs were running	wrong word	
-15.8.3	1/12	enter then Rookie	enter the Rookie	wrong word	
-15.8.3	1/18	rather then healing	rather than healing	wrong word	
-15.9	1/20	will effect the percentage	will affect the percentage	wrong word	
-15.9.5	1/14	player elligable for	player eligible for	misspelling	
-15.9.5	1/17	which items your purchasing	which items you're purchasing	wrong word	
-15.9.5	1/17	screenshots of the item of the items	screenshots of the items	doubled word	
-16.0	1/61	rather then the recipient	rather than the recipient	wrong word	
-16.2	1/28	rather then only	rather than only	wrong word	
-16.2.6	1/6	when when logging in	when logging in	doubled word	
-16.2.8	1/1	more then one version	more than one version	wrong word	
-16.3	1/17	be minismised via	be minimised via	misspelling	
-16.3	1/28	for completeing a mission	for completing a mission	misspelling	
-16.3.2	1/8	Fixed the reseting of	Fixed the resetting of	misspelling	
-16.3.3	1/6	Modfied cash	Modified cash	misspelling	
-16.3.3	1/8	leaks that apppeared	leaks that appeared	misspelling	
-16.3.4	1/1	will be availble when	will be available when	misspelling	
-16.4	1/8	(F10- Enviornment -	(F10- Environment -	misspelling	
-17.0	1/6	[Research Systen]	[Research System]	misspelling	
-17.0.4	1/5	no longer effect the	no longer affect the	wrong word	
-17.0.4	1/6	no longer effect the	no longer affect the	wrong word	
-17.0.4	1/7	no longer effect the	no longer affect the	wrong word	
-17.1	1/8	Battlestation Geometery	Battlestation Geometry	misspelling	
-17.1	1/58	for easer reading	for easier reading	misspelling	
-17.1	1/60	would some times give	would sometimes give	split word	
-17.1.2	1/28	rather then players	rather than players	wrong word	
-17.2	1/33	reduced to 2sec.	reduced to 2 sec.	run together	
-17.2	1/48	Grid amour face	Grid armour face	misspelling	
-17.2	1/48	should no longer showing	should no longer be showing	missing word	
-17.3	1/57	comes inand out	comes in and out	run together	
-17.4	1/38	rather then intelligence	rather than intelligence	wrong word	
-17.5	1/40	rather then left click	rather than left click	wrong word	
-17.5	1/64	so there is now way	so there is no way	wrong word	
-17.6	1/13	not being effected by	not being affected by	wrong word	
-17.6	1/32	rather then an augmented	rather than an augmented	wrong word	
-17.7	1/11	vendor in Borelais	vendor in Borealis	misspelling (in a name)	
-17.7	1/28	rather then the target	rather than the target	wrong word	
-17.7	1/41	can both be upload correctly	can both be uploaded correctly	wrong word	
-17.7	1/52	possible to used ranged	possible to use ranged	wrong word	
-17.8	1/9	There are seperate	There are separate	misspelling	
-17.8	1/12	Annhilator	Annihilator	misspelling (in a name)	
-17.8	1/17	Bureaucreat:	Bureaucrat:	misspelling (in a name)	
-17.8	1/21	Meta-Physcist:	Meta-Physicist:	misspelling (in a name)	
-17.8	1/31	will not be effected by	will not be affected by	wrong word	
-17.8	1/44	same targte will	same target will	misspelling	
-17.8	1/44	result in recieving no	result in receiving no	misspelling	
-17.8	1/95	as you already running	as you are already running	missing word	
-17.8	1/103	typos and gramatical errors	typos and grammatical errors	misspelling	
-17.8	1/103	item descriprions	item descriptions	misspelling	
-17.8	1/112	occasionally not recieve	occasionally not receive	misspelling	
-17.8	1/119	Others players runspeed	Other players runspeed	wrong word	
-17.8.2	1/3	abilities effecting duel	abilities affecting duel	wrong word	
-17.9	1/9	New items avalailable	New items available	misspelling	
-17.9	1/16	completed the exitsing parts	completed the existing parts	misspelling	
-17.9	1/17	Dust Bridage Questline	Dust Brigade Questline	misspelling (in a name)	
-17.9	1/17	new quest extention	new quest extension	misspelling	
-17.9	1/24	professions have recieved	professions have received	misspelling	
-17.10.2	1/12	Corrected drop tables some unique	Corrected drop tables of some unique	missing word	
-18.0	1/10	caught in the the strike	caught in the strike	doubled word	
-18.0	1/14	Unpolluted Crytals	Unpolluted Crystals	misspelling (in a name)	
-18.0.2	1/2	new powerfull items	new powerful items	misspelling	
-18.0.4	1/5	Standing the the	Standing in the	wrong word	
-18.0.4	1/5	more painfull.	more painful.	misspelling	
-18.1	1/7	resetable. Reseting this	resettable. Resetting this	misspelling	
-18.1	1/36	out of coccoons	out of cocoons	misspelling	
-18.1.2	1/17	used independantly	used independently	misspelling	
-18.3	1/11	period (2days)	period (2 days)	run together	
-18.3.1	1/11	added to luxurary orbital	added to luxury orbital	misspelling	
-18.3.4	1/4	hit multple times	hit multiple times	misspelling	
-18.3.11	1/2	new birthday buidling	new birthday building	misspelling	
-18.3.11	1/5	beginning for the level range	beginning of the level range	wrong word	
-18.3.11	1/10	AOE's will longer benefit	AOE's will no longer benefit	missing word	
-18.3.12	1/9	Tool has should no longer	Tool should no longer	extra word	
-18.3.13	1/7	should now resove correctly	should now resolve correctly	misspelling	
-18.3.14	1/2	A bevvy of new	A bevy of new	misspelling	
-18.4	1/21	separate skilllock timer	separate skill-lock timer	misspelling	
-18.4.4	1/3	Over-Equiped items	Over-Equipped items	misspelling	
-18.4.4	1/4	icon shinyness	icon shininess	misspelling	
-18.4.6	1/19	when you not meet	when you do not meet	missing word	
-18.4.6	1/24	jump and the wrong time	jump at the wrong time	wrong word	
-18.4.8	1/47	Inferface for /help	Interface for /help	misspelling	
-18.4.11	1/6	Foreman's Grafitti:	Foreman's Graffiti:	misspelling (in a name)	
-18.4.15	1/8	boost it's damage	boost its damage	wrong word	
-18.4.15	1/22	all all garden key	all garden key	doubled word	
-18.5	1/33	already PvV flagged player	already PvP flagged player	misspelling	
-18.5	1/34	it's duration	its duration	wrong word	
-18.5	1/61	will now correcty display	will now correctly display	misspelling	
-18.5	1/75	as it's location	as its location	wrong word	
-18.5.2	1/17	the right QL on in the market	the right QL in the market	extra word	
-18.5.2	1/42	removed the of Night Vision effect	removed the Night Vision effect	extra word	
-18.5.2	1/59	hitting ALF+F4 twice	hitting ALT+F4 twice	misspelling	
-18.6.2	1/8	drop ICE and and has	drop ICE and has	doubled word	
-18.6.8	1/8	figure out its a lost cause	figure out it's a lost cause	wrong word	
-18.6.14	1/5	has ben added	has been added	misspelling	
-18.7	1/28	a defensive stat that and not a melee special	a defensive stat and not a melee special	extra word	
-18.7	1/58	a new mission to new help players get there	a new mission to help new players get there	wrong word	
-18.7	1/59	now has now a new mission	now has a new mission	doubled word	
-18.7	1/72	A vendor had been added	A vendor has been added	wrong word	
-18.7	1/124	Meta-- - - Physicist	Meta-Physicist	split word	
-18.7	1/150	Increased damaged, increased chance	Increased damage, increased chance	misspelling	
-18.7	1/183	Increased damaged, reduced execution	Increased damage, reduced execution	misspelling	
-18.7	1/208	does aggo a player	does aggro a player	misspelling	
-18.7	1/219	can be cast a lower levels	can be cast at lower levels	wrong word	
-18.7	1/264	has an 80 chance	has an 80% chance	missing word	
-18.7	1/293	should now target's Sneak Attack skill	should now increase the target's Sneak Attack skill	missing word	
-18.7	1/300	bio metamor skile	bio metamor skill	misspelling	
-18.7	1/302	new AAO buff nano program increases	new AAO buff nano program that increases	missing word	
-18.7	1/317	It will increases your	It will increase your	wrong word	
-18.7	1/317	It will decreases your	It will decrease your	wrong word	
-18.7	1/340	psychic slkill	psychic skill	misspelling	
-18.7	1/341	psychic slkill	psychic skill	misspelling	
-18.7	1/376	had it's minimum damage	had its minimum damage	wrong word	
-18.7	1/395	new AAD buff nano program increases	new AAD buff nano program that increases	missing word	
-18.7	1/416	Added a lover level version	Added a lower level version	wrong word	
-18.7	1/417	The lowestdamage to nano value	The lowest damage to nano value	run together	
-18.7	1/417	These nano prorgams will	These nano programs will	misspelling	
-18.7	1/440	2 aand 4 minute cooldowns	2 and 4 minute cooldowns	misspelling	
-18.7	1/479	Ranemd to	Renamed to	misspelling	
-18.7	1/596	Unopened Letter Letter	Unopened Letter	doubled word	
-18.7.2	1/9	without Specailization 2	without Specialization 2	misspelling	
-18.7.2	1/13	requirements added Nano Technician cyberdecks	requirements added to Nano Technician cyberdecks	missing word	
-18.8	1/3	an issue that cause lighting	an issue that caused lighting	wrong word	
-18.8.11	1/8	a versino of	a version of	misspelling	
-18.8.18	1/4	previously-depreicated	previously-deprecated	misspelling	
+11.1	1/2	when you where off-line	when you were off-line	wrong word	accepted
+11.1	1/12	channels for all side,	channels for all sides,	misspelling	accepted
+11.3	1/3	maximum has increase.	maximum has increased.	misspelling	accepted
+11.3	1/4	can be increase each level	can be increased each level	misspelling	accepted
+11.3	1/13	Retreive items missions	Retrieve items missions	misspelling	accepted
+11.3	1/41	All else is since last scan	All else since last scan	extra word	accepted
+11.3	1/49	client loosing track	client losing track	misspelling	accepted
+11.3	1/50	if you where healed	if you were healed	wrong word	accepted
+11.3	1/58	mean you gun would	mean your gun would	wrong word	accepted
+11.3	1/62	you tried to changed to	you tried to change to	misspelling	accepted
+11.3	1/78	They are found I "/teamhelp"	They are found in "/teamhelp"	wrong word	accepted
+11.3	1/102	trying to stack to items	trying to stack two items	wrong word	accepted
+11.3	1/105	easy inter continental communication	easy intercontinental communication	split word	accepted
+11.3	1/111	More feed back in the client	More feedback in the client	split word	accepted
+11.3	1/115	during an full-auto	during a full-auto	wrong word	accepted
+11.5.2	1/3	Fixed entrence and exit doors	Fixed entrance and exit doors	misspelling	accepted
+11.5.10	1/3	Improved NPC behavour	Improved NPC behaviour	misspelling	accepted
+11.5.11	1/2	without them beeing able	without them being able	misspelling	accepted
+12.1	1/1	print new copys of the cd	print new copies of the cd	misspelling	accepted
+12.1.3	1/2	while they where fighting	while they were fighting	wrong word	accepted
+12.2	1/1	green skin artifact experience by users	green skin artifact experienced by users	misspelling	accepted
+12.3	1/12	should now displayed correctly	should now be displayed correctly	missing word	accepted
+12.5	1/43	after you're leave/join	after you leave/join	wrong word	accepted
+12.5	1/47	will longer show	will no longer show	missing word	accepted
+12.5.5	1/3	gas supression areas	gas suppression areas	misspelling	accepted
+12.6	1/57	available in all playfield.	available in all playfields.	misspelling	accepted
+12.6.2	1/3	players from login in	players from logging in	misspelling	accepted
+12.7	1/1	We belive we have fixed	We believe we have fixed	misspelling	accepted
+12.7.1	1/1	the extremly good stats	the extremely good stats	misspelling	accepted
+12.8	1/4	through missions(Mission Blitzing)	through missions (Mission Blitzing)	run together	accepted
+12.8	1/28	Mind-Numb Pets.You can	Mind-Numb Pets. You can	run together	accepted
+12.8	1/41	do not crossover into indoor areas	do not cross over into indoor areas	run together	accepted
+12.8	1/73	not jus QL 100 items	not just QL 100 items	misspelling	accepted
+12.8	1/78	which where designed	which were designed	wrong word	accepted
+12.8.2	1/5	Fixed a memoryleak in the client	Fixed a memory leak in the client	run together	accepted
+12.9	1/13	re-arrange it self!	re-arrange itself!	split word	accepted
+13.0	1/5	Previously you where unable	Previously you were unable	wrong word	accepted
+13.0	1/16	None of the team member can be	None of the team members can be	misspelling	accepted
+13.0	1/52	you get will receive	you will receive	extra word	accepted
+13.0	1/67	If target is of not from the same side	If target is not from the same side	extra word	accepted
+13.0	1/89	from executing n hostile nano	from executing a hostile nano	wrong word	accepted
+13.2.3	1/2	the feedback you recive	the feedback you receive	misspelling	accepted
+13.4	1/9	that were in accessible	that were inaccessible	split word	accepted
+13.8	1/10	after they where opened	after they were opened	wrong word	accepted
+14.0	1/26	in Newland that where misplaced	in Newland that were misplaced	wrong word	accepted
+14.0	1/64	This to prevent players	This is to prevent players	missing word	accepted
+14.2.1	1/29	servers that some times lead to timeouts	servers that sometimes lead to timeouts	split word	accepted
+14.2.1	1/48	has been twinked	has been tweaked	wrong word	accepted
+14.2.1	1/119	They where never meant	They were never meant	wrong word	accepted
+14.4.2	1/45	you will not as many monsters	you will not see as many monsters	missing word	accepted
+14.4.2	1/80	and where only giving you nano	and were only giving you nano	wrong word	accepted
+14.4.2	1/111	used every 30secs or so	used every 30 secs or so	run together	accepted
+14.4.2	1/118	single area-affect version	single area-effect version	wrong word	accepted
+14.4.2	1/122	These come on two types	These come in two types	wrong word	accepted
+14.4.3	1/1	more IP then you actually had	more IP than you actually had	wrong word	accepted
+14.5	1/10	a less chance off dropping	a less chance of dropping	wrong word	accepted
+14.5	1/15	on all pieces the Living Dragon armor	on all pieces of the Living Dragon armor	missing word	accepted
+14.6	1/27	improved trough trade skills	improved through trade skills	misspelling	accepted
+14.6	1/59	harder then intended	harder than intended	wrong word	accepted
+14.6	1/74	rather then unknown damage	rather than unknown damage	wrong word	accepted
+14.6	1/86	still be inferior the old Shens	still be inferior to the old Shens	missing word	accepted
+14.6	1/116	did not resolve in a higher frame-rate	did not result in a higher frame-rate	wrong word	accepted
+14.6	1/150	Fixer a range problem	Fixed a range problem	misspelling	accepted
+14.7.1	1/61	cast on you pet	cast on your pet	wrong word	accepted
+14.7.1	1/68	Added a two new hostile nanos	Added two new hostile nanos	extra word	accepted
+14.7.8	1/41	while you character is offline	while your character is offline	wrong word	accepted
+14.8	1/50	more powerful that Divest	more powerful than Divest	wrong word	accepted
+14.8	1/67	if you try escape by running	if you try to escape by running	missing word	accepted
+14.8.2	1/11	in a a 75%	in a 75%	doubled word	accepted
+14.9	1/1	discovered ob Rubi-Ka	discovered on Rubi-Ka	wrong word	accepted
+14.9	1/20	by the authoroties	by the authorities	misspelling	accepted
+15.0.1	1/24	select you pets	select your pets	wrong word	accepted
+15.0.1	1/26	muted separatly	muted separately	misspelling	accepted
+15.0.1	1/76	under he Option/Environment	under the Option/Environment	wrong word	accepted
+15.0.8	1/8	start earning Shadowknolwedge	start earning Shadowknowledge	misspelling	accepted
+15.2	1/28	a stash of a very sought after	a stash of very sought after	extra word	accepted
+15.2	1/32	will not liven up	will now liven up	wrong word	accepted
+15.2	1/54	to fond some	to find some	wrong word	accepted
+15.2	1/76	will not correctly be given	will now correctly be given	wrong word	accepted
+15.4.1	1/8	no longer involved the quest	no longer involved in the quest	missing word	accepted
+15.5	1/8	if you try execute	if you try to execute	missing word	accepted
+15.5	1/9	the items you try give him	the items you try to give him	missing word	accepted
+15.5.4	1/50	SHIFT+lefclick	SHIFT+leftclick	misspelling	accepted
+15.5.4	1/63	cut/past between	cut/paste between	misspelling	accepted
+15.5.5	1/27	no longer try run away	no longer try to run away	missing word	accepted
+15.6.4	1/8	if you try deposit more	if you try to deposit more	missing word	accepted
+15.6.6	1/3	an informative error messages	an informative error message	wrong word	accepted
+15.6.6	1/14	he would try camp some	he would try to camp some	missing word	accepted
+15.7	1/73	programs where running	programs were running	wrong word	accepted
+15.8.3	1/12	enter then Rookie	enter the Rookie	wrong word	accepted
+15.8.3	1/18	rather then healing	rather than healing	wrong word	accepted
+15.9	1/20	will effect the percentage	will affect the percentage	wrong word	accepted
+15.9.5	1/14	player elligable for	player eligible for	misspelling	accepted
+15.9.5	1/17	which items your purchasing	which items you're purchasing	wrong word	accepted
+15.9.5	1/17	screenshots of the item of the items	screenshots of the items	doubled word	accepted
+16.0	1/61	rather then the recipient	rather than the recipient	wrong word	accepted
+16.2	1/28	rather then only	rather than only	wrong word	accepted
+16.2.6	1/6	when when logging in	when logging in	doubled word	accepted
+16.2.8	1/1	more then one version	more than one version	wrong word	accepted
+16.3	1/17	be minismised via	be minimised via	misspelling	accepted
+16.3	1/28	for completeing a mission	for completing a mission	misspelling	accepted
+16.3.2	1/8	Fixed the reseting of	Fixed the resetting of	misspelling	accepted
+16.3.3	1/6	Modfied cash	Modified cash	misspelling	accepted
+16.3.3	1/8	leaks that apppeared	leaks that appeared	misspelling	accepted
+16.3.4	1/1	will be availble when	will be available when	misspelling	accepted
+16.4	1/8	(F10- Enviornment -	(F10- Environment -	misspelling	accepted
+17.0	1/6	[Research Systen]	[Research System]	misspelling	accepted
+17.0.4	1/5	no longer effect the	no longer affect the	wrong word	accepted
+17.0.4	1/6	no longer effect the	no longer affect the	wrong word	accepted
+17.0.4	1/7	no longer effect the	no longer affect the	wrong word	accepted
+17.1	1/8	Battlestation Geometery	Battlestation Geometry	misspelling	accepted
+17.1	1/58	for easer reading	for easier reading	misspelling	accepted
+17.1	1/60	would some times give	would sometimes give	split word	accepted
+17.1.2	1/28	rather then players	rather than players	wrong word	accepted
+17.2	1/33	reduced to 2sec.	reduced to 2 sec.	run together	accepted
+17.2	1/48	Grid amour face	Grid armour face	misspelling	accepted
+17.2	1/48	should no longer showing	should no longer be showing	missing word	accepted
+17.3	1/57	comes inand out	comes in and out	run together	accepted
+17.4	1/38	rather then intelligence	rather than intelligence	wrong word	accepted
+17.5	1/40	rather then left click	rather than left click	wrong word	accepted
+17.5	1/64	so there is now way	so there is no way	wrong word	accepted
+17.6	1/13	not being effected by	not being affected by	wrong word	accepted
+17.6	1/32	rather then an augmented	rather than an augmented	wrong word	accepted
+17.7	1/11	vendor in Borelais	vendor in Borealis	misspelling (in a name)	accepted
+17.7	1/28	rather then the target	rather than the target	wrong word	accepted
+17.7	1/41	can both be upload correctly	can both be uploaded correctly	wrong word	accepted
+17.7	1/52	possible to used ranged	possible to use ranged	wrong word	accepted
+17.8	1/9	There are seperate	There are separate	misspelling	accepted
+17.8	1/12	Annhilator	Annihilator	misspelling (in a name)	accepted
+17.8	1/17	Bureaucreat:	Bureaucrat:	misspelling (in a name)	accepted
+17.8	1/21	Meta-Physcist:	Meta-Physicist:	misspelling (in a name)	accepted
+17.8	1/31	will not be effected by	will not be affected by	wrong word	accepted
+17.8	1/44	same targte will	same target will	misspelling	accepted
+17.8	1/44	result in recieving no	result in receiving no	misspelling	accepted
+17.8	1/95	as you already running	as you are already running	missing word	accepted
+17.8	1/103	typos and gramatical errors	typos and grammatical errors	misspelling	accepted
+17.8	1/103	item descriprions	item descriptions	misspelling	accepted
+17.8	1/112	occasionally not recieve	occasionally not receive	misspelling	accepted
+17.8	1/119	Others players runspeed	Other players runspeed	wrong word	accepted
+17.8.2	1/3	abilities effecting duel	abilities affecting duel	wrong word	accepted
+17.9	1/9	New items avalailable	New items available	misspelling	accepted
+17.9	1/16	completed the exitsing parts	completed the existing parts	misspelling	accepted
+17.9	1/17	Dust Bridage Questline	Dust Brigade Questline	misspelling (in a name)	accepted
+17.9	1/17	new quest extention	new quest extension	misspelling	accepted
+17.9	1/24	professions have recieved	professions have received	misspelling	accepted
+17.10.2	1/12	Corrected drop tables some unique	Corrected drop tables of some unique	missing word	accepted
+18.0	1/10	caught in the the strike	caught in the strike	doubled word	accepted
+18.0	1/14	Unpolluted Crytals	Unpolluted Crystals	misspelling (in a name)	accepted
+18.0.2	1/2	new powerfull items	new powerful items	misspelling	accepted
+18.0.4	1/5	Standing the the	Standing in the	wrong word	accepted
+18.0.4	1/5	more painfull.	more painful.	misspelling	accepted
+18.1	1/7	resetable. Reseting this	resettable. Resetting this	misspelling	accepted
+18.1	1/36	out of coccoons	out of cocoons	misspelling	accepted
+18.1.2	1/17	used independantly	used independently	misspelling	accepted
+18.3	1/11	period (2days)	period (2 days)	run together	accepted
+18.3.1	1/11	added to luxurary orbital	added to luxury orbital	misspelling	accepted
+18.3.4	1/4	hit multple times	hit multiple times	misspelling	accepted
+18.3.11	1/2	new birthday buidling	new birthday building	misspelling	accepted
+18.3.11	1/5	beginning for the level range	beginning of the level range	wrong word	accepted
+18.3.11	1/10	AOE's will longer benefit	AOE's will no longer benefit	missing word	accepted
+18.3.12	1/9	Tool has should no longer	Tool should no longer	extra word	accepted
+18.3.13	1/7	should now resove correctly	should now resolve correctly	misspelling	accepted
+18.3.14	1/2	A bevvy of new	A bevy of new	misspelling	accepted
+18.4	1/21	separate skilllock timer	separate skill-lock timer	misspelling	accepted
+18.4.4	1/3	Over-Equiped items	Over-Equipped items	misspelling	accepted
+18.4.4	1/4	icon shinyness	icon shininess	misspelling	accepted
+18.4.6	1/19	when you not meet	when you do not meet	missing word	accepted
+18.4.6	1/24	jump and the wrong time	jump at the wrong time	wrong word	accepted
+18.4.8	1/47	Inferface for /help	Interface for /help	misspelling	accepted
+18.4.11	1/6	Foreman's Grafitti:	Foreman's Graffiti:	misspelling (in a name)	accepted
+18.4.15	1/8	boost it's damage	boost its damage	wrong word	accepted
+18.4.15	1/22	all all garden key	all garden key	doubled word	accepted
+18.5	1/33	already PvV flagged player	already PvP flagged player	misspelling	accepted
+18.5	1/34	it's duration	its duration	wrong word	accepted
+18.5	1/61	will now correcty display	will now correctly display	misspelling	accepted
+18.5	1/75	as it's location	as its location	wrong word	accepted
+18.5.2	1/17	the right QL on in the market	the right QL in the market	extra word	accepted
+18.5.2	1/42	removed the of Night Vision effect	removed the Night Vision effect	extra word	accepted
+18.5.2	1/59	hitting ALF+F4 twice	hitting ALT+F4 twice	misspelling	accepted
+18.6.2	1/8	drop ICE and and has	drop ICE and has	doubled word	accepted
+18.6.8	1/8	figure out its a lost cause	figure out it's a lost cause	wrong word	accepted
+18.6.14	1/5	has ben added	has been added	misspelling	accepted
+18.7	1/28	a defensive stat that and not a melee special	a defensive stat and not a melee special	extra word	accepted
+18.7	1/58	a new mission to new help players get there	a new mission to help new players get there	wrong word	accepted
+18.7	1/59	now has now a new mission	now has a new mission	doubled word	accepted
+18.7	1/72	A vendor had been added	A vendor has been added	wrong word	accepted
+18.7	1/124	Meta-- - - Physicist	Meta-Physicist	split word	accepted
+18.7	1/150	Increased damaged, increased chance	Increased damage, increased chance	misspelling	accepted
+18.7	1/183	Increased damaged, reduced execution	Increased damage, reduced execution	misspelling	accepted
+18.7	1/208	does aggo a player	does aggro a player	misspelling	accepted
+18.7	1/219	can be cast a lower levels	can be cast at lower levels	wrong word	accepted
+18.7	1/264	has an 80 chance	has an 80% chance	missing word	accepted
+18.7	1/293	should now target's Sneak Attack skill	should now increase the target's Sneak Attack skill	missing word	accepted
+18.7	1/300	bio metamor skile	bio metamor skill	misspelling	accepted
+18.7	1/302	new AAO buff nano program increases	new AAO buff nano program that increases	missing word	accepted
+18.7	1/317	It will increases your	It will increase your	wrong word	accepted
+18.7	1/317	It will decreases your	It will decrease your	wrong word	accepted
+18.7	1/340	psychic slkill	psychic skill	misspelling	accepted
+18.7	1/341	psychic slkill	psychic skill	misspelling	accepted
+18.7	1/376	had it's minimum damage	had its minimum damage	wrong word	accepted
+18.7	1/395	new AAD buff nano program increases	new AAD buff nano program that increases	missing word	accepted
+18.7	1/416	Added a lover level version	Added a lower level version	wrong word	accepted
+18.7	1/417	The lowestdamage to nano value	The lowest damage to nano value	run together	accepted
+18.7	1/417	These nano prorgams will	These nano programs will	misspelling	accepted
+18.7	1/440	2 aand 4 minute cooldowns	2 and 4 minute cooldowns	misspelling	accepted
+18.7	1/479	Ranemd to	Renamed to	misspelling	accepted
+18.7	1/596	Unopened Letter Letter	Unopened Letter	doubled word	accepted
+18.7.2	1/9	without Specailization 2	without Specialization 2	misspelling	accepted
+18.7.2	1/13	requirements added Nano Technician cyberdecks	requirements added to Nano Technician cyberdecks	missing word	accepted
+18.8	1/3	an issue that cause lighting	an issue that caused lighting	wrong word	accepted
+18.8.11	1/8	a versino of	a version of	misspelling	accepted
+18.8.18	1/4	previously-depreicated	previously-deprecated	misspelling	accepted
