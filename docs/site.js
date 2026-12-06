@@ -1,5 +1,6 @@
 // The patch notes timeline: filters, search across every note (data/search.json, fetched the first time someone
-// types), and versions opened in place (their notes taken from the version's own page, v/<version>.html).
+// types), and versions and events opened in place (a version's notes taken from its own page, v/<version>.html; an
+// event's note from the events page, events.html).
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const list = $('#timeline');
@@ -167,6 +168,7 @@
   }
   function showOnly(box) {
     const notes = box.querySelector('.notes'), hits = box._hits || [], on = onlyHits && hits.length > 0;
+    if (!notes) return;                        // an event's note: no lines to match
     const near = el => hits.some(h => el === h || el.contains(h) || h.contains(el));
     // a section's heading stays above its matching lines: an h4, or a line followed by a list
     const heading = el => /^H[2-4]$/.test(el.tagName) || (el.tagName === 'P' && el.nextElementSibling && el.nextElementSibling.tagName === 'UL');
@@ -315,10 +317,30 @@
     new ResizeObserver(() => document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px')).observe(ctl);
   if (ctl) document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px');   // at once too, before the first report
 
-  // open a version in place: its notes from its own page
+  // an event's note, from the events page (fetched once, the first time an event opens): its words and sources, under
+  // the row that already shows its date and title. Its links are made for the events page, which sits beside this one:
+  // only an in-page "#" link is sent there (here it would change the timeline's address)
+  let evPage = null;
+  const evDoc = () => evPage || (evPage = fetch('events.html').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => new DOMParser().parseFromString(t, 'text/html')).catch(err => { evPage = null; throw err; }));
+  async function openEvent(li, box) {
+    const slug = li.id.slice(3);
+    box.innerHTML = '<p class="loading">Opening…</p>';
+    try {
+      const sec = (await evDoc()).getElementById(slug);
+      if (!sec) throw new Error('no note');
+      const h = sec.querySelector('h2'); if (h) h.remove();
+      for (const a of sec.querySelectorAll('a[href^="#"]')) a.setAttribute('href', 'events.html' + a.getAttribute('href'));
+      box.innerHTML = `<div class="evnote">${sec.innerHTML}</div>`;
+      box.dataset.loaded = '1';
+    } catch (err) {
+      box.innerHTML = `<p class="loading">Couldn't open the event's note. <a href="events.html#${esc(slug)}">The events page</a></p>`;
+    }
+  }
+  // open a version or an event in place: a version's notes from its own page, an event's note from the events page
   // quiet: reopened by the page (a link, Back, reload), not by the reader, so where the reader is stays as it was
   async function openVersion(li, open, quiet) {
-    const btn = li.querySelector('button.row'), box = li.querySelector('.open'), v = li.dataset.v;
+    const btn = li.querySelector('button[aria-expanded]'), box = li.querySelector('.open'), v = key(li);
     if (!btn) return;                          // a version with no notes of its own has nothing to open (a link named it)
     btn.setAttribute('aria-expanded', open); li.classList.toggle('is-open', open); box.hidden = !open;
     const rl = li.querySelector('.rowlink'); if (rl) rl.tabIndex = open ? 0 : -1;
@@ -327,6 +349,7 @@
     else if (!quiet) goTo(v, btn);
     syncUrl();
     if (!open || box.dataset.loaded) return;
+    if (li.classList.contains('event')) return openEvent(li, box);
     box.innerHTML = '<p class="loading">Opening…</p>';
     try {
       const page = new DOMParser().parseFromString(await (await fetch(`v/${encodeURIComponent(v)}.html`)).text(), 'text/html');
@@ -353,28 +376,23 @@
     }
   }
   list.addEventListener('click', e => {
-    const btn = e.target.closest('button.row');
-    if (btn) { if (!ready) touched = true; openVersion(btn.parentElement, btn.getAttribute('aria-expanded') !== 'true'); return; }
-    // a click into an open version's notes makes it the one the reader is on (the address's #)
-    const li = e.target.closest('.v.is-open');
-    if (li && e.target.closest('.open') && !e.target.closest('a') && here !== li.dataset.v) { goTo(li.dataset.v, e.target); syncUrl(); }
-    // on a screen without a pointer to hover with, a tapped event shows its link icon
-    const ev = e.target.closest('li.event');
-    if (ev && !e.target.closest('a') && matchMedia('(hover: none)').matches) ev.classList.toggle('picked');
+    const btn = e.target.closest('button[aria-expanded]');
+    if (btn) { if (!ready) touched = true; openVersion(btn.closest('li'), btn.getAttribute('aria-expanded') !== 'true'); return; }
+    // a click into an open version's notes (or event's note) makes it the one the reader is on (the address's #)
+    const li = e.target.closest('.v.is-open, .event.is-open');
+    if (li && e.target.closest('.open') && !e.target.closest('a') && here !== key(li)) { goTo(key(li), e.target); syncUrl(); }
   });
-  // ...until a tap anywhere else, a version opened included (owner, 6 Dec 2026: it stayed on)
-  document.addEventListener('click', e => {
-    for (const x of list.querySelectorAll('.event.picked')) if (!x.contains(e.target)) x.classList.remove('picked');
-  }, true);       // (first, so a link icon's copy, which stops the click, still counts)
 
   // --- links: the address says what the reader is looking for and where they are, so copying it shares both ---
-  // ?q=search&tags=pets,engineer&all=1&era=..&only=1 then #: the version the reader is on (#18.7), a line of it
-  // (#18.7/1/380: version/set/line), or an event or year a link went to (#ev-..., #y2004). One place, never a list
+  // ?q=search&tags=pets,engineer&all=1&era=..&only=1 then #: the version or event the reader is on (#18.7, #ev-...), a
+  // line of a version (#18.7/1/380: version/set/line), or a year a link went to (#y2004). One place, never a list
   // (owner, 6 Dec 2026): other versions left open aren't in the address; Back and reload reopen them from the
   // page's history entry. An older link's open=18.7,15.5 still opens those. A pixel scroll position isn't shared.
   let linked = '', anchor = '', here = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
   const lineVersion = id => id.split('/')[0];
-  const rowOf = v => list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
+  // a row by its name in the address: a version by its number ("18.7"), an event by its id ("ev-...")
+  const rowOf = v => v.startsWith('ev-') ? list.querySelector(`li.event#${CSS.escape(v)}`) : list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
+  const key = li => li.dataset.v || li.id;
   // the reader is now on version v: the # becomes it (a line linked in another version, an event linked, let go)
   // (at: what was clicked, held still on screen though a linked row above it loses its label's room; code review of #13)
   function goTo(v, at) {
@@ -394,7 +412,7 @@
     if (era.list.length) add('era', era.list.join(','));
     if (onlyHits) add('only', '1');
     // (a version with nothing to open, only a line, stays named while the reader is on it)
-    const isOpen = v => { const li = rowOf(v); return !!li && (li.classList.contains('is-open') || !li.querySelector('button.row')); };
+    const isOpen = v => { const li = rowOf(v); return !!li && (li.classList.contains('is-open') || !li.querySelector('button[aria-expanded]')); };
     if (linked && !isOpen(lineVersion(linked))) linked = '';
     if (here && !isOpen(here)) here = '';
     const shown = v => !rowOf(v).hidden;
@@ -419,7 +437,7 @@
     anchor = !here && h && document.getElementById(h) ? h : '';
     return urlOpen();
   }
-  // the versions the address opens: an older link's open= list, and the version its # is on
+  // the rows the address opens: an older link's open= list, and the version or event its # is on
   function urlOpen() {
     let h = location.hash.slice(1);
     try { h = decodeURIComponent(h); } catch (err) {}
@@ -540,7 +558,7 @@
   const SKEY = () => 'timeline-y:' + location.href;
   // the place, and the versions open (no longer in the address: owner, 6 Dec 2026)
   function keep() {
-    const t = { y: scrollY, open: [...list.querySelectorAll('.v.is-open')].map(li => li.dataset.v), mark: !!list.querySelector('.linkedrow') };
+    const t = { y: scrollY, open: [...list.querySelectorAll('.v.is-open, .event.is-open')].map(key), mark: !!list.querySelector('.linkedrow') };
     try { history.replaceState({ ...(history.state || {}), timeline: t }, ''); } catch (err) {}
     try { sessionStorage.setItem(SKEY(), JSON.stringify(t)); } catch (err) {}
   }
@@ -573,7 +591,7 @@
     let h0 = location.hash.slice(1);
     try { h0 = decodeURIComponent(h0); } catch (err) {}
     const named = !!h0 && (h0 === here || h0 === anchor);
-    const row = (!k || k.mark) && named && markRow(), toV = row && row.matches('.v') ? row.dataset.v : '';
+    const row = (!k || k.mark) && named && markRow(), toV = row ? key(row) : '';
     ready = true; syncUrl();
     const toRow = v => { const li = v && rowOf(v);
       // (room above a linked row for its label)

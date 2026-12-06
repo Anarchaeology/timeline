@@ -366,14 +366,18 @@ for _k in EVENT_LINKS:
 def icon(d): return ('<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" '
                      'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 PAGE_ICON = icon('M4 2h5.5L12 4.5V14H4ZM6.5 7h3M6.5 10h3')
+# the mark on a row that opens, at its left, turning down while it is open (owner, 6 Dec 2026: a new reader clicked an
+# event, which didn't open then, and took it that no row did); a version that is a line alone has none, nothing to open
+CHEV = ('<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M6 3.5 10.5 8 6 12.5" '
+        'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>')
 LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1')
 # a link to a row of the timeline, left of the row's own icon, shown while the pointer is on the row's own line, and on
-# a phone on an opened version (owner, 6 Dec 2026; site.css):
+# a phone on an opened version or event (owner, 6 Dec 2026; site.css):
 # a click copies it (site.js). "./#..." so it is the row alone, not the search the page was opened with; not a tab stop
-# until shown (site.js gives an opened version's one back to the keyboard)
-# (named, as the pop-out is; an event's is a tab stop, since it has no opened state to wait for: code review of #13)
-def row_link(frag, name, event=False):
-    return (f'<a class="rowlink" href="./#{esc(frag)}"{"" if event else " tabindex=\"-1\""} title="Copy a link to {name}" '
+# until shown (site.js gives an opened row's one back to the keyboard; an event's too, since events open: 6 Dec 2026)
+# (named, as the pop-out is: code review of #13)
+def row_link(frag, name):
+    return (f'<a class="rowlink" href="./#{esc(frag)}" tabindex="-1" title="Copy a link to {name}" '
             f'aria-label="Copy a link to {name}">{LINK_ICON}</a>')
 # --- links to our own copies (owner, 5 Dec 2026) -----------------------------------------------------------------------
 # A link on the timeline's own pages (the timeline, the events page, the version pages) to an individual posting we host
@@ -489,7 +493,9 @@ def event_row(e):
     """an event's row: its version, date and title, and the icon that opens its note on the events page, the page icon a
     version's row has (owner, 6 Dec 2026: an event's row went to one of its sources, a thread, a site, a saved page or a
     line of notes, and not always one its note named, nor the place a version page's list of events goes; the note now
-    names every source, and every way to an event goes to its note)"""
+    names every source, and every way to an event goes to its note). A click on the row opens that note in place, under
+    it, as a version's notes open (owner, 6 Dec 2026: a new reader clicked an event, nothing opened, and took it that no
+    row did): the title is the button, stretched over the row (site.css); the version's number and the icons sit above it."""
     when, title = f'<span class="when">{esc(event_date(e, column=True))}</span>', esc(e['marker'])
     # in the number column, the version it came with (owner, 1 Dec 2026: so a list of events alone still says which
     # patch), linking that version's page; empty for events no one patch brought
@@ -499,9 +505,10 @@ def event_row(e):
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's people and owners (owner, 2 Dec 2026: staff, not players or tools; Tencent, 3 Dec): their own colour and a round marker
     # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
-    rl = row_link('ev-' + ev_slug(e['marker']), 'this event: ' + esc(e['marker']), event=True)
-    return li + (f'{when}<span class="title">{title}</span>{rl}<a class="popout" href="events.html#{ev_slug(e["marker"])}" '
-                 f'title="Open the event\'s note" aria-label="Open the event\'s note: {title}">{PAGE_ICON}</a></li>')
+    rl = row_link('ev-' + ev_slug(e['marker']), 'this event: ' + esc(e['marker']))
+    return li + (f'<div class="row">{when}<button class="title" aria-expanded="false">{CHEV}{title}</button>{rl}'
+                 f'<a class="popout" href="events.html#{ev_slug(e["marker"])}" title="Open the event\'s note on the events page" '
+                 f'aria-label="Open the event\'s note on the events page: {title}">{PAGE_ICON}</a></div><div class="open" hidden></div></li>')
 def prof_list(e):
     """an event's threads by profession (the 18.7 rebalance), every profession listed, the ones with no thread too
     (owner, 2 Dec 2026): in the event's note on the events page since 6 Dec 2026, no longer a list on its timeline row"""
@@ -537,7 +544,7 @@ for v in shown:
     has = 'notes' if any(not n['filed'].startswith('dated update') for n in j['notes']) else ('page' if v in P.PAGE else 'line')
     if v in P.PAGE:
         rows.append(f'<li class="v" data-v="{esc(v)}" data-year="{y}" data-has="{has}">'
-                    f'<button class="row" aria-expanded="false"><span class="num">{esc(v)}</span><span class="when">{esc(date_short(v))}</span>'
+                    f'<button class="row" aria-expanded="false">{CHEV}<span class="num">{esc(v)}</span><span class="when">{esc(date_short(v))}</span>'
                     + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
                        f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
                     # beside the row's button, not in it: the button opens and closes the notes
@@ -583,15 +590,20 @@ for _k, _n, _m in ERAS[1:]:
     if not any(e['marker'] == _m for e in events): sys.exit('era starts at an unknown event: ' + _m)
 era, era_years, _era_of = ERAS[0][0], {}, []
 _edate = {e['marker']: e['date'] for e in events}
+_found = set()
 for i, r in enumerate(rows):
     for _k, _n, _m in ERAS[1:]:
-        if f'<span class="title">{esc(_m)}</span>' in r:
-            era = _k
+        # the launch event's row, by its id (not its title's markup, which changed once and left every row in the
+        # Beta era: code review of #18)
+        if r.startswith('<li class="event') and f' id="ev-{ev_slug(_m)}"' in r:
+            era = _k; _found.add(_k)
             # the launch day's own patch sits just before its event: it opens the new era too
             j = i - 1
             while j >= 0 and (_v := re.search(r'data-v="([^"]+)"', rows[j])) and P.J[html.unescape(_v.group(1))]['date'] == _edate[_m]:
                 _era_of[j] = era; j -= 1
     _era_of.append(None if r.startswith('<li class="year"') else era)
+if len(_found) != len(ERAS) - 1:
+    sys.exit('build_site.py: no timeline row starts the era(s) ' + ', '.join(k for k, _, _ in ERAS[1:] if k not in _found))
 for i, r in enumerate(rows):
     if _era_of[i] is None: continue
     rows[i] = re.sub(r'^<li ', f'<li data-era="{_era_of[i]}" ', r, count=1)
