@@ -15,12 +15,17 @@
     el.classList.add('linked');
     if (scroll) el.scrollIntoView({ block: 'center' });
   }
-  addEventListener('hashchange', () => mark(true));
-  // Back and reload leave the page where the reader had it (the browser puts the scroll back), as on the timeline;
-  // only arriving by the link goes to the line (owner, 6 Dec 2026)
+  // Back, Forward and reload leave the page where the reader had it (the browser puts the scroll back), as on the
+  // timeline; only arriving by a link goes to the line (owner, 6 Dec 2026). A place in the page's history is stamped
+  // once it has been arrived at, so coming back to it doesn't go to the line again, within the page too (from #1/110
+  // to #1/173 and Back: the browser sends the same events as for following a link, so the stamp tells them apart;
+  // code review of #14)
+  const seen = () => !!(history.state && history.state.seen);
+  const stamp = () => { try { history.replaceState({ ...(history.state || {}), seen: 1 }, ''); } catch (err) {} };
+  addEventListener('hashchange', () => { mark(!seen()); stamp(); });
   const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
-  const arrived = nav !== 'back_forward' && nav !== 'reload';
-  mark(arrived);
+  const arrived = !seen() && nav !== 'back_forward' && nav !== 'reload';
+  mark(arrived); stamp();
   // the fonts change the lines' heights as they come in: back to the line, unless the reader has moved already
   let moved = !arrived;
   for (const t of ['wheel', 'touchmove', 'keydown', 'mousedown']) addEventListener(t, () => { moved = true; }, { passive: true, once: true });
@@ -46,11 +51,14 @@
   });
   // and gone when the pointer leaves the line, as on the timeline (owner, 6 Dec 2026: the last line hovered kept it);
   // kept while it says "Link copied", and while the keyboard is on it
+  // (a browser that doesn't know :focus-visible, Safari before 15.4: the icon's focus is asked instead; code review of #14)
+  const keyed = a => { try { return a.matches(':focus-visible'); } catch (err) { return document.activeElement === a; } };
   function drop(left) {
     const el = btn.parentElement;
-    if (!el || btn.classList.contains('copied') || btn.matches(':focus-visible')) return;
+    if (!el || btn.classList.contains('copied') || keyed(btn)) return;
     if (left || !el.matches(':hover')) btn.remove();
   }
+  btn.addEventListener('focusout', () => setTimeout(drop));      // the keyboard moving on: gone unless the pointer is on it
   notes.addEventListener('mouseout', e => {
     const el = btn.parentElement;
     if (el && e.target.closest('[data-l]') && !(e.relatedTarget && el.contains(e.relatedTarget))) drop(true);
@@ -59,12 +67,14 @@
     e.stopPropagation();
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;     // a new tab or window: the browser's
     e.preventDefault();
-    const url = btn.href;
+    const url = btn.href, lastEl = btn.parentElement;
     const done = ok => {
       clearTimeout(timer);
       toast.textContent = ok ? 'Link to this line copied' : 'Copy this link: ' + url;      // read out; shown only on failure
       toast.classList.toggle('on', !ok);
       if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
+      if (btn.href !== url) return;      // moved to another line while copying: the check would mark the wrong one
+      if (!btn.isConnected) { btn.classList.add('copied'); lastEl.append(btn); }   // gone with the pointer: back, to say so
       btn.classList.add('copied'); btn.innerHTML = CHECK_SVG;
       clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { unCopied(); drop(); }, 1800);
     };
