@@ -343,6 +343,8 @@ a.linkline { text-decoration: none; }
 .ev-src h2 { margin: 1.2rem 0 0.2rem; color: var(--ink); }
 .prose main.text .ev-src h2 { text-wrap: wrap; font-size: 1.08rem; }   /* an entry's title: runs on, not balanced; a little smaller */
 .ev-src .when { font: 400 0.8rem var(--mono); color: var(--muted); margin-right: 0.6rem; white-space: nowrap; }
+/* on the events page, the date and version on a line of their own, the title under them (owner, 6 Dec 2026) */
+.ev-src h2 .when { display: block; margin: 0 0 0.1rem; }
 .ev-src .when a { color: inherit; }
 .ev-src p { margin: 0 0 0.3rem; }
 /* Events among the topics, in the events' amber (owner, 1 Dec 2026: "to draw the eye") */
