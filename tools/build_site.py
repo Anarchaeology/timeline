@@ -330,8 +330,8 @@ for v in reversed(shown):
     y = P.J[v]['date'][:4]
     if firm(v): nxt = y
     YEAR[v] = min(y, nxt) if (y and nxt) else (y or nxt or '')
-# An event's threads (thread_links.py: data/event_links.json) and its one outside link (events.tsv "link": the froob
-# Beast video). One link: the event's words are the link. More: the event opens in place to list them (owner, 1 Dec 2026).
+# An event's threads (thread_links.py: data/event_links.json): the Timeline forum's bar places those threads on the event,
+# so its note names them (checked below); a list by profession (the 18.7 rebalance) is shown under its note.
 _el = os.path.join(out, 'data', 'event_links.json')
 EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
 for _k in EVENT_LINKS:
@@ -435,6 +435,30 @@ def _own(u, up):
     return None
 _outside, _dropped, _swapped = [], [], 0
 
+# each event's published note (event_sources.tsv, described with the events page below), read before the rows, which
+# link it: an event with none would have a row that opens an empty note, so the build stops (code review of #15)
+EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_sources.tsv'),
+                                                                    encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
+_nonote = [e['marker'] for e in events if not EV_SRC.get(e['marker'], '').strip()]
+if _nonote: sys.exit('build_site.py: events with no note in event_sources.tsv (their rows would open an empty note): ' + '; '.join(_nonote))
+# a note names its event's sources (owner, 6 Dec 2026): its link (events.tsv) and the threads placed on it
+# (event_threads.tsv: the Timeline forum's bar leads to the note), as our copies; told at the end of the build when not
+def _place(t):
+    """what a link names, for comparing: a version's page (its line aside), or our copy of a page (a thread's page 2 is the
+    thread)"""
+    t = html.unescape(t.split()[0] if t.startswith('v/') else t)
+    if t.startswith('v/'): return t.split('#')[0].removesuffix('.html')
+    return re.sub(r'-\d+\.html$', '.html', (_own(t, 0) or t).split('#')[0])
+def _named(e): return {_place(t) for t in re.findall(r'\]\(([^)\s]+)\)', EV_SRC[e['marker']])}
+_unnamed = []
+for e in events:
+    _n = _named(e)
+    _l = (e.get('link') or '').strip()
+    if _l and _place(_l) not in _n: _unnamed.append((e['marker'], 'its link', _l))
+    _ls = EVENT_LINKS.get(e['marker'], [])
+    if not (_ls and all(x[3] in PROF for x in _ls)):          # (a list by profession is shown under the note)
+        for x in _ls:
+            if _place(x[1]) not in _n: _unnamed.append((e['marker'], 'a thread placed on it', x[1]))
 def event_row(e):
     """an event's row: its version, date and title, and the icon that opens its note on the events page, the page icon a
     version's row has (owner, 6 Dec 2026: an event's row went to one of its sources, a thread, a site, a saved page or a
@@ -463,6 +487,16 @@ def prof_list(e):
                                      for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
     return f'<p>{esc(PROF_LEAD)}</p><ul class="ev-links">{"".join(rows_)}</ul>'
 PROF_LEAD = "Each profession's forum thread on the changes:"
+def prof_plain(e):
+    """prof_list in words, for events.csv: " Each profession's ...: Adventurer: title (address); ...; Enforcer: not found." """
+    ls = {x[3]: x for x in EVENT_LINKS.get(e['marker'], [])}
+    if not (ls and all(p_ in PROF for p_ in ls)): return ''
+    def one(p_):
+        x = ls.get(p_)
+        if not x: return f'{p_}: not found'
+        u = _own(x[1], 0) or x[1]
+        return f'{p_}: {x[0]} ({u if u.startswith("http") else "https://anarchaeology.github.io/timeline/" + u})'
+    return ' ' + PROF_LEAD + ' ' + '; '.join(one(p_) for p_ in sorted(PROF)) + '.'
 rows, year = [], None
 # events before the first version (the website and the beta, 1999-2001: no "after"), at the top under their own years
 for e in EV_AFTER.get('', []):
@@ -723,10 +757,7 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
 # --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
 # HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a
 # version's page ("v/12.9"; at the line the entry quotes, when it quotes one), or a page hosted here ("t/...") ---
-EV_SRC = {r['marker']: r['sources'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_sources.tsv'),
-                                                                    encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
-for e in events:
-    if e['marker'] not in EV_SRC: print('event with no sources entry:', e['marker'])
+# (EV_SRC, the entries, is read before the timeline's rows, which link them)
 def quoted_line(v, text):
     """The line of v's notes an entry quotes: the first line that one of its quotations names alone ("a ... b" in parts),
     as the timeline's own link does (code review of #6: 17.4's note went to the longest quoted line, the timeline to the first)."""
@@ -771,6 +802,7 @@ with open(os.path.join(out, 'data', 'events.csv'), 'w', encoding='utf-8', newlin
     _w.writerow(['date', 'date_shown', 'certainty', 'event', 'version', 'kind', 'note', 'link', 'url'])
     for e in sorted(events, key=lambda e: e['date']):
         note_ = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'{m.group(1)} ({_abs(m.group(2))})', EV_SRC.get(e['marker'], ''))
+        note_ += prof_plain(e)            # as the events page shows it, the rebalance's threads by profession too (code review of #15)
         _w.writerow([e['date'], event_date(e), e['certainty'], e['marker'], EV_VER.get(e['marker'], ''), e.get('kind', ''),
                      note_, _abs(e.get('link', '')), f'https://anarchaeology.github.io/timeline/events.html#{ev_slug(e["marker"])}'])
 print('events.csv:', len(events), 'events')
@@ -830,7 +862,8 @@ def _fix(path, up):
         global _swapped
         u = _html.unescape(m.group(1)); o = _own(u, up)
         if o: _swapped += 1; return 'href="' + esc(o) + '"'
-        if _key(u)[0] in ('thread', 'post', 'topic'): _outside.append((os.path.relpath(path, out), u))
+        if _key(u)[0] in ('thread', 'post', 'topic') and 'anarchaeology.github.io/' not in u:     # (our forum archive is ours)
+            _outside.append((os.path.relpath(path, out), u))
         return m.group(0)
     s2 = re.sub(r'href="(https?://[^"]+)"', rep, s)
     if s2 != s: open(path, 'w', encoding='utf-8', newline='\n').write(s2)
@@ -839,4 +872,5 @@ for _v in ALL: _fix(os.path.join(out, 'v', f'{_v}.html'), 1)
 print('links to our own copies:', _swapped, "; Funcom forum threads still linked outside:", len(_outside), '; post anchors our copies lack:', len(set(_dropped)))
 for _u in sorted(set(_dropped)): print('  no such post in our copy:', _u)
 for _p, _u in sorted(set(_outside)): print('  outside:', _p, _u)
+for _m, _what, _u in _unnamed: print(f'event whose note does not name {_what}: {_m} | {_u}')
 print('wrote', len(ALL), 'version pages and a timeline of', len(shown), 'versions and', len(events), 'events to', out)
