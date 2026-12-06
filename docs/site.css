@@ -56,7 +56,7 @@ h1.lede { font: 400 1.05rem/1.5 var(--body); }
 
 /* search and filters */
 .controls { position: sticky; top: 0; z-index: 10; display: grid; gap: 0.6rem; padding: 0.8rem 0; background: var(--bg); border-bottom: 1px solid var(--line); }
-#q { width: 100%; padding: 0.65rem 0.8rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+#q { width: 100%; padding: 0.45rem 0.8rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 #q::placeholder { color: var(--muted); }
 /* Clear, at the right end of the box while it holds a search (the browser's own small x, where it has one, is dropped) */
 .qbox { position: relative; }
@@ -66,17 +66,12 @@ h1.lede { font: 400 1.05rem/1.5 var(--body); }
   color: var(--muted); background: none; border: 0; border-radius: 4px; cursor: pointer; }
 #qclear:hover { color: var(--ink); text-decoration: underline; }
 #q:placeholder-shown + #qclear { display: none; }
-.filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; font-size: 0.9rem; color: var(--muted); }
-/* Era and Tags: one look, the same chevron set in from the right edge (not the browser's own select arrow) */
-.filters select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0.2rem 1.75rem 0.2rem 0.5rem; margin-left: 0.3rem;
-  appearance: none; -webkit-appearance: none; background: var(--surface) var(--caret) no-repeat right 0.55rem center / 0.65rem; cursor: pointer; }
-/* Era narrows smoothly with the window, from 17rem (room for its longest era, "Legacy of the Xan (2009–2015)", in
-   IBM Plex Sans) down to a minimum, so Filter stays on its line on a phone; Filter drops to a line of its own only when even the minimum doesn't fit (owner, 4 Dec
-   2026: not a jump from one size to another). A chosen era too long for the box is cut at its right edge. */
-.filters .era { display: flex; align-items: center; flex: 1 1 5.6rem; max-width: 17rem; min-width: 0; }
-.filters .era select { flex: 1 1 auto; width: 0; min-width: 0; }
+/* the search box and Filter on one line, Filter at the right taking the box's room (owner, 6 Dec 2026) */
+.qrow { position: relative; display: flex; gap: 0.5rem; align-items: stretch; }
+.qrow .qbox { flex: 1 1 auto; min-width: 0; }
 .check { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
 .count { font: 0.8rem var(--mono); color: var(--muted); }
+.count:empty { display: none; }     /* (no search or filter: no count, and no room kept for it) */
 
 /* the timeline */
 .timeline { list-style: none; margin: 0; padding: 0.4rem 0 3rem; position: relative; }
@@ -263,22 +258,24 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 .event .dot, .event-line .dot { display: none; }
 .event-line { padding-left: 0; }
 
-/* the Tags picker (owner, 1 Dec 2026): beside Era and Year, a panel of tags by family; the chosen ones as chips under
+/* the Filter panel (owner, 1 Dec 2026; the era in it since 6 Dec): the era, then tags by family; the chosen ones as chips under
    the filters; in an opened version, the lines they point at carry a notum bar */
-/* the panel hangs under the whole filter row (not the Tags button), so it never runs past the window's right edge */
-.filters { position: relative; }
-.tagpick { position: static; }
-.tagpick > summary { list-style: none; cursor: pointer; color: var(--ink); border: 1px solid var(--line);
-  border-radius: 4px; padding: 0.2rem 1.75rem 0.2rem 0.5rem; background: var(--surface) var(--caret) no-repeat right 0.55rem center / 0.65rem; }
+/* the panel hangs under the whole search line, at its right where the button is, so it never runs past the window's edge */
+.tagpick { position: static; display: flex; }
+.tagpick > summary { list-style: none; cursor: pointer; color: var(--ink); border: 1px solid var(--line); display: flex; align-items: center;
+  border-radius: 6px; padding: 0.45rem 1.9rem 0.45rem 0.8rem; background: var(--surface) var(--caret) no-repeat right 0.7rem center / 0.65rem; font-size: 0.9rem; white-space: nowrap; }
+/* (padding of its own, as the box's, so it is as tall where a browser lays <details> out as a block and doesn't stretch it:
+   code review of #17) */
 .tagpick > summary::-webkit-details-marker { display: none; }
 .tagpick[open] > summary { border-color: var(--notum); }
 .tagn { color: var(--notum); font-family: var(--mono); }
-.tagpanel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); left: 0; width: min(44rem, 100%); max-height: 70vh;
+.tagpanel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); right: 0; width: min(44rem, 100%); max-height: 70vh; font-size: 0.9rem;
   overflow: auto; padding: 0.7rem 0.9rem; background: var(--raised); border: 1px solid var(--line); border-radius: 6px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); color: var(--ink); }
 .tagpanel .mode { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; margin-bottom: 0.4rem; }
 .tagpanel .mode label { cursor: pointer; }
 .tagpanel fieldset { border: 0; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; }
+.tagpanel .eras { margin: 0 0 0.6rem; }     /* the era first, a section of its own above the tags' "any / all" */
 .tagpanel legend { padding: 0; margin-bottom: 0.3rem; font: 600 0.78rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .tag { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: 999px;
   cursor: pointer; background: var(--surface); }
@@ -293,7 +290,8 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 .chip span { color: var(--muted); margin-left: 0.15rem; }
 .notes .tag-hit { background: color-mix(in srgb, var(--notum) 14%, transparent); box-shadow: -0.5rem 0 0 color-mix(in srgb, var(--notum) 14%, transparent),
   inset 3px 0 0 var(--notum); margin-left: -0.5rem; padding-left: 0.5rem; border-radius: 0 3px 3px 0; }
-@media (max-width: 640px) { .tagpanel { position: fixed; left: 16px; right: 16px; top: auto; width: auto; } }
+/* on a phone, the width of the search line, under it (the button and the box stay in view) */
+@media (max-width: 640px) { .tagpanel { left: 0; right: 0; width: auto; } }
 /* search: the searched words marked (amber; the tags' lines are notum), and the bar to step through an opened version's matches */
 mark.hit { background: color-mix(in srgb, var(--amber) 34%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
 .findbar { position: sticky; top: var(--ctl, 0); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem;
