@@ -170,8 +170,9 @@ def forum_html(v):
 
 # How the version's date is known, in a grey line of its own under the notes' Source line, or at the foot of the notes
 # where there is none: the header shows the date alone, as the timeline does (owner, 6 Dec 2026: the explanation beside it
-# was too obtrusive). "The date: 13 June 1999 is the day ..." names the date, so nothing is ambiguous. Left out where the
-# page says it already: a Source line "posted" that day, or the version's own line giving the date.
+# was too obtrusive). "The date of 13 June 1999 is the day ..." names the date, so nothing is ambiguous (not "The
+# date:", which made two colons beside an estimate's: owner). Left out where the page says it already: a Source line
+# "posted" that day, or the version's own line giving the date.
 def date_line(v):
     j = P.J[v]
     if not j['date']: return ''
@@ -180,7 +181,7 @@ def date_line(v):
     elif w.startswith('worked out'): w = 'was ' + w
     elif w.startswith('the '): w = 'is ' + w
     else: sys.exit(f'build_site.py: {v}: a date explanation with no wording for its Date line: {w}')
-    return f'The date: {nice(j["date"])} ' + w.replace('this day', 'that day') + ('' if w.endswith('.') else '.')
+    return f'The date of {nice(j["date"])} ' + w.replace('this day', 'that day') + ('' if w.endswith('.') else '.')
 def notes_html(v):
     body = P.version_body(v)
     if body and body[0].startswith('<p class="date">'): body = body[1:]          # the date goes in the bar above
