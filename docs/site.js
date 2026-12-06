@@ -4,8 +4,14 @@
   const $ = (s, el = document) => el.querySelector(s);
   const list = $('#timeline');
   const rows = [...list.children];
-  const q = $('#q'), era = $('#era'), count = $('#count');
+  const q = $('#q'), count = $('#count');
   const pick = $('#tagpick'), chips = $('#chips'), tagn = $('#tagn');
+  // the era, one of the radio buttons in the Filter panel's Era section ("" for all); its label for the chip
+  const era = {
+    get value() { const r = pick.querySelector('input[name=era]:checked'); return r ? r.value : ''; },
+    set value(v) { (pick.querySelector(`input[name=era][value="${CSS.escape(v)}"]`) || pick.querySelector('input[name=era][value=""]')).checked = true; },
+    get label() { const r = pick.querySelector('input[name=era]:checked'); return r ? r.closest('label').firstChild.nextSibling.textContent.trim() : ''; },
+  };
   let index = null, lower = null, loading = null, tags = null, tagLoading = null;
   let onlyHits = false;      // "Matching lines only", shared by every opened version
   let failed = '';           // a data file that couldn't be fetched: 'search' or 'tags' (shown with a retry)
@@ -183,13 +189,12 @@
   // a chip for each filter in use (owner, 1 Dec 2026: an Era is easy to forget once chosen): Era first, then the
   // tags; removing a chip resets its dropdown or unticks its tag. (No Year filter since 4 Dec 2026, owner.)
   function showChips(want) {
-    const sel = [[era, 'Era']].filter(([s]) => s.value);
+    const sel = era.value ? [`Era: ${era.label}`] : [];
     chips.hidden = !want.length && !sel.length;
-    tagn.textContent = want.length ? `(${want.length})` : '';
-    chips.innerHTML = sel.map(([s, name]) => {
-      const label = `${name}: ${s.options[s.selectedIndex].textContent.trim()}`;
-      return `<button type="button" class="chip" data-clear="${s.id}" aria-label="Remove ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`;
-    }).join('') + want.map(k => {
+    tagn.textContent = want.length + sel.length ? `(${want.length + sel.length})` : '';      // the era counts as one
+    chips.innerHTML = sel.map(label =>
+      `<button type="button" class="chip" data-clear="era" aria-label="Remove ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`
+    ).join('') + want.map(k => {
       const label = pick.querySelector(`input[value="${k}"]`).dataset.label;
       return `<button type="button" class="chip${k === EV ? ' ev' : ''}" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
     }).join('') + (want.filter(k => !SWITCH.includes(k)).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
@@ -245,16 +250,15 @@
   if (qclear) qclear.addEventListener('click', () => { q.value = ''; unlink(); clearTimeout(timer); apply(); q.focus(); });
   q.addEventListener('focus', loadIndex, { once: true });
   // changing what is shown leaves a linked line behind: it belonged to the view the link described
-  era.addEventListener('change', () => { unlink(); apply(); });
-  pick.addEventListener('change', () => { unlink(); apply(); });
-  $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; apply(); });
+  pick.addEventListener('change', () => { unlink(); apply(); });         // the tags and the era alike
+  $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; era.value = ''; apply(); });
   // a data file that failed to load: try again
   count.addEventListener('click', e => { if (e.target.closest('.retry')) { failed = ''; apply(); } });
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip');
     if (!b) return;
     unlink();
-    if (b.dataset.clear) $('#' + b.dataset.clear).value = '';
+    if (b.dataset.clear === 'era') era.value = '';
     else pick.querySelector(`input[value="${b.dataset.k}"]`).checked = false;
     apply();
   });
@@ -403,8 +407,7 @@
     const want = (p.get('tags') || '').split(',').filter(Boolean);
     for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = want.includes(c.value);
     pick.querySelector(`input[name=tagmode][value="${p.get('all') ? 'all' : 'any'}"]`).checked = true;
-    for (const [sel, v] of [[era, p.get('era') || '']])
-      sel.value = [...sel.options].some(o => o.value === v) ? v : '';
+    era.value = p.get('era') || '';              // (an era not offered: all)
     onlyHits = p.get('only') === '1';
     unlink();
     linked = /^[\d.]+\/\d+\/\d+(\.\d+)?$/.test(h) ? h : '';     // "1/29.2": the second item shown from line 1/29

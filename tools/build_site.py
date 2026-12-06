@@ -597,7 +597,8 @@ for i, r in enumerate(rows):
     rows[i] = re.sub(r'^<li ', f'<li data-era="{_era_of[i]}" ', r, count=1)
     _y = re.search(r'data-year="(\d{4})"', r)
     if _y: era_years.setdefault(_era_of[i], []).append(_y.group(1))
-era_opts = ''.join(f'<option value="{k}">{esc(n)} ({min(era_years[k])}–{"" if k == ERAS[-1][0] else max(era_years[k])})</option>'
+# the eras as a section of the Filter panel, one to choose (owner, 6 Dec 2026: no Era dropdown of its own beside it)
+era_opts = ''.join(f'<label class="tag"><input type="radio" name="era" value="{k}"> {esc(n)} ({min(era_years[k])}–{"" if k == ERAS[-1][0] else max(era_years[k])})</label>'
                    for k, n, _ in ERAS if k in era_years)
 
 # --- the tags (owner, 1 Dec 2026: filter tags per note line, prepared by reading every line; tags_merge.py) ---
@@ -750,6 +751,7 @@ with open(os.path.join(out, 'data', 'versions.csv'), 'w', encoding='utf-8', newl
         _n[status] += 1
 print('versions.csv:', dict(_n))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
+              f'<fieldset class="eras"><legend>Era</legend><label class="tag"><input type="radio" name="era" value="" checked> All</label>{era_opts}</fieldset>'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
@@ -761,10 +763,9 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          # the title back (owner, 1 Dec 2026), its one sentence under it
          '<header class="top"><div class="wrap masthead">' + masthead('Timeline', f'<p class="lede">{esc(P.INDEX_INTRO)}</p>') + '</div></header>'
          '<main class="wrap"><section class="controls" aria-label="Search and filters">'
-         '<div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
-         '<button type="button" id="qclear">Clear</button></div>'
-         f'<div class="filters"><label class="era">Era <select id="era"><option value="">All</option>{era_opts}</select></label>'
-         f'{tag_picker}'     # no Year filter (owner, 4 Dec 2026: not that interesting)
+         # the search box and Filter on one line, Filter at its right (owner, 6 Dec 2026); no Year filter (4 Dec 2026)
+         '<div class="qrow"><div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
+         f'<button type="button" id="qclear">Clear</button></div>{tag_picker}'
          '</div><div id="chips" class="chips" hidden></div>'
          '<p id="count" class="count" aria-live="polite"></p></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
