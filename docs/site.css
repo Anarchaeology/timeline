@@ -263,11 +263,13 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 /* the panel hangs under the whole search line, at its right where the button is, so it never runs past the window's edge */
 .tagpick { position: static; display: flex; }
 .tagpick > summary { list-style: none; cursor: pointer; color: var(--ink); border: 1px solid var(--line); display: flex; align-items: center;
-  border-radius: 6px; padding: 0 1.9rem 0 0.8rem; background: var(--surface) var(--caret) no-repeat right 0.7rem center / 0.65rem; font-size: 0.9rem; white-space: nowrap; }
+  border-radius: 6px; padding: 0.45rem 1.9rem 0.45rem 0.8rem; background: var(--surface) var(--caret) no-repeat right 0.7rem center / 0.65rem; font-size: 0.9rem; white-space: nowrap; }
+/* (padding of its own, as the box's, so it is as tall where a browser lays <details> out as a block and doesn't stretch it:
+   code review of #17) */
 .tagpick > summary::-webkit-details-marker { display: none; }
 .tagpick[open] > summary { border-color: var(--notum); }
 .tagn { color: var(--notum); font-family: var(--mono); }
-.tagpanel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); right: 0; width: min(44rem, 100%); max-height: 70vh;
+.tagpanel { position: absolute; z-index: 20; top: calc(100% + 0.4rem); right: 0; width: min(44rem, 100%); max-height: 70vh; font-size: 0.9rem;
   overflow: auto; padding: 0.7rem 0.9rem; background: var(--raised); border: 1px solid var(--line); border-radius: 6px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); color: var(--ink); }
 .tagpanel .mode { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; margin-bottom: 0.4rem; }
