@@ -346,9 +346,10 @@ LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5
 # a link to a row of the timeline, left of the row's own icon, shown on hover and on an opened row (owner, 6 Dec 2026):
 # a click copies it (site.js). "./#..." so it is the row alone, not the search the page was opened with; not a tab stop
 # until shown (site.js gives an opened version's one back to the keyboard)
-def row_link(frag, what):
-    return (f'<a class="rowlink" href="./#{esc(frag)}" tabindex="-1" title="Copy a link to this {what}" '
-            f'aria-label="Copy a link to this {what}">{LINK_ICON}</a>')
+# (named, as the pop-out is; an event's is a tab stop, since it has no opened state to wait for: code review of #13)
+def row_link(frag, name, event=False):
+    return (f'<a class="rowlink" href="./#{esc(frag)}"{"" if event else " tabindex=\"-1\""} title="Copy a link to {name}" '
+            f'aria-label="Copy a link to {name}">{LINK_ICON}</a>')
 def link_icon(u):
     # Funcom's letters and articles (t/A...) too: they are hosted in the Timeline forum (owner, 2 Dec 2026)
     if u.startswith('https://anarchaeology.github.io/forums/') or u.startswith('t/'): return THREAD_ICON
@@ -456,7 +457,7 @@ def event_row(e):
     kind = ' staff' if e.get('kind') == 'staff' else ''       # Funcom's people and owners (owner, 2 Dec 2026: staff, not players or tools; Tencent, 3 Dec): their own colour and a round marker
     # an id from its name, so a page can link to it on the timeline: index.html#ev-rubi-ka-2-opens-a-second-copy-of-the-world-for-new-characters
     li = f'<li class="event{kind}" id="ev-{ev_slug(e["marker"])}" data-year="{e["date"][:4]}"><span class="dot"></span>'
-    rl = row_link('ev-' + ev_slug(e['marker']), 'event')
+    rl = row_link('ev-' + ev_slug(e['marker']), 'this event: ' + esc(e['marker']), event=True)
     def what(u):
         return (f'the note in {u[2:].split(".html")[0].split("#")[0]}' if u.startswith('v/') else 'the video' if 'youtube.com' in u
                 else 'the saved page' if 'web.archive.org' in u else 'the article' if re.match('t/A', u)
@@ -503,7 +504,7 @@ for v in shown:
                     + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
                        f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
                     # beside the row's button, not in it: the button opens and closes the notes
-                    + row_link(v, 'version') +
+                    + row_link(v, esc(v)) +
                     f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{PAGE_ICON}</a>'
                     f'<div class="open" hidden></div></li>')
     else:

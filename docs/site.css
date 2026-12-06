@@ -133,7 +133,7 @@ button.row:hover { background: var(--surface); }
 .event.staff .rowlink { color: color-mix(in srgb, var(--violet) 70%, var(--muted)); }
 .event.staff .rowlink:hover { color: var(--violet); }
 .rowlink.copied { color: var(--bg); background: var(--notum); position: relative; }
-.v > .rowlink.copied { position: absolute; }
+.v > .rowlink.copied { position: absolute; color: var(--bg); background: var(--notum); }
 .event .rowlink.copied, .event.staff .rowlink.copied { color: var(--bg); background: var(--notum); }
 .rowlink.copied::after { content: "Link copied"; position: absolute; right: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%);
   padding: 0.1rem 0.45rem; font: 500 0.72rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 4px;

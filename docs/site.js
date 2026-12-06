@@ -316,7 +316,7 @@
     const rl = li.querySelector('.rowlink'); if (rl) rl.tabIndex = open ? 0 : -1;
     if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
     if (!open) { li.classList.remove('linkedrow'); if (here === v) here = ''; }
-    else if (!quiet) goTo(v);
+    else if (!quiet) goTo(v, btn);
     syncUrl();
     if (!open || box.dataset.loaded) return;
     box.innerHTML = '<p class="loading">Opening…</p>';
@@ -346,13 +346,16 @@
   }
   list.addEventListener('click', e => {
     const btn = e.target.closest('button.row');
-    if (btn) { openVersion(btn.parentElement, btn.getAttribute('aria-expanded') !== 'true'); return; }
+    if (btn) { if (!ready) touched = true; openVersion(btn.parentElement, btn.getAttribute('aria-expanded') !== 'true'); return; }
     // a click into an open version's notes makes it the one the reader is on (the address's #)
     const li = e.target.closest('.v.is-open');
-    if (li && e.target.closest('.open') && !e.target.closest('a') && here !== li.dataset.v) { goTo(li.dataset.v); syncUrl(); }
+    if (li && e.target.closest('.open') && !e.target.closest('a') && here !== li.dataset.v) { goTo(li.dataset.v, e.target); syncUrl(); }
     // on a screen without a pointer to hover with, a tapped event shows its link icon
     const ev = e.target.closest('li.event');
-    if (ev && !e.target.closest('a, summary')) ev.classList.toggle('picked');
+    if (ev && !e.target.closest('a, summary') && matchMedia('(hover: none)').matches) {
+      for (const x of list.querySelectorAll('.event.picked')) if (x !== ev) x.classList.remove('picked');
+      ev.classList.toggle('picked');
+    }
   });
 
   // --- links: the address says what the reader is looking for and where they are, so copying it shares both ---
@@ -364,8 +367,14 @@
   const lineVersion = id => id.split('/')[0];
   const rowOf = v => list.querySelector(`.v[data-v="${CSS.escape(v)}"]`);
   // the reader is now on version v: the # becomes it (a line linked in another version, an event linked, let go)
-  function goTo(v) {
-    if (!(linked && lineVersion(linked) === v)) unlink();
+  // (at: what was clicked, held still on screen though a linked row above it loses its label's room; code review of #13)
+  function goTo(v, at) {
+    if (!(linked && lineVersion(linked) === v) && (linked || anchor || list.querySelector('.linkedrow'))) {
+      const was = at && at.getBoundingClientRect().top;
+      unlink();
+      for (const b of list.querySelectorAll('.open[data-loaded]')) showOnly(b);
+      if (at) window.scrollBy({ top: at.getBoundingClientRect().top - was, behavior: 'instant' });
+    }
     here = v;
   }
   function viewUrl() {
@@ -379,7 +388,8 @@
     const isOpen = v => { const li = rowOf(v); return !!li && (li.classList.contains('is-open') || !li.querySelector('button.row')); };
     if (linked && !isOpen(lineVersion(linked))) linked = '';
     if (here && !isOpen(here)) here = '';
-    const h = linked || here || anchor;
+    const shown = v => !rowOf(v).hidden;
+    const h = (linked && shown(lineVersion(linked)) ? linked : '') || (here && shown(here) ? here : '') || anchor;
     return location.pathname + (p.length ? '?' + p.join('&') : '') + (h ? '#' + h : '');
   }
   function syncUrl() { if (!ready) return; try { history.replaceState(history.state, '', viewUrl()); } catch (err) {} }
@@ -507,7 +517,7 @@
   const SKEY = () => 'timeline-y:' + location.href;
   // the place, and the versions open (no longer in the address: owner, 6 Dec 2026)
   function keep() {
-    const t = { y: scrollY, open: [...list.querySelectorAll('.v.is-open')].map(li => li.dataset.v) };
+    const t = { y: scrollY, open: [...list.querySelectorAll('.v.is-open')].map(li => li.dataset.v), mark: !!list.querySelector('.linkedrow') };
     try { history.replaceState({ ...(history.state || {}), timeline: t }, ''); } catch (err) {}
     try { sessionStorage.setItem(SKEY(), JSON.stringify(t)); } catch (err) {}
   }
@@ -525,6 +535,7 @@
   window.addEventListener('pagehide', keep);
   document.addEventListener('click', e => { if (e.target.closest('a[href]')) keep(); }, true);    // before a link leaves
   async function restore(open, fresh) {
+    ready = false;
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
     const k = !fresh && (nav === 'back_forward' || nav === 'reload') ? kept() : null;
     if (k && k.open) open = [...new Set([...open, ...k.open])];
@@ -534,7 +545,7 @@
     for (const v of open) { const li = rowOf(v); if (li) await openVersion(li, true, true); }
     const was = linked, el = markLinked();
     if (linked && !el) linked = '';           // the line isn't there (an old link): its version is shown instead
-    const row = !k && markRow(), toV = row && row.matches('.v') ? row.dataset.v : '';
+    const row = (!k || k.mark) && markRow(), toV = row && row.matches('.v') ? row.dataset.v : '';
     ready = true; syncUrl();
     const toRow = v => { const li = v && rowOf(v);
       // (room above a linked row for its label)
