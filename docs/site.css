@@ -258,6 +258,9 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 /* a date never wraps ("about 19 November 2001" fits the column) */
 .v .row .when, .event .when { white-space: nowrap; }
 @media (max-width: 640px) { .v .row .when { white-space: normal; } }
+/* right-aligned, so the years line up beside the text, as on the version pages (owner, 6 Dec 2026); not on a phone,
+   where the date shares its line with the version's number */
+@media (min-width: 641px) { .v .row .when, .timeline > li.event > .when, .event summary > .when { justify-self: end; text-align: right; } }
 /* no markers on event lines (owner, 1 Dec 2026: distracting); events read by their colour and title font */
 .event .dot, .event-line .dot { display: none; }
 .event-line { padding-left: 0; }
