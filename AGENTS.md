@@ -75,7 +75,7 @@ of their own but the `section` of the lines under them, and lines the pages don'
 | `version` | the version page that lists it; empty for the 8 events before 11.0 |
 | `kind` | `staff` for changes in Funcom's staff |
 | `note` | its note as the events page publishes it, links written out after their words ("press release (https://…)") |
-| `link` | the one page the timeline row links, where it has one (as a full address) |
+| `link` | the event's main source, where it has one (as a full address); its note names it. The timeline row links the event's note on the events page (`url`) |
 | `url` | its place on the events page |
 
 The same events as kept by hand: `harvest/inventory/events.tsv` has one row per event, tab-separated:
@@ -88,7 +88,7 @@ The same events as kept by hand: `harvest/inventory/events.tsv` has one row per 
 | `certainty` | how firm the date is: `firm`, `fairly firm`, `by` (known from a later report: on or before), `month`, `year`, with notes in brackets |
 | `marker` | the event's name, as on the timeline: **the key that joins the files** |
 | `sources` | private research notes on where it came from: not the published note, which is in `event_sources.tsv` |
-| `link` | the one page the timeline row links, where it has one |
+| `link` | the event's main source, where it has one; its published note names it. Every event's timeline row links its note on the events page |
 | `kind` | `staff` for changes in Funcom's staff; empty for the rest |
 
 `harvest/inventory/event_sources.tsv` (`marker`, `sources`) holds each event's **published note**, as the events page

@@ -49,7 +49,9 @@ for f in os.listdir(t_dir):
     if not m: continue
     k = m.group(1)
     vs = ' '.join(f'<a href="../v/{esc(v)}.html">{esc(v)}</a>' for v in sorted(ON_V.get(k, ()), key=vkey))
-    evs = ' · '.join(f'<a href="../index.html#ev-{ev_slug(e)}">{esc(e)}</a>' for e in ON_E.get(k, []))
+    # an event to its note on the events page, as a version goes to its page: the note says why the thread matters
+    # (owner, 6 Dec 2026; it went to the event's row on the timeline)
+    evs = ' · '.join(f'<a href="../events.html#{ev_slug(e)}">{esc(e)}</a>' for e in ON_E.get(k, []))
     on = ' · '.join(x for x in (vs, evs) if x)
     bar = f'<div class="thead smallfont tf-bar" data-pagefind-ignore>On the timeline: {on}</div>' if on else ''
     p = os.path.join(t_dir, f)

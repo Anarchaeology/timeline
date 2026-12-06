@@ -352,7 +352,7 @@
     if (li && e.target.closest('.open') && !e.target.closest('a') && here !== li.dataset.v) { goTo(li.dataset.v, e.target); syncUrl(); }
     // on a screen without a pointer to hover with, a tapped event shows its link icon
     const ev = e.target.closest('li.event');
-    if (ev && !e.target.closest('a, summary') && matchMedia('(hover: none)').matches) ev.classList.toggle('picked');
+    if (ev && !e.target.closest('a') && matchMedia('(hover: none)').matches) ev.classList.toggle('picked');
   });
   // ...until a tap anywhere else, a version opened included (owner, 6 Dec 2026: it stayed on)
   document.addEventListener('click', e => {
@@ -427,13 +427,11 @@
     linked = ''; anchor = '';
     for (const x of list.querySelectorAll('.notes .linked, .linkedrow')) x.classList.remove('linked', 'linkedrow');
   }
-  // a version or event a link went to: marked as a linked line is ("Linked version", "Linked event"); the rebalance's
-  // event opens its list of threads
+  // a version or event a link went to: marked as a linked line is ("Linked version", "Linked event")
   function markRow() {
     const el = linked ? null : here ? rowOf(here) : anchor && document.getElementById(anchor);
     if (!el || !(el.matches('.v, .event'))) return null;
     el.classList.add('linkedrow');
-    const det = el.querySelector(':scope > details'); if (det) det.open = true;
     return el;
   }
   function lineEl(id) {
@@ -496,7 +494,7 @@
   function copyLink(e, a, what, copied) {
     e.stopPropagation();
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();                       // (in the rebalance event's summary, also: the list doesn't open or close)
+    e.preventDefault();
     const full = a.href;
     const done = ok => {
       clearTimeout(toastTimer);
