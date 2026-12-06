@@ -83,7 +83,7 @@ h1.lede { font: 400 1.05rem/1.5 var(--body); }
   padding: 0.3rem 0.5rem; margin: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: 4px; }
 button.row { cursor: pointer; }
 button.row:hover { background: var(--surface); }
-.v.is-open > .row { background: var(--surface); }
+.v.is-open > .head > .row { background: var(--surface); }
 .num { font: 500 0.95rem var(--mono); color: var(--notum); }
 .when { font: 500 0.82rem var(--mono); color: color-mix(in srgb, var(--ink) 25%, var(--muted)); }
 .snip { color: var(--ink); font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -97,7 +97,7 @@ button.row:hover { background: var(--surface); }
 .event > .row { padding: 0.35rem 0.5rem; border-radius: 4px; }
 /* an event opens as a version does (owner, 6 Dec 2026): its title is the button, stretched over the whole row, so a click
    anywhere on it opens the note; the version's number and the icons sit above it */
-.event > .row, .v > button.row { position: relative; }
+.event > .row, .v > .head > button.row { position: relative; }
 .event .title { margin: 0; padding: 0; border: 0; background: none; color: inherit; line-height: inherit; text-align: left; cursor: pointer; }
 .event .title::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
 .event .title:focus-visible { outline: none; }
@@ -111,7 +111,7 @@ button.row:hover { background: var(--surface); }
   color: var(--muted); transition: transform 0.15s; }
 .chev svg { display: block; }
 .event .chev { top: 0.68rem; color: color-mix(in srgb, currentColor 75%, var(--muted)); }
-.is-open > .row .chev, .is-open > button.row > .chev { transform: rotate(90deg); }
+.is-open > .row .chev, .is-open > .head > button.row > .chev { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
 .event .dot, .event-line .dot { position: absolute; left: 0.2rem; top: 0.75rem; width: 0.55rem; height: 0.55rem; transform: rotate(45deg); background: var(--amber); }
 .event .when { color: var(--amber); }
@@ -124,43 +124,55 @@ button.row:hover { background: var(--surface); }
 .ev-links li { margin: 0.15rem 0; }
 .open { padding: 0.15rem 0 0.7rem 0.5rem; }
 /* the version's own page, at the right end of its row as on the event rows (the row's text stops short of it) */
-.v > .popout { display: grid; position: absolute; right: 0.3rem; top: 0.15rem; place-items: center; width: 2rem; height: 1.85rem;
+.v > .head > .popout { display: grid; position: absolute; right: 0.3rem; top: 0.15rem; place-items: center; width: 2rem; height: 1.85rem;
   color: var(--muted); border-radius: 4px; }
-.v > button.row { padding-right: 4.9rem; }
-.v > .popout:hover { color: var(--notum); background: var(--raised); }
+.v > .head > button.row { padding-right: 4.9rem; }
+.v > .head > .popout:hover { color: var(--notum); background: var(--raised); }
 /* a row's own link, left of its icon (owner, 6 Dec 2026): shown while the pointer is on the row itself (a version's line,
    not its opened notes, where it crowded the line icons: owner, 6 Dec 2026), on a phone on an opened version or a
    tapped event, and while the keyboard is on the row; not kept by a mouse click's focus; a click copies it */
 .rowlink { display: grid; place-items: center; width: 2rem; height: 1.85rem; color: var(--muted); border-radius: 4px;
   text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.1s; }
-.v > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
-.v > .rowlink:hover { color: var(--notum); background: var(--raised); }
-.v > .row:hover + .rowlink, .v > .rowlink:hover, .event > .row:hover .rowlink,
+.v > .head > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
+.v > .head > .rowlink:hover { color: var(--notum); background: var(--raised); }
+.v > .head > .row:hover + .rowlink, .v > .head > .rowlink:hover, .event > .row:hover .rowlink,
 .rowlink.copied { opacity: 1; pointer-events: auto; }
 /* (apart, so a browser that doesn't know :focus-visible, Safari before 15.4, keeps the rule above: code review of #14) */
 .rowlink:focus-visible { opacity: 1; pointer-events: auto; }
 /* (apart, so a browser without :has() keeps the rule above: code review of #13) */
-.v:has(> .popout:hover) > .rowlink { opacity: 1; pointer-events: auto; }
-@media (hover: none) { .v.is-open > .rowlink, .event.is-open > .row .rowlink { opacity: 1; pointer-events: auto; } }
+.v > .head:has(> .popout:hover) > .rowlink { opacity: 1; pointer-events: auto; }
+@media (hover: none) { .v.is-open > .head > .rowlink, .event.is-open > .row .rowlink { opacity: 1; pointer-events: auto; } }
 .event .rowlink { align-self: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0;
   color: color-mix(in srgb, var(--amber) 70%, var(--muted)); }
 .event .rowlink:hover { color: var(--amber); background: var(--surface); }
 .event.staff .rowlink { color: color-mix(in srgb, var(--violet) 70%, var(--muted)); }
 .event.staff .rowlink:hover { color: var(--violet); }
 .rowlink.copied { color: var(--bg); background: var(--notum); position: relative; }
-.v > .rowlink.copied { position: absolute; color: var(--bg); background: var(--notum); }
+.v > .head > .rowlink.copied { position: absolute; color: var(--bg); background: var(--notum); }
 .event .rowlink.copied, .event.staff .rowlink.copied { color: var(--bg); background: var(--notum); }
 .rowlink.copied::after { content: "Link copied"; position: absolute; right: calc(100% + 0.35rem); top: 50%; transform: translateY(-50%);
   padding: 0.1rem 0.45rem; font: 500 0.72rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 4px;
   white-space: nowrap; pointer-events: none; }
 /* the version or event a link went to: teal and labelled, as a linked line is */
 .v.linkedrow, .event.linkedrow { margin-top: 1.5rem; }
-.v.linkedrow > .row, .event.linkedrow > .row { outline: 2px solid var(--notum); outline-offset: 1px; }
+.v.linkedrow > .row, .v.linkedrow > .head > .row, .event.linkedrow > .row { outline: 2px solid var(--notum); outline-offset: 1px; }
 .v.linkedrow::after, .event.linkedrow::after { position: absolute; bottom: calc(100% + 1px); padding: 0.05rem 0.4rem;
   font: 500 0.68rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 3px 3px 0 0; white-space: nowrap; }
 .v.linkedrow::after, .event.linkedrow::after { left: calc(1.6rem - 1px); top: -1.15rem; bottom: auto; }
 .v.linkedrow::after { content: "Linked patch"; }     /* "patch" for a row's change and its notes (owner, 6 Dec 2026) */
 .event.linkedrow::after { content: "Linked event"; }
+/* An open patch's or event's row stays pinned under the search area while its notes scroll by, so the reader always
+   knows which patch they are reading; the next open row pushes it out (owner, 6 Dec 2026). The row is opaque there, over
+   the notes passing under it. --rowh, an open patch row's height (site.js), puts the matching-lines bar under it. */
+.v.is-open > .head, .event.is-open > .row { position: sticky; top: var(--ctl, 0); z-index: 6; }
+.v.is-open > .head { background: var(--bg); border-radius: 4px; }
+.event.is-open > .row { box-shadow: 0 0 0 4px var(--bg); }
+.v.is-open .findbar { top: calc(var(--ctl, 0px) + var(--rowh, 0px)); }
+/* on a phone an open row shows only its number and date: its first line is the notes' own first line, just below, and
+   the pinned area is tall enough there (owner, 6 Dec 2026) */
+@media (max-width: 640px) { .v.is-open > .head .snip { display: none; } }
+/* what the keyboard moves to, a link in the notes, isn't left hidden under the pinned row */
+html:has(.timeline .is-open) { scroll-padding-top: calc(var(--ctl, 0px) + var(--rowh, 2.4rem) + 0.5rem); }
 .open .loading { color: var(--muted); font: 0.85rem var(--mono); }
 .foot { padding-block: 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
 mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; }

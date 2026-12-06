@@ -544,13 +544,14 @@ for v in shown:
         rows.append(f'<li class="year" data-year="{y}"><h2 id="y{y}">{y}</h2></li>'); year = y
     has = 'notes' if any(not n['filed'].startswith('dated update') for n in j['notes']) else ('page' if v in P.PAGE else 'line')
     if v in P.PAGE:
-        rows.append(f'<li class="v" data-v="{esc(v)}" data-year="{y}" data-has="{has}">'
+        # the row and its icons in one bar, pinned under the search while the patch's notes scroll by (owner, 6 Dec 2026)
+        rows.append(f'<li class="v" data-v="{esc(v)}" data-year="{y}" data-has="{has}"><div class="head">'
                     f'<button class="row" aria-expanded="false">{CHEV}<span class="num">{esc(v)}</span><span class="when">{esc(date_short(v))}</span>'
                     + (f'<span class="snip">{esc(snippet(v))}</span>' if has == 'notes' else
                        f'<span class="snip"><span class="badge">{BADGE["page"]}</span> {esc(snippet(v))}</span>') + '</button>'
                     # beside the row's button, not in it: the button opens and closes the notes
                     + row_link(v, esc(v)) +
-                    f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{PAGE_ICON}</a>'
+                    f'<a class="popout" href="v/{esc(v)}.html" title="Open {esc(v)}\'s own page" aria-label="Open {esc(v)}\'s own page">{PAGE_ICON}</a></div>'
                     f'<div class="open" hidden></div></li>')
     else:
         rows.append(f'<li class="v line" data-v="{esc(v)}" data-year="{y}" data-has="line">'

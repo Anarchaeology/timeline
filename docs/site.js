@@ -317,6 +317,12 @@
   if (ctl && window.ResizeObserver)
     new ResizeObserver(() => document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px')).observe(ctl);
   if (ctl) document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px');   // at once too, before the first report
+  // ...and under an open patch's pinned row (site.css: --rowh, the height of an open patch's row; all are one line)
+  function rowHeight() {
+    const head = list.querySelector('.v.is-open > .head');
+    if (head) document.documentElement.style.setProperty('--rowh', head.offsetHeight + 'px');
+  }
+  addEventListener('resize', rowHeight);
 
   // an event's note, from the events page (fetched once, the first time an event opens): its words and sources, under
   // the row that already shows its date and title. Its links are made for the events page, which sits beside this one:
@@ -343,12 +349,22 @@
   async function openVersion(li, open, quiet) {
     const btn = li.querySelector('button[aria-expanded]'), box = li.querySelector('.open'), v = key(li);
     if (!btn) return;                          // a version with no notes of its own has nothing to open (a link named it)
+    // the row pinned at the top (site.css) while its notes scroll by: closed there, it stays where it is on screen, and
+    // the rows after it come up under it, not the page jumping back to where the row began (owner, 6 Dec 2026)
+    const head = li.querySelector(':scope > .head, :scope > .row');
+    const was = !open && head ? head.getBoundingClientRect().top : null;
+    const pinned = was !== null && li.getBoundingClientRect().top < was - 1;
     btn.setAttribute('aria-expanded', open); li.classList.toggle('is-open', open); box.hidden = !open;
     const rl = li.querySelector('.rowlink'); if (rl) rl.tabIndex = open ? 0 : -1;
     if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
     if (!open) { li.classList.remove('linkedrow'); if (here === v) here = ''; }
     else if (!quiet) goTo(v, btn);
+    if (pinned) window.scrollBy({ top: head.getBoundingClientRect().top - was, behavior: 'instant' });
+    if (open && li.classList.contains('v')) rowHeight();
     syncUrl();
+    // reopened: its notes are kept, but the search or filters may have changed while it was closed (they refresh only
+    // the open ones), so its matching lines are found again
+    if (open && box.dataset.loaded && li.classList.contains('v')) refresh(box, v, searched());
     if (!open || box.dataset.loaded) return;
     if (li.classList.contains('event')) return openEvent(li, box);
     box.innerHTML = '<p class="loading">Opening…</p>';
