@@ -119,15 +119,16 @@ button.row:hover { background: var(--surface); }
   color: var(--muted); border-radius: 4px; }
 .v > button.row { padding-right: 4.9rem; }
 .v > .popout:hover { color: var(--notum); background: var(--raised); }
-/* a row's own link, left of its icon (owner, 6 Dec 2026): shown while the pointer is on the row and while a version is
-   open (on a phone, a tapped row), and while the keyboard is on the row; not kept by a mouse click's focus, so it goes
-   when the pointer leaves, on events as on versions (owner, 6 Dec 2026); a click copies it */
+/* a row's own link, left of its icon (owner, 6 Dec 2026): shown while the pointer is on the row itself (a version's line,
+   not its opened notes, where it crowded the line icons: owner, 6 Dec 2026), on a phone on an opened version or a
+   tapped event, and while the keyboard is on the row; not kept by a mouse click's focus; a click copies it */
 .rowlink { display: grid; place-items: center; width: 2rem; height: 1.85rem; color: var(--muted); border-radius: 4px;
   text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.1s; }
 .v > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
 .v > .rowlink:hover { color: var(--notum); background: var(--raised); }
-.v:hover > .rowlink, .v.is-open > .rowlink, .event:hover .rowlink, .event.picked .rowlink, .event:has(:focus-visible) .rowlink,
+.v:has(> .row:hover, > .popout:hover, > .rowlink:hover) > .rowlink, .event:hover .rowlink, .event.picked .rowlink, .event:has(:focus-visible) .rowlink,
 .event details[open] .rowlink, .rowlink:focus-visible, .rowlink.copied { opacity: 1; pointer-events: auto; }
+@media (hover: none) { .v.is-open > .rowlink { opacity: 1; pointer-events: auto; } }
 .event .rowlink { align-self: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0;
   color: color-mix(in srgb, var(--amber) 70%, var(--muted)); }
 .event .rowlink:hover { color: var(--amber); background: var(--surface); }
