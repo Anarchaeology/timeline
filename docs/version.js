@@ -16,9 +16,13 @@
     if (scroll) el.scrollIntoView({ block: 'center' });
   }
   addEventListener('hashchange', () => mark(true));
-  mark(true);
+  // Back and reload leave the page where the reader had it (the browser puts the scroll back), as on the timeline;
+  // only arriving by the link goes to the line (owner, 6 Dec 2026)
+  const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  const arrived = nav !== 'back_forward' && nav !== 'reload';
+  mark(arrived);
   // the fonts change the lines' heights as they come in: back to the line, unless the reader has moved already
-  let moved = false;
+  let moved = !arrived;
   for (const t of ['wheel', 'touchmove', 'keydown', 'mousedown']) addEventListener(t, () => { moved = true; }, { passive: true, once: true });
   addEventListener('load', () => { if (!moved) mark(true); });
 
@@ -40,6 +44,17 @@
     btn.href = location.origin + location.pathname + '#' + el.dataset.l;
     el.append(btn);
   });
+  // and gone when the pointer leaves the line, as on the timeline (owner, 6 Dec 2026: the last line hovered kept it);
+  // kept while it says "Link copied", and while the keyboard is on it
+  function drop(left) {
+    const el = btn.parentElement;
+    if (!el || btn.classList.contains('copied') || btn.matches(':focus-visible')) return;
+    if (left || !el.matches(':hover')) btn.remove();
+  }
+  notes.addEventListener('mouseout', e => {
+    const el = btn.parentElement;
+    if (el && e.target.closest('[data-l]') && !(e.relatedTarget && el.contains(e.relatedTarget))) drop(true);
+  });
   btn.addEventListener('click', e => {
     e.stopPropagation();
     if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;     // a new tab or window: the browser's
@@ -51,7 +66,7 @@
       toast.classList.toggle('on', !ok);
       if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
       btn.classList.add('copied'); btn.innerHTML = CHECK_SVG;
-      clearTimeout(copiedTimer); copiedTimer = setTimeout(unCopied, 1800);
+      clearTimeout(copiedTimer); copiedTimer = setTimeout(() => { unCopied(); drop(); }, 1800);
     };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
   });
