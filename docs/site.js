@@ -236,6 +236,8 @@
     const evText = `${evShown} event${evShown === 1 ? '' : 's'}`;
     if ((failed === 'search' && ts.length && !index) || (failed === 'tags' && lt.length && !tags))
       count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
+    // nothing searched or filtered: no count (owner, 6 Dec 2026: "357 versions" said nothing there)
+    else if (!ts.length && !want.length && !er) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
         : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too

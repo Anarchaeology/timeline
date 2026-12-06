@@ -71,6 +71,7 @@ h1.lede { font: 400 1.05rem/1.5 var(--body); }
 .qrow .qbox { flex: 1 1 auto; min-width: 0; }
 .check { display: inline-flex; gap: 0.4rem; align-items: center; cursor: pointer; }
 .count { font: 0.8rem var(--mono); color: var(--muted); }
+.count:empty { display: none; }     /* (no search or filter: no count, and no room kept for it) */
 
 /* the timeline */
 .timeline { list-style: none; margin: 0; padding: 0.4rem 0 3rem; position: relative; }
