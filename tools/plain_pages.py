@@ -492,7 +492,10 @@ SOURCES = [
     ('p', "The same notes often appeared in several places, and were saved many times. Each set is shown once: from "
           "Funcom's own copy where there is one, else from the fullest. The source line under it names the earliest copy, "
           "links to a saved copy of it where one exists, and says where else the same notes appeared. Where two copies "
-          "differ, the lines only one of them has are added to the one shown, and the source line says so."),
+          "differ, the lines only one of them has are added to the one shown, and the source line says so. "
+          # (owner, 5 Dec 2026: the notes cleanup, harvest/notes/clean)
+          "The notes keep Funcom's words, with headings, lists and capitals made consistent and major typos corrected; "
+          "every corrected word is listed in [corrections.tsv](https://github.com/Anarchaeology/timeline/blob/main/harvest/notes/clean/corrections.tsv)."),
     ('h2', 'Dates'),
     ('p', "A version's date is the day it went live, as closely as the sources show: usually the day Funcom put the "
           'patch on its download server, or the day it posted the notes. Funcom\'s FTP server, ftp.funcom.com, still lists '
