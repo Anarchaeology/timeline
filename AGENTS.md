@@ -132,6 +132,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 | `harvest/launcher/` | Funcom's in-game launcher pages (51 update series), as saved |
 | `harvest/ftp/` | Funcom's FTP and patch-server listings, the source of many dates |
 | `tools/` | the Python that gathers, files, tags and builds; each script starts with a comment saying what it does |
+| `plans/` | plans for work in progress, agreed with the owner and kept up to date as it goes (`reading.md`: the pinned row, one notes file, stepping through matching lines across the timeline) |
 
 **Internal working files.** `harvest/taste_*.tsv`, `harvest/*presort*.tsv`, `harvest/*_marks_*.tsv`,
 `harvest/calibration_*` and `harvest/legacy_patch_threads.tsv` record how forum threads were sorted for the Timeline
