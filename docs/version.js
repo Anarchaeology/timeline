@@ -82,6 +82,32 @@
   });
 })();
 
+// The events page: each note's link icon, right of its date (owner, 6 Dec 2026). A real link, so right-click "Copy link"
+// and a new tab work; a plain click copies it and the icon says so (a check and "Link copied"), as on the timeline
+(() => {
+  const links = document.querySelectorAll('a.notelink');
+  if (!links.length) return;
+  const CHECK_SVG = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.append(toast);
+  let timer;
+  for (const a of links) a.addEventListener('click', e => {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;     // a new tab or window: the browser's
+    e.preventDefault();
+    const url = a.href;
+    const done = ok => {
+      clearTimeout(timer);
+      toast.textContent = ok ? 'Link to this note copied' : 'Copy this link: ' + url;      // read out; shown only on failure
+      toast.classList.toggle('on', !ok);
+      if (!ok) { timer = setTimeout(() => toast.classList.remove('on'), 6000); return; }
+      if (!a._icon) a._icon = a.innerHTML;
+      a.classList.add('copied'); a.innerHTML = CHECK_SVG;
+      clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove('copied'); a.innerHTML = a._icon; }, 1800);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done(true), () => done(false)); else done(false);
+  });
+})();
+
 // Once the page's own header has scrolled away, a slim bar pinned to the top keeps the version, its date and the ← →
 // links in reach (owner, 5 Dec 2026: in place of the links at the foot of the page). The header itself never moves
 // or changes size, so nothing on the page jumps as the bar comes and goes.
