@@ -17,7 +17,10 @@ To answer a question about the game's history, start from the data files below r
 
 The same data files are published with the site, so they can be read without a clone:
 `https://anarchaeology.github.io/timeline/data/versions.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
-The site's Sources page links the first two.
+The site's Sources page links the first two. For one version's notes without a clone, read its cleaned file straight
+from GitHub, `https://raw.githubusercontent.com/Anarchaeology/timeline/main/harvest/notes/clean/<version>.md` (for
+example `…/clean/12.6.md`): plain text, exactly what the version page shows (the format is described under
+`harvest/notes/clean/` below).
 
 The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
 pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter it rather than reading it whole.
