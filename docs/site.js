@@ -364,8 +364,11 @@
     const rl = li.querySelector('.rowlink'); if (rl) rl.tabIndex = open ? 0 : -1;
     if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
     if (!open) { li.classList.remove('linkedrow'); if (here === v) here = ''; }
-    else if (!quiet) goTo(v, btn);
-    if (pinned) window.scrollBy({ top: head.getBoundingClientRect().top - was, behavior: 'instant' });
+    // (held still by its place in the list, not by its button: the button's bar is pinned now, and a row just under the
+    // search area, held there, under-counted a linked row above it losing its label's room: code review of #22)
+    else if (!quiet) goTo(v, li);
+    // (a row half slid under the search area, its notes ending, comes back whole: code review of #22)
+    if (pinned) window.scrollBy({ top: head.getBoundingClientRect().top - Math.max(was, ctl ? ctl.offsetHeight : 0), behavior: 'instant' });
     rowHeight(li, open);
     syncUrl();
     // reopened: its notes are kept, but the search or filters may have changed while it was closed (they refresh only
