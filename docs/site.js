@@ -317,12 +317,18 @@
   if (ctl && window.ResizeObserver)
     new ResizeObserver(() => document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px')).observe(ctl);
   if (ctl) document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px');   // at once too, before the first report
-  // ...and under an open patch's pinned row (site.css: --rowh, the height of an open patch's row; all are one line)
-  function rowHeight() {
-    const head = list.querySelector('.v.is-open > .head');
-    if (head) document.documentElement.style.setProperty('--rowh', head.offsetHeight + 'px');
+  // ...and under an open row's pinned bar. site.css: --rowh, set on each open row (a patch or an event) to its own
+  // height, and kept current while it is open: a long date wraps on a narrow phone, the fonts swap in, an event's title
+  // runs to two lines (code review of #22: one height for the page was taken from the first open row, 0px if hidden)
+  const rowSize = window.ResizeObserver && new ResizeObserver(es => {
+    for (const e of es) e.target.parentElement.style.setProperty('--rowh', e.target.offsetHeight + 'px');
+  });
+  function rowHeight(li, open) {
+    const head = li.querySelector(':scope > .head, :scope > .row');
+    if (!head) return;
+    if (open) li.style.setProperty('--rowh', head.offsetHeight + 'px');     // at once too, before the first report
+    if (rowSize) open ? rowSize.observe(head) : rowSize.unobserve(head);
   }
-  addEventListener('resize', rowHeight);
 
   // an event's note, from the events page (fetched once, the first time an event opens): its words and sources, under
   // the row that already shows its date and title. Its links are made for the events page, which sits beside this one:
@@ -360,7 +366,7 @@
     if (!open) { li.classList.remove('linkedrow'); if (here === v) here = ''; }
     else if (!quiet) goTo(v, btn);
     if (pinned) window.scrollBy({ top: head.getBoundingClientRect().top - was, behavior: 'instant' });
-    if (open && li.classList.contains('v')) rowHeight();
+    rowHeight(li, open);
     syncUrl();
     // reopened: its notes are kept, but the search or filters may have changed while it was closed (they refresh only
     // the open ones), so its matching lines are found again
