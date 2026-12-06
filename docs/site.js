@@ -6,11 +6,12 @@
   const rows = [...list.children];
   const q = $('#q'), count = $('#count');
   const pick = $('#tagpick'), chips = $('#chips'), tagn = $('#tagn');
-  // the era, one of the radio buttons in the Filter panel's Era section ("" for all); its label for the chip
+  // the eras ticked in the Filter panel's Era section, several at once (owner, 6 Dec 2026); none ticked is all
+  const eraBoxes = () => [...pick.querySelectorAll('input[name=era]')];
   const era = {
-    get value() { const r = pick.querySelector('input[name=era]:checked'); return r ? r.value : ''; },
-    set value(v) { (pick.querySelector(`input[name=era][value="${CSS.escape(v)}"]`) || pick.querySelector('input[name=era][value=""]')).checked = true; },
-    get label() { const r = pick.querySelector('input[name=era]:checked'); return r ? r.closest('label').firstChild.nextSibling.textContent.trim() : ''; },
+    get list() { return eraBoxes().filter(c => c.checked).map(c => c.value); },
+    set list(vs) { for (const c of eraBoxes()) c.checked = vs.includes(c.value); },     // (an era not offered is left out)
+    label: v => { const c = eraBoxes().find(c => c.value === v); return c ? c.closest('label').textContent.trim() : v; },
   };
   let index = null, lower = null, loading = null, tags = null, tagLoading = null;
   let onlyHits = false;      // "Matching lines only", shared by every opened version
@@ -93,7 +94,8 @@
       .then(j => { tags = j.lines; apply(); }).catch(() => { tagLoading = null; failed = 'tags'; apply(); });
     return tagLoading;
   }
-  const chosen = () => [...pick.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+  const tagBoxes = () => pick.querySelectorAll('input[type=checkbox]:not([name=era])');
+  const chosen = () => [...tagBoxes()].filter(c => c.checked).map(c => c.value);
   // "Events" (owner, 1 Dec 2026) is not a tag on lines but a switch for the event rows: alone it shows only the events;
   // with other tags, the versions those match plus the events (events carry no tags, so "all" can't apply to them).
   // "Patches" (owner, 2 Dec 2026), beside it, is the same for the versions: alone it shows only the versions; with
@@ -187,26 +189,26 @@
   }
 
   // a chip for each filter in use (owner, 1 Dec 2026: an Era is easy to forget once chosen): Era first, then the
-  // tags; removing a chip resets its dropdown or unticks its tag. (No Year filter since 4 Dec 2026, owner.)
+  // tags; removing a chip unticks its era or tag. (No Year filter since 4 Dec 2026, owner.)
   function showChips(want) {
-    const sel = era.value ? [`Era: ${era.label}`] : [];
+    const sel = era.list;
     chips.hidden = !want.length && !sel.length;
-    tagn.textContent = want.length + sel.length ? `(${want.length + sel.length})` : '';      // the era counts as one
-    chips.innerHTML = sel.map(label =>
-      `<button type="button" class="chip" data-clear="era" aria-label="Remove ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`
-    ).join('') + want.map(k => {
-      const label = pick.querySelector(`input[value="${k}"]`).dataset.label;
+    tagn.textContent = want.length + sel.length ? `(${want.length + sel.length})` : '';      // each era counts as one
+    chips.innerHTML = sel.map(k => { const label = `Era: ${era.label(k)}`;
+      return `<button type="button" class="chip" data-era="${esc(k)}" aria-label="Remove ${esc(label)}">${esc(label)} <span aria-hidden="true">×</span></button>`;
+    }).join('') + want.map(k => {
+      const label = [...tagBoxes()].find(c => c.value === k).dataset.label;
       return `<button type="button" class="chip${k === EV ? ' ev' : ''}" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
     }).join('') + (want.filter(k => !SWITCH.includes(k)).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
   }
 
   function apply() {
     const ts = terms(), marks = index ? ts : [];
-    const er = era.value, want = chosen(), m = mode();
+    const ers = era.list, want = chosen(), m = mode();
     const lt = want.filter(k => !SWITCH.includes(k)), evOn = want.includes(EV), pvOn = want.includes(PV), nnOn = want.includes(NN);
     list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
-    const inEra = li => !er || li.dataset.era === er;      // eras run from one launch event to the next
+    const inEra = li => !ers.length || ers.includes(li.dataset.era);      // eras run from one launch event to the next
     if (ts.length && !index) { if (failed !== 'search') loadIndex(); count.textContent = 'Loading the notes to search…'; }
     if (lt.length && !tags) { if (failed !== 'tags') loadTags(); count.textContent = 'Loading the tags…'; }
     const match = v => !ts.length || (lower && ts.every(t => v.startsWith(t.text) || has(lower[v] || '', t)));
@@ -237,7 +239,7 @@
     if ((failed === 'search' && ts.length && !index) || (failed === 'tags' && lt.length && !tags))
       count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
     // nothing searched or filtered: no count (owner, 6 Dec 2026: "357 versions" said nothing there)
-    else if (!ts.length && !want.length && !er) count.textContent = '';
+    else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
         : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too
@@ -253,15 +255,15 @@
   q.addEventListener('focus', loadIndex, { once: true });
   // changing what is shown leaves a linked line behind: it belonged to the view the link described
   pick.addEventListener('change', () => { unlink(); apply(); });         // the tags and the era alike
-  $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; era.value = ''; apply(); });
+  $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; apply(); });   // the eras too
   // a data file that failed to load: try again
   count.addEventListener('click', e => { if (e.target.closest('.retry')) { failed = ''; apply(); } });
   chips.addEventListener('click', e => {
     const b = e.target.closest('.chip');
     if (!b) return;
     unlink();
-    if (b.dataset.clear === 'era') era.value = '';
-    else pick.querySelector(`input[value="${b.dataset.k}"]`).checked = false;
+    if (b.dataset.era) era.list = era.list.filter(k => k !== b.dataset.era);
+    else [...tagBoxes()].find(c => c.value === b.dataset.k).checked = false;
     apply();
   });
   // the panel sits in the pinned search area, so the page can't scroll to its end: it stops at the window's bottom
@@ -389,7 +391,7 @@
     if (q.value.trim()) add('q', q.value.trim());
     const want = chosen();
     if (want.length) { add('tags', want.join(',')); if (mode() === 'all') add('all', '1'); }
-    if (era.value) add('era', era.value);
+    if (era.list.length) add('era', era.list.join(','));
     if (onlyHits) add('only', '1');
     // (a version with nothing to open, only a line, stays named while the reader is on it)
     const isOpen = v => { const li = rowOf(v); return !!li && (li.classList.contains('is-open') || !li.querySelector('button.row')); };
@@ -407,9 +409,9 @@
     try { h = decodeURIComponent(h); } catch (err) {}     // a stray % ("#100%") is read as it is
     q.value = p.get('q') || '';
     const want = (p.get('tags') || '').split(',').filter(Boolean);
-    for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = want.includes(c.value);
+    for (const c of tagBoxes()) c.checked = want.includes(c.value);
     pick.querySelector(`input[name=tagmode][value="${p.get('all') ? 'all' : 'any'}"]`).checked = true;
-    era.value = p.get('era') || '';              // (an era not offered: all)
+    era.list = (p.get('era') || '').split(',').filter(Boolean);       // "sl,le"; an older link's one era too
     onlyHits = p.get('only') === '1';
     unlink();
     linked = /^[\d.]+\/\d+\/\d+(\.\d+)?$/.test(h) ? h : '';     // "1/29.2": the second item shown from line 1/29

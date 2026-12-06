@@ -597,8 +597,9 @@ for i, r in enumerate(rows):
     rows[i] = re.sub(r'^<li ', f'<li data-era="{_era_of[i]}" ', r, count=1)
     _y = re.search(r'data-year="(\d{4})"', r)
     if _y: era_years.setdefault(_era_of[i], []).append(_y.group(1))
-# the eras as a section of the Filter panel, one to choose (owner, 6 Dec 2026: no Era dropdown of its own beside it)
-era_opts = ''.join(f'<label class="tag"><input type="radio" name="era" value="{k}"> {esc(n)} ({min(era_years[k])}–{"" if k == ERAS[-1][0] else max(era_years[k])})</label>'
+# the eras as a section of the Filter panel (owner, 6 Dec 2026: no Era dropdown of its own beside it), several at once;
+# none chosen is all of them
+era_opts = ''.join(f'<label class="tag"><input type="checkbox" name="era" value="{k}"> {esc(n)} ({min(era_years[k])}–{"" if k == ERAS[-1][0] else max(era_years[k])})</label>'
                    for k, n, _ in ERAS if k in era_years)
 
 # --- the tags (owner, 1 Dec 2026: filter tags per note line, prepared by reading every line; tags_merge.py) ---
@@ -751,7 +752,7 @@ with open(os.path.join(out, 'data', 'versions.csv'), 'w', encoding='utf-8', newl
         _n[status] += 1
 print('versions.csv:', dict(_n))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
-              f'<fieldset class="eras"><legend>Era</legend><label class="tag"><input type="radio" name="era" value="" checked> All</label>{era_opts}</fieldset>'
+              f'<fieldset class="eras"><legend>Era</legend>{era_opts}</fieldset>'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
