@@ -32,6 +32,8 @@ for name in ('MARK', 'RUN', 'REPEATS', '_MON', '_DAY', '_FILL'):
 for fn in ('def tidy(text):',):
     i = src.index(fn); j = src.index('\ndef ', i + 5); exec(src[i:j], ns)
 tidy, MARK, REPEATS = ns['tidy'], ns['MARK'], ns['REPEATS']
+_i = src.index('PREAMBLE_ALSO = {'); _j = src.index('}', _i) + 1
+PREAMBLE_ALSO = eval(re.sub(r'#.*', '', src[_i + len('PREAMBLE_ALSO = '):_j]))      # (version, text) openers to hide
 STAR = re.compile(r'(?<![*\w])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![*\w])')
 LINK = re.compile(r'"([^"]+)":((?:https?:)\S+?)(?=[.,;)]?(?:\s|$))')
 DEADLINK = re.compile(r'"([^"]+)":(?:email:|/)\S+?(?=[.,;)]?(?:\s|$))')      # a relative or e-mail link: its words only
@@ -58,6 +60,7 @@ def cap(t):
 def titlelike(t):
     """a plain line that reads as a heading: a few words, no sentence end ("Items", "Nano Changes", "New starting area")"""
     s = t.rstrip(':').strip(); ws = s.split()
+    if s.startswith('/') or re.match(r'^\d+[.)] ', s) or any(not re.search(r'[A-Za-z]', w) for w in ws): return False
     return (0 < len(ws) <= 5 and not re.search(r'[.!?;,]$', s)
             and (len(ws) <= 3 or sum(1 for w in ws if not w[:1].isalpha() or w[:1].isupper()) >= len(ws) - 1))
 def inline(t, literal=False):
@@ -81,7 +84,7 @@ def clean(v, j):
         later = n['filed'].startswith('dated update')
         title = (n['heading'] or '').strip()
         if not title: out.append(f'## {si}  no title')
-        elif later or not redundant(title): out.append(f'## {si}  title shown: {title}')
+        elif later or not (redundant(title) or (v, title) in PREAMBLE_ALSO): out.append(f'## {si}  title shown: {title}')
         else: out.append(f'## {si}  title not shown: {title}')
         raw = n['text'].split('\n')
         rows = [r for r in tidy(n['text']) if r[3].strip()]
@@ -98,7 +101,7 @@ def clean(v, j):
             if rep_from is not None and ln >= rep_from:
                 out.append(f'{lid:<10} x    {w}'); continue
             h = None if item else heading(w)
-            if lead and not item and (redundant(w) or (h and redundant(h))) and not later:
+            if lead and not item and (redundant(w) or (h and redundant(h)) or (v, w) in PREAMBLE_ALSO) and not later:
                 out.append(f'{lid:<10} x    {w}'); continue                      # a first line restating the version
             lead = False
             if h is not None:
@@ -119,9 +122,9 @@ def clean(v, j):
             else:
                 nxt = next((r for r in rows if r[0] > ln), None)
                 # a heading the source lost its bold for: settled without asking when it plainly reads as one
-                if nxt and (titlelike(t) or (t.endswith(':') and len(t) <= 60 and nxt[2])):
-                    out.append(f'{lid:<10} h    {t.rstrip(":").rstrip()}'); continue
                 if re.match(r'^\d+[.)] ', t): out.append(f'{lid:<10} p    {t}'); continue     # a numbered step: as it is
+                if nxt and (titlelike(t) or (t.endswith(':') and len(t) <= 60 and nxt[2] and not t.startswith('/'))):
+                    out.append(f'{lid:<10} h    {t.rstrip(":").rstrip()}'); continue
                 short = len(t) <= 50 and not re.search(r'[.!?:;,]$', t)
                 if short and nxt and nxt[2]: sug, q = 'h', 'A short plain line before a list: a heading the source lost?'
                 elif CHANGE.match(t) and len(t) < 300: sug, q = '-', 'A plain line among bullets: a change (bullet) or a paragraph?'

@@ -52,7 +52,9 @@ def snippet(v):
     elif v in P.LINES: s = md_plain(P.LINES[v]['text'])
     else:
         later = j['notes']
-        s = md_plain((P.tidy(later[0]['text']) or [[0, 0, 0, '']])[0][3]) if later else ''      # as the notes show
+        first = next((r for r in C.get(1, {}).get('rows', []) if r['kind'] != 'x'), None)      # the cleaned notes, where there are
+        s = (md_plain(first['text'].replace('\\*', '\x00')).replace('\x00', '*') if first else
+             md_plain((P.tidy(later[0]['text']) or [[0, 0, 0, '']])[0][3]) if later else '')      # as the notes show
     return s[:170] + ('…' if len(s) > 170 else '')
 
 # A one-line row shows a date only for a series name the live servers skipped (14.2 went live as 14.2.1: "on or before"
@@ -582,8 +584,11 @@ NOT_ON_PART = {('11.1', '1/27'): {'fixer', 'weapons'}, ('14.6', '1/29'): {'weapo
                ('14.6', '1/29.2'): {'weapon-specials'}, ('14.6', '1/29.3'): {'weapon-specials'}}
 def shown_tags(v):
     have, out = TAGS[v], {}
+    heads = {r['id'] for C in P.CLEAN.get(v, {}).values() for r in C['rows'] if r['kind'] == 'h'}
+    split = {h for h in heads if any(r['id'].startswith(h + '.') for C in P.CLEAN.get(v, {}).values() for r in C['rows'])}
     for el, also in re.findall(r'data-l="([^"]+)"(?: data-also="([^"]+)")?', notes_html(v)):
         ts = set(have.get(el.split('.')[0], ())).union(*(have.get(a, ()) for a in also.split())) - NOT_ON_PART.get((v, el), set())
+        if el in split: ts = set()          # (code review of #12)
         if ts: out[el] = ts
     shown_ids = {k.split('.')[0] for k in out}
     for sl, ts in have.items():          # a line on no element of its own (a preamble the timeline hides) keeps its tags
@@ -636,7 +641,7 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
                     if r['kind'] == 'h': _sec = md_plain(r['text']); continue
                     text = md_plain(r['text'].replace('\\*', '\x00')).replace('\x00', '*')
                     _part = 'later update' if _later else 'notes'
-                    _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'] if C['title'] else '', _sec, r['id'], text,
+                    _w.writerow([v, j['date'], _how, _part, n['date'] if _later else '', n['heading'], _sec, r['id'], text,
                                  '; '.join(sorted(LABEL.get(k, k) for k in _st.get(r['id'], ()))), P.place(_src)[1], _src.get('url', ''),
                                  _comb, f'https://anarchaeology.github.io/timeline/v/{v}.html#{r["id"]}'])
                     _rows += 1
