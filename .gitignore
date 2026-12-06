@@ -50,6 +50,8 @@ harvest/notes/*
 # lines a copy has that the shown notes leave out (not changes: introductions, "Patch date" lines, headings)
 !harvest/notes/left_out.tsv
 !harvest/notes/versions/
+# the notes as cleaned for reading, by hand and by tools/clean_notes.py, with every word change listed (owner, 5 Dec 2026)
+!harvest/notes/clean/
 harvest/notes/versions/*.md
 __pycache__/
 # The site is built into docs/ (tools/build_site.py) and kept: GitHub Pages serves that folder. The tag review page

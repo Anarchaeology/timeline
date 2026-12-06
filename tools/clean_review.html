@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes cleanup - decisions</title>
+<style>
+body{font:14px/1.45 system-ui,sans-serif;margin:0;color:#1d2427;background:#f4f6f5}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d9e0de;padding:10px 18px;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:17px;margin:0 12px 0 0}#prog{font-size:13px;color:#555}
+header select,header button{font:inherit;font-size:13px;padding:3px 8px}
+button.main{background:#1f6f8b;color:#fff;border:0;border-radius:4px;padding:5px 12px;cursor:pointer}
+main{max-width:1000px;margin:14px auto;padding:0 14px}
+.help{font-size:13px;color:#555;margin:0 0 10px}
+.item{background:#fff;border:1px solid #dfe5e3;border-radius:6px;margin:10px 0;padding:10px 12px}
+.item.done{border-color:#9bc7a6;background:#fbfefb}.item.cur{outline:2px solid #1f6f8b}
+.top{display:flex;gap:10px;align-items:baseline;font-size:12.5px;color:#666}.top b{color:#222}
+.q{margin:4px 0 6px;font-size:13.5px}
+.ctx{border-left:3px solid #e2e6e5;margin:6px 0;padding:2px 0 2px 10px;font-size:13px}
+.ctx div{margin:2px 0;color:#888}.ctx div.me{color:#1d2427;background:#fff8d8}
+.ctx .k{display:inline-block;width:1.6em;color:#aaa;font:11px monospace}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:13px;border:1px solid #c9d3d0;background:#fff;border-radius:4px;padding:3px 10px;cursor:pointer}
+.opts button.on{background:#1f6f8b;color:#fff;border-color:#1f6f8b}
+.opts button.sug::after{content:" (suggested)";opacity:.7;font-size:11px}
+del{color:#b03a2e}ins{color:#1e7b34;text-decoration:none;font-weight:600}
+.warn{color:#b03a2e;font-size:12px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:7px 14px;border-radius:5px;display:none;font-size:13px}
+kbd{font:11px monospace;border:1px solid #ccc;border-radius:3px;padding:0 3px;background:#f7f7f7}
+</style></head><body>
+<header><h1>Notes cleanup: decisions</h1><span id="prog"></span>
+ <label>Show <select id="show"><option value="all">all</option><option value="todo">not decided yet</option><option value="line">plain lines</option><option value="typo">typos</option><option value="stars">stars</option></select></label>
+ <button class="main" id="export">Save decisions file</button><button id="importb">Load decisions file</button><input type="file" id="importf" hidden>
+</header>
+<main><p class="help">Each item shows the line in its place (yellow, marked ? where its kind is the question) with the lines around it (• bullet, ¶ paragraph, H heading). Pick an answer; the suggested one is marked.
+Your choices save in this browser as you go; "Save decisions file" writes them to a file to give back. <kbd>j</kbd>/<kbd>k</kbd> next/previous ·
+<kbd>1</kbd>–<kbd>3</kbd> pick an answer · <kbd>enter</kbd> take the suggestion and move on.</p><div id="list"></div></main>
+<div id="toast"></div>
+<script>
+const D=/*DATA*/null;
+const KEY='cleanreview-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\\\*/g,'&#42;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\([^)]+\)/g,'<u>$1</u>');
+const KIND={h:'heading',p:'paragraph','-':'bullet','--':'sub-bullet','---':'sub-bullet'};
+const OPTS={line:[['-','a change (bullet)'],['p','a paragraph'],['h','a heading']],stars:[['characters','stars shown as stars'],['bold','bold']],typo:[['accept','fix it'],['reject','leave it as Funcom wrote it']]};
+let cur=null;
+function card(it){
+  const pick=S[it.key];
+  const ctx=it.ctx.map(c=>`<div class="${c.me?'me':''}"><span class="k">${c.me&&it.type==='line'?'?':c.kind==='h'?'H':c.kind==='p'?'¶':'•'}</span>${it.type==='typo'&&c.me?typoText(c.text,it):md(c.text)}</div>`).join('');
+  const q=it.type==='typo'?`Typo (${esc(it.q||'')}): <del>${esc(it.before)}</del> → <ins>${esc(it.after)}</ins>${it.missing?' <span class="warn">(the text has changed since: check)</span>':''}`:esc(it.q);
+  return `<div class="item${pick?' done':''}" id="i-${CSS.escape(it.key)}" data-key="${esc(it.key)}">
+   <div class="top"><b>${esc(it.v)}</b><span>line ${esc(it.line)}</span><a href="../docs/v/${esc(it.v)}.html#${esc(it.line)}" target="_blank">open page</a></div>
+   <div class="q">${q}</div><div class="ctx">${ctx}</div>
+   <div class="opts">${OPTS[it.type].map(([v,l],n)=>`<button data-v="${v}" class="${(pick||it.sug)===v&&pick?'on':''}${it.sug===v?' sug':''}">${n+1}. ${l}</button>`).join('')}</div></div>`;
+}
+function typoText(t,it){const i=t.indexOf(it.before);if(i<0)return md(t);return md(t.slice(0,i))+'<del>'+esc(it.before)+'</del><ins> '+esc(it.after)+'</ins>'+md(t.slice(i+it.before.length))}
+function render(){
+  const show=document.getElementById('show').value;
+  const list=D.items.filter(i=>show==='all'||(show==='todo'?!S[i.key]:i.type===show));
+  document.getElementById('list').innerHTML=list.map(card).join('');
+  prog();
+}
+function prog(){const n=D.items.length,d=D.items.filter(i=>S[i.key]).length;
+  const t=k=>D.items.filter(i=>i.type===k).length;
+  document.getElementById('prog').textContent=`Decided ${d} of ${n} · ${t('line')} plain lines, ${t('typo')} typos, ${t('stars')} stars`}
+function decide(el,v){S[el.dataset.key]=v;save();
+  const it=D.items.find(i=>i.key===el.dataset.key);const n=document.createElement('div');n.innerHTML=card(it);const e2=n.firstElementChild;el.replaceWith(e2);if(cur===el)cur=e2;focus(e2);prog()}
+function focus(el){if(cur)cur.classList.remove('cur');cur=el;if(el){el.classList.add('cur');el.scrollIntoView({block:'nearest'})}}
+document.addEventListener('click',e=>{const b=e.target.closest('.opts button');const el=e.target.closest('.item');if(b&&el){decide(el,b.dataset.v);return}if(el)focus(el)});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('select,input'))return;
+  const items=[...document.querySelectorAll('.item')];const i=items.indexOf(cur);
+  if(e.key==='j'){focus(items[Math.min(i+1,items.length-1)]||items[0]);e.preventDefault()}
+  else if(e.key==='k'){focus(items[Math.max(i-1,0)]);e.preventDefault()}
+  else if(/^[1-3]$/.test(e.key)&&cur){const b=cur.querySelectorAll('.opts button')[+e.key-1];if(b)decide(cur,b.dataset.v)}
+  else if(e.key==='Enter'&&cur){const it=D.items.find(x=>x.key===cur.dataset.key);const nxt=items[i+1];decide(cur,S[it.key]||it.sug);if(nxt)focus(document.getElementById(nxt.id));e.preventDefault()}});
+document.getElementById('show').addEventListener('input',render);
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',2500)}
+document.getElementById('export').onclick=()=>{
+  const out=['type\tversion\tline\tbefore\tafter\tdecision'];
+  for(const it of D.items){const d=S[it.key];if(!d)continue;out.push([it.type,it.v,it.line,it.before||'',it.after||'',d].join('\t'))}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n')+'\n'],{type:'text/tab-separated-values'}));a.download='clean_decisions.tsv';a.click();
+  toast(`Saved ${out.length-1} decisions to clean_decisions.tsv (your Downloads folder)`)};
+document.getElementById('importb').onclick=()=>document.getElementById('importf').click();
+document.getElementById('importf').onchange=async e=>{const f=e.target.files[0];if(!f)return;let n=0;
+  for(const l of (await f.text()).split('\n').slice(1)){const c=l.split('\t');if(c.length<6)continue;
+    const key=c[0]==='typo'?`typo|${c[1]}|${c[2]}|${c[3]}`:`${c[0]}|${c[1]}|${c[2]}`;if(D.items.some(i=>i.key===key)){S[key]=c[5];n++}}
+  save();render();toast(`Loaded ${n} decisions`)};
+render();
+</script></body></html>

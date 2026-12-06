@@ -26,6 +26,24 @@ def nice(d):
 
 order = [r['version'] for r in csv.DictReader(open(os.path.join(harvest, 'notes', 'summary.tsv'), encoding='utf-8'), delimiter='\t')]
 J = {v: json.load(open(os.path.join(harvest, 'notes', 'versions', f'{v}.json'), encoding='utf-8')) for v in order}
+# The notes cleaned for reading (tools/clean_notes.py; owner, 5 Dec 2026): where a version has a file in
+# HARVEST/notes/clean, its sets are shown from it as they are, one line per line with its own id and kind (h heading,
+# p paragraph, - bullet, -- one level in, x not shown); the scraped text above stays the record (build_site.py checks
+# the cleaned words against it). A version without one is shown from the scraped text by the rules below.
+def load_clean(path):
+    sets, cur = {}, None
+    for l in open(path, encoding='utf-8').read().split('\n'):
+        m = re.match(r'^## (\d+)\s+(no title|title shown: (.*)|title not shown: (.*))$', l)
+        if m:
+            cur = int(m.group(1)); sets[cur] = dict(title=m.group(3) is not None, rows=[]); continue
+        m = re.match(r'^(\d+/[\d.]+(?:\+\d+/\d+)*)\s+(h|p|x|-+)\s+(.*)$', l)
+        if m and cur is not None:
+            ids, kind = m.group(1).split('+'), m.group(2)
+            sets[cur]['rows'].append(dict(id=ids[0], also=ids[1:], kind='li' if kind[0] == '-' else kind,
+                                          ind=len(kind) - 1 if kind[0] == '-' else 0, text=m.group(3)))
+    return sets
+_cd = os.path.join(harvest, 'notes', 'clean')
+CLEAN = {f[:-3]: load_clean(os.path.join(_cd, f)) for f in os.listdir(_cd) if f.endswith('.md')} if os.path.isdir(_cd) else {}
 LINES = {r['version']: r for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'public_lines.tsv'), encoding='utf-8'), delimiter='\t')}
 missing = [v for v in order if not J[v]['notes'] and v not in LINES]
 if missing: print('no notes and no public line:', ', '.join(missing))
@@ -186,6 +204,28 @@ def text_html(text, date='', at=None):
     o += ['</ul>'] * len(stack)
     return '\n'.join(o)
 
+def clean_inline(t, date=''):
+    """a cleaned line's markup: **bold**, [words](link) (to the Wayback Machine's copy nearest the notes' date), \\* a star"""
+    h = esc(t.replace('\\*', '\x00'))
+    h = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', h)
+    wb = f"https://web.archive.org/web/{date.replace('-', '')}/" if date else 'https://web.archive.org/web/'
+    h = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{wb if m.group(2).startswith("http") else ""}{m.group(2)}">{m.group(1)}</a>', h)
+    return h.replace('\x00', '*')
+def clean_html(rows, date=''):
+    o, stack = [], []
+    for r in rows:
+        if r['kind'] == 'x': continue
+        dl = f' data-l="{r["id"]}"' + (f' data-also="{" ".join(r["also"])}"' if r['also'] else '')
+        if r['also'] or '.' in r['id'].split('/')[1]:
+            TIDIED[(SHOWING[0], r['id'])] = ('; '.join([f'joined {a}' for a in r['also']] + ([f'part {r["id"].split(".")[1]} of {r["id"].split(".")[0]}'] if '.' in r['id'].split('/')[1] else [])),
+                                             re.sub(r'\*\*', '', r['text']))
+        body = clean_inline(r['text'], date)
+        want = r['ind'] + 1 if r['kind'] == 'li' else 0
+        while len(stack) > want: o.append('</ul>'); stack.pop()
+        while len(stack) < want: o.append('<ul>'); stack.append(1)
+        o.append(f'<li{dl}>{body}</li>' if r['kind'] == 'li' else f'<h4{dl}>{body}</h4>' if r['kind'] == 'h' else f'<p{dl}>{body}</p>')
+    o += ['</ul>'] * len(stack)
+    return '\n'.join(o)
 def vlink(v): return f'<a href="{esc(v)}.html">{esc(v)}</a>' if v in PAGE else esc(v)
 def line_html(t):
     """A hand-written line: [label](version) links that version's page, [label](https://...) links out."""
@@ -347,6 +387,19 @@ def version_body(v):
         elif ml and not (copy and own[0]['filed'].startswith('named')):
             o.append(f'<p class="match">{esc(ml)}</p>')
             note('placed: ' + re.sub(r'\d+ days?', 'N days', n['filed'])[:40], v, ml)
+        C = CLEAN.get(v, {}).get(SN[id(n)]) if not copy else None
+        if C:
+            h = f'<h2>{esc(n["heading"])}</h2>' if C['title'] and n['heading'] else ''
+            o.append(funcom(h + clean_html(C['rows'], n['date'] or j['date'])))
+            DROPPED.setdefault(v, set()).update(r['id'] for r in C['rows'] if r['kind'] == 'x')
+            rep = REPEATS.get(v) if i == 0 else None
+            if rep:
+                summ = REPEAT_NOTE.format(v=f'[{rep[1]}]({rep[1]})'); note('repeat of another version', v, summ)
+                o.append(f'<p class="match">{line_html(summ)}.</p>')
+            o.append(source_line(n['sources'], n))
+            note('source line' + (', also' if ' Also ' in o[-1] else '') + (', combined: ' + n['combined'][:30] if n.get('combined') else ''),
+                 v, re.sub(r'<[^>]+>', '', html.unescape(o[-1])))
+            continue
         pre = ' class="pre"' if (v, n['heading'].strip()) in PREAMBLE_ALSO or not copy and preamble(n['heading'], v, n['date']) else ''
         h = f'<{"h3" if copy else "h2"}{pre}>{esc(n["heading"])}</{"h3" if copy else "h2"}>' if n['heading'] else ''
         k = 0 if copy else lead_lines(n['text'], v, n['date'])
@@ -366,7 +419,9 @@ def version_body(v):
              v, re.sub(r'<[^>]+>', '', html.unescape(o[-1])))
         if copy: o.append('</details>')
     for n in builds:
-        o.append(funcom(f'<h2>{esc(n["heading"] or v + "." + n["build"])}</h2>' + text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1))))
+        C = CLEAN.get(v, {}).get(SN[id(n)])
+        body = clean_html(C['rows'], n['date'] or j['date']) if C else text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1))
+        o.append(funcom(f'<h2>{esc(n["heading"] or v + "." + n["build"])}</h2>' + body))
         o.append(source_line(n['sources']))
         note('client build section', v, n['heading'])
     if later:
@@ -380,7 +435,12 @@ def version_body(v):
                 note('another copy of an update', v, OTHER_UPDATE)
                 continue
             prev = n['heading']
-            o.append(funcom(f'<h3>{esc(n["heading"])}</h3>' + text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1)))); o.append(source_line(n['sources']))
+            C = CLEAN.get(v, {}).get(SN[id(n)])
+            body = clean_html(C['rows'], n['date'] or j['date']) if C else text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1))
+            # headed by its date as the site writes dates, not Funcom's line ("Changes 28.06.02", "Update 11.15.01",
+            # "Server side only update Thursday September 11th 2003"): a date, at most with words the section's intro
+            # already says (owner, 6 Dec 2026); notes.csv keeps Funcom's heading in set_heading
+            o.append(funcom(f'<h3>{esc(nice(n["date"]) if n["date"] else n["heading"])}</h3>' + body)); o.append(source_line(n['sources']))
     # (test builds, public_lines.tsv "under:", are no longer listed on the page they belong to: owner, 5 Dec 2026, the
     # list "doesn't seem particularly useful, just confusing"; the "under:" stays so their threads go to that page)
     return o
@@ -435,7 +495,10 @@ SOURCES = [
     ('p', "The same notes often appeared in several places, and were saved many times. Each set is shown once: from "
           "Funcom's own copy where there is one, else from the fullest. The source line under it names the earliest copy, "
           "links to a saved copy of it where one exists, and says where else the same notes appeared. Where two copies "
-          "differ, the lines only one of them has are added to the one shown, and the source line says so."),
+          "differ, the lines only one of them has are added to the one shown, and the source line says so. "
+          # (owner, 5 Dec 2026: the notes cleanup, harvest/notes/clean)
+          "The notes keep Funcom's words, with headings, lists and capitals made consistent and major typos corrected; "
+          "every corrected word is listed in [corrections.tsv](https://github.com/Anarchaeology/timeline/blob/main/harvest/notes/clean/corrections.tsv)."),
     ('h2', 'Dates'),
     ('p', "A version's date is the day it went live, as closely as the sources show: usually the day Funcom put the "
           'patch on its download server, or the day it posted the notes. Funcom\'s FTP server, ftp.funcom.com, still lists '

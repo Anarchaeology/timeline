@@ -17,7 +17,10 @@ To answer a question about the game's history, start from the data files below r
 
 The same data files are published with the site, so they can be read without a clone:
 `https://anarchaeology.github.io/timeline/data/versions.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
-The site's Sources page links the first two.
+The site's Sources page links the first two. For one version's notes without a clone, read its cleaned file straight
+from GitHub, `https://raw.githubusercontent.com/Anarchaeology/timeline/main/harvest/notes/clean/<version>.md` (for
+example `…/clean/12.6.md`): plain text, exactly what the version page shows, except that a later update's title
+("Changes 28.06.02") shows as its date ("28 June 2002"); the format is described under `harvest/notes/clean/` below.
 
 The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
 pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter it rather than reading it whole.
@@ -38,8 +41,9 @@ pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter i
 
 ### `docs/data/notes.csv`
 
-One row per line of the notes, as the version pages show them: a sentence the source broke over two lines is one row,
-and items run together on one line are rows of their own. Written by `tools/build_site.py` on every build.
+One row per line of the notes, as the version pages show them, from the cleaned notes (below). Headings are not rows
+of their own but the `section` of the lines under them, and lines the pages don't show are left out. Written by
+`tools/build_site.py` on every build.
 
 | Column | Meaning |
 |---|---|
@@ -97,10 +101,13 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 - **Counting changes per version: filter on `part`.** `notes` rows are the version's own; `later update` rows came
   while it was live, without a number. Funcom also sometimes listed the same change twice in one list (15.4's "The Battlegroup Heal 3
   action icon…" at 1/110 and 1/173); to count changes rather than lines, drop rows of a version with identical text.
-- **The text is Funcom's words, as saved**, typos included, but arranged as the site shows it: lines are joined and split
-  as described above, and for the versions marked `combined`, the note was put together by hand from several copies,
-  with lines that only repeat others (or never went live) left out. `harvest/inventory/combined_notes.json` holds each
-  combined note and what it says about it, and each version page explains it under the notes.
+- **The text is Funcom's words, cleaned for reading** (`harvest/notes/clean/`, below): headings made consistent, a
+  title or first line that only restates the version or date left out, a capital at the start of every line, every
+  change a bullet, and 212 major typos corrected. Every word change is listed in `harvest/notes/clean/corrections.tsv`
+  (version, line, before, after), and the build checks that each cleaned line has the scraped line's words apart from
+  those. The scraped text is in `harvest/notes/versions/*.json`. For the versions marked `combined`, the note was put
+  together by hand from several copies, with lines that only repeat others (or never went live) left out;
+  `harvest/inventory/combined_notes.json` holds each, and each version page explains it under the notes.
 - **Dates vary in certainty.** `date_how` (or `date_from` in the JSON) says how each is known. "Saved by" and "on or
   before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
 - **Some versions have no notes** (35): versions known to have gone live, from a patch file, an announcement, or the next
@@ -120,6 +127,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 | `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages). Page names: `F` 2004-15 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `A` Funcom's articles |
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
 | `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
+| `harvest/notes/clean/` | **the notes as the site shows them**, one file per version: each line with its id (`1/23`; `1/12+1/13` where two scraped lines were one sentence) and its kind (`h` heading, `p` paragraph, `-` bullet, `--` one level in, `x` not shown), then its text in Markdown (`**bold**`, `[words](link)`, `\*` a star). `corrections.tsv` lists every word changed; `review.tsv` and `typos_proposed.tsv` the questions the owner decided. Written once by `tools/clean_notes.py`, then kept by hand |
 | `harvest/tags/results/` | the tag readings (line id, tag, confidence, reason), merged by `tools/tags_merge.py`; `line_ids.tsv` keeps a fingerprint of each line so readings follow their text |
 | `harvest/launcher/` | Funcom's in-game launcher pages (51 update series), as saved |
 | `harvest/ftp/` | Funcom's FTP and patch-server listings, the source of many dates |
