@@ -590,15 +590,20 @@ for _k, _n, _m in ERAS[1:]:
     if not any(e['marker'] == _m for e in events): sys.exit('era starts at an unknown event: ' + _m)
 era, era_years, _era_of = ERAS[0][0], {}, []
 _edate = {e['marker']: e['date'] for e in events}
+_found = set()
 for i, r in enumerate(rows):
     for _k, _n, _m in ERAS[1:]:
-        if f'<span class="title">{esc(_m)}</span>' in r:
-            era = _k
+        # the launch event's row, by its id (not its title's markup, which changed once and left every row in the
+        # Beta era: code review of #18)
+        if r.startswith('<li class="event') and f' id="ev-{ev_slug(_m)}"' in r:
+            era = _k; _found.add(_k)
             # the launch day's own patch sits just before its event: it opens the new era too
             j = i - 1
             while j >= 0 and (_v := re.search(r'data-v="([^"]+)"', rows[j])) and P.J[html.unescape(_v.group(1))]['date'] == _edate[_m]:
                 _era_of[j] = era; j -= 1
     _era_of.append(None if r.startswith('<li class="year"') else era)
+if len(_found) != len(ERAS) - 1:
+    sys.exit('build_site.py: no timeline row starts the era(s) ' + ', '.join(k for k, _, _ in ERAS[1:] if k not in _found))
 for i, r in enumerate(rows):
     if _era_of[i] is None: continue
     rows[i] = re.sub(r'^<li ', f'<li data-era="{_era_of[i]}" ', r, count=1)

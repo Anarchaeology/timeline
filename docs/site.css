@@ -140,7 +140,7 @@ button.row:hover { background: var(--surface); }
 /* (apart, so a browser that doesn't know :focus-visible, Safari before 15.4, keeps the rule above: code review of #14) */
 .rowlink:focus-visible { opacity: 1; pointer-events: auto; }
 /* (apart, so a browser without :has() keeps the rule above: code review of #13) */
-.v:has(> .popout:hover) > .rowlink, .event > .row:has(:focus-visible) .rowlink { opacity: 1; pointer-events: auto; }
+.v:has(> .popout:hover) > .rowlink { opacity: 1; pointer-events: auto; }
 @media (hover: none) { .v.is-open > .rowlink, .event.is-open > .row .rowlink { opacity: 1; pointer-events: auto; } }
 .event .rowlink { align-self: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0;
   color: color-mix(in srgb, var(--amber) 70%, var(--muted)); }
