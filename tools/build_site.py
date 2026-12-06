@@ -66,8 +66,9 @@ def date_short(v):
     r = P.LINES.get(v, {})
     fmt = 'about {d}' if (r.get('date_note') or '').startswith('estimate') else P.DATE_SHORT.get(j['date_from'].split(', ')[-1], '{d}')
     # the date column shows plain dates, for reading (owner, 1 Dec 2026: no "by", no tilde; "if someone wants to correct
-    # a date they can"); the version's own page says how its date is known. The one exception is the first row, 11.0,
-    # "by 11 June 2001": its own day isn't known at all
+    # a date they can"); the version's own page says how its date is known (its Date line, or a Source line "posted"
+    # that day, or its own line giving the day). The one exception is the first row, 11.0, "by 11 June 2001": its own day
+    # isn't known at all
     if fmt.startswith('by ') and v == '11.0': return fmt.format(d=nice(j['date']))
     fmt = '{d}'
     return fmt.format(d=nice(j['date']))
@@ -185,12 +186,18 @@ def date_line(v):
 def notes_html(v):
     body = P.version_body(v)
     if body and body[0].startswith('<p class="date">'): body = body[1:]          # the date goes in the bar above
-    # the Date line after the version's own notes and their Source line: before its later updates, which have their own
-    at = next((i for i, x in enumerate(body) if x.startswith('<h2 class="later">')), len(body))
-    own = re.sub(r'<[^>]+>', '', html.unescape(' '.join(body[:at])))
-    line = date_line(v)
-    if line and f'posted {nice(P.J[v]["date"])}' not in own and not (nice(P.J[v]['date']) in own and not own_notes(v)):
-        body = body[:at] + [f'<p class="src dateline">{esc(line)}</p>'] + body[at:]
+    if not P.J[v]['date']: return '\n'.join(body)
+    # the Date line right under the Source line of the version's own notes (the first: a later update, a client build or
+    # a folded copy has its own after it); with none, after the version's own line, before any later updates
+    plain = lambda x: re.sub(r'<[^>]+>', '', html.unescape(x))
+    day = re.compile(r'(?<!\d)' + re.escape(nice(P.J[v]['date'])) + r'(?!\d)')     # not "1 June" inside "21 June"
+    later = next((i for i, x in enumerate(body) if x.startswith('<h2 class="later">')), len(body))
+    src = next((i for i, x in enumerate(body[:later]) if x.startswith('<p class="src">')), None)
+    if src is not None:
+        at, said = src + 1, re.search(r'posted ' + day.pattern, plain(body[src]))    # "posted 12 June 2007": that day
+    else:
+        at, said = later, not own_notes(v) and day.search(plain(' '.join(body[:later])))   # "on 4 September 2003 ..."
+    if not said: body = body[:at] + [f'<p class="src dateline">{esc(date_line(v))}</p>'] + body[at:]
     return '\n'.join(body)
 
 # A version without notes of its own is marked before its line, so it isn't taken for notes: "No notes" (a version that
@@ -317,7 +324,6 @@ for v in ALL:
     i = ALL.index(v)
     prev_v, next_v = (ALL[i - 1] if i else None), (ALL[i + 1] if i + 1 < len(ALL) else None)
     j = P.J[v]
-    how = j['date_from'].split(', ')[-1]
     date = esc(date_short(v))          # the date alone, as on the timeline; how it is known: date_line, under the notes
     # the events of the version's stretch of the timeline, the ones that follow it there (owner, 5 Dec 2026: what happened
     # while it was live), each by its title and date, linked to its note on the events page, where the people, tools and
