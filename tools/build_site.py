@@ -5,7 +5,7 @@
 #   python -I build_site.py HARVEST OUT
 # Reads what plain_pages.py reads (and builds the plain pages again: it is imported for its text, so the prototype shows
 # exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
-# OUT/v/<version>.html, OUT/data/search.json. OUT/site.css, site.js and version.js are written by hand (version.js
+# OUT/v/<version>.html, OUT/data/notes.json. OUT/site.css, site.js and version.js are written by hand (version.js
 # serves the version pages and, for its notes' link icons, the events page).
 import sys, os, re, json, html, csv, collections
 from html.parser import HTMLParser
@@ -869,38 +869,6 @@ with open(os.path.join(out, 'data', 'events.csv'), 'w', encoding='utf-8', newlin
                      note_, _abs(e.get('link', '')), f'https://anarchaeology.github.io/timeline/events.html#{ev_slug(e["marker"])}'])
 print('events.csv:', len(events), 'events')
 
-# --- the search index: each version's text as written (site.js lowers it to search, and shows the words around a match) ---
-search = {}
-class Shown(HTMLParser):
-    """The text an opened version shows: its page's notes without Funcom's preambles and the sources, which the timeline
-    leaves out (so a search finds nothing the reader can't see), a line of the notes on a line."""
-    BLOCK = {'p', 'li', 'ul', 'ol', 'h2', 'h3', 'h4', 'div', 'section', 'summary', 'details', 'br', 'td', 'tr'}
-    VOID = {'br', 'img', 'hr', 'input', 'wbr', 'source', 'link', 'meta'}
-    def __init__(self): super().__init__(); self.out, self.depth, self.skip, self.on = [], 0, 0, 0
-    def handle_starttag(self, tag, at):
-        at = dict(at)
-        if self.on and tag in self.BLOCK: self.out.append('\n')
-        if tag in self.VOID: return
-        self.depth += 1
-        if at.get('id') == 'notes': self.on = self.depth
-        elif self.on and not self.skip and {'pre', 'src'} & set((at.get('class') or '').split()): self.skip = self.depth
-    def handle_endtag(self, tag):
-        if tag in self.VOID: return
-        if self.on and tag in self.BLOCK: self.out.append('\n')
-        if self.depth == self.skip: self.skip = 0
-        if self.depth == self.on: self.on = 0
-        self.depth -= 1
-    def handle_data(self, d):
-        if self.on and not self.skip: self.out.append(re.sub(r'\s+', ' ', d))
-for v in shown:
-    f, t = os.path.join(out, 'v', f'{v}.html'), ''
-    if os.path.exists(f):
-        p = Shown(); p.feed(open(f, encoding='utf-8').read()); p.close()
-        assert not p.skip and not p.on, (v, 'its page is unbalanced')
-        t = ''.join(p.out)
-    if v in P.LINES: t += '\n' + md_plain(P.LINES[v]['text'])
-    search[v] = '\n'.join(x for x in (re.sub(r'\s+', ' ', l).strip() for l in t.split('\n')) if x)
-json.dump(search, open(os.path.join(out, 'data', 'search.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)
 import shutil
 shutil.copyfile(os.path.join(harvest, 'plain', 'copies.csv'), os.path.join(out, 'copies.csv'))
@@ -931,6 +899,111 @@ def _fix(path, up):
     if s2 != s: open(path, 'w', encoding='utf-8', newline='\n').write(s2)
 for _p in ('index.html', 'events.html'): _fix(os.path.join(out, _p), 0)
 for _v in ALL: _fix(os.path.join(out, 'v', f'{_v}.html'), 1)
+
+# --- the notes as one file: data/notes.json (plans/reading.md, phase 2). The timeline opens every version and event
+# from it and searches it: one request for all the notes, none per row (owner, 6 Dec 2026: GitHub's rate limit; the
+# pages stay, for direct links and readers who want one page). Read back from the finished pages, their links already
+# made ours, so a row shows what it showed when it fetched its page:
+#   "v": {version: {"h": its notes as an opened row shows them, "l": [[line id, text], ...]}}, every version on the
+#        timeline. "h": the page's notes without Funcom's preambles and the Source and Date lines (the page keeps them),
+#        addresses made for the timeline, a folder up from the page; only for a row that opens (a page of its own).
+#        "l": its text a line at a time, as the search reads it (a line of the notes on a line, a version's line about
+#        itself after them), with the id of the note line it is on ("" for a heading, a later update's date, that line).
+#   "e": {event id: its note as the events page shows it, without its title}
+_TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>')
+def _element_end(s, start, what):
+    """where the element whose start tag is at `start` ends (the pages are ours: every element closed, text escaped)"""
+    name, depth = _TAG.match(s, start).group(2).lower(), 0
+    for t in _TAG.finditer(s, start):
+        if t.group(2).lower() != name: continue
+        depth += -1 if t.group(1) else 1
+        if depth == 0: return t.end()
+    sys.exit(f'build_site.py: {what}: a <{name}> never closed')
+def _without(s, classes, what):
+    """s without the elements carrying any of the classes"""
+    keep, k = [], 0
+    for t in _TAG.finditer(s):
+        if t.start() < k or t.group(1): continue
+        c = re.search(r'\bclass="([^"]*)"', t.group(3))
+        if c and classes & set(c.group(1).split()):
+            keep.append(s[k:t.start()]); k = _element_end(s, t.start(), what)
+    return ''.join(keep) + s[k:]
+def _inner(s, start_tag, what):
+    """what is inside the element that opens with start_tag"""
+    a = s.find(start_tag)
+    if a < 0: sys.exit(f'build_site.py: {what}: no {start_tag}')
+    b = _element_end(s, a, what)
+    return s[a + len(start_tag):s.rindex('</', a, b)]
+def _for_timeline(h, v):
+    """a version page's addresses as the timeline needs them: a relative one gets "v/", an in-page "#" one goes to that
+    page; anything with a scheme or from the root stays (as site.js did to a fetched page: code review, 1 Dec 2026)"""
+    def one(m):
+        u = html.unescape(m.group(2))
+        if u.startswith('#'): u = f'v/{v}.html{u}'
+        elif not re.match(r'(?i)(?:[a-z][a-z0-9+.-]*:|/)', u): u = 'v/' + u
+        else: return m.group(0)
+        return f'{m.group(1)}="{esc(u)}"'
+    return re.sub(r'(?<=\s)(href|src)="([^"]*)"', one, h)
+class Lines(HTMLParser):
+    """The text an opened row shows, a line of the notes on a line, each with the id of the note line it is on (the
+    innermost data-l around its first words)"""
+    BLOCK = {'p', 'li', 'ul', 'ol', 'h2', 'h3', 'h4', 'div', 'section', 'summary', 'details', 'br', 'td', 'tr'}
+    VOID = {'br', 'img', 'hr', 'input', 'wbr', 'source', 'link', 'meta'}
+    def __init__(self): super().__init__(); self.out, self.words, self.id, self.ids = [], [], '', []
+    def line(self):
+        t = re.sub(r'\s+', ' ', ''.join(self.words)).strip()
+        if t: self.out.append([self.id, t])
+        self.words, self.id = [], ''
+    def handle_starttag(self, tag, at):
+        if tag in self.BLOCK: self.line()
+        if tag not in self.VOID: self.ids.append(dict(at).get('data-l'))
+    def handle_endtag(self, tag):
+        if tag in self.BLOCK: self.line()
+        if tag not in self.VOID: self.ids.pop()
+    def handle_data(self, d):
+        if not ''.join(self.words).strip() and d.strip(): self.id = next((x for x in reversed(self.ids) if x), '')
+        self.words.append(d)
+NOTES, _gaps = {'v': {}, 'e': {}}, []
+for v in shown:
+    f, rec = os.path.join(out, 'v', f'{v}.html'), {}
+    if os.path.exists(f):
+        h = _without(_inner(open(f, encoding='utf-8').read(), '<div class="notes" id="notes">', f'v/{v}.html'), {'pre', 'src'}, f'v/{v}.html')
+        p = Lines(); p.feed(h); p.close(); p.line()
+        if p.ids: sys.exit(f'build_site.py: v/{v}.html: its notes are unbalanced')
+        rec['h'], rec['l'] = _for_timeline(h, v), p.out
+        # every line id the notes show has its text in the file, and the reverse (so counts and stops can't drift apart)
+        shown_ids, line_ids = set(re.findall(r'\sdata-l="([^"]+)"', h)), {i for i, _ in p.out if i}
+        if shown_ids != line_ids: _gaps.append(f'{v}: line ids with no text {sorted(shown_ids - line_ids)}, text with no line {sorted(line_ids - shown_ids)}')
+        # and every tagged line is one of them, or a line joined into one (data-also)
+        joined = {a for x in re.findall(r'\sdata-also="([^"]+)"', h) for a in x.split()}
+        _gaps += [f'{v}: tagged line {sl} not in its notes' for sl in SHOWN_TAGS.get(v, {}) if sl not in shown_ids | joined]
+    else: rec['l'] = []
+    if v in P.LINES: rec['l'] += [['', t] for t in (re.sub(r'\s+', ' ', x).strip() for x in md_plain(P.LINES[v]['text']).split('\n')) if t]
+    NOTES['v'][v] = rec
+_gaps += [f'{v}: a row that opens, with no notes' for v in ALL if not NOTES['v'].get(v, {}).get('h', '').strip()]
+_evs = open(os.path.join(out, 'events.html'), encoding='utf-8').read()
+for e in events:
+    _s = _inner(_evs, f'<section class="ev-src" id="{ev_slug(e["marker"])}">', 'events.html')
+    _h = _s.find('<h2')
+    _s = _s[:_h] + _s[_element_end(_s, _h, 'events.html'):] if _h >= 0 else _s
+    # an in-page link goes to the events page (here it would change the timeline's address)
+    NOTES['e'][ev_slug(e['marker'])] = re.sub(r'(?<=\s)href="#', 'href="events.html#', _s).strip()
+if _gaps:
+    print('\n'.join(_gaps[:40]))
+    sys.exit(f'build_site.py: {len(_gaps)} problem(s) with data/notes.json')
+_nj = json.dumps(NOTES, ensure_ascii=False, separators=(',', ':'))
+open(os.path.join(out, 'data', 'notes.json'), 'w', encoding='utf-8', newline='\n').write(_nj)
+# as sent (GitHub Pages compresses it): near 500 KB, the plan's size (plans/reading.md, Decided); past NOTES_KB the build
+# stops, so the file every reader loads can't grow unnoticed. Raise it on purpose if the notes outgrow it
+import gzip
+NOTES_KB = 550
+_sent = len(gzip.compress(_nj.encode('utf-8'), 6)) // 1024
+print(f'notes.json: {len(NOTES["v"])} versions, {len(NOTES["e"])} events, {sum(len(r["l"]) for r in NOTES["v"].values())} lines;'
+      f' {len(_nj.encode("utf-8")) // 1024} KB, {_sent} KB as sent')
+if _sent > NOTES_KB: sys.exit(f'build_site.py: data/notes.json is {_sent} KB as sent, over {NOTES_KB} KB (NOTES_KB)')
+# (search.json, which the search read before notes.json, gone from an output folder built before, so it can't be
+# published stale)
+if os.path.exists(os.path.join(out, 'data', 'search.json')): os.remove(os.path.join(out, 'data', 'search.json'))
 print('links to our own copies:', _swapped, "; Funcom forum threads still linked outside:", len(_outside), '; post anchors our copies lack:', len(set(_dropped)))
 for _u in sorted(set(_dropped)): print('  no such post in our copy:', _u)
 for _p, _u in sorted(set(_outside)): print('  outside:', _p, _u)

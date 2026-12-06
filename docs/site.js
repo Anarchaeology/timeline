@@ -1,6 +1,5 @@
-// The patch notes timeline: filters, search across every note (data/search.json, fetched the first time someone
-// types), and versions and events opened in place (a version's notes taken from its own page, v/<version>.html; an
-// event's note from the events page, events.html).
+// The patch notes timeline: filters, search across every note, and versions and events opened in place, all from one
+// file of the notes (data/notes.json: fetched once, quietly after the page has loaded, or at the first open or search).
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const list = $('#timeline');
@@ -14,22 +13,26 @@
     set list(vs) { for (const c of eraBoxes()) c.checked = vs.includes(c.value); },     // (an era not offered is left out)
     label: v => { const c = eraBoxes().find(c => c.value === v); return c ? c.closest('label').textContent.trim() : v; },
   };
-  let index = null, lower = null, loading = null, tags = null, tagLoading = null;
+  let notes = null, index = null, lower = null, loading = null, tags = null, tagLoading = null;
   let onlyHits = false;      // "Matching lines only", shared by every opened version
-  let failed = '';           // a data file that couldn't be fetched: 'search' or 'tags' (shown with a retry)
+  let failed = '';           // a data file that couldn't be fetched: 'search' (the notes) or 'tags' (shown with a retry)
 
   // apostrophes don't count in a search ("Smuggler's", "Smuggler’s" and "Smugglers" are one word): folded text is
   // lower case without them, and a pattern allows one between any two letters
   const APOS = /['’‘`´ʼ]/, LETTER = /[\p{L}\p{N}]/u;
   const fold = s => s.toLowerCase().replace(/['’‘`´ʼ]/g, '');
-  // the index holds each version's text as written, a line of its notes on a line: folded once to search, kept as
-  // written for the row's snippet
-  function loadIndex() {
-    if (!loading) loading = fetch('data/search.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-      index = j; lower = {};
-      for (const k in j) lower[k] = fold(j[k]);
-      apply();
-    }).catch(() => { loading = null; failed = 'search'; apply(); });
+  // the notes file (plans/reading.md, phase 2: one request for all the notes, none per row): notes.v[version].h, its
+  // notes as an opened row shows them, and .l, its text a line at a time ([line id, text]); notes.e[event id], its
+  // note. The index holds each version's text as written, a line of its notes on a line: folded once to search, kept
+  // as written for the row's snippet. Once it is in, a search waiting for it runs (a load nobody waits for, the quiet
+  // one after the page loads, changes nothing on the page)
+  function loadNotes() {
+    if (!loading) loading = fetch('data/notes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+      index = {}; lower = {};
+      for (const k in j.v) { index[k] = j.v[k].l.map(x => x[1]).join('\n'); lower[k] = fold(index[k]); }
+      notes = j;
+      if (terms().length) apply();
+    }).catch(() => { loading = null; failed = 'search'; if (terms().length) apply(); });
     return loading;
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -211,7 +214,7 @@
     list.classList.toggle('ev-on', evOn);   // events show the version they came with only while Events is picked
     showChips(want);
     const inEra = li => !ers.length || ers.includes(li.dataset.era);      // eras run from one launch event to the next
-    if (ts.length && !index) { if (failed !== 'search') loadIndex(); count.textContent = 'Loading the notes to search…'; }
+    if (ts.length && !index) { if (failed !== 'search') loadNotes(); count.textContent = 'Loading the notes to search…'; }
     if (lt.length && !tags) { if (failed !== 'tags') loadTags(); count.textContent = 'Loading the tags…'; }
     const match = v => !ts.length || (lower && ts.every(t => v.startsWith(t.text) || has(lower[v] || '', t)));
     const tagged = li => !want.length || (lt.length > 0 ? !!(tags && versionOk(li.dataset.v, lt, m)) : pvOn)   // Events alone: no versions
@@ -255,7 +258,7 @@
   q.addEventListener('input', () => { unlink(); clearTimeout(timer); timer = setTimeout(apply, 150); });
   const qclear = $('#qclear');
   if (qclear) qclear.addEventListener('click', () => { q.value = ''; unlink(); clearTimeout(timer); apply(); q.focus(); });
-  q.addEventListener('focus', loadIndex, { once: true });
+  q.addEventListener('focus', loadNotes, { once: true });
   // changing what is shown leaves a linked line behind: it belonged to the view the link described
   pick.addEventListener('change', () => { unlink(); apply(); });         // the tags and the era alike
   $('#tagclear').addEventListener('click', () => { unlink(); for (const c of pick.querySelectorAll('input[type=checkbox]')) c.checked = false; apply(); });   // the eras too
@@ -330,27 +333,25 @@
     if (rowSize) open ? rowSize.observe(head) : rowSize.unobserve(head);
   }
 
-  // an event's note, from the events page (fetched once, the first time an event opens): its words and sources, under
-  // the row that already shows its date and title. Its links are made for the events page, which sits beside this one:
-  // only an in-page "#" link is sent there (here it would change the timeline's address)
-  let evPage = null;
-  const evDoc = () => evPage || (evPage = fetch('events.html').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(t => new DOMParser().parseFromString(t, 'text/html')).catch(err => { evPage = null; throw err; }));
-  async function openEvent(li, box) {
-    const slug = li.id.slice(3);
-    box.innerHTML = '<p class="loading">Opening…</p>';
-    try {
-      const sec = (await evDoc()).getElementById(slug);
-      if (!sec) throw new Error('no note');
-      const h = sec.querySelector('h2'); if (h) h.remove();
-      for (const a of sec.querySelectorAll('a[href^="#"]')) a.setAttribute('href', 'events.html' + a.getAttribute('href'));
-      box.innerHTML = `<div class="evnote">${sec.innerHTML}</div>`;
-      box.dataset.loaded = '1';
-    } catch (err) {
-      box.innerHTML = `<p class="loading">Couldn't open the event's note. <a href="events.html#${esc(slug)}">The events page</a></p>`;
+  // what an opened row shows, from the notes file (no request of its own): a version's notes, straight into the changes
+  // (Funcom's preamble and the sources stay on its own page, which the icon at the row's right end opens), or an
+  // event's note, its words and sources under the row that already shows its date and title. If the file can't be had,
+  // the row says so and offers to try again, as the search does
+  async function fill(li, box, v) {
+    const ev = li.classList.contains('event');
+    if (!notes) { box.innerHTML = '<p class="loading">Opening…</p>'; await loadNotes(); }
+    const h = notes && (ev ? notes.e[li.id.slice(3)] : (notes.v[v] || {}).h);
+    if (h == null) {
+      const again = notes ? '' : ' <button type="button" class="retry">Try again</button>';
+      box.innerHTML = ev ? `<p class="loading">Couldn't open the event's note.${again} <a href="events.html#${esc(li.id.slice(3))}">The events page</a></p>`
+        : `<p class="loading">Couldn't open ${esc(v)}.${again} <a href="v/${esc(v)}.html">Its own page</a></p>`;
+      return;
     }
+    box.innerHTML = ev ? `<div class="evnote">${h}</div>` : `<div class="notes">${h}</div>`;
+    box.dataset.loaded = '1';
+    if (!ev) refresh(box, v, searched());
   }
-  // open a version or an event in place: a version's notes from its own page, an event's note from the events page
+  // open a version or an event in place, from the notes file
   // quiet: reopened by the page (a link, Back, reload), not by the reader, so where the reader is stays as it was
   async function openVersion(li, open, quiet) {
     const btn = li.querySelector('button[aria-expanded]'), box = li.querySelector('.open'), v = key(li);
@@ -375,32 +376,16 @@
     // the open ones), so its matching lines are found again
     if (open && box.dataset.loaded && li.classList.contains('v')) refresh(box, v, searched());
     if (!open || box.dataset.loaded) return;
-    if (li.classList.contains('event')) return openEvent(li, box);
-    box.innerHTML = '<p class="loading">Opening…</p>';
-    try {
-      const page = new DOMParser().parseFromString(await (await fetch(`v/${encodeURIComponent(v)}.html`)).text(), 'text/html');
-      const notes = page.querySelector('#notes');
-      // the version page's own addresses, made for v/: a relative link or image gets "v/"; an in-page "#" link goes to
-      // that page (here it would change the timeline's address); anything with a scheme or from the root stays
-      // (code review, 1 Dec 2026: "//", "ftp:", "data:" and images were missed)
-      for (const el of notes.querySelectorAll('[href], [src]')) {
-        for (const at of ['href', 'src']) {
-          const h = el.getAttribute(at);
-          if (h == null) continue;
-          if (h.startsWith('#')) el.setAttribute(at, `v/${encodeURIComponent(v)}.html${h}`);
-          else if (!/^([a-z][a-z0-9+.-]*:|\/)/i.test(h)) el.setAttribute(at, 'v/' + h);
-        }
-      }
-      // in the timeline, straight into the changes: Funcom's preamble (the version and date again) and the sources
-      // stay on the version's own page, which the icon at the row's right end opens
-      for (const el of notes.querySelectorAll('.pre, .src')) el.remove();
-      box.innerHTML = `<div class="notes">${notes.innerHTML}</div>`;
-      box.dataset.loaded = '1';
-      refresh(box, v, searched());
-    } catch (err) {
-      box.innerHTML = `<p class="loading">Couldn't open ${v}. <a href="v/${v}.html">Its own page</a></p>`;
-    }
+    await fill(li, box, v);
   }
+  // the notes file couldn't be had when a row opened: try again
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.open .retry');
+    if (!b) return;
+    const li = b.closest('li');
+    if (failed === 'search') failed = '';
+    fill(li, li.querySelector('.open'), key(li));
+  });
   list.addEventListener('click', e => {
     const btn = e.target.closest('button[aria-expanded]');
     if (btn) { if (!ready) touched = true; openVersion(btn.closest('li'), btn.getAttribute('aria-expanded') !== 'true'); return; }
@@ -609,7 +594,7 @@
     const k = !fresh && (nav === 'back_forward' || nav === 'reload') ? kept() : null;
     if (k && k.open) open = [...new Set([...open, ...k.open])];
     // what the opened versions' heights depend on, before they open
-    await Promise.all([q.value.trim() && loadIndex(), lineTags().length && loadTags()].filter(Boolean));
+    await Promise.all([q.value.trim() && loadNotes(), lineTags().length && loadTags()].filter(Boolean));
     apply();
     for (const v of open) { const li = rowOf(v); if (li) await openVersion(li, true, true); }
     const was = linked, el = markLinked();
@@ -648,4 +633,7 @@
   window.addEventListener('pageshow', e => { if (!e.persisted) restore(touched ? urlOpen() : readUrl()); });
   // a link pasted over this one that differs only after the # (another line) doesn't reload the page
   window.addEventListener('hashchange', () => restore(readUrl(), true));
+  // the notes, quietly, once the page has loaded (owner, 6 Dec 2026), unless an open or a search has asked already:
+  // a row then opens, and a search answers, with nothing more to fetch
+  if (document.readyState === 'complete') loadNotes(); else addEventListener('load', () => loadNotes(), { once: true });
 })();

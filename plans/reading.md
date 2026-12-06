@@ -1,7 +1,8 @@
 # Timeline: reading across patches — plan
 
-Agreed with the owner on 6 December 2026. Phase 1 is built (PR #22, in review); phases 2 and 3 are not started. Kept
-up to date as the work goes: what is decided, what each phase does, and when it counts as done.
+Agreed with the owner on 6 December 2026. Phase 1 is merged and live (PR #22); phase 2 is built (PR #24, in review);
+phase 3 is not started. Kept up to date as the work goes: what is decided, what each phase does, and when it counts as
+done.
 
 Wording on the site follows the owner's rule (PR #21): "patch" for a change and its notes, "version" for the game as it
 stood at a point in time.
@@ -48,7 +49,7 @@ further requests.
 6. **A linked row, pinned:** its "Linked patch" label isn't pinned with it: not worth the height on a phone. The label
    scrolls away with the top of the patch; the row's teal outline still marks it. (Code review of PR #22.)
 
-## Phase 1 — the pinned row (PR #22, in review)
+## Phase 1 — the pinned row (PR #22, merged)
 
 - An open patch's or event's row stays pinned under the search area while its notes scroll; when its notes end it
   scrolls away and the next open row pins. A patch row and its two icons are one bar (`div.head`) so they pin together.
@@ -71,21 +72,30 @@ further requests.
   Back and reload restore as before; it works on a phone and with the keyboard. (Checked in the preview, PR #22, with
   the code review's eight findings; Chromium only.)
 
-## Phase 2 — one notes file
+## Phase 2 — one notes file (PR #24, in review)
 
-- Loaded as settled (5).
-- The build writes one file (working name `data/notes.json`). For each patch it holds:
-  - the notes as the timeline shows them (preamble and Source line left out, as now), with their line ids;
-  - each line's text with its id (`1/23`, the parts `1/29.2`, joined lines), as the page shows it.
-- Event notes go in the same file, so events stop fetching the events page.
-- Search runs on these lines in place of today's `search.json`. Snippets come from them too. Tags join per line from
-  `tags.json` (or fold into the same file).
-- Opening a row takes its notes from the file: no request. If the file fails to load, the row says so and offers a retry,
-  as the search does now.
-- **Build check:** every line id in a patch's notes has its text in the file and the reverse, and every tagged id
-  exists, so counts and stops can't drift apart.
-- Size check: the file stays near 500 KB as sent, search text included.
+- Loaded as settled (5): quietly once the page has loaded, or at the first open or search if sooner. A search typed
+  before it arrives waits for it, as it waited for `search.json`.
+- The build writes `data/notes.json`, read back from the finished pages (their links already made ours), so a row shows
+  exactly what it showed when it fetched its page. For each version on the timeline:
+  - `h`: its notes as an opened row shows them (preamble, Source and Date lines left out, as before), addresses made for
+    the timeline; only for a row that opens;
+  - `l`: its text a line at a time, `[line id, text]`: each line of the notes with the id of the note line it is on
+    (`1/23`, the parts `1/29.2`), or `""` for a heading, a later update's date, a version's own line about itself.
+- `e`: each event's note, so events stopped fetching the events page.
+- Search runs on these lines in place of `search.json`, which is gone: joined, they are its text exactly. Snippets come
+  from them too. Tags stay in `tags.json`, joined per line.
+- Opening a row takes its notes from the file: no request. If the file fails to load, the row says so and offers to try
+  again, as the search does.
+- **Build check:** every line id in a patch's notes has its text in the file and the reverse, and every tagged id is a
+  line, or a line joined into one (`data-also`: 13.7's 1/4, 14.7.1's 1/13, 17.8's 1/8), so counts and stops can't drift
+  apart. A row that opens with no notes stops the build too.
+- Size check: 1.6 MB, 345 KB as sent (the notes and their lines side by side compress well). The build stops past
+  550 KB as sent (`NOTES_KB` in `build_site.py`), so the file every reader loads can't grow unnoticed.
 - Done when: search, tags, eras, links, Back and reload behave as on the live site, with one request for all the notes.
+  (Checked in the preview against `main`, Chromium: every row's notes and every event's note identical to what the
+  pages gave; the same rows, counts and snippets for 23 searches, tag and era filters; line and event links, reload and
+  Back; the file failing and coming back.)
 
 ## Phase 3 — the timeline-wide stepper
 

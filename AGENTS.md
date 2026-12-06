@@ -123,7 +123,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 | Path | What it is |
 |---|---|
 | `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found) |
-| `docs/data/` | besides the two CSV files: `search.json` (each version's text as the timeline searches it), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
+| `docs/data/` | besides the CSV files: `notes.json` (what the timeline opens and searches, in one file: each version's notes as an opened row shows them, `h`, and its text a line at a time with line ids, `l`; each event's note; about 1.6 MB, so read `notes.csv` instead for the notes), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
 | `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages). Page names: `F` 2004-15 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `A` Funcom's articles |
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
 | `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
