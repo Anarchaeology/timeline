@@ -643,7 +643,9 @@ for fam, lab in TOPICS:
     for r in _tag_rows(f'{fam}.tsv'):
         v, sl = r['id'].split('/', 1); TAGS[v].setdefault(sl, set()).add(k)
 _shown_set = set(shown)
-TAG_VERSIONS = collections.Counter(k for v in TAGS if v in _shown_set for k in set().union(*TAGS[v].values()))
+# each tag's number in the Filter panel: counted below from the lines the pages show (shown_tags), the ones the filter
+# itself goes by (data/tags.json)
+TAG_VERSIONS = collections.Counter()
 # Events, first among the topics (owner, 1 Dec 2026: "a way to browse only the events"), in the events' amber: not a
 # tag on lines but a switch for the event rows (site.js); its number is how many events there are
 LABEL['events'] = 'Events'; GROUP['Topics'].insert(0, 'events'); TAG_VERSIONS['events'] = len(events)
@@ -672,8 +674,18 @@ def shown_tags(v):
     for sl, ts in have.items():          # a line on no element of its own (a preamble the timeline hides) keeps its tags
         if sl not in shown_ids and sl not in P.DROPPED.get(v, ()): out.setdefault(sl, ts)     # (not one dropped as a repeat)
     return out
-json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in shown_tags(v).items()} for v in TAGS if v in _shown_set}},
+SHOWN_TAGS = {v: shown_tags(v) for v in TAGS if v in _shown_set}
+# no tag on a line the page leaves out (a repeat of another version's notes): tags_merge.py gives them none; one here
+# means the tag files are older than the cleaned notes (owner, 6 Dec 2026)
+_tag_left_out = sorted(f'{v}/{sl}' for v in TAGS for sl in TAGS[v] if sl in P.DROPPED.get(v, ()))
+if _tag_left_out:
+    sys.exit(f'build_site.py: {len(_tag_left_out)} tagged line(s) the pages leave out, e.g. {", ".join(_tag_left_out[:5])}: '
+             'run python -I tools/tags_merge.py harvest')
+json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in t.items()} for v, t in SHOWN_TAGS.items()}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# A tag's number is how many versions picking it alone shows: so from these lines, not every tagged line (owner, 6 Dec
+# 2026: off by one on 25 tags; 17.5.1's list repeats 17.5's notes, tagged, which its page leaves out as repeats)
+TAG_VERSIONS.update(k for t in SHOWN_TAGS.values() for k in set().union(*t.values()))
 
 # --- every line of the notes as one table: data/notes.csv, for anyone (or anyone's AI) working through the history
 # without the pages (owner, 5 Dec 2026). One row per line as the version pages show it (plain_pages.tidy: a sentence
@@ -704,7 +716,7 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
         if v not in P.PAGE: continue
         j = P.J[v]
         _how = P.date_why(v, j['date_from'].split(', ')[-1]) if j['date'] else ''
-        _st = shown_tags(v) if v in TAGS else {}
+        _st = SHOWN_TAGS.get(v, {})      # the lines' tags as tags.json and the Filter panel have them (code review of #20)
         for si, n in enumerate(j['notes'], 1):
             _src = n['sources'][0]
             _comb = 'yes' if n.get('combined_from') else ''      # made by hand from several copies (inventory/combined_notes.json)
