@@ -244,7 +244,7 @@
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
-        : (shown === total ? `${total} versions` : `${shown} of ${total} versions`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too
+        : (shown === total ? `${total} patches` : `${shown} of ${total} patches`)     // (readers say patches: owner, 6 Dec 2026) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');    // the events a search finds count too
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
     syncUrl();
   }
@@ -452,7 +452,7 @@
     linked = ''; anchor = '';
     for (const x of list.querySelectorAll('.notes .linked, .linkedrow')) x.classList.remove('linked', 'linkedrow');
   }
-  // a version or event a link went to: marked as a linked line is ("Linked version", "Linked event")
+  // a version or event a link went to: marked as a linked line is ("Linked patch", "Linked event")
   function markRow() {
     const el = linked ? null : here ? rowOf(here) : anchor && document.getElementById(anchor);
     if (!el || !(el.matches('.v, .event'))) return null;
@@ -543,7 +543,7 @@
   list.addEventListener('click', e => {
     const a = e.target.closest('a.rowlink');
     if (!a) return;
-    copyLink(e, a, a.closest('.event') ? 'event' : 'version', () => {
+    copyLink(e, a, a.closest('.event') ? 'event' : 'patch', () => {
       if (!a._icon) a._icon = a.innerHTML;
       a.classList.add('copied'); a.innerHTML = CHECK_SVG;
       clearTimeout(a._t); a._t = setTimeout(() => { a.classList.remove('copied'); a.innerHTML = a._icon; }, 1800);

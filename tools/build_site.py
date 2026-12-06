@@ -752,10 +752,11 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
                 _rows += 1
                 if _part == 'notes': _count[v] += 1
 print('notes.csv:', _rows, 'lines')
-# --- every version number in one table: data/versions.csv (code review of #11: "list every patch and its date" can't
-# be answered from notes.csv, which has no rows for versions without notes). The timeline's versions, then the numbers
-# that have no row: test builds, and numbers never live, with the version whose page covers them.
-with open(os.path.join(out, 'data', 'versions.csv'), 'w', encoding='utf-8', newline='') as _fh:
+# --- every patch number in one table: data/patches.csv (code review of #11: "list every patch and its date" can't
+# be answered from notes.csv, which has no rows for versions without notes). The timeline's patches, then the numbers
+# that have no row: test builds, and numbers never live, with the version whose page covers them. (versions.csv until
+# 6 Dec 2026: the site says "patch notes", so the table is named for patches; owner)
+with open(os.path.join(out, 'data', 'patches.csv'), 'w', encoding='utf-8', newline='') as _fh:
     _w = csv.writer(_fh)
     _w.writerow(['version', 'status', 'date', 'date_how', 'notes', 'note_lines', 'combined', 'see', 'line', 'url'])
     _n = collections.Counter()
@@ -775,7 +776,7 @@ with open(os.path.join(out, 'data', 'versions.csv'), 'w', encoding='utf-8', newl
             _w.writerow([v, status, '', '', 'no', 0, '', see, text, f'https://anarchaeology.github.io/timeline/v/{see}.html'])
         else: continue
         _n[status] += 1
-print('versions.csv:', dict(_n))
+print('patches.csv:', dict(_n))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               f'<fieldset class="eras"><legend>Era</legend>{era_opts}</fieldset>'
               '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
@@ -783,8 +784,8 @@ tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="t
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
                   f'<label class="tag{" ev" if k == "events" else ""}"><input type="checkbox" value="{k}" data-label="{esc(LABEL[k])}"> {esc(LABEL[k])} <span class="n">{TAG_VERSIONS[k]}</span></label>'
                   for k in ks if TAG_VERSIONS[k]) + '</fieldset>' for g, ks in GROUP.items())
-              + '<p class="tagfoot"><span class="why">The number is how many versions or events match the tag.</span> '
-              '<button type="button" id="tagclear">Clear</button></p></div></details>')
+              # each number in its own unit, unexplained: readers work it out from context (owner, 6 Dec 2026)
+              + '<p class="tagfoot"><button type="button" id="tagclear">Clear</button></p></div></details>')
 index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          # the title back (owner, 1 Dec 2026), its one sentence under it
          '<header class="top"><div class="wrap masthead">' + masthead('Timeline', f'<p class="lede">{esc(P.INDEX_INTRO)}</p>') + '</div></header>'

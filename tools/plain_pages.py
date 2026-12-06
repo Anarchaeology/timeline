@@ -272,7 +272,7 @@ def date_why(v, how):
     if how.startswith('before '): return f'estimate: it came out on or before this day, since {how[7:]} came after it'
     return DATE_FROM.get(how, how)
 LATER_HEAD = 'Later updates while {v} was live'
-LATER_NOTE = 'Changes Funcom made while this version was live, without a version number of their own, most of them to the game servers only.'
+LATER_NOTE = 'Changes Funcom made while this version was live, without a patch number of their own, most of them to the game servers only.'
 OTHER_COPY = 'Another copy of these notes, which differs: {place}'
 OTHER_UPDATE = 'Another copy of this update, which differs'
 # changes another copy has that the notes above lack (extract_notes.py: neither copy holds all of the other)
@@ -496,14 +496,15 @@ SOURCES = [
           "The notes keep Funcom's words, with headings, lists and capitals made consistent and major typos corrected; "
           "every corrected word is listed in [corrections.tsv](https://github.com/Anarchaeology/timeline/blob/main/harvest/notes/clean/corrections.tsv)."),
     ('h2', 'Dates'),
-    ('p', "A version's date is the day it went live, as closely as the sources show: usually the day Funcom put the "
+    # "patch" for the change and its notes, "version" for the game as it stood at a point in time (owner, 6 Dec 2026)
+    ('p', "A patch's date is the day it went live, as closely as the sources show: usually the day Funcom put the "
           'patch on its download server, or the day it posted the notes. Funcom\'s FTP server, ftp.funcom.com, still lists '
           'its patch files with the day each was uploaded. Each page says where its date comes from. '
-          'Where the only evidence is a saved copy, the version came out on or before that day.'),
-    ('p', "Some lists Funcom dated but didn't number. Each is placed under the version whose patch is closest in "
+          'Where the only evidence is a saved copy, the patch came out on or before that day.'),
+    ('p', "Some lists Funcom dated but didn't number. Each is placed under the patch closest in "
           'date, and the page says so.'),
     ('h2', 'Later updates'),
-    ('p', 'Funcom often changed the game servers between patches without a new version number. Those changes are '
+    ('p', 'Funcom often changed the game servers between patches without a new patch number. Those changes are '
           'listed on the page of the version that was live at the time.'),
     ('h2', 'Left out'),
     ('p', "Notes for the test server were left out, since they often changed before going live, except where they are "
@@ -511,7 +512,7 @@ SOURCES = [
     ('h2', 'Every copy'),
     ('p', 'Every copy of the notes shown here, with its date and link where known, is listed in [copies.csv](copies.csv), '
           'for anyone who wants to check the work. Every line of the notes is also in one table, [notes.csv](data/notes.csv), '
-          'and every version in [versions.csv](data/versions.csv).'),
+          'and every patch in [patches.csv](data/patches.csv).'),
 ]
 o = [PAGE_TOP.format(title='How these notes were found')]
 for tag, t in SOURCES:
