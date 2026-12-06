@@ -93,7 +93,26 @@ button.row:hover { background: var(--surface); }
   text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; vertical-align: 0.1em; }
 .v[data-has="page"] .snip, .v[data-has="line"] .snip { color: var(--muted); }
 .bar .badge { margin-left: 0.5rem; }
-.event { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; padding: 0.35rem 0.5rem; margin: 0.15rem 0; color: var(--amber); }
+.event { margin: 0.15rem 0; color: var(--amber); }
+.event > .row { padding: 0.35rem 0.5rem; border-radius: 4px; }
+/* an event opens as a version does (owner, 6 Dec 2026): its title is the button, stretched over the whole row, so a click
+   anywhere on it opens the note; the version's number and the icons sit above it */
+.event > .row, .v > button.row { position: relative; }
+.event .title { margin: 0; padding: 0; border: 0; background: none; color: inherit; line-height: inherit; text-align: left; cursor: pointer; }
+.event .title::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+.event .title:focus-visible { outline: none; }
+.event .title:focus-visible::after { outline: 2px solid currentColor; outline-offset: 1px; }
+.event > .row > .num, .event > .row > .rowlink, .event > .row > .popout { position: relative; z-index: 1; }
+.event > .row:hover, .event.is-open > .row { background: var(--surface); }
+.evnote { max-width: 44rem; color: var(--ink); font-size: 0.95rem; }
+.evnote p { margin: 0.25rem 0; }
+/* the mark on a row that opens, at its left between the timeline's line and the row, turning down while it is open */
+.chev { position: absolute; left: -0.95rem; top: 0.62rem; display: grid; place-items: center; width: 0.8rem; height: 0.8rem;
+  color: var(--muted); transition: transform 0.15s; }
+.chev svg { display: block; }
+.event .chev { top: 0.68rem; color: color-mix(in srgb, currentColor 75%, var(--muted)); }
+.is-open > .row .chev, .is-open > button.row > .chev { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
 .event .dot, .event-line .dot { position: absolute; left: 0.2rem; top: 0.75rem; width: 0.55rem; height: 0.55rem; transform: rotate(45deg); background: var(--amber); }
 .event .when { color: var(--amber); }
 .event .title { font-family: var(--display); font-weight: 600; font-size: 1rem; }
@@ -116,13 +135,13 @@ button.row:hover { background: var(--surface); }
   text-decoration: none; opacity: 0; pointer-events: none; transition: opacity 0.1s; }
 .v > .rowlink { position: absolute; right: 2.4rem; top: 0.15rem; }
 .v > .rowlink:hover { color: var(--notum); background: var(--raised); }
-.v > .row:hover + .rowlink, .v > .rowlink:hover, .event:hover .rowlink, .event.picked .rowlink,
+.v > .row:hover + .rowlink, .v > .rowlink:hover, .event > .row:hover .rowlink,
 .rowlink.copied { opacity: 1; pointer-events: auto; }
 /* (apart, so a browser that doesn't know :focus-visible, Safari before 15.4, keeps the rule above: code review of #14) */
 .rowlink:focus-visible { opacity: 1; pointer-events: auto; }
 /* (apart, so a browser without :has() keeps the rule above: code review of #13) */
-.v:has(> .popout:hover) > .rowlink, .event:has(:focus-visible) .rowlink { opacity: 1; pointer-events: auto; }
-@media (hover: none) { .v.is-open > .rowlink { opacity: 1; pointer-events: auto; } }
+.v:has(> .popout:hover) > .rowlink, .event > .row:has(:focus-visible) .rowlink { opacity: 1; pointer-events: auto; }
+@media (hover: none) { .v.is-open > .rowlink, .event.is-open > .row .rowlink { opacity: 1; pointer-events: auto; } }
 .event .rowlink { align-self: center; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0;
   color: color-mix(in srgb, var(--amber) 70%, var(--muted)); }
 .event .rowlink:hover { color: var(--amber); background: var(--surface); }
@@ -136,12 +155,12 @@ button.row:hover { background: var(--surface); }
   white-space: nowrap; pointer-events: none; }
 /* the version or event a link went to: teal and labelled, as a linked line is */
 .v.linkedrow, .event.linkedrow { margin-top: 1.5rem; }
-.v.linkedrow > .row { outline: 2px solid var(--notum); outline-offset: 1px; }
-.event.linkedrow { outline: 2px solid var(--notum); outline-offset: 1px; border-radius: 4px; }
+.v.linkedrow > .row, .event.linkedrow > .row { outline: 2px solid var(--notum); outline-offset: 1px; }
 .v.linkedrow::after, .event.linkedrow::after { position: absolute; bottom: calc(100% + 1px); padding: 0.05rem 0.4rem;
   font: 500 0.68rem/1.3 var(--mono); color: var(--bg); background: var(--notum); border-radius: 3px 3px 0 0; white-space: nowrap; }
-.v.linkedrow::after { content: "Linked version"; left: calc(1.6rem - 1px); top: -1.15rem; bottom: auto; }
-.event.linkedrow::after { content: "Linked event"; left: -1px; }
+.v.linkedrow::after, .event.linkedrow::after { left: calc(1.6rem - 1px); top: -1.15rem; bottom: auto; }
+.v.linkedrow::after { content: "Linked version"; }
+.event.linkedrow::after { content: "Linked event"; }
 .open .loading { color: var(--muted); font: 0.85rem var(--mono); }
 .foot { padding-block: 1.5rem 3rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
 mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; }
@@ -227,14 +246,13 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 /* event titles start where the versions' text does: the date takes the width of a version row's number and date
    columns with their gap (5.2rem + 0.8rem + 9.5rem), plus the half-rem a version row has inside its button */
 /* and their dates sit in the versions' date column: past the number column (5.2rem + 0.8rem gap + the row's 0.5rem) */
-.event > .when { flex: 0 0 10.5rem; }
 /* the version an event came with, in the versions' number column, in the row's colour, and only while the Events tag
    is picked (owner, 1 Dec 2026); otherwise the column stays empty */
 .timeline:not(.ev-on) .event .num { visibility: hidden; }
 @media (max-width: 640px) { .timeline:not(.ev-on) .event .num { display: none; } }
-.event .num { flex: 0 0 5.2rem; margin-left: 0.5rem; font: 500 0.95rem var(--mono); color: inherit; text-decoration: none; }   /* the row's own colour */
+.event .num { font: 500 0.95rem var(--mono); color: inherit; text-decoration: none; }   /* the row's own colour */
 .event a.num:hover { text-decoration: underline; }
-@media (max-width: 640px) { .event > .when { flex-basis: auto; } .event .num { flex-basis: auto; } .event .num:empty { display: none; } }
+@media (max-width: 640px) { .event .num:empty { display: none; } }
 /* a video embedded in a post (forums.funcom.com's YouTube boxes): its thumbnail gets a play button and a caption, so it
    reads as a video, not a picture; the post's own markup is unchanged */
 .post .message .youtube-onebox { margin: 0.6rem 0; }
@@ -253,7 +271,7 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 @media (max-width: 640px) { .v .row .when { white-space: normal; } }
 /* right-aligned, so the years line up beside the text, as on the version pages, with more room before the text than
    the grid's gap (owner, 6 Dec 2026); not on a phone, where the date shares its line with the version's number */
-@media not all and (max-width: 640px) {      /* exactly the phone rule's complement (a zoomed 640.5px window: code review of #14) */ .v .row .when, .timeline > li.event > .when { justify-self: end; text-align: right; margin-right: 0.7rem; } }
+@media not all and (max-width: 640px) {      /* exactly the phone rule's complement (a zoomed 640.5px window: code review of #14) */ .v .row .when, .timeline > li.event > .row > .when { justify-self: end; text-align: right; margin-right: 0.7rem; } }
 /* no markers on event lines (owner, 1 Dec 2026: distracting); events read by their colour and title font */
 .event .dot, .event-line .dot { display: none; }
 .event-line { padding-left: 0; }
@@ -355,20 +373,18 @@ a.linkline { text-decoration: none; }
 /* Event rows on the versions' grid (owner, 1 Dec 2026: one layout at every width, not titles that sometimes sit
    beside the date and sometimes drop under it): number, date, then the title in its own column, wrapping there;
    the icons at the end. Content starts where a version row's does (its padding plus its button's). */
-.timeline > li.event { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto auto; column-gap: 0.8rem; row-gap: 0.1rem;
-  align-items: baseline; padding-left: 2.1rem; }
-.event .num { margin-left: 0; }
+.timeline > li.event > .row { display: grid; grid-template-columns: 5.2rem 10.5rem minmax(0, 1fr) auto auto; column-gap: 0.8rem; row-gap: 0.1rem;
+  align-items: baseline; }
 .event .popout { margin: -0.2rem 0; }
 @media (max-width: 640px) {
   /* as the version rows on a phone: number and date on the first line, the title under them */
-  .timeline > li.event { grid-template-columns: auto minmax(0, 1fr) auto auto; }
-  .timeline > li.event { padding-left: 2.1rem; }
+  .timeline > li.event > .row { grid-template-columns: auto minmax(0, 1fr) auto auto; }
   .event .num { grid-column: 1; grid-row: 1; }
   .event .when { grid-column: 2; grid-row: 1; }
   .event .num:empty + .when, .timeline:not(.ev-on) .event .when { grid-column: 1 / 3; }
   .event .title { grid-column: 1 / -1; grid-row: 2; }
   .event .rowlink { grid-column: 3; grid-row: 1; }
-  .event > .popout { grid-column: 4; grid-row: 1; }
+  .event .popout { grid-column: 4; grid-row: 1; }
 }
 /* a note the site added to a hosted thread, after the post it belongs to: set apart from the players' posts */
 .added { margin: 0.4rem 0 1rem; padding: 0.7rem 0.9rem; border: 1px dashed var(--notum); border-radius: 6px; background: color-mix(in srgb, var(--notum) 7%, var(--surface)); }
