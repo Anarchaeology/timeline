@@ -308,12 +308,12 @@ def letters_html(v):
 # the timeline's foot: the two pages on where it all comes from, the Timeline forum, and the source code on GitHub, with
 # the arrow the site uses for a link that leaves it (owner, 5 Dec 2026: on the timeline itself, not its other pages)
 def foot(up=''):
-    sep = '<span class="sep" aria-hidden="true"> · </span>'
+    sep = '<span class="sep" aria-hidden="true"> ·&nbsp;</span>'
     return (f'<footer class="wrap foot"><a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
             f'<a href="{up}forum/index.html">Timeline forum</a>{sep}'
             # every line of the notes in one table, for a reader (or an agent) working through them all (owner, 6 Dec 2026)
             f'<a href="{up}data/patch-notes.csv">All patch notes (CSV)</a>{sep}'
-            '<a href="https://github.com/Anarchaeology/timeline">GitHub<span aria-hidden="true"> ↗</span></a></footer>')
+            '<a href="https://github.com/Anarchaeology/timeline">GitHub<span aria-hidden="true">&nbsp;↗</span></a></footer>')
 # the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the header's links and the
 # pinned bar's do (the bar's copies have no rel, so these find the header's); not with a modifier key held, and not
 # while typing in a box
