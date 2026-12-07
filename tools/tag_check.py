@@ -11,9 +11,10 @@ UP = os.path.relpath(site, out).replace(os.sep, '/') + '/'
 GROUPS = [('Professions', 'professions.tsv', 'professions'), ('Breeds', 'breeds.tsv', 'breeds'), ('Side', 'side.tsv', 'sides')]
 TOPICS = [('weapons', 'Weapons'), ('specials', 'Weapon specials'), ('armor', 'Armor'), ('utilities', 'Utilities'),
           ('implants', 'Implants & symbiants'), ('perks', 'Perks'), ('pets', 'Pets'), ('bosses', 'Bosses'), ('pvp', 'PvP'),
-          ('tradeskills', 'Tradeskills'), ('research', 'Research'), ('mechanics', 'Game mechanics')]
-# tags proposed for the owner to confirm, not yet on the site (owner, 5 Dec 2026: Missions, the generated mission system)
-NEW = [('missions', 'Missions')]
+          ('tradeskills', 'Tradeskills'), ('research', 'Research'), ('mechanics', 'Game mechanics'), ('missions', 'Missions')]
+# tags proposed for the owner to confirm, not yet on the site (none now: Missions, the generated mission system, was one
+# until the owner's tag check gave it to its lines, 7 Dec 2026)
+NEW = []
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')            # as build_site.py names the tags
 rd = lambda f: list(csv.DictReader(open(os.path.join(harvest, 'tags', f), encoding='utf-8'), delimiter='\t'))
 lines = {r['id']: r for r in rd('lines.tsv')}
