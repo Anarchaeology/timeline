@@ -96,9 +96,12 @@ for r in _lkr:
 # out, cosmetic pets likely); tradeskills; game mechanics (doubtful ones only with theorycrafting impact; agg/def
 # counts); PvP, armour, side (Omni, Clan, Neutral) and research (FOUR.md).
 FAMILIES = ['breeds', 'weapons', 'perks', 'specials', 'implants', 'bosses', 'pets', 'tradeskills', 'mechanics', 'pvp', 'armor', 'side', 'research', 'utilities']
-READINGS = ['review'] + FAMILIES[2:-1] + ['armour', 'utilities', 'spotcheck', 'owner']    # utilities: that reading also corrects weapons and armor rows; owner, 1 Dec 2026: "Armor", not "Armour" (the armour readings use the British spelling)
+READINGS = ['review'] + FAMILIES[2:-1] + ['armour', 'utilities', 'missions', 'spotcheck', 'owner']    # utilities: that reading also corrects weapons and armor rows; owner, 1 Dec 2026: "Armor", not "Armour" (the armour readings use the British spelling)
 # spotcheck_N.tsv: corrections from the tag spot-check (1 Dec 2026), each by an existing ruling; then
 # owner_N.tsv, read last: the owner's rulings on the review's patterns (1 Dec 2026), as rows that add or take away tags
+# Missions (owner, 5 Dec 2026): how the generated missions work (the mission terminals' missions: their rewards, rooms,
+# difficulty, timers), not a mission named in passing and not the dailies; first given by the owner's tag check below
+FAMILIES.append('missions')
 other = {f: {} for f in FAMILIES}
 n['second reading'] = 0
 for f in [x for r in READINGS for x in sorted(glob.glob(os.path.join(T, 'results', f'{r}_*.tsv')))]:
@@ -166,9 +169,36 @@ def bare_heading(t):
     words = [w for w in re.findall(r"[A-Za-z][\w'-]*", s) if len(w) > 3]
     return (t.startswith('**') or t.endswith(':') or all(w[0].isupper() for w in words)
             or bool(re.search(r'\b(changes|updates|perks|pets|trade ?skills?|land control|player versus player)$', s, re.I)))
+# The owner's tag check (results/checked_*.tsv: id, tags; owner, 5-7 Dec 2026, "inaccurate tags are probably worse than
+# missing tags"): every line of 11.1 to 15.4 read by the owner on the tag check page (tools/tag_check.py), with the
+# tags he left on it. Read last, after every reading and rule above: a checked line has exactly these tags, and no
+# later reading or rule changes them (the names rule and the headings rule below skip it).
+TOPIC_FAM = {'Weapons': 'weapons', 'Weapon specials': 'specials', 'Armor': 'armor', 'Utilities': 'utilities',
+             'Implants & symbiants': 'implants', 'Perks': 'perks', 'Pets': 'pets', 'Bosses': 'bosses', 'PvP': 'pvp',
+             'Tradeskills': 'tradeskills', 'Research': 'research', 'Game mechanics': 'mechanics', 'Missions': 'missions'}
+BREEDS, SIDES = ['Atrox', 'Nanomage', 'Opifex', 'Solitus'], ['Omni', 'Clan', 'Neutral']
+PROFS = ['Adventurer', 'Agent', 'Bureaucrat', 'Doctor', 'Enforcer', 'Engineer', 'Fixer', 'Keeper', 'Martial Artist',
+         'Meta-Physicist', 'Nano-Technician', 'Shade', 'Soldier', 'Trader']
+CHECKED = {}
+for f in sorted(glob.glob(os.path.join(T, 'results', 'checked_*.tsv'))):
+    for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
+        ts = [t.strip() for t in (r.get('tags') or '').split(';') if t.strip()]
+        _unknown = [t for t in ts if t not in TOPIC_FAM and t not in BREEDS + SIDES + PROFS]
+        if _unknown: sys.exit(f'tags_merge.py: {os.path.basename(f)}, {r["id"]}: not a tag: {", ".join(_unknown)}')
+        if r['id'] in lines: CHECKED[r['id']] = ts
+OWNER = 'owner: tag check'
+def _set(d, i, ps, kind=''):
+    """line i has exactly ps in this family; a reading that already said so keeps its reason"""
+    if not ps: d.pop(i, None)
+    elif i not in d or set(d[i]['ps']) != set(ps): d[i] = dict(ps=ps, conf='sure', kind=kind, reason=OWNER)
+    else: d[i]['conf'] = 'sure'
 n['bare headings untagged'] = 0
 for fam in other:
-    for i in [i for i in other[fam] if bare_heading(lines[i]['text']) or bullet_heading(i)]: del other[fam][i]; n['bare headings untagged'] += 1
+    for i in [i for i in other[fam] if i not in CHECKED and (bare_heading(lines[i]['text']) or bullet_heading(i))]: del other[fam][i]; n['bare headings untagged'] += 1
+for i, ts in CHECKED.items():
+    for lab, fam in TOPIC_FAM.items(): _set(other[fam], i, [lab] if lab in ts else [])
+    _set(other['breeds'], i, [t for t in ts if t in BREEDS]); _set(other['side'], i, [t for t in ts if t in SIDES])
+n['checked by the owner'] = len(CHECKED)
 for fam, rows in other.items():
     with open(os.path.join(T, f'{fam}.tsv'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('id\t' + {'breeds': 'breeds', 'side': 'sides'}.get(fam, 'tag') + '\tconfidence\tkind\treason\n')
@@ -180,9 +210,10 @@ for r in csv.DictReader(open(_on, encoding='utf-8'), delimiter='\t') if os.path.
     rx = re.compile(r'\b' + re.escape(r['name']) + r'\b', re.I)
     ps = [p.strip() for p in (r.get('professions') or '').split(';') if p.strip()]
     for i, l in lines.items():
-        if not rx.search(l['text']): continue
+        if i in CHECKED or not rx.search(l['text']): continue
         if ps: add(i, ps, f'{r["name"]} (owner: {", ".join(ps)})'); n['owner names'] += 1
-for i in [i for i in tags if tags[i]['ps'] and (bare_heading(lines[i]['text']) or bullet_heading(i))]: tags[i]['ps'] = []; n['bare headings untagged'] += 1
+for i in [i for i in tags if i not in CHECKED and tags[i]['ps'] and (bare_heading(lines[i]['text']) or bullet_heading(i))]: tags[i]['ps'] = []; n['bare headings untagged'] += 1
+for i, ts in CHECKED.items(): _set(tags, i, [t for t in ts if t in PROFS])
 with open(os.path.join(T, 'professions.tsv'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('id\tprofessions\tconfidence\treason\n')
     for i in sorted(tags, key=lambda i: (vkey(i.split('/')[0]), int(i.split('/')[1]), int(i.split('/')[2]))):

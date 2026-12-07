@@ -625,7 +625,7 @@ era_opts = ''.join(f'<label class="tag"><input type="checkbox" name="era" value=
 TAG_GROUPS = [('Professions', 'professions.tsv', 'professions'), ('Breeds', 'breeds.tsv', 'breeds'), ('Side', 'side.tsv', 'sides')]
 TOPICS = [('weapons', 'Weapons'), ('specials', 'Weapon specials'), ('armor', 'Armor'), ('utilities', 'Utilities'),
           ('implants', 'Implants & symbiants'), ('perks', 'Perks'), ('pets', 'Pets'), ('bosses', 'Bosses'), ('pvp', 'PvP'),
-          ('tradeskills', 'Tradeskills'), ('research', 'Research'), ('mechanics', 'Game mechanics')]
+          ('tradeskills', 'Tradeskills'), ('research', 'Research'), ('mechanics', 'Game mechanics'), ('missions', 'Missions')]
 _slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 TAGS = collections.defaultdict(dict)          # version -> line -> set of tag keys
 LABEL, GROUP = {}, collections.OrderedDict()
@@ -663,8 +663,11 @@ TAG_VERSIONS['nonotes'] = sum(1 for v in shown if v in P.PAGE and not own_notes(
 # Tags a shown part doesn't hold the words for (code review, 3 Dec 2026): 11.1's line 1/27 starts with the end of
 # 1/26's sentence ("submachine gun the fixers get"), shown joined to 1/26, which has Fixer and Weapons itself; of
 # 14.6's line 1/29, only the fourth part names Special Arrows.
-NOT_ON_PART = {('11.1', '1/27'): {'fixer', 'weapons'}, ('14.6', '1/29'): {'weapon-specials'},
-               ('14.6', '1/29.2'): {'weapon-specials'}, ('14.6', '1/29.3'): {'weapon-specials'}}
+# (and only its second, the crit changes, is about Martial Artists and Meta-Physicists: the owner's tag check, 7 Dec 2026)
+_MA_MP = {'martial-artist', 'meta-physicist'}
+NOT_ON_PART = {('11.1', '1/27'): {'fixer', 'weapons'}, ('14.6', '1/29'): {'weapon-specials'} | _MA_MP,
+               ('14.6', '1/29.2'): {'weapon-specials'}, ('14.6', '1/29.3'): {'weapon-specials'} | _MA_MP,
+               ('14.6', '1/29.4'): _MA_MP}
 def shown_tags(v):
     have, out = TAGS[v], {}
     heads = {r['id'] for C in P.CLEAN.get(v, {}).values() for r in C['rows'] if r['kind'] == 'h'}
