@@ -804,8 +804,13 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          # the count, and beside it the steps through every matching line on the timeline (plans/reading.md, phase 3:
          # one place for the whole timeline, not a bar in each opened patch; owner, 6 Dec 2026)
          '<div class="countrow"><p id="count" class="count" aria-live="polite"></p>'
-         '<span id="fnav" class="fnav" hidden><button type="button" class="fstep" data-d="-1" aria-label="Previous matching line">↑</button>'
-         '<button type="button" class="fstep" data-d="1" aria-label="Next matching line">↓</button>'
+         # each with its key shown on it, j and k, as Gmail and GitHub step (owner, 7 Dec 2026: a hint isn't seen; the
+         # letter on the button is); not on a screen without a keyboard (site.css). The next one first: the first thing
+         # a reader does is go down, and the keys read j, k (owner, 7 Dec 2026)
+         '<span id="fnav" class="fnav" hidden><button type="button" class="fstep" data-d="1" aria-label="Next matching line" aria-keyshortcuts="j">'
+         '<span aria-hidden="true">↓</span><kbd aria-hidden="true">j</kbd></button>'
+         '<button type="button" class="fstep" data-d="-1" aria-label="Previous matching line" aria-keyshortcuts="k">'
+         '<span aria-hidden="true">↑</span><kbd aria-hidden="true">k</kbd></button>'
          '<span id="fpos" class="fpos" aria-live="polite"></span>'
          '<label><input type="checkbox" id="fonly"> Matching lines only</label></span></div></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'

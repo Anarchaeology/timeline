@@ -376,6 +376,14 @@
     });
   }
   // Enter in the search box steps to the next matching line, Shift+Enter the one before, as a browser's own find does
+  // j and k step too, the keys shown on the buttons (owner, 7 Dec 2026), as Gmail and GitHub step: j the next, k the one
+  // before. Only while there is something to step through, not while typing (the search box, a text field: the letters
+  // are typed there), and not with Ctrl, Alt or Cmd held (the browser's own keys)
+  addEventListener('keydown', e => {
+    if ((e.key !== 'j' && e.key !== 'k') || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !stops.length || fnav.hidden) return;
+    if (e.target.closest('input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]')) return;
+    e.preventDefault(); step(e.key === 'j' ? 1 : -1);
+  });
   // (typed faster than the search runs: it runs first, once; after that Enter goes on from the line stepped to)
   q.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.isComposing) return;

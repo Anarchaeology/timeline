@@ -98,8 +98,9 @@ further requests.
 
 ## Phase 3 — the timeline-wide stepper (PR #25, in review)
 
-- The count line reads "372 matching lines across 109 patches" (Game mechanics; settled, 3), with ↑ ↓, "12 of 372"
-  once a step is taken, and "Matching lines only" beside it; on a phone the steps wrap under the count. The bar inside
+- The count line reads "372 matching lines across 109 patches" (Game mechanics; settled, 3), with "↓ j" and "↑ k" (the
+  next first: the first thing a reader does is go down; owner, 7 Dec 2026), "12 of 372" once a step is taken, and
+  "Matching lines only" beside it; on a phone the steps wrap under the count. The bar inside
   each opened patch is gone. "Across" counts the patches that hold the lines, not every patch shown (a searched
   version number, or No notes, shows patches with none). With only an era or a switch picked (no lines to match), the
   count stays "23 of 357 patches" and there are no steps. The stepper's total ("12 of 121") counts the events a search
@@ -120,8 +121,11 @@ further requests.
   did, not by where the line is, since a step's own smooth scroll briefly takes the line out of view. Page Up and Down
   count from the search box too; Space and the arrow keys don't count on the search box or a button (the steps'
   own buttons included).
-- **Keyboard:** Enter in the search box steps to the next stop, Shift+Enter to the one before, as a browser's own find
-  does. The ↑ ↓ buttons are ordinary buttons.
+- **Keyboard:** j steps to the next stop and k to the one before, as Gmail and GitHub step, with the letter shown on
+  each button in a small key (owner, 7 Dec 2026: a tooltip hint isn't seen; the letter on the button is). Not on a
+  screen with no keyboard (a phone, a tablet), not while typing in a box, not with Ctrl, Alt or Cmd held, and only
+  while there is something to step through. The arrow keys keep scrolling the page. In the search box, Enter steps on
+  and Shift+Enter back, as a browser's own find does.
 - The address follows the stop stepped to (settled, 4); a reload or a shared address puts the stepper back on it,
   outlined in amber (not also marked as a linked line), and the next step goes on from there.
 - "Matching lines only" applies to every open patch; switching it keeps the stepped line where it is on screen, if
