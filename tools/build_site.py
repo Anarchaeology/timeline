@@ -664,7 +664,8 @@ TAG_VERSIONS['nonotes'] = sum(1 for v in shown if v in P.PAGE and not own_notes(
 # Tags a shown part doesn't hold the words for (code review, 3 Dec 2026): 11.1's line 1/27 starts with the end of
 # 1/26's sentence ("submachine gun the fixers get"), shown joined to 1/26, which has Fixer and Weapons itself; of
 # 14.6's line 1/29, only the fourth part names Special Arrows.
-# (and only its second, the crit changes, is about Martial Artists and Meta-Physicists: the owner's tag check, 7 Dec 2026)
+# (and only its second, bows going by Physical Initiative, is about Martial Artists and Meta-Physicists: the owner's tag
+# check, 7 Dec 2026)
 _MA_MP = {'martial-artist', 'meta-physicist'}
 NOT_ON_PART = {('11.1', '1/27'): {'fixer', 'weapons'}, ('14.6', '1/29'): {'weapon-specials'} | _MA_MP,
                ('14.6', '1/29.2'): {'weapon-specials'}, ('14.6', '1/29.3'): {'weapon-specials'} | _MA_MP,

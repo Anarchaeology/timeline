@@ -172,7 +172,29 @@ def bare_heading(t):
 # The owner's tag check (results/checked_*.tsv: id, tags; owner, 5-7 Dec 2026, "inaccurate tags are probably worse than
 # missing tags"): every line of 11.1 to 15.4 read by the owner on the tag check page (tools/tag_check.py), with the
 # tags he left on it. Read last, after every reading and rule above: a checked line has exactly these tags, and no
-# later reading or rule changes them (the names rule and the headings rule below skip it).
+# later reading or rule changes them (the names rule and the headings rule below skip it). A row is a line's whole set,
+# so the file holds only lines he read through: a tag he confirmed on a later line without reading the rest of it
+# (Missions on four lines after 15.4) is a reading of its own, results/missions_1.tsv, which only adds that tag.
+# One rule stands over both this file and the re-reading below (owner, 7 Dec 2026, on 14.0's "Team Missions"): a
+# heading on the page (kind h in the cleaned notes) carries no tag, whoever gave it one; the lines under it carry
+# their own. That is the pages' own idea of a heading, not the guess bare_heading() makes from a line's look, which
+# would also take the tags off a weapon's name in a list.
+# A row whose id is no line now is counted when the pages leave the line out or note_lines.py marked it "gone:", and
+# stops the build otherwise (code review of #29: a mistyped id was dropped without a word).
+HEADS = {f'{f[:-3]}/{r["id"].split(".")[0]}' for f in os.listdir(_clean) if f.endswith('.md')
+         for s in load_clean(os.path.join(_clean, f)).values() for r in s['rows'] if r['kind'] == 'h'}
+def _rows(pattern, what):
+    """the rows of results/<pattern> whose line exists, as (file, row); the others counted or refused"""
+    out, stray = [], []
+    for f in sorted(glob.glob(os.path.join(T, 'results', pattern))):
+        for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
+            i = (r.get('id') or '').strip()
+            if i in lines: out.append((f, r))
+            elif i in LEFT_OUT: n[f'{what} rows whose line the pages leave out'] = n.get(f'{what} rows whose line the pages leave out', 0) + 1
+            elif i.startswith('gone:'): n[f'{what} rows whose line is gone'] = n.get(f'{what} rows whose line is gone', 0) + 1
+            else: stray.append(f'{os.path.basename(f)}: {i}')
+    if stray: sys.exit(f'tags_merge.py: {len(stray)} {what} row(s) name no line of the notes: {"; ".join(stray[:8])}')
+    return out
 TOPIC_FAM = {'Weapons': 'weapons', 'Weapon specials': 'specials', 'Armor': 'armor', 'Utilities': 'utilities',
              'Implants & symbiants': 'implants', 'Perks': 'perks', 'Pets': 'pets', 'Bosses': 'bosses', 'PvP': 'pvp',
              'Tradeskills': 'tradeskills', 'Research': 'research', 'Game mechanics': 'mechanics', 'Missions': 'missions'}
@@ -184,10 +206,7 @@ def _tagset(f, r):
     _unknown = [t for t in ts if t not in TOPIC_FAM and t not in BREEDS + SIDES + PROFS]
     if _unknown: sys.exit(f'tags_merge.py: {os.path.basename(f)}, {r["id"]}: not a tag: {", ".join(_unknown)}')
     return ts
-CHECKED = {}
-for f in sorted(glob.glob(os.path.join(T, 'results', 'checked_*.tsv'))):
-    for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
-        if r['id'] in lines: CHECKED[r['id']] = _tagset(f, r)
+CHECKED = {r['id']: ([] if r['id'] in HEADS else _tagset(f, r)) for f, r in _rows('checked_*.tsv', 'checked')}
 OWNER = 'owner: tag check'
 def _set(d, i, ps, kind='', why=OWNER):
     """line i has exactly ps in this family; a reading that already said so keeps its reason"""
@@ -197,13 +216,12 @@ def _set(d, i, ps, kind='', why=OWNER):
 # The re-reading after the owner's check (results/reread_*.tsv: id, tags, reason; 7 Dec 2026): the lines after 15.4,
 # which he did not read, read again by what his check showed each tag to mean (review/retag/GUIDE.md and
 # OWNER_EXAMPLES.md), each change checked by a second reader. A row gives a line's whole set of tags. Read after every
-# other reading and before the owner's own lines, which nothing changes. The headings rule skips a re-read line: where a
+# other reading and before the owner's own lines, which nothing changes; the names rule skips a re-read line as it
+# skips a checked one. The look-alike headings rule (bare_heading) skips a re-read line too: where a
 # list's items are bare names (18.8.15's tower fields under "25% at 14:00 GMT"), the tag sits on the lead line, as the
 # owner left it in 14.7.5, and that lead line reads as a heading.
-REREAD = {}
-for f in sorted(glob.glob(os.path.join(T, 'results', 'reread_*.tsv'))):
-    for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
-        if r['id'] in lines: REREAD[r['id']] = (_tagset(f, r), "second look after the owner's tag check: " + (r.get('reason') or '').strip())
+REREAD = {r['id']: ([] if r['id'] in HEADS else _tagset(f, r), "second look after the owner's tag check: " + (r.get('reason') or '').strip())
+          for f, r in _rows('reread_*.tsv', 're-read')}
 for i, (ts, why) in REREAD.items():
     for lab, fam in TOPIC_FAM.items(): _set(other[fam], i, [lab] if lab in ts else [], why=why)
     _set(other['breeds'], i, [t for t in ts if t in BREEDS], why=why); _set(other['side'], i, [t for t in ts if t in SIDES], why=why)
@@ -227,7 +245,7 @@ for r in csv.DictReader(open(_on, encoding='utf-8'), delimiter='\t') if os.path.
     rx = re.compile(r'\b' + re.escape(r['name']) + r'\b', re.I)
     ps = [p.strip() for p in (r.get('professions') or '').split(';') if p.strip()]
     for i, l in lines.items():
-        if i in CHECKED or not rx.search(l['text']): continue
+        if i in CHECKED or i in REREAD or not rx.search(l['text']): continue      # (a re-read row is the line's whole set too: code review of #29)
         if ps: add(i, ps, f'{r["name"]} (owner: {", ".join(ps)})'); n['owner names'] += 1
 for i in [i for i in tags if i not in CHECKED and i not in REREAD and tags[i]['ps'] and (bare_heading(lines[i]['text']) or bullet_heading(i))]: tags[i]['ps'] = []; n['bare headings untagged'] += 1
 for i, ts in CHECKED.items(): _set(tags, i, [t for t in ts if t in PROFS])
