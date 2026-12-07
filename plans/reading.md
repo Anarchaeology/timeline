@@ -41,6 +41,7 @@ further requests.
 2. **Units in the Filter panel:** each number in its own unit: tags count lines, Events counts events, Patches and No
    notes count patches. No line explaining the numbers (removed in PR #21): readers work it out from context.
 3. **Count line:** try "418 matching lines across 109 patches"; fall back to "in" if it doesn't fit on a phone.
+   Revised 7 December 2026: "418 matching lines" alone (phase 3).
 4. **The address while stepping:** `#` follows the line stepped to, so copying the address shares that line; no Back
    entry per step.
 5. **Loading the notes file:** quietly once the page has loaded, or at the first open, search or filter, whichever comes
