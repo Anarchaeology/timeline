@@ -1,8 +1,7 @@
 # Timeline: reading across patches — plan
 
-Agreed with the owner on 6 December 2026. Phase 1 is merged and live (PR #22); phase 2 is built (PR #24, in review);
-phase 3 is not started. Kept up to date as the work goes: what is decided, what each phase does, and when it counts as
-done.
+Agreed with the owner on 6 December 2026. Phases 1 and 2 are merged and live (PRs #22, #24); phase 3 is built (PR #25,
+in review). Kept up to date as the work goes: what is decided, what each phase does, and when it counts as done.
 
 Wording on the site follows the owner's rule (PR #21): "patch" for a change and its notes, "version" for the game as it
 stood at a point in time.
@@ -42,6 +41,7 @@ further requests.
 2. **Units in the Filter panel:** each number in its own unit: tags count lines, Events counts events, Patches and No
    notes count patches. No line explaining the numbers (removed in PR #21): readers work it out from context.
 3. **Count line:** try "418 matching lines across 109 patches"; fall back to "in" if it doesn't fit on a phone.
+   Revised 7 December 2026: "418 matching lines" alone (phase 3).
 4. **The address while stepping:** `#` follows the line stepped to, so copying the address shares that line; no Back
    entry per step.
 5. **Loading the notes file:** quietly once the page has loaded, or at the first open, search or filter, whichever comes
@@ -72,7 +72,7 @@ further requests.
   Back and reload restore as before; it works on a phone and with the keyboard. (Checked in the preview, PR #22, with
   the code review's eight findings; Chromium only.)
 
-## Phase 2 — one notes file (PR #24, in review)
+## Phase 2 — one notes file (PR #24, merged)
 
 - Loaded as settled (5): quietly once the page has loaded, or at the first open or search if sooner. A search typed
   before it arrives waits for it, as it waited for `search.json`.
@@ -97,21 +97,48 @@ further requests.
   pages gave; the same rows, counts and snippets for 23 searches, tag and era filters; line and event links, reload and
   Back; the file failing and coming back.)
 
-## Phase 3 — the timeline-wide stepper
+## Phase 3 — the timeline-wide stepper (PR #25, in review)
 
-- The count line becomes "418 matching lines across 109 patches" (settled, 3), with ↑ ↓, "12 of 418" and
-  "Matching lines only" on the same line. The bar inside each opened patch goes away.
-- A step goes to the next matching line in timeline order: it opens that patch if closed (without moving the reader's
-  place otherwise), scrolls the line to just under the pinned row (its `--rowh`, phase 1), and marks it as today's
-  stepped line is marked.
-- It closes what it opened as it leaves (see Decided), with the scroll corrected.
-- "Matching lines only" applies to every open patch, as it already does.
-- A match is a note line holding any searched word or a picked tag; a patch is shown when it matches the whole search,
-  as now. Events found by a search are stops.
-- The address follows the line stepped to (settled, 4).
+- The count line reads "372 matching lines" (Game mechanics), and "12 of 372 matching lines" once a step is taken: one
+  place for both numbers (owner, 7 Dec 2026; no position beside the buttons). Beside it, "↓ j" and "↑ k" (the next
+  first: the first thing a reader does is go down; owner, 7 Dec 2026) and "Matching lines only"; on a phone the steps
+  wrap under the count. The bar inside each opened patch is gone. No "across N patches" (owner, 7 Dec 2026, revising
+  settled 3: the number is there to say how much there is to read; the patches holding it told a reader nothing they
+  needed). An event a search found counts as a matching line of its own (owner, 7 Dec 2026: a fine approximation):
+  "shadowlands" reads "121 matching lines" (119 lines of notes, 2 events). Events the Events switch shows, not matched,
+  are listed after ("255 matching lines · 152 events"). With only an era or a switch picked (no lines to match), the
+  count stays "23 of 357 patches" and there are no steps.
+- **How several tags combine** is said where it is chosen, in the Filter panel: "Show a line if it has: ○ any of the
+  chosen tags ○ all of the chosen tags" (owner, 7 Dec 2026). The grey note under the chips ("lines match all of these")
+  is gone.
+- **The stops:** in each patch shown, every line of its notes (the notes file's lines with an id, the lines an opened
+  row shows) holding any searched word or carrying the picked tags (any or all); and each event a search found. A line
+  joined into another is part of that line, not a stop of its own. With a search and tags together, a line matching
+  either counts, in patches matching both.
+- **Each tag's number in the Filter panel is lines** (settled, 2): the lines the stepper counts for that tag picked
+  alone. The build stops if the two differ, or if a line id appears twice in a patch. Tags ask for the notes file
+  themselves (not only a search does), and say so with a retry if it can't be had.
+- A step goes to the next stop in timeline order: it opens that patch (or event) if closed, puts the line 12px under
+  its pinned row, and outlines it in amber with its link icon. It closes the patch it opened as it leaves, never one
+  the reader opened (a row opened or closed by hand is the reader's). Which open patch the steps opened is kept with
+  the page's history, so after a reload the steps still close it as they move on.
+- **Where a step starts:** from the stop stepped to, unless the reader has moved the page themselves since (wheel,
+  touch, scroll keys, the scrollbar) and that stop is out of view: then from where they are. Decided by what the reader
+  did, not by where the line is, since a step's own smooth scroll briefly takes the line out of view. Page Up and Down
+  count from the search box too; Space and the arrow keys don't count on the search box or a button (the steps'
+  own buttons included).
+- **Keyboard:** j steps to the next stop and k to the one before, as Gmail and GitHub step, with the letter shown on
+  each button in a small key (owner, 7 Dec 2026: a tooltip hint isn't seen; the letter on the button is). Not on a
+  screen with no keyboard (a phone, a tablet), not while typing in a box, not with Ctrl, Alt or Cmd held, and only
+  while there is something to step through. The arrow keys keep scrolling the page. In the search box, Enter steps on
+  and Shift+Enter back, as a browser's own find does.
+- The address follows the stop stepped to (settled, 4); a reload or a shared address puts the stepper back on it,
+  outlined in amber (not also marked as a linked line), and the next step goes on from there.
+- "Matching lines only" applies to every open patch; switching it keeps the stepped line where it is on screen, if
+  it is in view, else the first matching line in view.
 - Done when: the stepper's total equals the number of stops it makes (checked end to end for a tag and for a search);
   stepping through every Game mechanics line works without touching a row; Back and reload keep the place; it works on
-  a phone and with the keyboard.
+  a phone and with the keyboard. (All checked in the preview, PR #25.)
 
 ## Alongside — pointers for AI agents (small, separate PR)
 
