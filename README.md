@@ -56,12 +56,14 @@ You need Python 3.12, and for the whole build Node.js too (the build runs Pagefi
 `npx pagefind@1.3.0 --version` once to fetch it).
 
 To change events and their wording, tag rulings or the front end, a clone is enough. Rebuild the tag files once (they are made from the
-tag readings and rulings in `harvest/tags/results`), then build the timeline and version pages:
+tag readings and rulings in `harvest/tags/results`), then build the timeline and version pages, and bring the forum's
+links to events and its thread table up to date:
 
 ```
 python -I tools/note_lines.py harvest
 python -I tools/tags_merge.py harvest
 python -I tools/build_site.py harvest docs
+python -I tools/forum_lists.py docs
 ```
 
 The whole build (`tools/build_all.py`, above), and any change to the notes themselves, also needs two things git doesn't

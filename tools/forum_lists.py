@@ -77,15 +77,19 @@ os.makedirs(out, exist_ok=True)
 
 # --- every thread and article as one table: data/forum-threads.csv, so an agent can find a thread with one request
 # rather than paging through the lists (GitHub Pages refuses a visitor who fetches many pages quickly), as the forum
-# archive's data/threads.csv. One row per thread (its first page), oldest first; "gaps" is the page's own sentence on
-# what wasn't saved, "source" and "source_url" its link to the copy it was rebuilt from (or Funcom's original).
+# archive's data/threads.csv. One row per thread, oldest first. "posts" is the thread's own count, as the lists show it;
+# "saved" the posts on its pages here (code review of #28: 19 threads are saved only in part). "gaps" is the thread's own
+# sentence on what wasn't saved, read from its last page, which alone carries a note such as "This thread continued
+# after 2003" (code review of #28); "source" and "source_url" its link to the copy it was rebuilt from (or Funcom's original).
 SRC = re.compile(r'<p class="smallfont tf-source">(.*?)</p>', re.S)
 def plain(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
 rows = []
 for board, ts in items.items():
     for j in ts:
-        s = open(os.path.join(t_dir, f'{j["key"]}.html'), encoding='utf-8').read()
-        m = SRC.search(s)
+        pages = [open(os.path.join(t_dir, f'{j["key"]}{"" if i == 1 else f"-{i}"}.html'), encoding='utf-8').read()
+                 for i in range(1, j['pages'] + 1)]
+        saved = sum(s.count('<article class="tborder post"') for s in pages)
+        m = SRC.search(pages[-1])
         p = m.group(1) if m else ''
         a = re.search(r'<a href="([^"]*)">([^<]*)</a>', p)
         gaps = plain(p[:a.start()] if a else p)
@@ -94,14 +98,16 @@ for board, ts in items.items():
             url = html.unescape(a.group(1))
             after = re.match(r'\s*\(([^)]*)\)', p[a.end():])
             source = plain(after.group(1)) if after else ''
-            if p.startswith("Funcom's website"): source, gaps = "Funcom's website", ''
+        if p.startswith("Funcom's website"): source, gaps = "Funcom's website", ''     # an article's "Funcom's website · date"
         rows.append([j['key'], f'https://anarchaeology.github.io/timeline/t/{j["key"]}.html', BOARDS[board][0], j['title'], j['by'],
-                     j['started'], j['posts'], j['pages'], '; '.join(j['versions']), '; '.join(ON_E.get(j['key'], [])), gaps, source, url])
+                     j['started'], j['posts'], saved, j['pages'], '; '.join(j['versions']), '; '.join(ON_E.get(j['key'], [])), gaps,
+                     source, url])
 rows.sort(key=lambda r: (r[5], r[0]))
 os.makedirs(os.path.join(site, 'data'), exist_ok=True)
 with open(os.path.join(site, 'data', 'forum-threads.csv'), 'w', encoding='utf-8', newline='') as fh:
     w = csv.writer(fh)
-    w.writerow(['thread', 'url', 'board', 'title', 'by', 'started', 'posts', 'pages', 'patches', 'events', 'gaps', 'source', 'source_url'])
+    w.writerow(['thread', 'url', 'board', 'title', 'by', 'started', 'posts', 'saved', 'pages', 'patches', 'events', 'gaps', 'source',
+                'source_url'])
     w.writerows(rows)
 print('forum-threads.csv:', len(rows), 'threads')
 

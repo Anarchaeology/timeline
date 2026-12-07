@@ -915,7 +915,7 @@ fields; read them with a CSV parser.
 - [Every patch]({_T}data/patches.csv): every patch number, its date and how that date is known, test builds and numbers never live included (CSV)
 - [Every event]({_T}data/events.csv): every event on the timeline, with its note and sources (CSV)
 - [Every copy of the notes]({_T}copies.csv): each copy of the notes that was found, with its date and link (CSV)
-- [Every Timeline forum thread]({_T}data/forum-threads.csv): every forum thread and Funcom article in the Timeline forum, one row each, with who started it and when, its number of posts and pages, the patches and events that link it, and the copy it was rebuilt from (CSV)
+- [Every Timeline forum thread]({_T}data/forum-threads.csv): every forum thread and Funcom article in the Timeline forum, one row each, with who started it and when, its number of posts and how many were saved, the patches and events that link it, and the copy it was rebuilt from (CSV)
 
 ## Timeline forum
 

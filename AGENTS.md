@@ -105,20 +105,22 @@ timeline links: forum threads from 2001 to 2023 on one board, Funcom's letters, 
 2014 on the other. Threads from 2001-03 are also in the forum archive (https://anarchaeology.github.io/forums/, its own
 repository), with the rest of those years' forum; later threads are only here.
 
-`docs/data/forum-threads.csv` has one row per thread or article, oldest first, written by `tools/forum_lists.py` on
-every full build:
+`docs/data/forum-threads.csv` has one row per thread or article, oldest first, written by `tools/forum_lists.py` (in
+the full build, and in the short one under "Building" below):
 
 | Column | Meaning |
 |---|---|
-| `thread` | its page name (`O62121`): `O` forum threads of 2001-03, `F` 2004-15, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles and Community News |
+| `thread` | its page name (`O62121`): `O` forum threads of 2001-03, `F` 2004-17, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles and Community News |
 | `url` | its first page; a thread of several pages goes on at `<thread>-2.html` and so on |
 | `board` | "Patch and event threads" or "Funcom's letters and articles" |
 | `title`, `by` | its title, and who started or wrote it |
 | `started` | when, as the page shows it (`YYYY-MM-DD HH:MM` for forum threads, `YYYY-MM-DD` for most articles) |
-| `posts`, `pages` | how many posts were saved, and on how many pages |
+| `posts` | the thread's own number of posts, as the forum's lists show it |
+| `saved` | how many of them are on its pages here; fewer than `posts` for the 19 threads saved only in part (`gaps` says which part) |
+| `pages` | how many pages it has here |
 | `patches` | the version pages that link it, `; `-separated; empty if only events do |
 | `events` | the events whose notes link it (their titles, as `event` in `events.csv`), `; `-separated |
-| `gaps` | the page's own sentence on what wasn't saved ("The last 2 pages of this thread weren't saved."); empty if nothing is known to be missing |
+| `gaps` | the thread's own sentence on what wasn't saved, from its last page ("The last 2 pages of this thread weren't saved.", "This thread continued after 2003; its 3 later replies aren't part of this archive."); empty if nothing is known to be missing |
 | `source` | where the copy came from ("Funcom's forum archive, saved by the Wayback Machine in 2025", "Funcom's forum", "Funcom's website") |
 | `source_url` | a link to that copy or to Funcom's original; empty for two threads with none |
 
@@ -150,7 +152,7 @@ every full build:
 |---|---|
 | `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found); `llms.txt` (for AI agents: the data tables to read rather than the pages, served at `/timeline/llms.txt`) |
 | `docs/data/` | besides the CSV files: `notes.json` (what the timeline opens and searches, in one file: each version's notes as an opened row shows them, `h`, and its text a line at a time with line ids, `l`; each event's note; about 1.6 MB, so read `patch-notes.csv` instead for the notes), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
-| `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages; `docs/data/forum-threads.csv` lists them, see "The Timeline forum" above). Page names: `F` 2004-15 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles |
+| `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages; `docs/data/forum-threads.csv` lists them, see "The Timeline forum" above). Page names: `F` 2004-17 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles |
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
 | `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
 | `harvest/notes/clean/` | **the notes as the site shows them**, one file per version: each line with its id (`1/23`; `1/12+1/13` where two scraped lines were one sentence) and its kind (`h` heading, `p` paragraph, `-` bullet, `--` one level in, `x` not shown), then its text in Markdown (`**bold**`, `[words](link)`, `\*` a star). `corrections.tsv` lists every word changed; `review.tsv` and `typos_proposed.tsv` the questions the owner decided. Written once by `tools/clean_notes.py`, then kept by hand |
@@ -173,13 +175,15 @@ forum. They are not patch history; skip them.
 
 ## Building
 
-From a clone, these rebuild the timeline, the version pages and `docs/data/` (including both CSV files), after a change
-to events, tags or the front end:
+From a clone, these rebuild the timeline, the version pages and `docs/data/` (including its CSV files), after a change
+to events, tags or the front end. The last one reads only the built site: it brings the forum's "On the timeline" bars
+and `forum-threads.csv` up to date with the events' titles, so run it after renaming an event too:
 
 ```
 python -I tools/note_lines.py harvest
 python -I tools/tags_merge.py harvest
 python -I tools/build_site.py harvest docs
+python -I tools/forum_lists.py docs
 ```
 
 The full build (`python -I tools/build_all.py harvest docs`, with `--notes` after changing the notes themselves) also
