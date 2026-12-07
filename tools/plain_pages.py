@@ -435,7 +435,7 @@ def version_body(v):
             body = clean_html(C['rows'], n['date'] or j['date']) if C else text_html(n['text'], n['date'] or j['date'], (SN[id(n)], 1))
             # headed by its date as the site writes dates, not Funcom's line ("Changes 28.06.02", "Update 11.15.01",
             # "Server side only update Thursday September 11th 2003"): a date, at most with words the section's intro
-            # already says (owner, 6 Dec 2026); notes.csv keeps Funcom's heading in set_heading
+            # already says (owner, 6 Dec 2026); patch-notes.csv keeps Funcom's heading in set_heading
             o.append(funcom(f'<h3>{esc(nice(n["date"]) if n["date"] else n["heading"])}</h3>' + body)); o.append(source_line(n['sources']))
     # (test builds, public_lines.tsv "under:", are no longer listed on the page they belong to: owner, 5 Dec 2026, the
     # list "doesn't seem particularly useful, just confusing"; the "under:" stays so their threads go to that page)
@@ -511,7 +511,7 @@ SOURCES = [
           "the only record of what went live (12.5 and 12.6). Also left out: Funcom's German translations of the notes, and its forum posts announcing downtime."),
     ('h2', 'Every copy'),
     ('p', 'Every copy of the notes shown here, with its date and link where known, is listed in [copies.csv](copies.csv), '
-          'for anyone who wants to check the work. Every line of the notes is also in one table, [notes.csv](data/notes.csv), '
+          'for anyone who wants to check the work. Every line of the notes is also in one table, [patch-notes.csv](data/patch-notes.csv), '
           'and every patch in [patches.csv](data/patches.csv).'),
 ]
 o = [PAGE_TOP.format(title='How these notes were found')]

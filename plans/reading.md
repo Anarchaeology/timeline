@@ -1,7 +1,8 @@
 # Timeline: reading across patches — plan
 
-Agreed with the owner on 6 December 2026. Phases 1 and 2 are merged and live (PRs #22, #24); phase 3 is built (PR #25,
-in review). Kept up to date as the work goes: what is decided, what each phase does, and when it counts as done.
+Agreed with the owner on 6 December 2026. All three phases are merged and live (PRs #22, #24, #25; 7 December 2026),
+and the pointers for AI agents are built (see Alongside). Kept up to date as the work goes: what is decided, what each
+phase does, and when it counts as done.
 
 Wording on the site follows the owner's rule (PR #21): "patch" for a change and its notes, "version" for the game as it
 stood at a point in time.
@@ -97,7 +98,7 @@ further requests.
   pages gave; the same rows, counts and snippets for 23 searches, tag and era filters; line and event links, reload and
   Back; the file failing and coming back.)
 
-## Phase 3 — the timeline-wide stepper (PR #25, in review)
+## Phase 3 — the timeline-wide stepper (PR #25, merged)
 
 - The count line reads "372 matching lines" (Game mechanics), and "12 of 372 matching lines" once a step is taken: one
   place for both numbers (owner, 7 Dec 2026; no position beside the buttons). Beside it, "↓ j" and "↑ k" (the next
@@ -140,17 +141,20 @@ further requests.
   stepping through every Game mechanics line works without touching a row; Back and reload keep the place; it works on
   a phone and with the keyboard. (All checked in the preview, PR #25.)
 
-## Alongside — pointers for AI agents (small, separate PR)
+## Alongside — pointers for AI agents (built 7 December 2026)
 
 Agents mostly fetch pages without running scripts, so one asked to read the notes may fetch all 357 patch pages in a
-burst and be rate-limited. `data/notes.csv` already holds every line in one file. Point to it:
+burst and be rate-limited. `data/patch-notes.csv` holds every line in one file. Pointing to it:
 
-- an `llms.txt` at `/timeline/` naming the data files;
-- a line in the timeline footer linking the notes table.
+- `llms.txt` at `/timeline/`, written by the build (its size figure kept current): what the timeline is, why to read
+  the tables rather than the pages, and the four tables, then the Sources page and `AGENTS.md`;
+- "All patch notes (CSV)" in the timeline's footer, before GitHub;
+- `notes.csv` renamed `patch-notes.csv` (owner: the site says "patch notes"), as `versions.csv` became `patches.csv`.
 
 Both are public wording: the owner sees the text first.
 
 ## Order
 
 PR #20 (tag counts) and PR #21 ("patch" wording, `patches.csv`) are merged and live. Then phase 1 (PR #22) → phase 2 →
-phase 3, each its own PR with the usual review, smoke test and merge. The agent pointers can go in at any point.
+phase 3, each its own PR with the usual review, smoke test and merge, all live 7 December 2026; then the agent
+pointers.
