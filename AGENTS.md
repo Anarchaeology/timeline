@@ -23,7 +23,7 @@ example `…/clean/12.6.md`): plain text, exactly what the version page shows, e
 ("Changes 28.06.02") shows as its date ("28 June 2002"); the format is described under `harvest/notes/clean/` below.
 
 The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
-pandas), not by splitting lines on commas. `patch-notes.csv` is about 2.5 MB: filter it rather than reading it whole.
+pandas), not by splitting lines on commas. `patch-notes.csv` is about 2.4 MB: filter it rather than reading it whole.
 
 ### `docs/data/patches.csv` (named `versions.csv` until 6 December 2026)
 
@@ -39,7 +39,7 @@ pandas), not by splitting lines on commas. `patch-notes.csv` is about 2.5 MB: fi
 | `line` | for a version without notes, a test build or a number never live: what the site says about it |
 | `url` | its page on the site (for a test build or number never live, the covering version's page) |
 
-### `docs/data/patch-notes.csv` (named `notes.csv` until 7 December 2026)
+### `docs/data/patch-notes.csv` (named `notes.csv` until 6 December 2026)
 
 One row per line of the notes, as the version pages show them, from the cleaned notes (below). Headings are not rows
 of their own but the `section` of the lines under them, and lines the pages don't show are left out. Written by
@@ -122,7 +122,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 
 | Path | What it is |
 |---|---|
-| `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found) |
+| `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found); `llms.txt` (for AI agents: the data tables to read rather than the pages, served at `/timeline/llms.txt`) |
 | `docs/data/` | besides the CSV files: `notes.json` (what the timeline opens and searches, in one file: each version's notes as an opened row shows them, `h`, and its text a line at a time with line ids, `l`; each event's note; about 1.6 MB, so read `patch-notes.csv` instead for the notes), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
 | `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages). Page names: `F` 2004-15 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `A` Funcom's articles |
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |

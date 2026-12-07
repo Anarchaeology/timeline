@@ -23,6 +23,7 @@ Not affiliated with Funcom. Anarchy Online is a trademark of Funcom.
 | `docs/` | the built site, served by GitHub Pages |
 | `docs/data/patches.csv` | every patch number in one table: the timeline's patches with their dates, and the test builds and numbers never live |
 | `docs/data/patch-notes.csv` | every line of every version's notes in one table, with dates, tags and sources (see AGENTS.md) |
+| `docs/llms.txt` | for AI agents: where the data is, the tables to read rather than the 357 patch pages (served at `/timeline/llms.txt`) |
 | `docs/site.js`, `docs/version.js`, `docs/site.css` | the timeline's hand-written front end |
 | `tools/` | the Python that gathers, files, tags and builds (and `forum.css`, the forum's look) |
 | `harvest/` | the hand-made data: the versions' decided dates and notes, events and their sources, tag readings, Funcom's Discord notes |

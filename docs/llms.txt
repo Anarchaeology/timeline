@@ -17,4 +17,4 @@ fields; read them with a CSV parser.
 ## Optional
 
 - [How the notes were found](https://anarchaeology.github.io/timeline/sources.html)
-- [A guide to the data, and the source code](https://github.com/Anarchaeology/timeline/blob/main/AGENTS.md)
+- [A guide to the data, and the source code](https://raw.githubusercontent.com/Anarchaeology/timeline/main/AGENTS.md)
