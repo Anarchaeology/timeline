@@ -330,6 +330,7 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); color: var(--ink); }
 .tagpanel .mode { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; margin-bottom: 0.4rem; }
 .tagpanel .mode label { cursor: pointer; }
+.tagpanel .mode .lead { color: var(--muted); }
 .tagpanel fieldset { border: 0; margin: 0.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; }
 .tagpanel .eras { margin: 0 0 0.6rem; }     /* the era first, a section of its own above the tags' "any / all" */
 .tagpanel legend { padding: 0; margin-bottom: 0.3rem; font: 600 0.78rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }

@@ -200,7 +200,7 @@
     }).join('') + want.map(k => {
       const label = [...tagBoxes()].find(c => c.value === k).dataset.label;
       return `<button type="button" class="chip${k === EV ? ' ev' : ''}" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
-    }).join('') + (want.filter(k => !SWITCH.includes(k)).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
+    }).join('');      // (how several tags combine is said where it is chosen, in the Filter panel: owner, 7 Dec 2026)
   }
 
   let searchedFor = null;      // the search box's text when apply last ran (Enter: has the search run yet?)
@@ -250,11 +250,10 @@
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
-        // matching lines, the unit of the steps (owner, 6 Dec 2026: "418 matching lines across 109 patches"); only an
-        // era, or a switch, or the tags while the notes file is still on its way: the patches shown (readers say patches)
-        // ("across": the patches that hold them, not every patch shown, which a version number searched or No notes adds
-        // to: code review of #25)
-        : (lines ? `${plural(lines, 'matching line', 'matching lines')} across ${plural(new Set(stops.filter(s => !s.ev).map(s => s.v)).size, 'patch', 'patches')}`
+        // matching lines, the unit of the steps: how much there is to read, which is what the number is for (owner, 7 Dec
+        // 2026: "across 109 patches" told a reader nothing they needed); only an era, or a switch, or the tags while the
+        // notes file is still on its way: the patches shown (readers say patches)
+        : (lines ? plural(lines, 'matching line', 'matching lines')
           : shown === total ? `${total} patches` : `${shown} of ${total} patches`)
           + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');      // the events a search finds count too
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }

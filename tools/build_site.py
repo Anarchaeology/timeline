@@ -786,7 +786,10 @@ print('patches.csv:', dict(_n))
 if os.path.exists(os.path.join(out, 'data', 'versions.csv')): os.remove(os.path.join(out, 'data', 'versions.csv'))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               f'<fieldset class="eras"><legend>Era</legend>{era_opts}</fieldset>'
-              '<p class="mode"><label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
+              # what is matched said where it is chosen: a line, and the tags it has (owner, 7 Dec 2026; the grey note under
+              # the chips is gone)
+              '<p class="mode" role="radiogroup" aria-labelledby="modelead"><span class="lead" id="modelead">Show a line if it has:</span>'
+              '<label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
               '<label><input type="radio" name="tagmode" value="all"> all of the chosen tags</label></p>'
               + ''.join(f'<fieldset><legend>{esc(g)}</legend>' + ''.join(
                   f'<label class="tag{" ev" if k == "events" else ""}"><input type="checkbox" value="{k}" data-label="{esc(LABEL[k])}"> {esc(LABEL[k])} <span class="n">{TAG_VERSIONS[k]}</span></label>'

@@ -98,13 +98,16 @@ further requests.
 
 ## Phase 3 — the timeline-wide stepper (PR #25, in review)
 
-- The count line reads "372 matching lines across 109 patches" (Game mechanics; settled, 3), with "↓ j" and "↑ k" (the
-  next first: the first thing a reader does is go down; owner, 7 Dec 2026), "12 of 372" once a step is taken, and
-  "Matching lines only" beside it; on a phone the steps wrap under the count. The bar inside
-  each opened patch is gone. "Across" counts the patches that hold the lines, not every patch shown (a searched
-  version number, or No notes, shows patches with none). With only an era or a switch picked (no lines to match), the
-  count stays "23 of 357 patches" and there are no steps. The stepper's total ("12 of 121") counts the events a search
-  found too, which the count line lists apart ("119 matching lines across 55 patches · 2 events").
+- The count line reads "372 matching lines" (Game mechanics), with "↓ j" and "↑ k" (the next first: the first thing a
+  reader does is go down; owner, 7 Dec 2026), "12 of 372" once a step is taken, and "Matching lines only" beside it; on
+  a phone the steps wrap under the count. The bar inside each opened patch is gone. No "across N patches" (owner, 7
+  Dec 2026, revising settled 3: the number is there to say how much there is to read; the patches holding it told a
+  reader nothing they needed). With only an era or a switch picked (no lines to match), the count stays "23 of 357
+  patches" and there are no steps. The stepper's total ("12 of 121") counts the events a search found too, which the
+  count line lists apart ("119 matching lines · 2 events").
+- **How several tags combine** is said where it is chosen, in the Filter panel: "Show a line if it has: ○ any of the
+  chosen tags ○ all of the chosen tags" (owner, 7 Dec 2026). The grey note under the chips ("lines match all of these")
+  is gone.
 - **The stops:** in each patch shown, every line of its notes (the notes file's lines with an id, the lines an opened
   row shows) holding any searched word or carrying the picked tags (any or all); and each event a search found. A line
   joined into another is part of that line, not a stop of its own. With a search and tags together, a line matching
