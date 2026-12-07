@@ -43,7 +43,7 @@
       notesFile = j;
       // a search, or tags (their count is of the file's lines: phase 3), waiting for it
       if (terms().length || lineTags().length) apply();
-    }).catch(() => { loading = null; if (terms().length) { failed = 'search'; apply(); } });
+    }).catch(() => { loading = null; if (terms().length || lineTags().length) { failed = 'search'; apply(); } });
     return loading;
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -214,6 +214,9 @@
     const inEra = li => !ers.length || ers.includes(li.dataset.era);      // eras run from one launch event to the next
     if (ts.length && !index) { if (failed !== 'search') loadNotes(); count.textContent = 'Loading the notes to search…'; }
     if (lt.length && !tags) { if (failed !== 'tags') loadTags(); count.textContent = 'Loading the tags…'; }
+    // tags count and step through the notes file's lines too: asked for here, not only by a search (the quiet load may
+    // have failed; code review of #25). Till it comes, the patches shown are counted
+    if (lt.length && !notesFile && failed !== 'search') loadNotes();
     const match = v => !ts.length || (lower && ts.every(t => v.startsWith(t.text) || has(lower[v] || '', t)));
     const tagged = li => !want.length || (lt.length > 0 ? !!(tags && versionOk(li.dataset.v, lt, m)) : pvOn)   // Events alone: no versions
       || (nnOn && li.dataset.has === 'page');
@@ -241,15 +244,17 @@
     findStops(index ? ts : [], lt, m);
     const evText = `${evShown} event${evShown === 1 ? '' : 's'}`, lines = stops.filter(s => !s.ev).length;
     const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-    if ((failed === 'search' && ts.length && !index) || (failed === 'tags' && lt.length && !tags))
-      count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
+    if ((failed === 'search' && (ts.length || lt.length) && !index) || (failed === 'tags' && lt.length && !tags))
+      count.innerHTML = `Couldn't load the ${failed === 'tags' ? 'tags' : ts.length ? 'notes to search' : 'notes'}. <button type="button" class="retry">Try again</button>`;
     // nothing searched or filtered: no count (owner, 6 Dec 2026: "357 versions" said nothing there)
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
         // matching lines, the unit of the steps (owner, 6 Dec 2026: "418 matching lines across 109 patches"); only an
         // era, or a switch, or the tags while the notes file is still on its way: the patches shown (readers say patches)
-        : (lines ? `${plural(lines, 'matching line', 'matching lines')} across ${plural(shown, 'patch', 'patches')}`
+        // ("across": the patches that hold them, not every patch shown, which a version number searched or No notes adds
+        // to: code review of #25)
+        : (lines ? `${plural(lines, 'matching line', 'matching lines')} across ${plural(new Set(stops.filter(s => !s.ev).map(s => s.v)).size, 'patch', 'patches')}`
           : shown === total ? `${total} patches` : `${shown} of ${total} patches`)
           + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');      // the events a search finds count too
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
@@ -311,7 +316,12 @@
   let wandered = true;      // the reader has moved the page themselves since the last step
   const byReader = () => { wandered = true; };
   for (const t of ['wheel', 'touchmove']) addEventListener(t, byReader, { passive: true });
-  addEventListener('keydown', e => { if (/^(Page(Up|Down)|Home|End|Arrow(Up|Down)| )$/.test(e.key) && !e.target.closest('input, textarea, select, [contenteditable]')) wandered = true; });
+  // (Page Up and Down scroll the page even from the search box; Space, the arrows, Home and End only when nothing that
+  // takes them has the keyboard: not the search box, nor a button, the steps' own included: code review of #25)
+  addEventListener('keydown', e => {
+    if (/^Page(Up|Down)$/.test(e.key) || (/^(Home|End|Arrow(Up|Down)| )$/.test(e.key)
+        && !e.target.closest('input, textarea, select, button, a, summary, [contenteditable], #fnav'))) wandered = true;
+  });
   addEventListener('mousedown', e => { if (e.target === document.documentElement || e.clientX >= document.documentElement.clientWidth) wandered = true; });
   let stepping = Promise.resolve();      // steps taken quickly, one after another, each from where the last one ended
   const step = d => (stepping = stepping.then(() => stepOnce(d), () => stepOnce(d)));
@@ -334,7 +344,7 @@
   async function goStop(i) {
     const s = stops[i], prev = at >= 0 ? stops[at] : null;
     at = i; wandered = false;
-    if (prev && prev.li !== s.li && prev.li._stepped && prev.li.classList.contains('is-open')) await openVersion(prev.li, false, true);
+    if (prev && prev.li !== s.li && prev.li._stepped && prev.li.classList.contains('is-open')) { await openVersion(prev.li, false, true); prev.li._stepped = false; }
     if (!s.li.classList.contains('is-open')) { await openVersion(s.li, true, true); s.li._stepped = true; }
     for (const x of list.querySelectorAll('.cur')) x.classList.remove('cur');
     const el = stopEl(s);
@@ -350,11 +360,14 @@
   }
   if (fnav) {
     fnav.addEventListener('click', e => { const b = e.target.closest('.fstep'); if (b) step(+b.dataset.d); });
-    // "Matching lines only", for every opened patch: the line stepped to (else the first matching line in view) stays
-    // where it is on screen, and only what is around it changes
+    // "Matching lines only", for every opened patch: the line stepped to, if it is in view (else the first matching line
+    // in view: the reader may have scrolled on to another patch; code review of #25), stays where it is on screen, and
+    // only what is around it changes
     fonly.addEventListener('change', () => {
-      const anchor = list.querySelector('.notes .cur') || stops.map(s => !s.ev && s.li.classList.contains('is-open') && stopEl(s))
-        .find(el => el && el.getBoundingClientRect().bottom > readAt());
+      const seen = el => { const r = el.getBoundingClientRect(); return r.bottom > readAt() && r.top < innerHeight; };
+      const cur = list.querySelector('.notes .cur');
+      const anchor = (cur && seen(cur) && cur) || stops.map(s => !s.ev && s.li.classList.contains('is-open') && stopEl(s))
+        .find(el => el && seen(el));
       const was = anchor && anchor.getBoundingClientRect().top;
       onlyHits = fonly.checked;
       for (const b of list.querySelectorAll('.open[data-loaded]')) showOnly(b);
@@ -627,7 +640,9 @@
   const SKEY = () => 'timeline-y:' + location.href;
   // the place, and the versions open (no longer in the address: owner, 6 Dec 2026)
   function keep() {
-    const t = { y: scrollY, open: [...list.querySelectorAll('.v.is-open, .event.is-open')].map(key), mark: !!list.querySelector('.linkedrow') };
+    const isOpen = [...list.querySelectorAll('.v.is-open, .event.is-open')];
+    // (stepped: the open rows the steps opened, not the reader: the steps close them as they move on, after a reload too)
+    const t = { y: scrollY, open: isOpen.map(key), stepped: isOpen.filter(li => li._stepped).map(key), mark: !!list.querySelector('.linkedrow') };
     try { history.replaceState({ ...(history.state || {}), timeline: t }, ''); } catch (err) {}
     try { sessionStorage.setItem(SKEY(), JSON.stringify(t)); } catch (err) {}
   }
@@ -659,13 +674,21 @@
     // a line, or an event, the address names that is a matching one too (a stepped-to line shared, or reloaded): the
     // steps go on from it
     const atStop = el ? stops.findIndex(s => !s.ev && `${s.v}/${s.id}` === linked) : stops.findIndex(s => s.ev && s.v === here);
-    if (atStop >= 0) { at = atStop; wandered = false; stopEl(stops[at]).classList.add('cur'); }
+    if (atStop >= 0) {
+      at = atStop; wandered = false;
+      // marked as the line stepped to (amber), not as a linked one on top of it; and its patch, opened by the steps (before
+      // the reload, or for whoever the address was shared with), not the reader: the steps close it as they move on
+      // (code review of #25)
+      const s = stops[at]; stopEl(s).classList.add('cur'); stopEl(s).classList.remove('linked');
+      for (const li of rows) li._stepped = !!(k && (k.stepped || []).includes(key(li)));
+      s.li._stepped = !(k && (k.open || []).includes(key(s.li)) && !(k.stepped || []).includes(key(s.li)));
+    }
     showStepper();
     // a row is marked only when the address's own # named it, not one the reader opened before the page had loaded
-    // (code review of #13)
+    // (code review of #13); nor an event that is the stop stepped to (amber, above)
     let h0 = location.hash.slice(1);
     try { h0 = decodeURIComponent(h0); } catch (err) {}
-    const named = !!h0 && (h0 === here || h0 === anchor);
+    const named = !!h0 && (h0 === here || h0 === anchor) && atStop < 0;
     const row = (!k || k.mark) && named && markRow(), toV = row ? key(row) : '';
     ready = true; syncUrl();
     const toRow = v => { const li = v && rowOf(v);

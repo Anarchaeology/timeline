@@ -100,25 +100,32 @@ further requests.
 
 - The count line reads "372 matching lines across 109 patches" (Game mechanics; settled, 3), with ↑ ↓, "12 of 372"
   once a step is taken, and "Matching lines only" beside it; on a phone the steps wrap under the count. The bar inside
-  each opened patch is gone. With only an era or a switch picked (no lines to match), the count stays "23 of 357
-  patches" and there are no steps.
+  each opened patch is gone. "Across" counts the patches that hold the lines, not every patch shown (a searched
+  version number, or No notes, shows patches with none). With only an era or a switch picked (no lines to match), the
+  count stays "23 of 357 patches" and there are no steps. The stepper's total ("12 of 121") counts the events a search
+  found too, which the count line lists apart ("119 matching lines across 55 patches · 2 events").
 - **The stops:** in each patch shown, every line of its notes (the notes file's lines with an id, the lines an opened
   row shows) holding any searched word or carrying the picked tags (any or all); and each event a search found. A line
   joined into another is part of that line, not a stop of its own. With a search and tags together, a line matching
   either counts, in patches matching both.
 - **Each tag's number in the Filter panel is lines** (settled, 2): the lines the stepper counts for that tag picked
-  alone. The build stops if the two differ, or if a line id appears twice in a patch.
+  alone. The build stops if the two differ, or if a line id appears twice in a patch. Tags ask for the notes file
+  themselves (not only a search does), and say so with a retry if it can't be had.
 - A step goes to the next stop in timeline order: it opens that patch (or event) if closed, puts the line 12px under
   its pinned row, and outlines it in amber with its link icon. It closes the patch it opened as it leaves, never one
-  the reader opened (a row opened or closed by hand is the reader's).
+  the reader opened (a row opened or closed by hand is the reader's). Which open patch the steps opened is kept with
+  the page's history, so after a reload the steps still close it as they move on.
 - **Where a step starts:** from the stop stepped to, unless the reader has moved the page themselves since (wheel,
   touch, scroll keys, the scrollbar) and that stop is out of view: then from where they are. Decided by what the reader
-  did, not by where the line is, since a step's own smooth scroll briefly takes the line out of view.
+  did, not by where the line is, since a step's own smooth scroll briefly takes the line out of view. Page Up and Down
+  count from the search box too; Space and the arrow keys don't count on the search box or a button (the steps'
+  own buttons included).
 - **Keyboard:** Enter in the search box steps to the next stop, Shift+Enter to the one before, as a browser's own find
   does. The ↑ ↓ buttons are ordinary buttons.
-- The address follows the stop stepped to (settled, 4); a reload or a shared address puts the stepper back on it, and
-  the next step goes on from there.
-- "Matching lines only" applies to every open patch; switching it keeps the stepped line where it is on screen.
+- The address follows the stop stepped to (settled, 4); a reload or a shared address puts the stepper back on it,
+  outlined in amber (not also marked as a linked line), and the next step goes on from there.
+- "Matching lines only" applies to every open patch; switching it keeps the stepped line where it is on screen, if
+  it is in view, else the first matching line in view.
 - Done when: the stepper's total equals the number of stops it makes (checked end to end for a tag and for a search);
   stepping through every Game mechanics line works without touching a row; Back and reload keep the place; it works on
   a phone and with the keyboard. (All checked in the preview, PR #25.)
