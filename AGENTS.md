@@ -64,7 +64,7 @@ of their own but the `section` of the lines under them, and lines the pages don'
 
 ### The events
 
-`docs/data/events.csv` has one row per event on the timeline (152):
+`docs/data/events.csv` has one row per event on the timeline (154):
 
 | Column | Meaning |
 |---|---|
