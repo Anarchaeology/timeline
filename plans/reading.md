@@ -1,7 +1,8 @@
 # Timeline: reading across patches — plan
 
-Agreed with the owner on 6 December 2026. Phases 1 and 2 are merged and live (PRs #22, #24); phase 3 is built (PR #25,
-in review). Kept up to date as the work goes: what is decided, what each phase does, and when it counts as done.
+Agreed with the owner on 6 December 2026. All three phases are merged and live (PRs #22, #24, #25; 6 December 2026),
+and the pointers for AI agents are built (see Alongside). Kept up to date as the work goes: what is decided, what each
+phase does, and when it counts as done.
 
 Wording on the site follows the owner's rule (PR #21): "patch" for a change and its notes, "version" for the game as it
 stood at a point in time.
@@ -41,7 +42,7 @@ further requests.
 2. **Units in the Filter panel:** each number in its own unit: tags count lines, Events counts events, Patches and No
    notes count patches. No line explaining the numbers (removed in PR #21): readers work it out from context.
 3. **Count line:** try "418 matching lines across 109 patches"; fall back to "in" if it doesn't fit on a phone.
-   Revised 7 December 2026: "418 matching lines" alone (phase 3).
+   Revised 6 December 2026: "418 matching lines" alone (phase 3).
 4. **The address while stepping:** `#` follows the line stepped to, so copying the address shares that line; no Back
    entry per step.
 5. **Loading the notes file:** quietly once the page has loaded, or at the first open, search or filter, whichever comes
@@ -97,19 +98,19 @@ further requests.
   pages gave; the same rows, counts and snippets for 23 searches, tag and era filters; line and event links, reload and
   Back; the file failing and coming back.)
 
-## Phase 3 — the timeline-wide stepper (PR #25, in review)
+## Phase 3 — the timeline-wide stepper (PR #25, merged)
 
 - The count line reads "372 matching lines" (Game mechanics), and "12 of 372 matching lines" once a step is taken: one
-  place for both numbers (owner, 7 Dec 2026; no position beside the buttons). Beside it, "↓ j" and "↑ k" (the next
-  first: the first thing a reader does is go down; owner, 7 Dec 2026) and "Matching lines only"; on a phone the steps
-  wrap under the count. The bar inside each opened patch is gone. No "across N patches" (owner, 7 Dec 2026, revising
+  place for both numbers (owner, 6 Dec 2026; no position beside the buttons). Beside it, "↓ j" and "↑ k" (the next
+  first: the first thing a reader does is go down; owner, 6 Dec 2026) and "Matching lines only"; on a phone the steps
+  wrap under the count. The bar inside each opened patch is gone. No "across N patches" (owner, 6 Dec 2026, revising
   settled 3: the number is there to say how much there is to read; the patches holding it told a reader nothing they
-  needed). An event a search found counts as a matching line of its own (owner, 7 Dec 2026: a fine approximation):
+  needed). An event a search found counts as a matching line of its own (owner, 6 Dec 2026: a fine approximation):
   "shadowlands" reads "121 matching lines" (119 lines of notes, 2 events). Events the Events switch shows, not matched,
   are listed after ("255 matching lines · 152 events"). With only an era or a switch picked (no lines to match), the
   count stays "23 of 357 patches" and there are no steps.
 - **How several tags combine** is said where it is chosen, in the Filter panel: "Show a line if it has: ○ any of the
-  chosen tags ○ all of the chosen tags" (owner, 7 Dec 2026). The grey note under the chips ("lines match all of these")
+  chosen tags ○ all of the chosen tags" (owner, 6 Dec 2026). The grey note under the chips ("lines match all of these")
   is gone.
 - **The stops:** in each patch shown, every line of its notes (the notes file's lines with an id, the lines an opened
   row shows) holding any searched word or carrying the picked tags (any or all); and each event a search found. A line
@@ -128,7 +129,7 @@ further requests.
   count from the search box too; Space and the arrow keys don't count on the search box or a button (the steps'
   own buttons included).
 - **Keyboard:** j steps to the next stop and k to the one before, as Gmail and GitHub step, with the letter shown on
-  each button in a small key (owner, 7 Dec 2026: a tooltip hint isn't seen; the letter on the button is). Not on a
+  each button in a small key (owner, 6 Dec 2026: a tooltip hint isn't seen; the letter on the button is). Not on a
   screen with no keyboard (a phone, a tablet), not while typing in a box, not with Ctrl, Alt or Cmd held, and only
   while there is something to step through. The arrow keys keep scrolling the page. In the search box, Enter steps on
   and Shift+Enter back, as a browser's own find does.
@@ -140,17 +141,20 @@ further requests.
   stepping through every Game mechanics line works without touching a row; Back and reload keep the place; it works on
   a phone and with the keyboard. (All checked in the preview, PR #25.)
 
-## Alongside — pointers for AI agents (small, separate PR)
+## Alongside — pointers for AI agents (built 6 December 2026)
 
 Agents mostly fetch pages without running scripts, so one asked to read the notes may fetch all 357 patch pages in a
-burst and be rate-limited. `data/notes.csv` already holds every line in one file. Point to it:
+burst and be rate-limited. `data/patch-notes.csv` holds every line in one file. Pointing to it:
 
-- an `llms.txt` at `/timeline/` naming the data files;
-- a line in the timeline footer linking the notes table.
+- `llms.txt` at `/timeline/`, written by the build (its size figure kept current): what the timeline is, why to read
+  the tables rather than the pages, and the four tables, then the Sources page and `AGENTS.md`;
+- "All patch notes (CSV)" in the timeline's footer, before GitHub;
+- `notes.csv` renamed `patch-notes.csv` (owner: the site says "patch notes"), as `versions.csv` became `patches.csv`.
 
-Both are public wording: the owner sees the text first.
+All of it is public wording (the footer link, llms.txt, the new name on the Sources page): the owner saw it first.
 
 ## Order
 
 PR #20 (tag counts) and PR #21 ("patch" wording, `patches.csv`) are merged and live. Then phase 1 (PR #22) → phase 2 →
-phase 3, each its own PR with the usual review, smoke test and merge. The agent pointers can go in at any point.
+phase 3, each its own PR with the usual review, smoke test and merge, all live 6 December 2026; then the agent
+pointers.

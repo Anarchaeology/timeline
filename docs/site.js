@@ -200,7 +200,7 @@
     }).join('') + want.map(k => {
       const label = [...tagBoxes()].find(c => c.value === k).dataset.label;
       return `<button type="button" class="chip${k === EV ? ' ev' : ''}" data-k="${k}" aria-label="Remove ${label}">${label} <span aria-hidden="true">×</span></button>`;
-    }).join('');      // (how several tags combine is said where it is chosen, in the Filter panel: owner, 7 Dec 2026)
+    }).join('');      // (how several tags combine is said where it is chosen, in the Filter panel: owner, 6 Dec 2026)
   }
 
   let searchedFor = null;      // the search box's text when apply last ran (Enter: has the search run yet?)
@@ -250,7 +250,7 @@
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     // matching lines, the unit of the steps: how much there is to read, which is what the number is for (owner, 7 Dec
     // 2026: "across 109 patches" told a reader nothing they needed). An event a search found is one of them, a matching
-    // line of its own (owner, 7 Dec 2026: a fine approximation); events the Events switch shows, not matched, are listed
+    // line of its own (owner, 6 Dec 2026: a fine approximation); events the Events switch shows, not matched, are listed
     // after. Written by showStepper, which puts the line stepped to in front ("12 of 372 matching lines")
     else if (stops.length) countLines = { n: stops.length, after: evOn && !ts.length ? ` · ${evText}` : '' };
     // only an era, or a switch, or the tags while the notes file is still on its way: the patches shown (readers say patches)
@@ -299,7 +299,7 @@
   const fnav = $('#fnav'), fonly = $('#fonly');
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   // the count line while there are lines to step through, the one stepped to in front of the total: "12 of 372 matching
-  // lines", one place for both numbers (owner, 7 Dec 2026: the "12 of 372" beside the steps said the total twice)
+  // lines", one place for both numbers (owner, 6 Dec 2026: the "12 of 372" beside the steps said the total twice)
   let countLines = null;
   function showStepper() {
     if (!fnav) return;
@@ -322,7 +322,7 @@
   // themselves since (the wheel, a touch, the keys, the scrollbar) and it is out of view: then from where they are, the
   // first stop below the reading place, or the last above it; round to the other end at the last. (Asked by what the
   // reader did, not by where the line is: during a step's own smooth scroll it is out of view for a moment, and a
-  // quick second step went back to the start of the screen: browser test, 7 Dec 2026)
+  // quick second step went back to the start of the screen: browser test, 6 Dec 2026)
   let wandered = true;      // the reader has moved the page themselves since the last step
   const byReader = () => { wandered = true; };
   for (const t of ['wheel', 'touchmove']) addEventListener(t, byReader, { passive: true });
@@ -390,7 +390,7 @@
     });
   }
   // Enter in the search box steps to the next matching line, Shift+Enter the one before, as a browser's own find does
-  // j and k step too, the keys shown on the buttons (owner, 7 Dec 2026), as Gmail and GitHub step: j the next, k the one
+  // j and k step too, the keys shown on the buttons (owner, 6 Dec 2026), as Gmail and GitHub step: j the next, k the one
   // before. Only while there is something to step through, not while typing (the search box, a text field: the letters
   // are typed there), and not with Ctrl, Alt, Cmd or Shift held (the browser's own keys). With Caps Lock on too; and a
   // key held down steps once, not on and on after it is let go (each step waits for the last: code review of #25)

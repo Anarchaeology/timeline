@@ -1,5 +1,5 @@
 # The notes cleaned for reading (owner, 5 Dec 2026: "the minimum amount of changes" for a polished read): one file per
-# version, HARVEST/notes/clean/<version>.md, that the pages, the timeline and notes.csv show as it is.
+# version, HARVEST/notes/clean/<version>.md, that the pages, the timeline and patch-notes.csv show as it is.
 #   python -I clean_notes.py HARVEST [versions...]            write the files of versions that have none yet
 #   python -I clean_notes.py HARVEST --force [versions...]    write them again: the owner's decisions and accepted
 #                                                            corrections are kept, other hand edits are lost

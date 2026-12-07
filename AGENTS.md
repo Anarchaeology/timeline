@@ -9,21 +9,21 @@ To answer a question about the game's history, start from the data files below r
 | File | What it is |
 |---|---|
 | `docs/data/patches.csv` | **Every patch number, one row each:** the 357 on the timeline with their dates, and the test builds and numbers that never went live. The place to list patches or find a date. |
-| `docs/data/notes.csv` | **Every line of every version's notes, one row each.** The place to search, filter or count changes. |
+| `docs/data/patch-notes.csv` | **Every line of every version's notes, one row each.** The place to search, filter or count changes. |
 | `docs/data/events.csv` | **Every event, one row each**, with its published note in plain text (described below). |
 | `harvest/inventory/events.tsv` and `event_sources.tsv` | The events as kept by hand: research notes, and each one's published note in Markdown. |
 | `harvest/notes/versions/<version>.json` | One file per version: its date and how it was worked out, its notes, and every copy found (with links). |
 | `docs/copies.csv` | Every copy of the notes that was found, with its date and link. |
 
 The same data files are published with the site, so they can be read without a clone:
-`https://anarchaeology.github.io/timeline/data/patches.csv`, `…/data/notes.csv`, `…/data/events.csv`, `…/copies.csv`.
+`https://anarchaeology.github.io/timeline/data/patches.csv`, `…/data/patch-notes.csv`, `…/data/events.csv`, `…/copies.csv`.
 The site's Sources page links the first two. For one version's notes without a clone, read its cleaned file straight
 from GitHub, `https://raw.githubusercontent.com/Anarchaeology/timeline/main/harvest/notes/clean/<version>.md` (for
 example `…/clean/12.6.md`): plain text, exactly what the version page shows, except that a later update's title
 ("Changes 28.06.02") shows as its date ("28 June 2002"); the format is described under `harvest/notes/clean/` below.
 
 The CSV files are UTF-8, with quoted fields that hold commas and quotes; read them with a CSV parser (Python's `csv`,
-pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter it rather than reading it whole.
+pandas), not by splitting lines on commas. `patch-notes.csv` is about 2.4 MB: filter it rather than reading it whole.
 
 ### `docs/data/patches.csv` (named `versions.csv` until 6 December 2026)
 
@@ -31,15 +31,15 @@ pandas), not by splitting lines on commas. `notes.csv` is about 2.5 MB: filter i
 |---|---|
 | `version` | the version number (`12.6.2`) |
 | `status` | `live` (a row on the timeline, with a page); `test build` (a test-server build with no page; `see` names the version covering it); `never live` (a number that was skipped or only a series name, like 13.3 or 14.2; `see` names the first live version after it) |
-| `date`, `date_how` | as in `notes.csv`; empty for test builds and numbers never live |
+| `date`, `date_how` | as in `patch-notes.csv`; empty for test builds and numbers never live |
 | `notes` | `yes` if notes were found for it, `no` if not (35 live versions have none of their own, though two of them, 15.0.4 and 18.8.35, have later updates) |
-| `note_lines` | how many rows of its own it has in `notes.csv` (part `notes` only) |
+| `note_lines` | how many rows of its own it has in `patch-notes.csv` (part `notes` only) |
 | `combined` | `yes` if its notes were put together by hand from several copies |
 | `see` | for a test build or a number never live: the version whose page covers it |
 | `line` | for a version without notes, a test build or a number never live: what the site says about it |
 | `url` | its page on the site (for a test build or number never live, the covering version's page) |
 
-### `docs/data/notes.csv`
+### `docs/data/patch-notes.csv` (named `notes.csv` until 6 December 2026)
 
 One row per line of the notes, as the version pages show them, from the cleaned notes (below). Headings are not rows
 of their own but the `section` of the lines under them, and lines the pages don't show are left out. Written by
@@ -111,7 +111,7 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 - **Dates vary in certainty.** `date_how` (or `date_from` in the JSON) says how each is known. "Saved by" and "on or
   before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
 - **Some versions have no notes** (35): versions known to have gone live, from a patch file, an announcement, or the next
-  version's notes starting "Changes from X". They have no `notes` rows in `notes.csv` (two have `later update` rows);
+  version's notes starting "Changes from X". They have no `notes` rows in `patch-notes.csv` (two have `later update` rows);
   `patches.csv` lists them with what the site says about each.
 - **Test-server notes are left out**, except where they are the only record of what went live (12.5 and 12.6). Test
   builds (12.6.3, 14.0.4…) have no page of their own; `patches.csv` lists them, with the version covering each.
@@ -122,8 +122,8 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 
 | Path | What it is |
 |---|---|
-| `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found) |
-| `docs/data/` | besides the CSV files: `notes.json` (what the timeline opens and searches, in one file: each version's notes as an opened row shows them, `h`, and its text a line at a time with line ids, `l`; each event's note; about 1.6 MB, so read `notes.csv` instead for the notes), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
+| `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found); `llms.txt` (for AI agents: the data tables to read rather than the pages, served at `/timeline/llms.txt`) |
+| `docs/data/` | besides the CSV files: `notes.json` (what the timeline opens and searches, in one file: each version's notes as an opened row shows them, `h`, and its text a line at a time with line ids, `l`; each event's note; about 1.6 MB, so read `patch-notes.csv` instead for the notes), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
 | `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages). Page names: `F` 2004-15 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `A` Funcom's articles |
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
 | `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
@@ -142,7 +142,7 @@ forum. They are not patch history; skip them.
 
 - Leave out `docs/t/` and `docs/forum/` unless you want the forum copies: they are most of the repository's size, and a
   broad search drowns in them.
-- For the notes, search `docs/data/notes.csv` or `harvest/notes/versions/`; for a version's whole page as published,
+- For the notes, search `docs/data/patch-notes.csv` or `harvest/notes/versions/`; for a version's whole page as published,
   `docs/v/<version>.html`.
 
 ## Building

@@ -1,0 +1,20 @@
+# Anarchaeology Timeline
+
+> Anarchy Online's history told through its patch notes and major events: every patch from 2001 on, with its notes, its
+> date and how that date is known, and the events between patches.
+
+To read the notes, use the tables below, one request each, rather than the 357 patch pages: the site is hosted on
+GitHub Pages, which limits how many pages one visitor can fetch in a short time. The tables are UTF-8 CSV with quoted
+fields; read them with a CSV parser.
+
+## Data
+
+- [All patch notes](https://anarchaeology.github.io/timeline/data/patch-notes.csv): every line of every patch's notes, one row each, with its date, tags and source (CSV, 2.4 MB)
+- [Every patch](https://anarchaeology.github.io/timeline/data/patches.csv): every patch number, its date and how that date is known, test builds and numbers never live included (CSV)
+- [Every event](https://anarchaeology.github.io/timeline/data/events.csv): every event on the timeline, with its note and sources (CSV)
+- [Every copy of the notes](https://anarchaeology.github.io/timeline/copies.csv): each copy of the notes that was found, with its date and link (CSV)
+
+## Optional
+
+- [How the notes were found](https://anarchaeology.github.io/timeline/sources.html)
+- [A guide to the data, and the source code](https://raw.githubusercontent.com/Anarchaeology/timeline/main/AGENTS.md)

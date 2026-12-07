@@ -311,6 +311,8 @@ def foot(up=''):
     sep = '<span class="sep" aria-hidden="true"> · </span>'
     return (f'<footer class="wrap foot"><a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
             f'<a href="{up}forum/index.html">Timeline forum</a>{sep}'
+            # every line of the notes in one table, for a reader (or an agent) working through them all (owner, 6 Dec 2026)
+            f'<a href="{up}data/patch-notes.csv">All patch notes (CSV)</a>{sep}'
             '<a href="https://github.com/Anarchaeology/timeline">GitHub<span aria-hidden="true"> ↗</span></a></footer>')
 # the left and right arrow keys step to the previous and next version (owner, 1 Dec 2026), as the header's links and the
 # pinned bar's do (the bar's copies have no rel, so these find the header's); not with a modifier key held, and not
@@ -691,7 +693,7 @@ json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in t.items()} for v, t in SHO
 _JOINED = {v: {a for x in re.findall(r'\sdata-also="([^"]+)"', notes_html(v)) for a in x.split()} for v in SHOWN_TAGS}
 TAG_VERSIONS.update(k for v, t in SHOWN_TAGS.items() for sl, ks in t.items() if sl not in _JOINED[v] for k in ks)
 
-# --- every line of the notes as one table: data/notes.csv, for anyone (or anyone's AI) working through the history
+# --- every line of the notes as one table: data/patch-notes.csv, for anyone (or anyone's AI) working through the history
 # without the pages (owner, 5 Dec 2026). One row per line as the version pages show it (plain_pages.tidy: a sentence
 # the source broke over two lines is one row, items run together on one line are rows of their own, "1/29.2"), with
 # the id of its link ("1/23": set 1, line 23) and the page's own tags for it. A short bold line is a heading: not a row,
@@ -711,7 +713,7 @@ def _plain(words):
     t = md_plain(words)
     while (m := P.MARK.match(t)): t = t[m.end():].lstrip()       # a mark inside the bold ("**- Mouse turn added!**")
     return t.strip()
-with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline='') as _fh:
+with open(os.path.join(out, 'data', 'patch-notes.csv'), 'w', encoding='utf-8', newline='') as _fh:
     _w = csv.writer(_fh)
     _w.writerow(['version', 'date', 'date_how', 'part', 'part_date', 'set_heading', 'section', 'line', 'text', 'tags', 'source', 'source_url',
                  'combined', 'url'])
@@ -755,9 +757,12 @@ with open(os.path.join(out, 'data', 'notes.csv'), 'w', encoding='utf-8', newline
                              _comb, f'https://anarchaeology.github.io/timeline/v/{v}.html#{lid}'])
                 _rows += 1
                 if _part == 'notes': _count[v] += 1
-print('notes.csv:', _rows, 'lines')
+print('patch-notes.csv:', _rows, 'lines')
+# (named notes.csv until 6 Dec 2026: the site says "patch notes", owner. The old name gone from an output folder built
+# before the rename, so it can't be published stale)
+if os.path.exists(os.path.join(out, 'data', 'notes.csv')): os.remove(os.path.join(out, 'data', 'notes.csv'))
 # --- every patch number in one table: data/patches.csv (code review of #11: "list every patch and its date" can't
-# be answered from notes.csv, which has no rows for versions without notes). The timeline's patches, then the numbers
+# be answered from patch-notes.csv, which has no rows for versions without notes). The timeline's patches, then the numbers
 # that have no row: test builds, and numbers never live, with the version whose page covers them. (versions.csv until
 # 6 Dec 2026: the site says "patch notes", so the table is named for patches; owner)
 with open(os.path.join(out, 'data', 'patches.csv'), 'w', encoding='utf-8', newline='') as _fh:
@@ -786,7 +791,7 @@ print('patches.csv:', dict(_n))
 if os.path.exists(os.path.join(out, 'data', 'versions.csv')): os.remove(os.path.join(out, 'data', 'versions.csv'))
 tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="tagn" class="tagn"></span></summary><div class="tagpanel">'
               f'<fieldset class="eras"><legend>Era</legend>{era_opts}</fieldset>'
-              # what is matched said where it is chosen: a line, and the tags it has (owner, 7 Dec 2026; the grey note under
+              # what is matched said where it is chosen: a line, and the tags it has (owner, 6 Dec 2026; the grey note under
               # the chips is gone)
               '<p class="mode" role="radiogroup" aria-labelledby="modelead"><span class="lead" id="modelead">Show a line if it has:</span>'
               '<label><input type="radio" name="tagmode" value="any" checked> any of the chosen tags</label>'
@@ -796,7 +801,9 @@ tag_picker = ('<details class="tagpick" id="tagpick"><summary>Filter <span id="t
                   for k in ks if TAG_VERSIONS[k]) + '</fieldset>' for g, ks in GROUP.items())
               # each number in its own unit, unexplained: readers work it out from context (owner, 6 Dec 2026)
               + '<p class="tagfoot"><button type="button" id="tagclear">Clear</button></p></div></details>')
-index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
+# (llms.txt named in the page's head too, for an agent reading the timeline's code rather than its footer: code
+# review of #26; it isn't shown)
+index = (head('Timeline - Anarchaeology', 0, '<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents: where the data is">') + '<body class="landing">'
          # the title back (owner, 1 Dec 2026), its one sentence under it
          '<header class="top"><div class="wrap masthead">' + masthead('Timeline', f'<p class="lede">{esc(P.INDEX_INTRO)}</p>') + '</div></header>'
          '<main class="wrap"><section class="controls" aria-label="Search and filters">'
@@ -807,9 +814,9 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          # the count, and beside it the steps through every matching line on the timeline (plans/reading.md, phase 3:
          # one place for the whole timeline, not a bar in each opened patch; owner, 6 Dec 2026)
          '<div class="countrow"><p id="count" class="count" aria-live="polite"></p>'
-         # each with its key shown on it, j and k, as Gmail and GitHub step (owner, 7 Dec 2026: a hint isn't seen; the
+         # each with its key shown on it, j and k, as Gmail and GitHub step (owner, 6 Dec 2026: a hint isn't seen; the
          # letter on the button is); not on a screen without a keyboard (site.css). The next one first: the first thing
-         # a reader does is go down, and the keys read j, k (owner, 7 Dec 2026)
+         # a reader does is go down, and the keys read j, k (owner, 6 Dec 2026)
          '<span id="fnav" class="fnav" hidden><button type="button" class="fstep" data-d="1" aria-label="Next matching line" aria-keyshortcuts="j">'
          '<span aria-hidden="true">↓</span><kbd aria-hidden="true">j</kbd></button>'
          '<button type="button" class="fstep" data-d="-1" aria-label="Previous matching line" aria-keyshortcuts="k">'
@@ -884,6 +891,34 @@ with open(os.path.join(out, 'data', 'events.csv'), 'w', encoding='utf-8', newlin
         _w.writerow([e['date'], event_date(e), e['certainty'], e['marker'], EV_VER.get(e['marker'], ''), e.get('kind', ''),
                      note_, _abs(e.get('link', '')), f'https://anarchaeology.github.io/timeline/events.html#{ev_slug(e["marker"])}'])
 print('events.csv:', len(events), 'events')
+
+# --- llms.txt: where an AI agent reading the timeline should look (plans/reading.md, "Alongside"; owner, 6 Dec 2026).
+# Agents mostly fetch pages without running the page's script, and one asked to read the notes would fetch the 357
+# patch pages one by one, a burst GitHub Pages' rate limit stops; the tables hold everything, one request each. In the
+# llms.txt convention (llmstxt.org): a title, a summary, then lists of links. Public wording: the owner checks it
+_mb = os.path.getsize(os.path.join(out, 'data', 'patch-notes.csv')) / 1e6
+_T = 'https://anarchaeology.github.io/timeline/'
+open(os.path.join(out, 'llms.txt'), 'w', encoding='utf-8', newline='\n').write(f"""# Anarchaeology Timeline
+
+> Anarchy Online's history told through its patch notes and major events: every patch from 2001 on, with its notes, its
+> date and how that date is known, and the events between patches.
+
+To read the notes, use the tables below, one request each, rather than the {len(shown)} patch pages: the site is hosted on
+GitHub Pages, which limits how many pages one visitor can fetch in a short time. The tables are UTF-8 CSV with quoted
+fields; read them with a CSV parser.
+
+## Data
+
+- [All patch notes]({_T}data/patch-notes.csv): every line of every patch's notes, one row each, with its date, tags and source (CSV, {_mb:.1f} MB)
+- [Every patch]({_T}data/patches.csv): every patch number, its date and how that date is known, test builds and numbers never live included (CSV)
+- [Every event]({_T}data/events.csv): every event on the timeline, with its note and sources (CSV)
+- [Every copy of the notes]({_T}copies.csv): each copy of the notes that was found, with its date and link (CSV)
+
+## Optional
+
+- [How the notes were found]({_T}sources.html)
+- [A guide to the data, and the source code](https://raw.githubusercontent.com/Anarchaeology/timeline/main/AGENTS.md)
+""")
 
 # the list of every copy, which sources.html links (plain_pages.py writes it to HARVEST/plain)
 import shutil
