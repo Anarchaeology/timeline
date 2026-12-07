@@ -29,10 +29,10 @@
   // its notes as an opened row shows them, and .l, its text a line at a time ([line id, text]); notesFile.e[event id],
   // its note. (notesFile, not "notes", which names an opened row's notes element below: code review of #24.) The index
   // holds each version's text as written, a line of its notes on a line: folded once to search, kept as written for the
-  // row's snippet. Once it is in, a search waiting for it runs (a load nobody waits for, the quiet one after the page
-  // loads, changes nothing on the page). A failure counts only if a search is waiting: it shows there with a retry and
-  // stops the search asking again by itself; a quiet one leaves the next search to try for itself (code review of #24),
-  // and a row opening always tries (fill)
+  // row's snippet. Once it is in, a search or tags waiting for it run (a load nobody waits for, the quiet one after the
+  // page loads, changes nothing on the page). A failure counts only if a search or tags are waiting (their lines come
+  // from this file: phase 3): it shows in the count line with a retry and stops them asking again by themselves; a
+  // quiet one leaves the next search or tag to try for itself (code review of #24), and a row opening always tries (fill)
   function loadNotes() {
     if (!loading) loading = fetch('data/notes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       index = {}; lower = {}; folded = {};
@@ -315,11 +315,15 @@
   let wandered = true;      // the reader has moved the page themselves since the last step
   const byReader = () => { wandered = true; };
   for (const t of ['wheel', 'touchmove']) addEventListener(t, byReader, { passive: true });
-  // (Page Up and Down scroll the page even from the search box; Space, the arrows, Home and End only when nothing that
-  // takes them has the keyboard: not the search box, nor a button, the steps' own included: code review of #25)
+  // The keys that scroll the page, each where it does (code review of #25): Page Up and Down anywhere, the search box
+  // included; the arrows, Home and End except where a field takes them (the search box, a text field, a list, a radio
+  // button: a button, a link or a tick box doesn't); Space except where it presses or types (a field, a button, a
+  // summary, the steps' own: two quick presses of ↓ restarted the steps from the screen). A link scrolls with Space
   addEventListener('keydown', e => {
-    if (/^Page(Up|Down)$/.test(e.key) || (/^(Home|End|Arrow(Up|Down)| )$/.test(e.key)
-        && !e.target.closest('input, textarea, select, button, a, summary, [contenteditable], #fnav'))) wandered = true;
+    const k = e.key, t = e.target;
+    if (/^Page(Up|Down)$/.test(k)
+        || (/^(Home|End|Arrow(Up|Down))$/.test(k) && !t.closest('input:not([type=checkbox]), textarea, select, [contenteditable]'))
+        || (k === ' ' && !t.closest('input, textarea, select, button, summary, [contenteditable], #fnav'))) wandered = true;
   });
   addEventListener('mousedown', e => { if (e.target === document.documentElement || e.clientX >= document.documentElement.clientWidth) wandered = true; });
   let stepping = Promise.resolve();      // steps taken quickly, one after another, each from where the last one ended
@@ -377,11 +381,14 @@
   // Enter in the search box steps to the next matching line, Shift+Enter the one before, as a browser's own find does
   // j and k step too, the keys shown on the buttons (owner, 7 Dec 2026), as Gmail and GitHub step: j the next, k the one
   // before. Only while there is something to step through, not while typing (the search box, a text field: the letters
-  // are typed there), and not with Ctrl, Alt or Cmd held (the browser's own keys)
+  // are typed there), and not with Ctrl, Alt, Cmd or Shift held (the browser's own keys). With Caps Lock on too; and a
+  // key held down steps once, not on and on after it is let go (each step waits for the last: code review of #25)
   addEventListener('keydown', e => {
-    if ((e.key !== 'j' && e.key !== 'k') || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || !stops.length || fnav.hidden) return;
+    const k = e.key.toLowerCase();
+    if ((k !== 'j' && k !== 'k') || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing || !stops.length || fnav.hidden) return;
     if (e.target.closest('input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]')) return;
-    e.preventDefault(); step(e.key === 'j' ? 1 : -1);
+    e.preventDefault();
+    if (!e.repeat) step(k === 'j' ? 1 : -1);
   });
   // (typed faster than the search runs: it runs first, once; after that Enter goes on from the line stepped to)
   q.addEventListener('keydown', e => {
