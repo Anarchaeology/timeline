@@ -14,7 +14,11 @@
     label: v => { const c = eraBoxes().find(c => c.value === v); return c ? c.closest('label').textContent.trim() : v; },
   };
   let notesFile = null, index = null, lower = null, loading = null, tags = null, tagLoading = null;
+  let folded = {};           // each version's lines as the search reads them: [line id, folded text]
   let onlyHits = false;      // "Matching lines only", shared by every opened version
+  // the matching lines of the whole timeline, in its order, and the one stepped to (plans/reading.md, phase 3): each a
+  // { v, li, id } for a line of an opened patch's notes, or { v, li, ev: true } for an event a search found
+  let stops = [], at = -1;
   let failed = '';           // a data file that couldn't be fetched: 'search' (the notes) or 'tags' (shown with a retry)
 
   // apostrophes don't count in a search ("Smuggler's", "Smuggler’s" and "Smugglers" are one word): folded text is
@@ -31,10 +35,14 @@
   // and a row opening always tries (fill)
   function loadNotes() {
     if (!loading) loading = fetch('data/notes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-      index = {}; lower = {};
-      for (const k in j.v) { index[k] = j.v[k].l.map(x => x[1]).join('\n'); lower[k] = fold(index[k]); }
+      index = {}; lower = {}; folded = {};
+      for (const k in j.v) {
+        index[k] = j.v[k].l.map(x => x[1]).join('\n'); lower[k] = fold(index[k]);
+        folded[k] = j.v[k].h ? j.v[k].l.filter(x => x[0]).map(x => [x[0], fold(x[1])]) : [];   // (only a row that opens has lines to step to)
+      }
       notesFile = j;
-      if (terms().length) apply();
+      // a search, or tags (their count is of the file's lines: phase 3), waiting for it
+      if (terms().length || lineTags().length) apply();
     }).catch(() => { loading = null; if (terms().length) { failed = 'search'; apply(); } });
     return loading;
   }
@@ -144,32 +152,29 @@
     }
   }
 
-  // the matching lines of an opened version, in order: lines the tags point at and lines holding a searched word
-  function hitLines(notes) {
-    const set = new Set();
-    for (const el of notes.querySelectorAll('.tag-hit, mark.hit'))
-      set.add(el.classList.contains('tag-hit') ? el : el.closest('[data-l], li, p, h2, h3, h4, summary') || el);
-    return [...set].sort((a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  // The matching lines of the whole timeline, in its order (plans/reading.md, phase 3): in each patch shown, a line of
+  // its notes holding any searched word or carrying the picked tags, by the line ids of the notes file, the lines an
+  // opened row shows; and each event a search found. The count line counts them and the stepper stops on each, so the two
+  // can't disagree (the build holds each tag's number in the Filter panel to the same lines)
+  function findStops(ts, lt, m) {
+    stops = []; at = -1;
+    for (const x of list.querySelectorAll('.cur')) x.classList.remove('cur');
+    if (!notesFile || (!ts.length && !lt.length) || (lt.length && !tags)) return;
+    for (const li of rows) {
+      if (li.hidden) continue;
+      if (li.classList.contains('v')) {
+        const v = li.dataset.v, tl = (tags && tags[v]) || {};
+        for (const [id, text] of folded[v] || [])
+          if ((lt.length && lineOk(tl[id] || [], lt, m)) || (ts.length && ts.some(t => has(text, t)))) stops.push({ v, li, id });
+      } else if (li.classList.contains('event') && ts.length) stops.push({ v: li.id, li, ev: true });   // shown: its title matched
+    }
   }
-
-  // the bar above an opened version's notes: how many lines match, a step to each, and "Matching lines only"
+  // an opened patch's matching lines (its stops), shown with "Matching lines only"
   function refresh(box, v, ts) {
     const notes = box.querySelector('.notes');
     if (!notes) return;
     markLines(box, v); markWords(notes, ts);
-    const hits = box._hits = hitLines(notes); box._at = -1;
-    for (const el of notes.querySelectorAll('.cur')) el.classList.remove('cur');
-    let bar = box.querySelector('.findbar');
-    if (!bar) {
-      box.insertAdjacentHTML('afterbegin', '<div class="findbar"><span class="fcount" aria-live="polite"></span>'
-        + '<button type="button" class="fstep" data-d="-1" aria-label="Previous matching line">↑</button>'
-        + '<button type="button" class="fstep" data-d="1" aria-label="Next matching line">↓</button>'
-        + '<label><input type="checkbox" class="fonly"> Matching lines only</label></div>');
-      bar = box.querySelector('.findbar');
-    }
-    bar.hidden = !hits.length;
-    bar.querySelector('.fonly').checked = onlyHits;
-    bar.querySelector('.fcount').textContent = hits.length === 1 ? '1 matching line' : `${hits.length} matching lines`;
+    box._hits = stops.filter(s => s.v === v && !s.ev).map(s => notes.querySelector(`[data-l="${CSS.escape(s.id)}"]`)).filter(Boolean);
     showOnly(box);
   }
   function showOnly(box) {
@@ -182,18 +187,6 @@
     for (const el of notes.querySelectorAll('[data-l]'))
       el.classList.toggle('nohit', on && !near(el) && !(heading(el) && sectionHits(el)) && !el.classList.contains('linked'));
     if (on) for (const d of notes.querySelectorAll('details')) if (hits.some(h => d.contains(h))) d.open = true;
-  }
-  function step(box, d) {
-    const hits = box._hits || [];
-    if (!hits.length) return;
-    if (hits[box._at]) hits[box._at].classList.remove('cur');
-    box._at = box._at < 0 ? (d > 0 ? 0 : hits.length - 1) : (box._at + d + hits.length) % hits.length;
-    const el = hits[box._at], det = el.closest('details');
-    if (det) det.open = true;
-    el.classList.add('cur');
-    if (el.matches('[data-l]')) putLink(el);          // the line's link icon, within the keyboard's reach
-    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    box.querySelector('.fcount').textContent = `${box._at + 1} of ${hits.length} matching lines`;
   }
 
   // a chip for each filter in use (owner, 1 Dec 2026: an Era is easy to forget once chosen): Era first, then the
@@ -210,7 +203,9 @@
     }).join('') + (want.filter(k => !SWITCH.includes(k)).length > 1 ? `<span class="why">${mode() === 'all' ? 'lines match all of these' : 'lines match at least one of these'}</span>` : '');
   }
 
+  let searchedFor = null;      // the search box's text when apply last ran (Enter: has the search run yet?)
   function apply() {
+    searchedFor = q.value;
     const ts = terms(), marks = index ? ts : [];
     const ers = era.list, want = chosen(), m = mode();
     const lt = want.filter(k => !SWITCH.includes(k)), evOn = want.includes(EV), pvOn = want.includes(PV), nnOn = want.includes(NN);
@@ -243,16 +238,22 @@
     }
     // a year's heading shows when anything under it does (2000 has only the beta's events)
     for (const li of rows) if (li.classList.contains('year')) li.hidden = !yearHas[li.dataset.year];
-    const evText = `${evShown} event${evShown === 1 ? '' : 's'}`;
+    findStops(index ? ts : [], lt, m);
+    const evText = `${evShown} event${evShown === 1 ? '' : 's'}`, lines = stops.filter(s => !s.ev).length;
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
     if ((failed === 'search' && ts.length && !index) || (failed === 'tags' && lt.length && !tags))
       count.innerHTML = `Couldn't load the ${failed === 'search' ? 'notes to search' : 'tags'}. <button type="button" class="retry">Try again</button>`;
     // nothing searched or filtered: no count (owner, 6 Dec 2026: "357 versions" said nothing there)
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
-        // (readers say patches: owner, 6 Dec 2026); the events a search finds count too
-        : (shown === total ? `${total} patches` : `${shown} of ${total} patches`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');
+        // matching lines, the unit of the steps (owner, 6 Dec 2026: "418 matching lines across 109 patches"); only an
+        // era, or a switch, or the tags while the notes file is still on its way: the patches shown (readers say patches)
+        : (lines ? `${plural(lines, 'matching line', 'matching lines')} across ${plural(shown, 'patch', 'patches')}`
+          : shown === total ? `${total} patches` : `${shown} of ${total} patches`)
+          + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');      // the events a search finds count too
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
+    showStepper();
     syncUrl();
   }
   const searched = () => index ? terms() : [];
@@ -289,34 +290,85 @@
   document.addEventListener('click', e => { if (pick.open && !pick.contains(e.target)) pick.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); } });
 
-  // the bar's steps and switch
-  list.addEventListener('click', e => {
-    const b = e.target.closest('.fstep');
-    if (b) step(b.closest('.open'), +b.dataset.d);
-  });
-  list.addEventListener('change', e => {
-    if (!e.target.classList.contains('fonly')) return;
-    unlink();
-    // like opening or closing a row: the switch's bar stays where it is on screen, everything above it too, and
-    // only what is below it changes
-    const box = e.target.closest('.open'), bar = e.target.closest('.findbar'), hits = box._hits || [];
-    const barWas = bar.getBoundingClientRect().top, below = bar.getBoundingClientRect().bottom;
-    // the bar pinned under the search while its version's notes scroll by: the notes above it have scrolled out
-    // of sight, so the matching line just under the bar (the one stepped to, else the first in view) holds
-    // still as well, as near as the bar allows
-    const pinned = barWas > box.getBoundingClientRect().top + 4;
-    const anchor = pinned && (box.querySelector('.notes .cur') || hits.find(h => h.getBoundingClientRect().bottom > below));
-    const was = anchor && anchor.getBoundingClientRect().top;
-    onlyHits = e.target.checked;
-    for (const b of list.querySelectorAll('.open[data-loaded]')) { const c = b.querySelector('.fonly'); if (c) c.checked = onlyHits; showOnly(b); }
-    syncUrl();
-    // measured from the version's box, not the bar: a sticky bar reads wrong while its box is off screen
-    const by = top => window.scrollBy({ top, behavior: 'instant' });
-    const barAt = () => box.getBoundingClientRect().top + (parseFloat(getComputedStyle(box).paddingTop) || 0);
-    if (anchor) {
-      by(anchor.getBoundingClientRect().top - Math.min(innerHeight - 60, Math.max(below + 8, was)));
-      if (barAt() > barWas) by(barAt() - barWas);    // not enough above the line to keep the bar pinned
-    } else by(barAt() - barWas);
+  // --- the steps through every matching line on the timeline, beside the count (plans/reading.md, phase 3) ---
+  const fnav = $('#fnav'), fpos = $('#fpos'), fonly = $('#fonly');
+  function showStepper() {
+    if (!fnav) return;
+    fnav.hidden = !stops.length;
+    fpos.textContent = at >= 0 ? `${at + 1} of ${stops.length}` : '';
+    fonly.checked = onlyHits;
+  }
+  const stopEl = s => s.ev ? s.li : s.li.querySelector(`.notes [data-l="${CSS.escape(s.id)}"]`);
+  // where the reading place is: just under the search area and an open row's pinned bar
+  const readAt = () => (ctl ? ctl.offsetHeight : 0) + 8;
+  // a stop's place on screen: its line once its patch is open, else its row
+  const stopTop = s => { const el = s.li.classList.contains('is-open') && stopEl(s); return (el || s.li).getBoundingClientRect().top; };
+  // The next (d = 1) or previous (-1) matching line. From the one stepped to, unless the reader has moved the page
+  // themselves since (the wheel, a touch, the keys, the scrollbar) and it is out of view: then from where they are, the
+  // first stop below the reading place, or the last above it; round to the other end at the last. (Asked by what the
+  // reader did, not by where the line is: during a step's own smooth scroll it is out of view for a moment, and a
+  // quick second step went back to the start of the screen: browser test, 7 Dec 2026)
+  let wandered = true;      // the reader has moved the page themselves since the last step
+  const byReader = () => { wandered = true; };
+  for (const t of ['wheel', 'touchmove']) addEventListener(t, byReader, { passive: true });
+  addEventListener('keydown', e => { if (/^(Page(Up|Down)|Home|End|Arrow(Up|Down)| )$/.test(e.key) && !e.target.closest('input, textarea, select, [contenteditable]')) wandered = true; });
+  addEventListener('mousedown', e => { if (e.target === document.documentElement || e.clientX >= document.documentElement.clientWidth) wandered = true; });
+  let stepping = Promise.resolve();      // steps taken quickly, one after another, each from where the last one ended
+  const step = d => (stepping = stepping.then(() => stepOnce(d), () => stepOnce(d)));
+  async function stepOnce(d) {
+    if (!stops.length) return;
+    const cur = at >= 0 && stopEl(stops[at]), r = cur && cur.getBoundingClientRect();
+    const inView = r && r.bottom > readAt() && r.top < innerHeight;
+    let i;
+    if (cur && (!wandered || inView)) i = (at + d + stops.length) % stops.length;
+    else {
+      const y = readAt() + (d > 0 ? 1 : -1);
+      if (d > 0) { i = stops.findIndex(s => stopTop(s) >= y); if (i < 0) i = 0; }
+      else { i = stops.length - 1; while (i >= 0 && stopTop(stops[i]) > y) i--; if (i < 0) i = stops.length - 1; }
+    }
+    await goStop(i);
+  }
+  // Go to stop i: its patch opened if it isn't (and the one the steps opened before, closed as they leave it: only the
+  // stepper's own, never one the reader opened), the line marked (amber, its link icon on it) and put just under its
+  // pinned row; the address names it, so copying the address shares that line (owner, 6 Dec 2026)
+  async function goStop(i) {
+    const s = stops[i], prev = at >= 0 ? stops[at] : null;
+    at = i; wandered = false;
+    if (prev && prev.li !== s.li && prev.li._stepped && prev.li.classList.contains('is-open')) await openVersion(prev.li, false, true);
+    if (!s.li.classList.contains('is-open')) { await openVersion(s.li, true, true); s.li._stepped = true; }
+    for (const x of list.querySelectorAll('.cur')) x.classList.remove('cur');
+    const el = stopEl(s);
+    if (!el) { showStepper(); return; }
+    const det = el.closest('details'); if (det) det.open = true;
+    el.classList.add('cur'); el.classList.remove('nohit');
+    if (!s.ev) putLink(el);
+    unlink(); linked = s.ev ? '' : `${s.v}/${s.id}`; here = s.v; syncUrl();
+    const rowh = s.ev ? 0 : parseFloat(getComputedStyle(s.li).getPropertyValue('--rowh')) || 0;
+    const dy = el.getBoundingClientRect().top - (readAt() + rowh + 4);
+    window.scrollBy({ top: dy, behavior: Math.abs(dy) < innerHeight * 1.5 ? 'smooth' : 'instant' });
+    showStepper();
+  }
+  if (fnav) {
+    fnav.addEventListener('click', e => { const b = e.target.closest('.fstep'); if (b) step(+b.dataset.d); });
+    // "Matching lines only", for every opened patch: the line stepped to (else the first matching line in view) stays
+    // where it is on screen, and only what is around it changes
+    fonly.addEventListener('change', () => {
+      const anchor = list.querySelector('.notes .cur') || stops.map(s => !s.ev && s.li.classList.contains('is-open') && stopEl(s))
+        .find(el => el && el.getBoundingClientRect().bottom > readAt());
+      const was = anchor && anchor.getBoundingClientRect().top;
+      onlyHits = fonly.checked;
+      for (const b of list.querySelectorAll('.open[data-loaded]')) showOnly(b);
+      if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - was, behavior: 'instant' });
+      syncUrl();
+    });
+  }
+  // Enter in the search box steps to the next matching line, Shift+Enter the one before, as a browser's own find does
+  // (typed faster than the search runs: it runs first, once; after that Enter goes on from the line stepped to)
+  q.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    if (q.value !== searchedFor) { clearTimeout(timer); apply(); }
+    step(e.shiftKey ? -1 : 1);
   });
   // the bar stays in view just under the search and filters while its version's notes scroll by
   const ctl = $('.controls');
@@ -365,6 +417,7 @@
     const was = !open && head ? head.getBoundingClientRect().top : null;
     const pinned = was !== null && li.getBoundingClientRect().top < was - 1;
     btn.setAttribute('aria-expanded', open); li.classList.toggle('is-open', open); box.hidden = !open;
+    if (!quiet) li._stepped = false;         // opened or closed by the reader: theirs, never closed by the stepper
     const rl = li.querySelector('.rowlink'); if (rl) rl.tabIndex = open ? 0 : -1;
     if (!open && linked && lineVersion(linked) === v) unlink();    // closing the linked line's version
     if (!open) { li.classList.remove('linkedrow'); if (here === v) here = ''; }
@@ -597,11 +650,17 @@
     const k = !fresh && (nav === 'back_forward' || nav === 'reload') ? kept() : null;
     if (k && k.open) open = [...new Set([...open, ...k.open])];
     // what the opened versions' heights depend on, before they open
-    await Promise.all([q.value.trim() && loadNotes(), lineTags().length && loadTags()].filter(Boolean));
+    // (the notes file for tags too: their matching lines, the count and the steps come from its lines)
+    await Promise.all([(q.value.trim() || lineTags().length) && loadNotes(), lineTags().length && loadTags()].filter(Boolean));
     apply();
     for (const v of open) { const li = rowOf(v); if (li) await openVersion(li, true, true); }
     const was = linked, el = markLinked();
     if (linked && !el) linked = '';           // the line isn't there (an old link): its version is shown instead
+    // a line, or an event, the address names that is a matching one too (a stepped-to line shared, or reloaded): the
+    // steps go on from it
+    const atStop = el ? stops.findIndex(s => !s.ev && `${s.v}/${s.id}` === linked) : stops.findIndex(s => s.ev && s.v === here);
+    if (atStop >= 0) { at = atStop; wandered = false; stopEl(stops[at]).classList.add('cur'); }
+    showStepper();
     // a row is marked only when the address's own # named it, not one the reader opened before the page had loaded
     // (code review of #13)
     let h0 = location.hash.slice(1);

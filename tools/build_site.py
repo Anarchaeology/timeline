@@ -684,9 +684,12 @@ if _tag_left_out:
              'run python -I tools/tags_merge.py harvest')
 json.dump({'lines': {v: {sl: sorted(ks) for sl, ks in t.items()} for v, t in SHOWN_TAGS.items()}},
           open(os.path.join(out, 'data', 'tags.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-# A tag's number is how many versions picking it alone shows: so from these lines, not every tagged line (owner, 6 Dec
-# 2026: off by one on 25 tags; 17.5.1's list repeats 17.5's notes, tagged, which its page leaves out as repeats)
-TAG_VERSIONS.update(k for t in SHOWN_TAGS.values() for k in set().union(*t.values()))
+# A tag's number is how many lines carry it: the lines an opened patch shows, the ones the stepper steps through and the
+# count line counts (plans/reading.md, phase 3: one unit everywhere, owner, 6 Dec 2026; it counted patches before). A
+# line joined into another (data-also) keeps a key of its own in tags.json but has no row of its own: its tags are
+# counted on the line it joined, once. (data/notes.json's build check below holds the two to the same lines.)
+_JOINED = {v: {a for x in re.findall(r'\sdata-also="([^"]+)"', notes_html(v)) for a in x.split()} for v in SHOWN_TAGS}
+TAG_VERSIONS.update(k for v, t in SHOWN_TAGS.items() for sl, ks in t.items() if sl not in _JOINED[v] for k in ks)
 
 # --- every line of the notes as one table: data/notes.csv, for anyone (or anyone's AI) working through the history
 # without the pages (owner, 5 Dec 2026). One row per line as the version pages show it (plain_pages.tidy: a sentence
@@ -798,7 +801,13 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '<div class="qrow"><div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
          f'<button type="button" id="qclear">Clear</button></div>{tag_picker}'
          '</div><div id="chips" class="chips" hidden></div>'
-         '<p id="count" class="count" aria-live="polite"></p></section>'
+         # the count, and beside it the steps through every matching line on the timeline (plans/reading.md, phase 3:
+         # one place for the whole timeline, not a bar in each opened patch; owner, 6 Dec 2026)
+         '<div class="countrow"><p id="count" class="count" aria-live="polite"></p>'
+         '<span id="fnav" class="fnav" hidden><button type="button" class="fstep" data-d="-1" aria-label="Previous matching line">↑</button>'
+         '<button type="button" class="fstep" data-d="1" aria-label="Next matching line">↓</button>'
+         '<span id="fpos" class="fpos" aria-live="polite"></span>'
+         '<label><input type="checkbox" id="fonly"> Matching lines only</label></span></div></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
          + foot() +      # (the two pages on where it all comes from: owner, 1 Dec 2026, unobtrusive; the forum: 2 Dec)
          f'<script src="{ASSET["site.js"]}" defer></script></body></html>')
@@ -981,6 +990,13 @@ for v in shown:
     if v in P.LINES: rec['l'] += [['', t] for t in (re.sub(r'\s+', ' ', x).strip() for x in md_plain(P.LINES[v]['text']).split('\n')) if t]
     NOTES['v'][v] = rec
 _gaps += [f'{v}: a row that opens, with no notes' for v in ALL if not NOTES['v'].get(v, {}).get('h', '').strip()]
+# The stepper (site.js, plans/reading.md phase 3) stops once on each matching line, by its id: an id on two lines of a
+# patch would be one stop counted twice. And each tag's number in the Filter panel is the lines the stepper counts for it
+# picked alone, the lines of the rows that open: the two counted apart here, from the panel's side and from this file's
+_gaps += [f'{v}: line id {i} on two lines' for v, r in NOTES['v'].items() for i, n in collections.Counter(i for i, _ in r['l'] if i).items() if n > 1]
+_by_lines = collections.Counter(k for v, r in NOTES['v'].items() if r.get('h') for i, _ in r['l'] if i for k in SHOWN_TAGS.get(v, {}).get(i, ()))
+_gaps += [f'tag {k}: the Filter panel says {TAG_VERSIONS[k]} lines, the notes file has {_by_lines[k]}'
+          for k in set(_by_lines) | {k for t in SHOWN_TAGS.values() for ks in t.values() for k in ks} if _by_lines[k] != TAG_VERSIONS[k]]
 _evs = open(os.path.join(out, 'events.html'), encoding='utf-8').read()
 for e in events:
     _s = _inner(_evs, f'<section class="ev-src" id="{ev_slug(e["marker"])}">', 'events.html')
