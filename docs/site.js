@@ -13,7 +13,7 @@
     set list(vs) { for (const c of eraBoxes()) c.checked = vs.includes(c.value); },     // (an era not offered is left out)
     label: v => { const c = eraBoxes().find(c => c.value === v); return c ? c.closest('label').textContent.trim() : v; },
   };
-  let notes = null, index = null, lower = null, loading = null, tags = null, tagLoading = null;
+  let notesFile = null, index = null, lower = null, loading = null, tags = null, tagLoading = null;
   let onlyHits = false;      // "Matching lines only", shared by every opened version
   let failed = '';           // a data file that couldn't be fetched: 'search' (the notes) or 'tags' (shown with a retry)
 
@@ -21,18 +21,21 @@
   // lower case without them, and a pattern allows one between any two letters
   const APOS = /['’‘`´ʼ]/, LETTER = /[\p{L}\p{N}]/u;
   const fold = s => s.toLowerCase().replace(/['’‘`´ʼ]/g, '');
-  // the notes file (plans/reading.md, phase 2: one request for all the notes, none per row): notes.v[version].h, its
-  // notes as an opened row shows them, and .l, its text a line at a time ([line id, text]); notes.e[event id], its
-  // note. The index holds each version's text as written, a line of its notes on a line: folded once to search, kept
-  // as written for the row's snippet. Once it is in, a search waiting for it runs (a load nobody waits for, the quiet
-  // one after the page loads, changes nothing on the page)
+  // the notes file (plans/reading.md, phase 2: one request for all the notes, none per row): notesFile.v[version].h,
+  // its notes as an opened row shows them, and .l, its text a line at a time ([line id, text]); notesFile.e[event id],
+  // its note. (notesFile, not "notes", which names an opened row's notes element below: code review of #24.) The index
+  // holds each version's text as written, a line of its notes on a line: folded once to search, kept as written for the
+  // row's snippet. Once it is in, a search waiting for it runs (a load nobody waits for, the quiet one after the page
+  // loads, changes nothing on the page). A failure counts only if a search is waiting: it shows there with a retry and
+  // stops the search asking again by itself; a quiet one leaves the next search to try for itself (code review of #24),
+  // and a row opening always tries (fill)
   function loadNotes() {
     if (!loading) loading = fetch('data/notes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       index = {}; lower = {};
       for (const k in j.v) { index[k] = j.v[k].l.map(x => x[1]).join('\n'); lower[k] = fold(index[k]); }
-      notes = j;
+      notesFile = j;
       if (terms().length) apply();
-    }).catch(() => { loading = null; failed = 'search'; if (terms().length) apply(); });
+    }).catch(() => { loading = null; if (terms().length) { failed = 'search'; apply(); } });
     return loading;
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -339,10 +342,10 @@
   // the row says so and offers to try again, as the search does
   async function fill(li, box, v) {
     const ev = li.classList.contains('event');
-    if (!notes) { box.innerHTML = '<p class="loading">Opening…</p>'; await loadNotes(); }
-    const h = notes && (ev ? notes.e[li.id.slice(3)] : (notes.v[v] || {}).h);
+    if (!notesFile) { box.innerHTML = '<p class="loading">Opening…</p>'; await loadNotes(); }
+    const h = notesFile && (ev ? notesFile.e[li.id.slice(3)] : (notesFile.v[v] || {}).h);
     if (h == null) {
-      const again = notes ? '' : ' <button type="button" class="retry">Try again</button>';
+      const again = notesFile ? '' : ' <button type="button" class="retry">Try again</button>';
       box.innerHTML = ev ? `<p class="loading">Couldn't open the event's note.${again} <a href="events.html#${esc(li.id.slice(3))}">The events page</a></p>`
         : `<p class="loading">Couldn't open ${esc(v)}.${again} <a href="v/${esc(v)}.html">Its own page</a></p>`;
       return;
