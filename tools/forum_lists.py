@@ -2,9 +2,9 @@
 #   python -I forum_lists.py SITE
 # Run after thread_links.py and dev_letters.py: reads each hosted thread's first page, SITE/t/<key>.html (its "tf-info"
 # block: board, title, who started it, when, posts, versions, pages), and writes SITE/forum/index.html,
-# SITE/forum/<board>.html (and <board>-<n>.html) and SITE/forum/search.html. Search is Pagefind, as in the forum archive:
+# SITE/forum/<board>.html (and <board>-<n>.html), SITE/forum/search.html and SITE/data/forum-threads.csv. Search is Pagefind, as in the forum archive:
 #   npx pagefind@1.3.0 --site SITE --glob "t/*.html" --output-subdir forum/pagefind
-import sys, os, re, json, html, collections
+import sys, os, re, json, html, csv, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import forum_skin as S
 from datetime import datetime
@@ -75,6 +75,42 @@ for f in sorted(os.listdir(t_dir)):
 out = os.path.join(site, 'forum')
 os.makedirs(out, exist_ok=True)
 
+# --- every thread and article as one table: data/forum-threads.csv, so an agent can find a thread with one request
+# rather than paging through the lists (GitHub Pages refuses a visitor who fetches many pages quickly), as the forum
+# archive's data/threads.csv. One row per thread, oldest first. "posts" is the thread's own count, as the lists show it;
+# "saved" the posts on its pages here (code review of #28: 19 threads are saved only in part). "gaps" is the thread's own
+# sentence on what wasn't saved, read from its last page, which alone carries a note such as "This thread continued
+# after 2003" (code review of #28); "source" and "source_url" its link to the copy it was rebuilt from (or Funcom's original).
+SRC = re.compile(r'<p class="smallfont tf-source">(.*?)</p>', re.S)
+def plain(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
+rows = []
+for board, ts in items.items():
+    for j in ts:
+        pages = [open(os.path.join(t_dir, f'{j["key"]}{"" if i == 1 else f"-{i}"}.html'), encoding='utf-8').read()
+                 for i in range(1, j['pages'] + 1)]
+        saved = sum(s.count('<article class="tborder post"') for s in pages)
+        m = SRC.search(pages[-1])
+        p = m.group(1) if m else ''
+        a = re.search(r'<a href="([^"]*)">([^<]*)</a>', p)
+        gaps = plain(p[:a.start()] if a else p)
+        source, url = '', ''
+        if a:
+            url = html.unescape(a.group(1))
+            after = re.match(r'\s*\(([^)]*)\)', p[a.end():])
+            source = plain(after.group(1)) if after else ''
+        if p.startswith("Funcom's website"): source, gaps = "Funcom's website", ''     # an article's "Funcom's website · date"
+        rows.append([j['key'], f'https://anarchaeology.github.io/timeline/t/{j["key"]}.html', BOARDS[board][0], j['title'], j['by'],
+                     j['started'], j['posts'], saved, j['pages'], '; '.join(j['versions']), '; '.join(ON_E.get(j['key'], [])), gaps,
+                     source, url])
+rows.sort(key=lambda r: (r[5], r[0]))
+os.makedirs(os.path.join(site, 'data'), exist_ok=True)
+with open(os.path.join(site, 'data', 'forum-threads.csv'), 'w', encoding='utf-8', newline='') as fh:
+    w = csv.writer(fh)
+    w.writerow(['thread', 'url', 'board', 'title', 'by', 'started', 'posts', 'saved', 'pages', 'patches', 'events', 'gaps', 'source',
+                'source_url'])
+    w.writerows(rows)
+print('forum-threads.csv:', len(rows), 'threads')
+
 def multipage(j):
     if j['pages'] <= 1: return ''
     return (' <span class="smallfont">(<img src="img/multipage.gif" alt="Multi-page thread" width="8" height="10"> '
@@ -128,7 +164,9 @@ body = (f'<div class="tborder tf-thread-head"><h1 class="tcat">Timeline forum</h
         + '<table class="tf-list"><thead><tr><th></th><th>Forum</th><th class="tf-hide">Years</th><th class="tf-num">Threads</th>'
           '<th class="tf-num tf-hide">Posts</th></tr></thead><tbody>' + ''.join(board_row(b) for b in BOARDS) + '</tbody></table>')
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8', newline='\n').write(
-    S.page('Timeline forum', '../', [('Timeline forum', None)], body, desc=FRONT).replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
+    # the timeline's llms.txt (which lists data/forum-threads.csv), on the front page only, as the forum archive does it
+    S.page('Timeline forum', '../', [('Timeline forum', None)], body, desc=FRONT,
+           head_extra='<link rel="alternate" type="text/plain" href="../llms.txt" title="For AI agents: where the data is">').replace('href="../forum/', 'href="').replace('src="../forum/', 'src="').replace('action="../forum/', 'action="'))
 
 # search: Pagefind's interface, as in the forum archive; a search from the box in the header arrives as ?q=
 search = ('<div class="tborder tf-thread-head"><h1 class="tcat">Search the Timeline forum</h1></div>'

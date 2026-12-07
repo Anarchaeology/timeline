@@ -23,6 +23,7 @@ Not affiliated with Funcom. Anarchy Online is a trademark of Funcom.
 | `docs/` | the built site, served by GitHub Pages |
 | `docs/data/patches.csv` | every patch number in one table: the timeline's patches with their dates, and the test builds and numbers never live |
 | `docs/data/patch-notes.csv` | every line of every version's notes in one table, with dates, tags and sources (see AGENTS.md) |
+| `docs/data/forum-threads.csv` | every thread and article in the Timeline forum in one table, with the patches and events that link it and the copy it was rebuilt from |
 | `docs/llms.txt` | for AI agents: where the data is, the tables to read rather than the 357 patch pages (served at `/timeline/llms.txt`) |
 | `docs/site.js`, `docs/version.js`, `docs/site.css` | the timeline's hand-written front end |
 | `tools/` | the Python that gathers, files, tags and builds (and `forum.css`, the forum's look) |
@@ -55,12 +56,14 @@ You need Python 3.12, and for the whole build Node.js too (the build runs Pagefi
 `npx pagefind@1.3.0 --version` once to fetch it).
 
 To change events and their wording, tag rulings or the front end, a clone is enough. Rebuild the tag files once (they are made from the
-tag readings and rulings in `harvest/tags/results`), then build the timeline and version pages:
+tag readings and rulings in `harvest/tags/results`), then build the timeline and version pages, and bring the forum's
+links to events and its thread table up to date:
 
 ```
 python -I tools/note_lines.py harvest
 python -I tools/tags_merge.py harvest
 python -I tools/build_site.py harvest docs
+python -I tools/forum_lists.py docs
 ```
 
 The whole build (`tools/build_all.py`, above), and any change to the notes themselves, also needs two things git doesn't

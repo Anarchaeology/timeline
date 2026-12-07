@@ -895,13 +895,15 @@ print('events.csv:', len(events), 'events')
 # --- llms.txt: where an AI agent reading the timeline should look (plans/reading.md, "Alongside"; owner, 6 Dec 2026).
 # Agents mostly fetch pages without running the page's script, and one asked to read the notes would fetch the 357
 # patch pages one by one, a burst GitHub Pages' rate limit stops; the tables hold everything, one request each. In the
-# llms.txt convention (llmstxt.org): a title, a summary, then lists of links. Public wording: the owner checks it
+# llms.txt convention (llmstxt.org): a title, a summary, then lists of links. Public wording: the owner checks it.
+# The Timeline forum's thread table, data/forum-threads.csv, is written later by forum_lists.py (owner, 7 Dec 2026)
 _mb = os.path.getsize(os.path.join(out, 'data', 'patch-notes.csv')) / 1e6
 _T = 'https://anarchaeology.github.io/timeline/'
 open(os.path.join(out, 'llms.txt'), 'w', encoding='utf-8', newline='\n').write(f"""# Anarchaeology Timeline
 
 > Anarchy Online's history told through its patch notes and major events: every patch from 2001 on, with its notes, its
-> date and how that date is known, and the events between patches.
+> date and how that date is known, the events between patches, and copies of the forum threads and Funcom articles they
+> link.
 
 To read the notes, use the tables below, one request each, rather than the {len(shown)} patch pages: the site is hosted on
 GitHub Pages, which limits how many pages one visitor can fetch in a short time. The tables are UTF-8 CSV with quoted
@@ -913,6 +915,19 @@ fields; read them with a CSV parser.
 - [Every patch]({_T}data/patches.csv): every patch number, its date and how that date is known, test builds and numbers never live included (CSV)
 - [Every event]({_T}data/events.csv): every event on the timeline, with its note and sources (CSV)
 - [Every copy of the notes]({_T}copies.csv): each copy of the notes that was found, with its date and link (CSV)
+- [Every Timeline forum thread]({_T}data/forum-threads.csv): every forum thread and Funcom article in the Timeline forum, one row each, with who started it and when, its number of posts and how many were saved, the patches and events that link it, and the copy it was rebuilt from (CSV)
+
+## Timeline forum
+
+The forum threads and Funcom articles the timeline links, copied onto this site: forum threads from 2001 to 2023,
+and Funcom's letters, news and press releases from 1999 to 2014. To find threads, read the thread table above, one
+request, and filter it by title, date, patch or event; then fetch only the threads you need, rather than paging through
+the forum's lists. Thread pages are plain HTML: `t/<thread>.html`, then `t/<thread>-2.html` and so on (the table's
+`pages` column says how many). Threads from 2001-03 are also in the forum archive
+(https://anarchaeology.github.io/forums/llms.txt), with the rest of those years' forum; the archive ends with 2003, so
+later threads are only here.
+
+- [The Timeline forum]({_T}forum/index.html): its two boards, patch and event threads, and Funcom's letters and articles
 
 ## Optional
 
