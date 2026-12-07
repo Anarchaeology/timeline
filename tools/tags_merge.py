@@ -9,7 +9,7 @@
 # - HARVEST/tags/results/owner_names.tsv (name, professions): a named nano, perk, proc, pet or item belongs to these
 #   professions; every line naming it gets them, as sure. Empty professions: belongs to no single profession (untag
 #   lines tagged only for that name).
-import sys, os, re, csv, glob
+import sys, os, re, csv, glob, collections
 harvest = sys.argv[1]
 T = os.path.join(harvest, 'tags')
 lines = {r['id']: r for r in csv.DictReader(open(os.path.join(T, 'lines.tsv'), encoding='utf-8'), delimiter='\t')}
@@ -181,8 +181,15 @@ def bare_heading(t):
 # would also take the tags off a weapon's name in a list.
 # A row whose id is no line now is counted when the pages leave the line out or note_lines.py marked it "gone:", and
 # stops the build otherwise (code review of #29: a mistyped id was dropped without a word).
-HEADS = {f'{f[:-3]}/{r["id"].split(".")[0]}' for f in os.listdir(_clean) if f.endswith('.md')
-         for s in load_clean(os.path.join(_clean, f)).values() for r in s['rows'] if r['kind'] == 'h'}
+# A line is a heading only when every part of it the page shows is one (code review of #29): 18.7.4's 1/16 is the
+# heading "Profession Changes" and, as 1/16.2, the Adventurer bullet under it, which keeps its tags.
+_kinds = collections.defaultdict(set)
+for _f in os.listdir(_clean):
+    if not _f.endswith('.md'): continue
+    for _s in load_clean(os.path.join(_clean, _f)).values():
+        for _r in _s['rows']:
+            for _i in [_r['id']] + _r['also']: _kinds[f'{_f[:-3]}/{_i.split(".")[0]}'].add(_r['kind'])
+HEADS = {i for i, ks in _kinds.items() if ks - {'x'} == {'h'}}
 def _rows(pattern, what):
     """the rows of results/<pattern> whose line exists, as (file, row); the others counted or refused"""
     out, stray = [], []

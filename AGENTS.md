@@ -52,7 +52,7 @@ of their own but the `section` of the lines under them, and lines the pages don'
 | `version` | the version number, as the site names it (`12.6.2`) |
 | `date` | the version's date (`YYYY-MM-DD`) |
 | `date_how` | how that date is known, in words ("the day Funcom put the patch on its download server"; "estimate: on or before…") |
-| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own. Where Funcom's list for a version goes on to repeat another version's notes (17.5.1 repeats 17.5, 18.3.1 repeats 18.3), the repeat is left out, here and on the page |
+| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own. Where Funcom's list for a version goes on to repeat another version's notes (17.5.1 repeats 17.5, 18.3.1 repeats 18.3), the repeat is left out, here and on the page, which says so under the notes. 15.4's list runs on to repeat its own last 63 lines (`1/133` to `1/195`, word for word what `1/70` to `1/132` say): that second copy is left out too, without a note on the page |
 | `part_date` | a later update's own date |
 | `set_heading` | the heading Funcom gave the notes ("Changes from 12.5-12.6") |
 | `section` | the heading inside the notes that the line falls under ("Pet changes"); a heading is not a row of its own |
@@ -127,8 +127,10 @@ the full build, and in the short one under "Building" below):
 ## Things to know before drawing conclusions
 
 - **Counting changes per version: filter on `part`.** `notes` rows are the version's own; `later update` rows came
-  while it was live, without a number. Funcom also sometimes listed the same change twice in one list (15.4's "The Battlegroup Heal 3
-  action icon…" at 1/110 and 1/173); to count changes rather than lines, drop rows of a version with identical text.
+  while it was live, without a number. Funcom also sometimes listed the same change twice in one list (18.7's "Aura of
+  Revival heal timings and heal amounts have been adjusted", under Keeper at 1/310 and 1/449); to count changes rather
+  than lines, drop rows of a version with identical `section` and `text`. The same words under two headings are two
+  changes (18.7's "Lowered skill requirements of Spec 4 nanos", for Keepers at 1/304 and for Shades at 1/403).
 - **The text is Funcom's words, cleaned for reading** (`harvest/notes/clean/`, below): headings made consistent, a
   title or first line that only restates the version or date left out, a capital at the start of every line, every
   change a bullet, and 212 major typos corrected. Every word change is listed in `harvest/notes/clean/corrections.tsv`
@@ -156,7 +158,7 @@ the full build, and in the short one under "Building" below):
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
 | `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
 | `harvest/notes/clean/` | **the notes as the site shows them**, one file per version: each line with its id (`1/23`; `1/12+1/13` where two scraped lines were one sentence) and its kind (`h` heading, `p` paragraph, `-` bullet, `--` one level in, `x` not shown), then its text in Markdown (`**bold**`, `[words](link)`, `\*` a star). `corrections.tsv` lists every word changed; `review.tsv` and `typos_proposed.tsv` the questions the owner decided. Written once by `tools/clean_notes.py`, then kept by hand |
-| `harvest/tags/results/` | the tag readings (line id, tag, confidence, reason), merged by `tools/tags_merge.py`, which gives no tags to a line the cleaned notes mark `x` (not shown), so a tag's number in the Filter panel is what picking it shows; `line_ids.tsv` keeps a fingerprint of each line so readings follow their text |
+| `harvest/tags/results/` | the tag readings (line id, tag, confidence, reason), merged by `tools/tags_merge.py`, which gives no tags to a line the cleaned notes mark `x` (not shown), so a tag's number in the Filter panel is what picking it shows. Two kinds of file give a line's whole set of tags (line id, tags) and are read last: `checked_*.tsv`, the lines of 11.1 to 15.4 as the owner left them after reading each one (final: nothing after changes them), and `reread_*.tsv`, the later lines read again by what his check showed, with the reason. A heading carries no tag; the lines under it carry their own. `line_ids.tsv` keeps a fingerprint of each line so readings follow their text |
 | `harvest/launcher/` | Funcom's in-game launcher pages (51 update series), as saved |
 | `harvest/ftp/` | Funcom's FTP and patch-server listings, the source of many dates |
 | `tools/` | the Python that gathers, files, tags and builds; each script starts with a comment saying what it does |
