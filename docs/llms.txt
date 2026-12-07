@@ -10,7 +10,7 @@ fields; read them with a CSV parser.
 
 ## Data
 
-- [All patch notes](https://anarchaeology.github.io/timeline/data/patch-notes.csv): every line of every patch's notes, one row each, with its date, tags and source (CSV, 2.5 MB)
+- [All patch notes](https://anarchaeology.github.io/timeline/data/patch-notes.csv): every line of every patch's notes, one row each, with its date, tags and source (CSV, 2.4 MB)
 - [Every patch](https://anarchaeology.github.io/timeline/data/patches.csv): every patch number, its date and how that date is known, test builds and numbers never live included (CSV)
 - [Every event](https://anarchaeology.github.io/timeline/data/events.csv): every event on the timeline, with its note and sources (CSV)
 - [Every copy of the notes](https://anarchaeology.github.io/timeline/copies.csv): each copy of the notes that was found, with its date and link (CSV)
