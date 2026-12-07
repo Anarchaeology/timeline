@@ -305,6 +305,10 @@
     if (!fnav) return;
     fnav.hidden = !stops.length;
     if (countLines) count.textContent = (at >= 0 ? `${at + 1} of ` : '') + plural(countLines.n, 'matching line', 'matching lines') + countLines.after;
+    // the width of its longest form ("372 of 372 matching lines") kept from the start, so the steps after it don't move
+    // as the position comes in front or gains a digit, out from under the pointer (code review of #25). The count is in
+    // the mono face: a ch is a character
+    count.style.minWidth = countLines ? `${`${countLines.n} of ${plural(countLines.n, 'matching line', 'matching lines')}${countLines.after}`.length}ch` : '';
     fonly.checked = onlyHits;
   }
   const stopEl = s => s.ev ? s.li : s.li.querySelector(`.notes [data-l="${CSS.escape(s.id)}"]`);
