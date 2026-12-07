@@ -1,0 +1,302 @@
+id	tags	reason
+15.5/1/2	Bosses	+Bosses: announces the new dungeon (heading: The Crypt of Home; AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_the-crypt-of-home), like 14.6/1/61 and 14.7.8/1/2
+15.5/1/3	Bosses	+Bosses: the new dungeon's team size and level limit (its access), second half of what 14.6/1/61 says in one line
+15.5/1/13	Missions	+Missions: mission completion and reward hand-out made faster, like 12.9/1/15 and 14.7.4/1/20
+15.5/1/35	Game mechanics	+Game mechanics: NPC enemies no longer heal players, same change as 15.0.7/1/14
+15.5/1/36	Bosses; Game mechanics	+Game mechanics: how all Shadowlands bosses behave (stand and fight, no fleeing), like 14.7.2/1/9 and 13.2/1/36
+15.5/1/60	Missions	+Missions: generated mission areas were coming up without monsters, like 14.8.2/1/4 and 12.1.2/1/2
+15.5/1/71	Pets; Game mechanics	+Game mechanics: general rule on whom a pet may target (anyone fighting its master), like 15.4/1/83 and 14.8/1/29
+15.5.4/1/2	Omni; Clan; Bosses	+Bosses: introduces the Abandoned Facilities (heading), the Biodome raid encounter (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_abandoned-facilities-biodomes), like 14.6/1/61
+15.5.4/1/14	Trader	-Weapons: a Trader debuff nano losing an initiative effect, not a weapon or weapon skill change, like 14.6/1/44
+15.5.5/1/7	Bosses; Game mechanics	+Game mechanics: corpse decay rule (3 minutes, bosses 30), the rule the owner kept as Game mechanics on 15.6.1/1/9
+15.5.5/1/19	Martial Artist	-Weapons: stacking of two Martial Artist nanos, not weapons; 12.8/1/43 and 15.5/1/31 carry no Weapons, and 14.6/1/44
+15.5.5/1/29	Bosses; PvP	+PvP: Tarasque (open-PvP zone) gets new tricks, like 14.4.2/1/48 and 14.5/2/9
+15.5.5/1/47	Keeper; Shade; Missions	+Missions: nano crystals added as mission rewards, like 12.8/1/64 and 14.8/1/85
+15.5.5/1/49	Armor	+Armor: a worn item's bonus changed (Spirit Shroud of the Exterminator Unit: armour/perk, open, game data), like 13.6/1/9 and 14.9/1/26
+15.5.5/1/56	Perks; Game mechanics	+Game mechanics: targeting rule for perk actions, same kind as 15.2/1/75
+15.6.1/1/7	PvP; Game mechanics	+PvP, +Game mechanics: what being blinded does to the view, like 14.7.1/1/4 and 14.7.1/1/59
+15.6.1/1/11	Clan	+Bosses: Condemned Subway entrance moved (dungeon access), like 15.0.1/1/50; +Clan: change in Old Athen and West Athen, like 14.7.6/2/3 and 14.5/1/23
+15.6.1/1/13	Keeper; Shade; Missions	+Missions: nano crystals made available in missions, like 12.8/1/64 and 14.8/1/85
+15.6.4/1/24	Missions	+Missions: an item taken out of mission rewards, like 13.6/1/79 and 13.4/1/12
+15.6.8/1/1		-Weapons: crash fix only, like 14.1/1/2
+15.7/1/6	Game mechanics	+Game mechanics: movement rule for everyone (flying height measured from the ground), like 14.0/1/62 and 11.3/1/53
+15.7/1/42	Game mechanics	+Game mechanics: monsters no longer despawn mid-combat, like 14.8/1/74 and 14.8.1/1/4
+15.7/1/45		-Armor: description fix on merit boards, same as 14.4.2/1/53; -Omni: same line, same example
+15.7/1/56	Meta-Physicist; Utilities	+Meta-Physicist: Quantum Wings: nano, Meta-Physicist (game data), as on 13.2/1/12
+15.7/1/60	Armor	+Armor: wear requirement of a piece of clothing lifted (armour, game data); same kind as 15.7/1/52 and 14.4.2/1/59
+15.7.1/1/2	Game mechanics	+Game mechanics: XP rates changed for all Shadowlands zones (XP rule), like 15.2.1/1/4 and 15.0.7/1/12
+15.7.1/1/10	Perks; Game mechanics	+Game mechanics: self-only perks need no self-target, the same change as 15.2/1/75
+15.7.3/1/3	Bosses; PvP	+PvP: Camelot, Tarasque and Morgana (open-PvP boss zone), like 14.5/2/9 and 14.4.2/1/48
+15.8/1/20	Shade; Implants & symbiants	+Shade: general change to spirits, his example 15.3/1/6
+15.8/1/22		-Weapons: icon fix only, like 13.8/1/24
+15.8/1/29	Missions	+Missions: mission locations that spawned underground fixed, like 13.4/1/9 and 12.8.1/1/3
+15.8/1/37		-Bosses: an item drop with no boss named, and general loot in the saved Inner Sanctum guide (like 15.4/1/87; 14.9/1/25 got no Bosses)
+15.8.3/1/19	Missions	+Missions: team missions updating when the team changes, like 14.2.1/1/44 and 14.1/1/1
+15.8.3/1/20	Bosses	+Bosses: Tarasque's spawn cycle, like 14.5.1/1/9; +PvP: Tarasque, like 14.5/2/9
+15.9/1/17	Omni; Clan; Missions	+Missions: introduces the generated Shadowlands missions (solo and team, instanced areas; he tagged 15.9/1/23 in the same set); -Clan: Redeemed is a Shadowlands faction, not a side (as 15.2/1/29); -Omni: Unredeemed likewise
+15.9/1/18	Missions	+Missions: solo and team versions with instanced indoor areas and an end boss, like 14.0/1/2
+15.9/1/19	Missions	+Missions: three difficulty levels for these generated missions, like 13.2/1/5
+15.9/1/20	Omni; Clan; Bosses; Missions	+Missions: what the mission bosses drop by difficulty, like 14.2.1/1/64; -Clan: Redeemed/Unredeemed faction bosses are not sides (as 15.2/1/29); -Omni: same
+15.9/1/22	Missions	+Missions: chest loot in the Shadowlands generated indoor areas, like 13.9.2/1/5 and his 15.9/1/23
+15.9/1/28		-Weapons: icon fix only, like 13.8/1/24
+15.9/1/30	Trader; Perks	-Weapons: a perk line's description, nothing changed; weapon perk lines are Perks
+15.9/1/52	Armor	+Armor: a new piece of clothing as a drop (new worn item)
+15.9/1/59	Missions	+Missions: level limits on mission terminals removed, the reverse of 14.8/1/55
+15.9/1/61	Implants & symbiants	+Implants & symbiants: an implant cluster's lowest quality level changed (the line was never in the first readers' implant list)
+15.9.2/1/2		-Implants & symbiants: shop category display fix only, like 11.1/1/21
+15.9.2/2/1	Missions	+Missions: camera sentinels in the Shadowlands generated indoor instances made harder, like 14.8/2/6 and his 15.9/1/23
+15.9.3/1/2	Missions	+Missions: token reward removed from the new Shadowlands missions, like 12.3/1/26 and 13.9.2/1/4
+15.9.3/1/3	Bosses; Missions	+Missions: Rubi-Ka mission bosses, like 14.2.2/1/4 and 14.6.1/2/5
+15.9.4/1/2		-Perks: client crash fix with no detail, like 14.1/1/2 and 13.2.3/1/1
+15.9.5/1/2	Omni; Clan; Neutral	+Clan: veteran shop in Tir; +Neutral: veteran shop in Borealis; +Omni: veteran shop in Omni-Ent (one city of each side, like 14.7.8/1/8 and 14.1/1/3)
+16.0/1/14	Bureaucrat; Pets; Missions	+Missions: monsters of the generated Inferno missions changed, like 13.6/1/78 and 15.9/1/23
+16.0/1/20	Perks; Game mechanics	+Game mechanics: self-only perks need no self target, same rule as 15.2/1/75
+16.0/1/28	Clan	+Clan: Old Athen, a Clan city, rebuilt, like 14.2.1/1/104
+16.0/1/30	Bosses	+Bosses: Biomare dungeon overhauled with new content, like a dungeon being added (14.6/1/61, 14.7.8/1/2)
+16.0/1/38	Pets; Game mechanics	+Game mechanics: rule for when pets clear their hate list, like 14.2.1/1/88
+16.0/1/39	Pets; Game mechanics	+Game mechanics: rule for what pets attack on their own (hate list), like 14.2.1/1/88
+16.0/1/59	Missions	+Missions: descriptions of mission-terminal missions, like 13.8/1/12
+16.0/1/60		-Armor: merit board description text only, same as 14.4.2/1/53; -Omni: same line, same example
+16.0.2/1/8	Missions	+Missions: lag at doors inside missions, like 12.9/1/15 and 14.7.4/1/20
+16.1/1/14	Game mechanics	+Game mechanics: how panicked NPCs behave (run, no teleport), like 14.8/1/73
+16.1/1/22	Adventurer; Weapons; Bosses	+Bosses: loot of Patricia Johnson, one of the Mercenaries (AO-Universe: the-mercenaries), like 14.6/1/55
+16.1/1/29	Missions	+Missions: where mission dungeons are generated, like 13.4/1/9 and 12.8.1/1/3
+16.2/1/3	Omni; Missions	+Missions: reward of the generated Shadowlands solo and team missions, like 15.9/1/23
+16.2.1/1/4	Weapons; Game mechanics	+Game mechanics: attack and reload timer bars locking up, like 14.8/1/119 (and his ruling on 16.2/1/26)
+16.2.6/1/5	Omni; Clan; Neutral	+Neutral: Omni-Tek forces occupy Borealis, a Neutral city, like 14.7.1/1/12
+16.2.6/1/7	Omni; Clan; Neutral	+Neutral: recruiters in Borealis for joining Omni-Tek or the clans, like 15.0.1/1/66
+16.2.6/1/9	Clan	+Clan: guard patrols in West Athen, like 14.7.2/1/6
+16.2.6/1/13	Neutral	+Neutral: new shop in Newland City, like 12.8/1/14
+16.2.9/1/4	Clan	+Clan: the Unionist Clan's presence in 4 Holes grows, like 14.4.2/1/67
+16.3/1/23	Fixer; Missions	+Missions: number of missions you can hold raised to 20; +Fixer: his example 15.0.1/1/30 (3 to 9) got Fixer
+16.3/1/28	Game mechanics; Missions	+Missions: XP reward for completing missions raised, like 12.8/1/4 and 13.8/1/13
+16.3/1/29	Game mechanics; Missions	+Missions: cap on mission XP rewards raised, like 12.8/1/4 and 13.8/1/13
+16.3/1/33	Clan	+Clan: Tir grid exit moved inside the city, like 14.7.6/2/3 and 14.7.8/1/3
+16.3/1/44	Missions	+Missions: mission entrance fixed, like 13.4/1/9 and 11.5.2/1/3
+16.3.2/1/5	Bosses	+Bosses: loot of Peter Lee, one of the Mercenaries (AO-Universe: the-mercenaries), like 14.8/1/74
+16.3.3/1/7	Missions	+Missions: failing to enter mission areas, like 14.8.2/1/4 and 12.1.2/1/2
+17.0/1/12	Missions	+Missions: Lost Eden's generated alien missions go live and where to get them, like 14.0/1/2
+17.0.1/1/1	Missions	+Missions: difficulty levels for the generated alien missions, like 13.2/1/5
+17.0.3/1/2	Missions	+Missions: difficulty of mobs in the generated alien missions, like 14.8/2/3
+17.0.3/1/5	Research; Game mechanics	-Weapons: a rule for research procs, not a weapon's stats or skills; like 14.6/1/44 and 13.9.1/1/1
+17.0.4/1/10	Meta-Physicist; Research	-Weapons: a research proc fix, not a weapon change; like 14.6/1/44
+17.1/1/4	Weapons; PvP	+PvP: sold for Victory Points, which the owner ruled a PvP reward (as on 17.0/1/17 and 17.2/1/7)
+17.1/1/7	Research; Missions	+Missions: what mission rewards pay out (research), like 13.8/1/13 and 12.8/1/4
+17.1/1/41	Missions	+Missions: the mission terminal's selection sliders, like 13.6/1/2 and 14.8/1/5
+17.1/1/50	Missions	+Missions: mission description now says the XP reward may be capped, like 13.8/1/12 and 12.3/1/26
+17.1/1/59		-Armor: a market search fix, nothing about armour itself; like 13.2.1/1/2 for Weapons
+17.1/1/63	Perks	-Perks: typo fix only, like 13.0/1/110; -Utilities: typo fix only
+17.1/1/64	Perks	-Perks: typo fix only, like 13.0/1/110; -Utilities: typo fix only
+17.2/1/16		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/17		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/18		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/19		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/20		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/21		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/22		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10
+17.2/1/23		-PvP: bare list fragment under 17.2/1/15, like 14.7.5/1/10 (17.2/1/24 already had none)
+17.2/1/31	PvP	+PvP: part of the battlestation loyalty rules (how to get back in after a lockout), like its siblings 17.2/1/26-30
+17.2/1/38	Research; Game mechanics	-Weapons: a rule for research procs, not a weapon's stats or skills; like 14.6/1/44
+17.2/1/44	Omni	+Omni: the note's own words 'omni inferno sanctuary quest', a side's own quest; like 14.6.1/1/7 for Clan
+17.2.1/1/12	Perks	-Game mechanics: a text correction, no rule changed, like 13.6/1/20 (Perks stays, like 15.2/1/73)
+17.3/1/1	Bosses	+Bosses: a new team instance with its bosses is added (17.3/1/4), like 14.6/1/61 and 14.7.8/1/2
+17.3/1/25	Pets; Game mechanics	+Game mechanics: the timed-pet despawn rule, the same rule as 14.8/1/29 which carries it
+17.3/1/33		-Clan: display of the side bonus in chat only, like 14.7.4/1/10 (left bare); -Neutral: same; -Omni: same
+17.3/1/40	Neutral	+Neutral: a change to Newland's own militia, like 14.7.2/1/6 (guards in Tir -> Clan)
+17.4/1/28	Utilities	+Utilities: The Key to the Garden of Aban is a HUD item (game data) and its equip time was corrected; garden key lines kept Utilities at 15.4/1/50 and 15.4/1/55
+17.5/1/5	Bosses	+Bosses: new team instance Alappaa added, with the mini-boss and boss encounters of 17.5/1/7; like 14.6/1/61 and 14.7.8/1/2
+17.5/1/9	Bosses	+Bosses: new instanced Dust Brigade encounter added (its boss is on 17.5/1/11); like 14.6/1/61 and 14.7.8/1/2
+17.5/1/20	Bureaucrat; Engineer; Meta-Physicist; Pets; PvP	+Bureaucrat, +Engineer, +Meta-Physicist: the note says pet users, and the nano Pet Cleanse is limited to these three (game data); general pet change like 14.2.2/2/2 and 14.7.1/1/31
+17.5/1/42		-Weapons: icon fix only, like 13.8/1/24
+17.5/1/50	Adventurer; Utilities	+Utilities: Adventure Shields are util-slot items (game data), their requirements now enforced; +Adventurer: limited to Adventurers (game data), as on 14.4.2/1/117
+17.5/1/51	Clan; Missions	+Missions: mission token points rule, like 13.8/1/7 and 11.1/1/42
+17.5/1/72	Meta-Physicist	+Meta-Physicist: Quantum Wings is a Meta-Physicist nano (game data) and now persists through zoning; tagged so on 13.2/1/12 and 12.8.1/1/2
+17.5.2/1/3	Bosses	+Bosses: the Mutant Shadow Eremite is the first boss of the Albtraum instance (AO-Universe guide: shadowlands/quests-guides-2/inferno/albtraum); boss spawning, like 14.5.1/1/9
+17.6/1/58	Armor	-Weapons: an initiative modifier on a worn item (game data: armour); armour stats are Armor only (owner's earlier ruling on 17.5/1/55 and 17.6/1/56)
+17.6/1/72	Armor	+Armor: Nano Input Hoods are armour (game data) and their requirements were corrected, not only the icon and texture
+17.6/1/77	Tradeskills	+Tradeskills: the Precious Metal Reclaimer is a tradeskill tool (Tradeskills kept at 14.8/1/44); it is no longer used up
+17.6/1/80	Bureaucrat; Armor	+Armor: Bureaucrat suits are worn items (game data: Standard Bureaucrat Suit, armour) and their XP bonus now works; like 13.6/1/9 and 14.9/1/26
+17.6/1/88	Missions	+Missions: loot of the sentries and cameras in Shadowlands missions, like 14.8/2/6 and 15.9/1/23
+17.6/1/92	Doctor; Bosses	+Bosses: Urqhart the Absorber is the Biodome boss (AO-Universe: abandoned-facilities-biodomes); a change to his fight
+17.6.3/1/4	Bosses	+Bosses: the Keeper is the last boss of the Albtraum instance (AO-Universe guide: shadowlands/quests-guides-2/inferno/albtraum), his nuke reduced; a monster's name, so no Keeper tag
+17.7/1/34		-Weapons: ammo charges in shops, like 14.2.1/1/70
+17.7.1/1/1		-Perks, -Meta-Physicist, -Nano-Technician: exploit fix with no detail, like 12.6/1/15 and 14.4.2/4/4; the professions were only inferred from the perk
+17.7.2/1/4	Agent; Utilities	-Weapons: both items are utility-slot items, not hand items (game data: Agent Nanodeck = utility (HUD, util), Accurate Wen-Wen = utility (util)); nanodecks and taunt tools are Utilities, like 12.5/1/32 and 13.6/1/8
+17.8/1/4	Bosses	+Bosses: a new team instance is added (Inside the Machine, boss Ground Chief Aune; AO-Universe: dust-brigade---inside-the-machine-db2), like the new dungeons 14.6/1/61 and 14.7.8/1/2
+17.8/1/48	Armor	+Armor: the social tab of the wear window arrives, the same change he ruled Armor on 17.8/1/47, /51 and /53 ("the social tab was a big change")
+17.8/1/49	Armor; Game mechanics	+Armor: the rule for items worn in the social tab (no requirement checks, no benefits), worn-item rule with Game mechanics like 14.2.1/1/72 and 11.3/1/112
+17.8/1/50	Weapons; Game mechanics	+Game mechanics: a rule for everyone (an item in the social weapon slots disables combat), like 11.3/1/57 and this batch's 17.8/1/115
+17.8/1/55	Game mechanics	+Game mechanics: new command that changes what you can learn about other players (/inspect), like /list 14.0/1/31 and /assist 13.0/1/101; PvP not added (not sure enough)
+17.8.1/1/6		-Armor, -Fixer: a client crash fix only, like 14.1/1/2, 13.2.3/1/1 and 15.0.6/1/25; Fixer was only part of the item's name
+17.8.1/1/11	Bosses	+Bosses: the DoT of the Ground Chief Aune fight in the new Dust Brigade instance (AO-Universe: dust-brigade---inside-the-machine-db2), a fix to a boss fight like 14.2.1/1/115
+17.8.1/1/12	Bosses	+Bosses: the debuff of the Ground Chief Aune fight, time to remove it doubled (AO-Universe: dust-brigade---inside-the-machine-db2), boss fight change like 14.5/2/7
+17.8.1/1/13	Bosses	+Bosses: names the boss Aune, her death now removes the fight's debuff (AO-Universe: dust-brigade---inside-the-machine-db2), like 14.2.1/1/115
+17.9/1/3	Bosses; PvP	+PvP: a Tarasque / Camelot line, the open-PvP boss zone, like 14.2.1/1/115, 14.4.2/1/48 and 14.5/2/9
+17.9/1/33	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/34	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/35	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/36	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/37	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/38	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/39	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/40	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/41	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/42	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/43	Bosses	+Bosses: named Rubi-Ka unique boss in the list of spawn times reduced by 17.9/1/32 (AO-Universe has an encounter guide for it), like 14.5.1/1/9 Otacustes; name-only list items carry tags as in 14.6/1/11-19
+17.9/1/44	Bosses	+Bosses: how the listed unique bosses now spawn (random chance, far more often), like 14.5.1/1/9 and 14.5/2/3
+17.9/1/57	Pets; PvP	+PvP: the decontamination room is the Battlestation's (17.9/1/58, /59), same as its neighbours 17.9/1/55 and /56
+17.9.2/1/2	PvP; Game mechanics	+PvP: fear between players ends, like 15.0.1/1/23 (pets and fear) and 15.0.1/1/16; Game mechanics is his and stays; no professions added (15.0.1/1/23 got none)
+17.10/1/12	Bosses; Game mechanics	+Bosses: the alien raid playfields become raid instances started on your own schedule (access change to raid instances), same as 17.10/1/13 and /14, like 14.7.8/1/2; +Game mechanics: instance rule (a raid playfield is tied to one raid group), like 14.8/1/40 and 15.0.1/1/21
+17.10/1/16	Adventurer; Agent; Bureaucrat; Doctor; Enforcer; Engineer; Fixer; Keeper; Martial Artist; Meta-Physicist; Nano-Technician; Shade; Soldier; Trader	+all 14 professions: the note says profession-specific nanos for every profession, like 14.4.2/1/65 (profession-specific implant departments) where he added all of them
+17.10/1/18	Nano-Technician; Game mechanics	+Nano-Technician: his example 13.8/1/62 (area nanos resisted by every target, not only the first) is the same rule and got Nano-Technician
+17.10/1/39	Pets	-Clan, -Neutral, -Omni: "regardless of side" is in passing, the line is about tab targeting; he left the same line 15.0.6/1/6 with no tag
+17.10.2/1/6	Game mechanics	+Game mechanics: instance rule (team or raid members reaching a full instance go to a new one), like 15.0.1/1/21 and 14.8/1/40
+18.0/1/4	Bosses	+Bosses: three new team instanced boss encounters added with Legacy of the Xan (Ground Chief Vortexx and Technomaster Sinuh among them; AO-Universe: legacy-of-the-xan_encounter-guides-2), like the new dungeons 14.7.8/1/2 and 14.6/1/61
+18.0/1/10	PvP; Game mechanics	+PvP: an orbital strike is called by players on other players (the note: players caught in it are knocked back to disperse the crowd, not killed), a PvP rule like 13.0.3/1/7 and 15.0.1/1/16
+18.0/1/14	Meta-Physicist	+Meta-Physicist: the note names MP ("MP-spawned"); the crystals come from the Boon of Ergo nanos (game data: Meta-Physicist; 18.5.2/1/61 says so too), like 14.9/1/25
+18.0.2/1/8	Pets; PvP	+PvP: the Decontamination Room is the Battlestation's, same as 17.9/1/58 and /59
+18.0.2/1/14	PvP	+PvP: the Decontamination Room is the Battlestation's (where players are sent after a round), same as 17.9/1/58 and /59
+18.0.4/1/4	Bosses	+Bosses: reward buff for completing the Elder Hall raid instance (Xan 12-man), under the Elder Hall heading with 18.0.4/1/2, /3 and /7; raid encounter like 14.2.1/1/115
+18.0.4/1/5	Bosses	+Bosses: hazard of the Elder Hall raid encounter (altar rooms hurt more), under the Elder Hall heading; raid encounter change like 14.9/1/5
+18.0.4/1/6	Bosses	+Bosses: hazard of the Elder Hall raid encounter (Strange Mist damage), names the instance; raid encounter fix like 14.2.1/1/115
+18.0.4/1/10	Bosses	REVISIT, stayed with no side: "a city of their side" is in passing and the same for all sides, not side content; +Bosses: access to the Inside the Machine boss instance changes (no quest line needed), like 15.0.1/1/50 and 15.2/1/43
+18.1/1/25	Perks	-Weapons: weapon perk lines are Perks only, same case as the owner's lock on 18.1/1/26 (Blunt perk lines)
+18.1/1/28	Adventurer; Perks	-Weapons: a new perk line, Perks only (owner's lock on 18.1/1/26)
+18.1.3/1/3	Armor	+Armor: the Hold Hell At Bay ring's protection (game data: armour, open), a worn item working as meant, like 14.9/1/26 and 13.6/1/9
+18.2.2/1/17	Bosses; PvP	+PvP: Tarasque's health, open-PvP boss, like 14.5/2/9
+18.3.1/1/8	Engineer; PvP	+PvP: the Decontamination Room is the Battle Station spawn room (17.4/1/27, 18.4.8/1/11), a Battle Station rule
+18.3.2/1/8	Bosses	+Bosses: the Artillery Commanders are Sector 42's final bosses (AO-Universe: alien-invasion/quests-guides/sector-42-alien-playfield), a raid encounter change
+18.3.2/1/37	PvP	+PvP: hiding from other players, like 14.2.1/1/19 and 14.6/1/110
+18.3.6/1/4	Weapon specials; Game mechanics	+Weapon specials: Aimed Shot (AS) against perception, like 14.2.1/1/38; -Weapons: a special attack with no weapon in the line (owner, 1 Dec: specials have their own tag)
+18.3.7/1/4	Bosses; Tradeskills; Missions	+Missions: Lost Eden alien mission boss loot, like 14.2.1/1/49 and 14.4.2/1/44
+18.3.7/1/5	Missions	+Missions: Lost Eden alien mission monsters made easier, like 13.6/1/78 and 14.8/2/3
+18.3.7/1/6	Missions	+Missions: loot in Lost Eden alien missions, like 13.9.2/1/5
+18.3.10/1/3	Pets; Missions	+Missions: NPC pets inside Lost Eden alien missions, like 14.6/2/2
+18.3.12/1/4	Bosses; Missions	+Missions: Master of PsyMod is a boss of the Lost Eden mothership missions (AO-Universe: le-missions---alien-motherships), like 14.2.1/1/48
+18.3.13/1/11		-Bureaucrat; -Pets: crash fix only, like 13.2.3/1/1 and 14.1/1/2
+18.3.14/1/8	Armor	+Armor: HHAB (Hold Hell At Bay ring; game data: armour) wear requirement and modifier, follow-up to 18.3.13/1/4
+18.4/1/14	Game mechanics	+Game mechanics: no equipping to the social tab during combat, an equip rule like 11.3/1/57
+18.4.5/1/5	Armor; Utilities	+Armor: shoulder-slot item in the same list as 18.4.5/1/6-8 (game data: Captain Enno's Pirate Parrot of Impending Doom has an armour version); +Utilities: game data says utility (util), open, same as its list siblings
+18.4.8/1/2	Bosses	+Bosses: a new Dust Brigade team instance opens, the dungeon itself being added, like 14.6/1/61 and 14.7.8/1/2
+18.4.8/1/16	Game mechanics	+Game mechanics: new healing stims and rechargers for everyone, usable on Rubi-Ka and in Shadowlands, First Aid or Treatment; general kits like 14.2.1/1/12 and 15.3/1/18
+18.4.9/1/1	Bosses	+Bosses: fix to an encounter of the new Dust Brigade instance that could not be defeated, a bug in a boss fight like 14.2.1/1/115
+18.4.10/1/4	Adventurer; Agent; Bureaucrat; Doctor; Engineer; Fixer; Keeper; Martial Artist; Meta-Physicist; Nano-Technician; Shade; Soldier; Trader; Weapons; Utilities	+Utilities: the Dust Brigade modules are util-slot items (game data: utility (util)), like 14.6/1/70 and 14.6/1/38
+18.4.10/1/7	Game mechanics	+Game mechanics: healing-over-time of the general rechargers by level, kits for everyone like 15.3/1/18 and 14.2.1/1/12
+18.4.11/1/15	Clan	+Clan: a change in Old Athen, a Clan city, like 14.4.2/1/75 (shop signs in Omni-Entertainment)
+18.4.11/1/16	Omni; Clan	+Omni: NPC added in Omni-Trade, a side's own city, like 14.7.10/1/18; +Clan: NPC added in Old Athen, like 14.5/2/1
+18.4.12/1/3	Bosses	+Bosses: named Gauntlet boss Vizaresh, his announcement and ten-minute no-attack window (same boss as 18.4.15/1/4)
+18.4.12/1/9	Utilities	+Utilities: Dust Brigade module items are util-slot items (game data: utility (util)); their drop rates, like 15.4/1/50
+18.4.13/1/12	Clan	+Clan: The Cup is the Athens West disco of 12.8/1/13, a change in a Clan city like 14.0/1/19
+18.4.15/1/5	Bosses	+Bosses: Azi Dahaka is a Gauntlet boss (AO-Universe guide 615, The Gauntlet); a fix in his fight
+18.4.15/1/6	Bosses	+Bosses: Vahman is a Gauntlet boss (AO-Universe guide 615, The Gauntlet); his adds lose abilities
+18.4.15/1/7	Bosses	+Bosses: Vahman is a Gauntlet boss (AO-Universe guide 615); fewer fires in the first phase of his fight
+18.4.15/1/8	Bosses	+Bosses: Shrarosha (Sraosha) is a Gauntlet boss (AO-Universe guide 615); his damage-boost mechanic fixed
+18.5/1/69	PvP; Game mechanics	+Game mechanics: Auto Attack switched off for everyone, like 14.4.2/1/11 and its sibling 18.5/1/70 (owner: Game mechanics)
+18.5.1/1/32	Game mechanics	+Game mechanics: general NPC behaviour (taunted NPCs chase you instead of running off), like 14.8/1/67 and 13.8/1/47
+18.5.2/1/27	Bosses	+Bosses: respawn timer of two named Inferno dragons cut from 7 hours to 2, like 14.5.1/1/9 (Otacustes) and 14.5/2/3; AO-Universe 'Inferno Tours' guide (ao-universe.com/guides/shadowlands/quests-guides-2/inferno/inferno-tours) lists Xark and Razor as level 250 dragons on a spawn timer with their own loot
+18.5.2/1/49	Armor	+Armor: Hold Hell at Bay is a worn item (game data: armour, open); where it works changes, same as the two ring lines 18.5.2/1/39 and 18.5.3/1/16
+18.6.2/1/5	Game mechanics	+Game mechanics: monsters across twelve dungeons now return to their spawn point when trained and give more XP (NPC behaviour and XP), like 14.8/1/67 and 14.6/1/52
+18.6.2/1/12	Clan	+Clan: a change to Tir City, like 14.2.1/1/104 and 14.7.2/1/6
+18.6.5/1/5	Armor	+Armor: new social clothing; play costumes are worn items (game data: armour, open), like the outfits at 18.6/1/12 and 18.5.1/1/39
+18.6.6/1/2	Neutral	+Neutral: a change to Borealis, the Neutral city, under Playfield Updates, like 13.4/1/3 and 14.7.1/1/12
+18.6.8/1/20	Armor	+Armor: new outfit; 'Omni-Tek Prisoner Clothes' is a worn item open to all (game data: armour, open), so no Omni from the name
+18.6.10/1/6	Armor	-Weapons: stats of a worn shoulder item, by his ruling on 18.6.10/1/18 in the same list (armour stats are Armor only, not Weapons)
+18.6.10/1/7	Armor	-Weapons: who may wear a shoulder item, by his ruling on 18.6.10/1/18 in the same list (armour stats are Armor only, not Weapons)
+18.6.10/1/10	Armor	+Armor: Whistle-box is a worn item (game data: armour, open) and its stat changes (add all def instead of reflect), like the other lines of this list
+18.6.10/1/13	Armor	-Nanomage: the line only lifts the breed requirement, like 14.7.1/1/47 (Agent taken off 'no longer have Agent profession requirements'); game data now: open
+18.6.13/1/5	Armor	+Armor: a new play costume is a new worn social piece (game data: Play Costume items are armour-tab items), like his new backpacks and social clothing lines (13.6/1/18, 13.0/1/8)
+18.6.15/1/9	Bosses; Missions	+Missions: exits in the generated Shadowlands / Lost Eden mothership / alien ship missions once the boss dies, like the team mission boss lines (14.2.1/1/46) and mission doors (11.5.2/1/3)
+18.6.15/1/12	Neutral	+Neutral: Grid exit added in Borealis, a Neutral city, like the Tir Grid exit and terminal lines (14.7.6/2/3, 14.7.8/1/3 got Clan)
+18.6.15/1/17	Neutral; Armor; Utilities	-Weapons: Hacked Omni-Tek Gunship is a HUD item, not a hand weapon (game data: utility (HUD)); +Utilities: HUD item now usable by Neutrals, like Da Taunter 13.6/1/8 (Weapons -> Utilities)
+18.6.17/1/10	PvP	+PvP: health and firepower raised on all land control towers (heading Tower Updates), a tower rule change, unlike the cosmetic tower lines he untagged
+18.7/1/5	Game mechanics; Missions	+Missions: XP for completing missions raised for levels 1-30, a mission reward rule like 12.8/1/4 and 13.8/1/13
+18.7/1/6	Missions	+Missions: every mission pays 1000 credits more, a mission reward change like 11.3/1/19 and 11.3/1/21
+18.7/1/11	Neutral	+Neutral: the Jobe whom-pah is taken out of Borealis, a change to the Neutral city, like Commander Brock moved out of Tir 14.5/2/1 (Clan) and the Borealis whom-pah 13.2/1/28
+18.7/1/47	Neutral	+Neutral: Borealis city itself changed (ICC protection showing), a change to the Neutral city like Tir 14.2.1/1/104 (Clan)
+18.7/1/48	Neutral; PvP	+Neutral: The Ring placed in Newland City, a change to the Neutral city like 12.8/1/14 and 14.2.1/1/102
+18.7/1/126	Bureaucrat; Engineer; Meta-Physicist; Pets	+Bureaucrat, +Engineer, +Meta-Physicist: Pet Warp is the open pet-summoning nano (game data: nano, open); his general pet summoning line 14.8/1/49 and pet NCU line 14.2.2/2/2 got the pet professions
+18.7/1/236	Adventurer; Agent; Bureaucrat; Enforcer; Meta-Physicist; Soldier; Pets	+Pets: false-profession Agents may now cast Calling of Belamorte, the Meta-Physicist healing pet (game data: nano, Meta-Physicist), like the Agent pet-summoning lines 14.2.1/1/93 and 13.0/1/95
+18.7/1/279	Engineer; Pets	+Pets: the Miniaturization nanos are cast on the engineer's robots (game data: "reduce the size of the largest engineer robots"), a pet buff changed, like 18.7/1/287 and 15.0.1/1/47
+18.7/1/283	Engineer; Pets	+Pets: SotOS = Shield of the Obedient Servant, a buff on the engineer's combat pet (game data: "enhances the engineer's combat pet"), duration change like 15.0.1/1/47
+18.7/1/284	Engineer; Weapon specials	+Weapon specials: the engineer's special attack blocker auras (game data: Sloughing fields absorb special attacks), the tag he kept on 14.7.1/1/62 and 14.7.4/1/5
+18.7/1/285	Engineer; Weapon specials	+Weapon specials: the engineer's special attack blocker auras (game data: Sloughing fields absorb special attacks), the tag he kept on 14.7.1/1/62 and 14.7.4/1/5
+18.7/1/315	Keeper; Weapons; Weapon specials; Game mechanics	+Weapons: IP cost of the weapon skills Melee Energy and Multi Melee, like 14.2.1/1/18 (multi-melee skill cost, left as Weapons)
+18.7/1/326	Martial Artist; Weapons; Weapon specials	+Weapons: buffs Martial Arts and Sharp Objects, a weapon skill buff like 18.7/1/327 next to it and 14.6/1/72
+18.7/1/330	Martial Artist; Weapons; Game mechanics	+Game mechanics: attack speed of the Martial Artist's fists, the same kind as martial arts damage and crits in 13.8/1/64, 13.8/1/65 and 15.0.1/1/6
+18.7/1/358	Meta-Physicist; Weapons	+Weapons: the Dreadloch Tigress is a Meta-Physicist-only crossbow (game data; its attack/recharge is 1.5/1.5 today), a weapon speed change like 18.7/1/609
+18.7/1/359	Meta-Physicist; Pets	+Pets: Summon Biazu the Vile is a Meta-Physicist attack pet summon (game data: needs no regular pet out, level 150), like 18.7/1/354 and 18.7/1/355
+18.7/1/366	Meta-Physicist; Weapons; Weapon specials	+Weapon specials: AS is Aimed Shot (game data: Eye of the Tigress adds 40 Bow and 40 Aimed Shot), like the burst and full auto buffs in 14.6/1/72
+18.7/1/373	Nano-Technician; PvP	+PvP: these are the nukes made to take out Fixers in Grid Armour, PvP on 14.7.1/1/66 where they were added
+18.7/1/374	Nano-Technician; PvP	+PvP: Nullity Sphere reflect shields reworked (cooldown, duration, no root), the line he gave PvP when it was added in 12.8/1/24
+18.7/1/391	Nano-Technician; PvP; Game mechanics	+PvP: blinds, like 14.7.1/1/4 and 14.7.1/1/59
+18.7/1/454	Meta-Physicist; Perks; Pets	+Pets: Channel Rage buffs the attack pet (game data: "modifies the attack pet's damage and attack skill", lasts 2 hours), a perk acting on pets
+18.7/1/601	Enforcer; Keeper; Weapons; Weapon specials	+Enforcer, +Keeper: game data: Sword of Lord Mordeth and Sword of Sir Galahad are weapons limited to Enforcer and Keeper; a named weapon like 14.6/1/25
+18.7/1/603	Weapons; Tradeskills	+Tradeskills: the upgrade to the Perfected Diamondine Kick Pistol is a tradeskill process (AO-Universe, ao-universe.com/guides/795), the same kind as his ruling on 18.7/1/309
+18.7/1/613	Pets; Game mechanics	+Game mechanics: how heals work on all pets, like 15.4/1/83 (pets receptive to buffs)
+18.7/1/615	Bosses	+Bosses: Urqhart the Absorber is the Biodome boss (AO-Universe: classic-ao_encounter-guides-3_high-level-encounter-2_abandoned-facilities-biodomes), a change to his loot like 14.5/2/9
+18.7.1/1/21	Keeper; PvP	+PvP: the note says the nano works only against player targets, a PvP-only effect (like the PvP nanos of 14.7.1/1/66)
+18.7.1/1/40	Bosses	+Bosses: Major Woon and Brigadier Crux are Dreadloch camp bosses (AO-Universe: omni-dreadloch-camps-clan-quests, clan-dreadloch-camps-omni-quests); their stuns in the fight, like 14.5/2/7
+18.7.4/1/8	Nano-Technician	+Nano-Technician: Team Warp Time and Space: Capital City is a Nano-Technician nano (game data), as on 13.8/1/46
+18.7.4/1/15	Bosses	+Bosses: Abmouth Supremus is a Condemned Subway boss (AO-Universe: low-level-encounter_condemned-subway); his behaviour in the fight, like 14.5/2/7
+18.7.4/1/24	Agent; Perks	-Weapons: a perk action's skill check; weapon perks are Perks, not Weapons (owner's ruling in PERKS.md)
+18.7.4/1/50	Keeper; Martial Artist; Shade; Weapon specials; Game mechanics	+Game mechanics: a special attack's recycle rule, like 11.1/1/41 and 15.0.1/1/11
+18.8.3/1/16	Armor; Bosses	+Bosses: Collector raid chest loot, under 'Adjustments made to Collector Chests', as 18.7.1/1/46 and 14.5/2/9
+18.8.3/1/17	Armor; Bosses	+Bosses: Collector raid chest loot, under 'Adjustments made to Collector Chests', as 18.7.1/1/46 and 14.5/2/9
+18.8.3/1/18	Armor; Bosses; Tradeskills	+Bosses: Collector raid chest loot, under 'Adjustments made to Collector Chests', as 18.7.1/1/46 and 14.5/2/9
+18.8.3/1/20	Omni; Clan; Game mechanics	-Clan: Redeemed is a Shadowlands faction, not a side (15.2/1/29); -Omni: Unredeemed is not a side (15.2/1/29); +Game mechanics: mobs healing their attack targets, like 15.0.7/1/14
+18.8.6/1/7	Bosses	+Bosses: new raid dungeon added, like 14.6/1/61 and 14.7.8/1/2
+18.8.6/1/8	Bosses	+Bosses: how the new raid dungeon is entered, like 14.6/1/61 and 15.0.1/1/50
+18.8.6/1/9	Bosses	+Bosses: lead line of the raid's access requirements, like 15.0.1/1/50
+18.8.6/1/12		-Bosses: bare list fragment; the tag goes on the list's lead line 18.8.6/1/9 (as 14.7.5/1/10-11 under 14.7.5/1/9)
+18.8.7/1/8	Bosses	+Bosses: Pyramid of Home raid encounter mechanic (fireballs of the boss fights; AO-Universe: pyramid-of-home), like 14.2.1/1/115
+18.8.7/1/9	Bosses	+Bosses: The Maiden is a Pyramid of Home boss (AO-Universe: pyramid-of-home); her fight, like 14.2.1/1/115
+18.8.7/1/10	Bosses	+Bosses: the rifts of the Pyramid of Home final boss fight (AO-Universe: pyramid-of-home, Phobettor), like 14.2.1/1/115
+18.8.7/1/11	Bosses	+Bosses: the Pyramid of Home final encounter's player limit (access), like 15.0.1/1/50
+18.8.8/1/5	Weapons; Bosses	+Bosses: new drop from the Pyramid of Home bosses (heading; AO-Universe: pyramid-of-home), like 14.6/1/55
+18.8.8/1/7	Bosses	+Bosses: The Maiden is a Pyramid of Home boss (AO-Universe: pyramid-of-home); her fight, like 14.2.1/1/115
+18.8.15/1/2	PvP	+PvP: lead line of the Notum Wars 25% gas list (land control gas rule), as 14.7.5/1/9 carries the tag for its list
+18.8.15/1/3		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/4		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/5		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/6		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/7		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/8		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/9		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/10		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/11		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/12		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/13		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/14		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/15		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/16		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/17		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/18	PvP	+PvP: lead line of the Notum Wars 25% gas list (land control gas rule), as 14.7.5/1/9 carries the tag for its list
+18.8.15/1/19		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/20		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/21		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/22		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/23		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/24		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/25		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/26		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/27		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/28		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/29		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/30		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/31		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/32	PvP	+PvP: lead line of the list of zones keeping the old tower rules, as 14.7.5/1/9 carries the tag for its list
+18.8.15/1/33		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/34		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/35		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/36		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/37		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/38		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/39	PvP	+PvP: new tower types made available, lead line of its list, like 14.7.5/1/9
+18.8.15/1/40		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/41		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/42		-PvP: bare list fragment; the tag goes on the list's lead line (like 14.7.5/1/10-11)
+18.8.15/1/67	Engineer; Bosses; Game mechanics	+Bosses: warping into a raid encounter (DB3) disabled, like 15.2/1/43; +Game mechanics: teleport rule, like 15.2/1/43
+18.8.19/1/5		-Game mechanics: only says a stacking issue with certain items was fixed (like 12.6/1/52, 14.7.4/1/6)
+18.8.22/1/3	Clan	+Clan: a change in Tir, like 14.7.8/1/3 and 14.5/1/23
+18.8.38/1/2	Omni; Clan	-Weapons: ammo in shops and its price, not weapons (like 14.2.1/1/70)
+18.8.52/1/5	Bosses	+Bosses: Pyramid of Home raid encounter mechanic (under the Pyramid of Home heading), like 14.2.1/1/115

@@ -645,6 +645,7 @@ for fam, lab in TOPICS:
     k = _slug(lab); LABEL[k] = lab; GROUP['Topics'].append(k)
     for r in _tag_rows(f'{fam}.tsv'):
         v, sl = r['id'].split('/', 1); TAGS[v].setdefault(sl, set()).add(k)
+GROUP['Topics'].sort(key=lambda k: LABEL[k].lower())      # in the Filter panel by name (owner, 7 Dec 2026), after the three switches below
 _shown_set = set(shown)
 # each tag's number in the Filter panel: counted below from the lines the pages show (shown_tags), the ones the filter
 # itself goes by (data/tags.json)

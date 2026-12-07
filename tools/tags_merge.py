@@ -179,22 +179,39 @@ TOPIC_FAM = {'Weapons': 'weapons', 'Weapon specials': 'specials', 'Armor': 'armo
 BREEDS, SIDES = ['Atrox', 'Nanomage', 'Opifex', 'Solitus'], ['Omni', 'Clan', 'Neutral']
 PROFS = ['Adventurer', 'Agent', 'Bureaucrat', 'Doctor', 'Enforcer', 'Engineer', 'Fixer', 'Keeper', 'Martial Artist',
          'Meta-Physicist', 'Nano-Technician', 'Shade', 'Soldier', 'Trader']
+def _tagset(f, r):
+    ts = [t.strip() for t in (r.get('tags') or '').split(';') if t.strip()]
+    _unknown = [t for t in ts if t not in TOPIC_FAM and t not in BREEDS + SIDES + PROFS]
+    if _unknown: sys.exit(f'tags_merge.py: {os.path.basename(f)}, {r["id"]}: not a tag: {", ".join(_unknown)}')
+    return ts
 CHECKED = {}
 for f in sorted(glob.glob(os.path.join(T, 'results', 'checked_*.tsv'))):
     for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
-        ts = [t.strip() for t in (r.get('tags') or '').split(';') if t.strip()]
-        _unknown = [t for t in ts if t not in TOPIC_FAM and t not in BREEDS + SIDES + PROFS]
-        if _unknown: sys.exit(f'tags_merge.py: {os.path.basename(f)}, {r["id"]}: not a tag: {", ".join(_unknown)}')
-        if r['id'] in lines: CHECKED[r['id']] = ts
+        if r['id'] in lines: CHECKED[r['id']] = _tagset(f, r)
 OWNER = 'owner: tag check'
-def _set(d, i, ps, kind=''):
+def _set(d, i, ps, kind='', why=OWNER):
     """line i has exactly ps in this family; a reading that already said so keeps its reason"""
     if not ps: d.pop(i, None)
-    elif i not in d or set(d[i]['ps']) != set(ps): d[i] = dict(ps=ps, conf='sure', kind=kind, reason=OWNER)
+    elif i not in d or set(d[i]['ps']) != set(ps): d[i] = dict(ps=ps, conf='sure', kind=kind, reason=why)
     else: d[i]['conf'] = 'sure'
+# The re-reading after the owner's check (results/reread_*.tsv: id, tags, reason; 7 Dec 2026): the lines after 15.4,
+# which he did not read, read again by what his check showed each tag to mean (review/retag/GUIDE.md and
+# OWNER_EXAMPLES.md), each change checked by a second reader. A row gives a line's whole set of tags. Read after every
+# other reading and before the owner's own lines, which nothing changes. The headings rule skips a re-read line: where a
+# list's items are bare names (18.8.15's tower fields under "25% at 14:00 GMT"), the tag sits on the lead line, as the
+# owner left it in 14.7.5, and that lead line reads as a heading.
+REREAD = {}
+for f in sorted(glob.glob(os.path.join(T, 'results', 'reread_*.tsv'))):
+    for r in csv.DictReader(open(f, encoding='utf-8'), delimiter='\t'):
+        if r['id'] in lines: REREAD[r['id']] = (_tagset(f, r), "second look after the owner's tag check: " + (r.get('reason') or '').strip())
+for i, (ts, why) in REREAD.items():
+    for lab, fam in TOPIC_FAM.items(): _set(other[fam], i, [lab] if lab in ts else [], why=why)
+    _set(other['breeds'], i, [t for t in ts if t in BREEDS], why=why); _set(other['side'], i, [t for t in ts if t in SIDES], why=why)
+    _set(tags, i, [t for t in ts if t in PROFS], why=why)
+n["re-read after the owner's check"] = len(REREAD)
 n['bare headings untagged'] = 0
 for fam in other:
-    for i in [i for i in other[fam] if i not in CHECKED and (bare_heading(lines[i]['text']) or bullet_heading(i))]: del other[fam][i]; n['bare headings untagged'] += 1
+    for i in [i for i in other[fam] if i not in CHECKED and i not in REREAD and (bare_heading(lines[i]['text']) or bullet_heading(i))]: del other[fam][i]; n['bare headings untagged'] += 1
 for i, ts in CHECKED.items():
     for lab, fam in TOPIC_FAM.items(): _set(other[fam], i, [lab] if lab in ts else [])
     _set(other['breeds'], i, [t for t in ts if t in BREEDS]); _set(other['side'], i, [t for t in ts if t in SIDES])
@@ -212,7 +229,7 @@ for r in csv.DictReader(open(_on, encoding='utf-8'), delimiter='\t') if os.path.
     for i, l in lines.items():
         if i in CHECKED or not rx.search(l['text']): continue
         if ps: add(i, ps, f'{r["name"]} (owner: {", ".join(ps)})'); n['owner names'] += 1
-for i in [i for i in tags if i not in CHECKED and tags[i]['ps'] and (bare_heading(lines[i]['text']) or bullet_heading(i))]: tags[i]['ps'] = []; n['bare headings untagged'] += 1
+for i in [i for i in tags if i not in CHECKED and i not in REREAD and tags[i]['ps'] and (bare_heading(lines[i]['text']) or bullet_heading(i))]: tags[i]['ps'] = []; n['bare headings untagged'] += 1
 for i, ts in CHECKED.items(): _set(tags, i, [t for t in ts if t in PROFS])
 with open(os.path.join(T, 'professions.tsv'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('id\tprofessions\tconfidence\treason\n')
