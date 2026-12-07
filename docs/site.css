@@ -78,8 +78,6 @@ h1.lede { font: 400 1.05rem/1.5 var(--body); }
 .countrow:has(> .count:empty):has(> .fnav[hidden]) { display: none; }
 .fnav { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; font-size: 0.85rem; }
 .fnav[hidden] { display: none; }
-.fpos { color: var(--muted); font-family: var(--mono); font-size: 0.8rem; min-width: 10ch; }
-.fpos:empty { min-width: 0; }
 .fnav label { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); cursor: pointer; }
 .fnav input { margin: 0; accent-color: var(--amber); }
 

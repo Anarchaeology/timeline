@@ -814,7 +814,6 @@ index = (head('Timeline - Anarchaeology', 0) + '<body class="landing">'
          '<span aria-hidden="true">↓</span><kbd aria-hidden="true">j</kbd></button>'
          '<button type="button" class="fstep" data-d="-1" aria-label="Previous matching line" aria-keyshortcuts="k">'
          '<span aria-hidden="true">↑</span><kbd aria-hidden="true">k</kbd></button>'
-         '<span id="fpos" class="fpos" aria-live="polite"></span>'
          '<label><input type="checkbox" id="fonly"> Matching lines only</label></span></div></section>'
          f'<ol class="timeline" id="timeline">{"".join(rows)}</ol></main>'
          + foot() +      # (the two pages on where it all comes from: owner, 1 Dec 2026, unobtrusive; the forum: 2 Dec)

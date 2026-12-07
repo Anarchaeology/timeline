@@ -242,20 +242,21 @@
     // a year's heading shows when anything under it does (2000 has only the beta's events)
     for (const li of rows) if (li.classList.contains('year')) li.hidden = !yearHas[li.dataset.year];
     findStops(index ? ts : [], lt, m);
-    const evText = `${evShown} event${evShown === 1 ? '' : 's'}`, lines = stops.filter(s => !s.ev).length;
-    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const evText = `${evShown} event${evShown === 1 ? '' : 's'}`;
+    countLines = null;
     if ((failed === 'search' && (ts.length || lt.length) && !index) || (failed === 'tags' && lt.length && !tags))
       count.innerHTML = `Couldn't load the ${failed === 'tags' ? 'tags' : ts.length ? 'notes to search' : 'notes'}. <button type="button" class="retry">Try again</button>`;
     // nothing searched or filtered: no count (owner, 6 Dec 2026: "357 versions" said nothing there)
     else if (!ts.length && !want.length && !ers.length) count.textContent = '';
+    // matching lines, the unit of the steps: how much there is to read, which is what the number is for (owner, 7 Dec
+    // 2026: "across 109 patches" told a reader nothing they needed). An event a search found is one of them, a matching
+    // line of its own (owner, 7 Dec 2026: a fine approximation); events the Events switch shows, not matched, are listed
+    // after. Written by showStepper, which puts the line stepped to in front ("12 of 372 matching lines")
+    else if (stops.length) countLines = { n: stops.length, after: evOn && !ts.length ? ` · ${evText}` : '' };
+    // only an era, or a switch, or the tags while the notes file is still on its way: the patches shown (readers say patches)
     else if (!(ts.length && !index) && !(lt.length && !tags))
       count.textContent = evOn && !lt.length && !pvOn && !nnOn ? evText
-        // matching lines, the unit of the steps: how much there is to read, which is what the number is for (owner, 7 Dec
-        // 2026: "across 109 patches" told a reader nothing they needed); only an era, or a switch, or the tags while the
-        // notes file is still on its way: the patches shown (readers say patches)
-        : (lines ? plural(lines, 'matching line', 'matching lines')
-          : shown === total ? `${total} patches` : `${shown} of ${total} patches`)
-          + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');      // the events a search finds count too
+        : (shown === total ? `${total} patches` : `${shown} of ${total} patches`) + (evOn || (ts.length && evShown) ? ` · ${evText}` : '');
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
     showStepper();
     syncUrl();
@@ -295,11 +296,15 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick.open) { pick.open = false; pick.querySelector('summary').focus(); } });
 
   // --- the steps through every matching line on the timeline, beside the count (plans/reading.md, phase 3) ---
-  const fnav = $('#fnav'), fpos = $('#fpos'), fonly = $('#fonly');
+  const fnav = $('#fnav'), fonly = $('#fonly');
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  // the count line while there are lines to step through, the one stepped to in front of the total: "12 of 372 matching
+  // lines", one place for both numbers (owner, 7 Dec 2026: the "12 of 372" beside the steps said the total twice)
+  let countLines = null;
   function showStepper() {
     if (!fnav) return;
     fnav.hidden = !stops.length;
-    fpos.textContent = at >= 0 ? `${at + 1} of ${stops.length}` : '';
+    if (countLines) count.textContent = (at >= 0 ? `${at + 1} of ` : '') + plural(countLines.n, 'matching line', 'matching lines') + countLines.after;
     fonly.checked = onlyHits;
   }
   const stopEl = s => s.ev ? s.li : s.li.querySelector(`.notes [data-l="${CSS.escape(s.id)}"]`);

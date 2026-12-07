@@ -99,13 +99,15 @@ further requests.
 
 ## Phase 3 — the timeline-wide stepper (PR #25, in review)
 
-- The count line reads "372 matching lines" (Game mechanics), with "↓ j" and "↑ k" (the next first: the first thing a
-  reader does is go down; owner, 7 Dec 2026), "12 of 372" once a step is taken, and "Matching lines only" beside it; on
-  a phone the steps wrap under the count. The bar inside each opened patch is gone. No "across N patches" (owner, 7
-  Dec 2026, revising settled 3: the number is there to say how much there is to read; the patches holding it told a
-  reader nothing they needed). With only an era or a switch picked (no lines to match), the count stays "23 of 357
-  patches" and there are no steps. The stepper's total ("12 of 121") counts the events a search found too, which the
-  count line lists apart ("119 matching lines · 2 events").
+- The count line reads "372 matching lines" (Game mechanics), and "12 of 372 matching lines" once a step is taken: one
+  place for both numbers (owner, 7 Dec 2026; no position beside the buttons). Beside it, "↓ j" and "↑ k" (the next
+  first: the first thing a reader does is go down; owner, 7 Dec 2026) and "Matching lines only"; on a phone the steps
+  wrap under the count. The bar inside each opened patch is gone. No "across N patches" (owner, 7 Dec 2026, revising
+  settled 3: the number is there to say how much there is to read; the patches holding it told a reader nothing they
+  needed). An event a search found counts as a matching line of its own (owner, 7 Dec 2026: a fine approximation):
+  "shadowlands" reads "121 matching lines" (119 lines of notes, 2 events). Events the Events switch shows, not matched,
+  are listed after ("255 matching lines · 152 events"). With only an era or a switch picked (no lines to match), the
+  count stays "23 of 357 patches" and there are no steps.
 - **How several tags combine** is said where it is chosen, in the Filter panel: "Show a line if it has: ○ any of the
   chosen tags ○ all of the chosen tags" (owner, 7 Dec 2026). The grey note under the chips ("lines match all of these")
   is gone.
