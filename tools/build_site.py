@@ -181,11 +181,12 @@ PROF_LEAD = "Each profession's forum thread on the changes:"     # (also the eve
 _el = os.path.join(out, 'data', 'event_links.json')
 EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
 def prof_threads(v):
-    """the threads by profession of an event that version v's page lists: {profession: [title, link, posts]}, or {}"""
-    for e in events:
+    """the threads by profession of an event that version v's page lists (as EV_AFTER places it, not its page column:
+    code review, 8 Dec 2026): [[title, link, posts, profession], ...], or []"""
+    for e in EV_AFTER.get(v, []):
         ls = EVENT_LINKS.get(e['marker'], [])
-        if e['page'].strip() == v and ls and all(x[3] in PROF for x in ls): return {x[3]: x for x in ls}
-    return {}
+        if ls and all(x[3] in PROF for x in ls): return ls
+    return []
 def forum_html(v):
     ts = sorted(FORUM.get(v, []), key=lambda x: (x[3], -x[2]))        # oldest first (owner, 2 Dec 2026), as the letters
     # with the day it was started (owner, 2 Dec 2026): some are far from the patch, and a reader after the talk of the time
@@ -193,17 +194,18 @@ def forum_html(v):
     li = lambda x, pre='': (f'<li>{pre}<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">' + (f'{esc(nice(x[3]))} · ' if x[3] else '')
                             + f'{x[2]} post{"" if str(x[2]) == "1" else "s"}</span></li>')
     # the rebalance's page lists each profession's thread first, every profession, the ones with no thread too (owner,
-    # 8 Dec 2026), as the event's note does; the other threads follow, folded
+    # 8 Dec 2026), as the event's note does (every thread of a profession with two); the other threads follow, folded
     profs, lead = prof_threads(v), ''
     if profs:
         when = {x[1]: x[3] for vv in FORUM.values() for x in vv}       # the day each was started, from any version's list
-        def one(p_):
-            x = profs.get(p_)
-            if not x: return f'<li class="none"><span class="why">{esc(p_)}: not found</span></li>'
-            u = x[1] if re.match(r'(?:[a-z]+:|/)', x[1]) else '../' + x[1]
-            return li([x[0], u, x[2], when.get(u, '')], f'<span class="why">{esc(p_)}:</span> ')
-        lead = f'<p class="why">{esc(PROF_LEAD)}</p><ul>' + ''.join(one(p_) for p_ in sorted(PROF)) + '</ul>'
-        mine = {(x[1] if re.match(r'(?:[a-z]+:|/)', x[1]) else '../' + x[1]) for x in profs.values()}
+        up = lambda u: u if re.match(r'(?:[a-z]+:|/)', u) else '../' + u
+        def one(x):
+            if not when.get(up(x[1])): sys.exit(f"build_site.py: {v}: the {x[3]} thread {x[1]} is on no version's list, so it has no start date")
+            return li([x[0], up(x[1]), x[2], when[up(x[1])]], f'<span class="why">{esc(x[3])}:</span> ')
+        rows_ = [r_ for p_ in sorted(PROF) for r_ in ([one(x) for x in profs if x[3] == p_]
+                 or [f'<li class="none"><span class="why">{esc(p_)}: not found</span></li>'])]
+        lead = f'<p class="why">{esc(PROF_LEAD)}</p><ul>' + ''.join(rows_) + '</ul>'
+        mine = {up(x[1]) for x in profs}
         ts = [x for x in ts if x[1] not in mine]
     if not ts and not lead: return ''
     shown = 0 if lead else FORUM_SHOWN
