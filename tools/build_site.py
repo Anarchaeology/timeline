@@ -131,10 +131,7 @@ def preview(title, desc=TAGLINE, name=None):
             f'<meta property="og:site_name" content="{esc(site)}"><meta property="og:title" content="{esc(name)}">'
             f'<meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
             f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="{CARD_COLOR}">')
-# The card's stripe, on every page of the section: the bright edge of the lower flame in the site's icon (owner, 8 Dec
-# 2026: the site's --amber, tried first, looked too light beside the icon's rusted orange). A phone's browser may tint
-# its address bar with it too, which the owner was fine with
-CARD_COLOR = '#c46a2c'
+from forum_skin import CARD_COLOR       # the card's stripe, the same on the forum's pages (forum_skin.py says why)
 def head(title, depth, extra='', desc=TAGLINE, name=None):
     up = '../' * depth
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'

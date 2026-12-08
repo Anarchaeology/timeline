@@ -46,13 +46,18 @@ def has_avatar(site, f):
     return bool(f) and os.path.exists(os.path.join(site, 'forum', 'avatars', f.lower()))
 
 TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
+# The card's stripe (theme-color), on every page of the section, the timeline's (build_site.py reads it from here) and the
+# forum's: the bright edge of the lower flame in the site's icon (owner, 8 Dec 2026: the site's --amber, tried first,
+# looked too light beside the icon's rusted orange). A phone's browser may tint its address bar with it too, which the
+# owner was fine with
+CARD_COLOR = '#c46a2c'
 def preview(title, site='Anarchaeology / Timeline forum', desc=TAGLINE):
     """What a shared link shows (owner, 2 Dec 2026), as the timeline's own pages (build_site.py): the small line names
     where in the site it is, the title the page, the description what it is (owner, 3 Dec 2026: a thread's facts)."""
     return (f'<meta name="description" content="{esc(desc)}"><meta property="og:type" content="website">'
             f'<meta property="og:site_name" content="{esc(site)}"><meta property="og:title" content="{esc(title)}">'
             f'<meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
-            '<meta name="twitter:card" content="summary">')
+            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="{CARD_COLOR}">')
 # a post can run no script and load nothing from elsewhere, whatever it held (code review): every page tells the
 # browser what it may load. Scripts: none, a thread's page this site's own (mark.js, which marks what a search found;
 # owner, 2 Dec 2026), the search page Pagefind's. Pictures, styles and the rest from this site only (the main site's
