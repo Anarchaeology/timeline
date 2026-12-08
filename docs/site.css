@@ -231,8 +231,11 @@ mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inh
 .funcom > :first-child { margin-top: 0.45rem; }
 .funcom::after { content: ""; display: block; clear: both; }
 .notes > .none { color: var(--muted); margin: 0.3rem 0; }
-.notes > .src { margin: -0.1rem 0 0.6rem; }
-.notes > .src + .dateline { margin-top: -0.45rem; }     /* the Date line under the Source line, one block with it */
+/* the Source and Date lines, folded under the notes (owner, 8 Dec 2026): a small grey "Source" that opens them, without
+   the rule at the left the other folds in the notes have, since it isn't part of the notes */
+.notes details.src { margin: 0.15rem 0 0.6rem; border-left: 0; padding-left: 0; }
+.notes details.src > summary { width: fit-content; }
+.notes details.src > p { margin: 0.15rem 0 0; }
 .notes h2.later { color: var(--muted); font-size: 1rem; margin: 1rem 0 0.1rem; }
 .notes > ul { color: var(--muted); }
 .notes h2 { font-size: 1.1rem; margin: 0.7rem 0 0.25rem; }

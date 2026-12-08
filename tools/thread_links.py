@@ -516,7 +516,9 @@ for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='
         for i in range(1, n + 1):
             open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
                 capsule(t, [v for v in vs if v in version_pages], key, i, n, total))
-        u, posts = f'../t/{key}.html', max(total, len(t['posts']))
+        # a list counts the posts saved, the ones a reader can open (owner, 8 Dec 2026: the number we have); the page
+        # itself still says how many the forum had ("Only the first 20 of its 586 posts were saved.")
+        u, posts = f'../t/{key}.html', len(t['posts'])
         counts['hosted as capsules'] += 1
     # the sort's titles were read the lossy way (23 have U+FFFD); the page's own title, read right, replaces those
     # (a copied thread's is the archive's: the sort's lost some quote marks and two other characters)
@@ -538,7 +540,7 @@ for r in csv.DictReader(open(_rc, encoding='utf-8'), delimiter='\t') if os.path.
             open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
                 capsule(t, ['18.7'] if '18.7' in version_pages else [], key, i, n, total))
         counts['hosted as capsules'] += 1
-    links['18.7'].append([t['title'] or r['title_if_unsaved'], f'../t/{key}.html', max(total, len(t['posts'])), t['posts'][0]['d'][:10]])
+    links['18.7'].append([t['title'] or r['title_if_unsaved'], f'../t/{key}.html', len(t['posts']), t['posts'][0]['d'][:10]])
     counts['rebalance threads on 18.7'] += 1
 for v in links: links[v].sort(key=lambda x: -x[2])
 os.makedirs(os.path.join(site, 'data'), exist_ok=True)
@@ -609,7 +611,7 @@ for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.t
             for i in range(1, n + 1):
                 open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
                     capsule(t, vs, key, i, n, total))
-        u, posts = f't/{key}.html', max(total, len(t['posts']))
+        u, posts = f't/{key}.html', len(t['posts'])          # the posts saved, as the version lists
     ev[r['event']].append([r['title'], u, posts, label])
     if vs and _thread_id(u) not in {_thread_id(x[1]) for x in links.get(pg, [])}:
         links.setdefault(pg, []).append([r['title'], ('../' + u) if u.startswith('t/') else u, posts, r['started'].lstrip('~')[:10]])

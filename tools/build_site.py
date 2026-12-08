@@ -174,17 +174,45 @@ for _v, _r in P.LINES.items():
         _have = {x[1] for x in FORUM.get(_to, [])}
         FORUM[_to] = sorted(FORUM.get(_to, []) + [x for x in FORUM[_v] if x[1] not in _have], key=lambda x: -x[2])
 FORUM_SHOWN = 8
+PROF_LEAD = "Each profession's forum thread on the changes:"     # (also the events page's note)
+# An event's threads (thread_links.py: data/event_links.json): the Timeline forum's bar places those threads on the event,
+# so its note names them (checked below); a list by profession (the 18.7 rebalance) is shown under its note, and first in
+# its version's list of threads.
+_el = os.path.join(out, 'data', 'event_links.json')
+EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
+def prof_threads(v):
+    """the threads by profession of an event that version v's page lists (as EV_AFTER places it, not its page column:
+    code review, 8 Dec 2026): [[title, link, posts, profession], ...], or []"""
+    for e in EV_AFTER.get(v, []):
+        ls = EVENT_LINKS.get(e['marker'], [])
+        if ls and all(x[3] in PROF for x in ls): return ls
+    return []
 def forum_html(v):
     ts = sorted(FORUM.get(v, []), key=lambda x: (x[3], -x[2]))        # oldest first (owner, 2 Dec 2026), as the letters
-    if not ts: return ''
     # with the day it was started (owner, 2 Dec 2026): some are far from the patch, and a reader after the talk of the time
     # can tell, as in the letters' list
-    li = lambda x: (f'<li><a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">' + (f'{esc(nice(x[3]))} · ' if x[3] else '')
-                    + f'{x[2]} post{"" if x[2] == 1 else "s"}</span></li>')
-    items = ''.join(li(x) for x in ts[:FORUM_SHOWN])
-    more = (f'<details><summary class="why">{len(ts) - FORUM_SHOWN} more threads</summary><ul>'
-            + ''.join(li(x) for x in ts[FORUM_SHOWN:]) + '</ul></details>') if len(ts) > FORUM_SHOWN else ''
-    return f'<section class="forum-links"><h2>On the forum</h2><ul>{items}</ul>{more}</section>'
+    li = lambda x, pre='': (f'<li>{pre}<a href="{esc(x[1])}">{esc(x[0])}</a> <span class="why">' + (f'{esc(nice(x[3]))} · ' if x[3] else '')
+                            + f'{x[2]} post{"" if str(x[2]) == "1" else "s"}</span></li>')
+    # the rebalance's page lists each profession's thread first, every profession, the ones with no thread too (owner,
+    # 8 Dec 2026), as the event's note does (every thread of a profession with two); the other threads follow, folded
+    profs, lead = prof_threads(v), ''
+    if profs:
+        when = {x[1]: x[3] for vv in FORUM.values() for x in vv}       # the day each was started, from any version's list
+        up = lambda u: u if re.match(r'(?:[a-z]+:|/)', u) else '../' + u
+        def one(x):
+            if not when.get(up(x[1])): sys.exit(f"build_site.py: {v}: the {x[3]} thread {x[1]} is on no version's list, so it has no start date")
+            return li([x[0], up(x[1]), x[2], when[up(x[1])]], f'<span class="why">{esc(x[3])}:</span> ')
+        rows_ = [r_ for p_ in sorted(PROF) for r_ in ([one(x) for x in profs if x[3] == p_]
+                 or [f'<li class="none"><span class="why">{esc(p_)}: not found</span></li>'])]
+        lead = f'<p class="why">{esc(PROF_LEAD)}</p><ul>' + ''.join(rows_) + '</ul>'
+        mine = {up(x[1]) for x in profs}
+        ts = [x for x in ts if x[1] not in mine]
+    if not ts and not lead: return ''
+    shown = 0 if lead else FORUM_SHOWN
+    items = f'<ul>{"".join(li(x) for x in ts[:shown])}</ul>' if ts[:shown] else ''
+    more = (f'<details><summary class="why">{len(ts) - shown} more thread{"" if len(ts) - shown == 1 else "s"}</summary><ul>'
+            + ''.join(li(x) for x in ts[shown:]) + '</ul></details>') if len(ts) > shown else ''
+    return f'<section class="forum-links"><h2>On the forum</h2>{lead}{items}{more}</section>'
 
 # How the version's date is known, in a grey line of its own under the notes' Source line, or at the foot of the notes
 # where there is none: the header shows the date alone, as the timeline does (owner, 6 Dec 2026: the explanation beside it
@@ -203,19 +231,36 @@ def date_line(v):
 def notes_html(v):
     body = P.version_body(v)
     if body and body[0].startswith('<p class="date">'): body = body[1:]          # the date goes in the bar above
-    if not P.J[v]['date']: return '\n'.join(body)
-    # the Date line right under the Source line of the version's own notes (the first: a later update, a client build or
-    # a folded copy has its own after it); with none, after the version's own line, before any later updates
-    plain = lambda x: re.sub(r'<[^>]+>', '', html.unescape(x))
-    day = re.compile(r'(?<!\d)' + re.escape(nice(P.J[v]['date'])) + r'(?!\d)')     # not "1 June" inside "21 June"
-    later = next((i for i, x in enumerate(body) if x.startswith('<h2 class="later">')), len(body))
-    src = next((i for i, x in enumerate(body[:later]) if x.startswith('<p class="src">')), None)
-    if src is not None:
-        at, said = src + 1, re.search(r'posted ' + day.pattern, plain(body[src]))    # "posted 12 June 2007": that day
-    else:
-        at, said = later, not own_notes(v) and day.search(plain(' '.join(body[:later])))   # "on 4 September 2003 ..."
-    if not said: body = body[:at] + [f'<p class="src dateline">{esc(date_line(v))}</p>'] + body[at:]
-    return '\n'.join(body)
+    if P.J[v]['date']:
+        # the Date line right under the Source line of the version's own notes (the first: a later update, a client build
+        # or a folded copy has its own after it); with none, after the version's own line, before any later updates
+        plain = lambda x: re.sub(r'<[^>]+>', '', html.unescape(x))
+        day = re.compile(r'(?<!\d)' + re.escape(nice(P.J[v]['date'])) + r'(?!\d)')     # not "1 June" inside "21 June"
+        later = next((i for i, x in enumerate(body) if x.startswith('<h2 class="later">')), len(body))
+        src = next((i for i, x in enumerate(body[:later]) if x.startswith('<p class="src">')), None)
+        if src is not None:
+            at, said = src + 1, re.search(r'posted ' + day.pattern, plain(body[src]))    # "posted 12 June 2007": that day
+        else:
+            at, said = later, not own_notes(v) and day.search(plain(' '.join(body[:later])))   # "on 4 September 2003 ..."
+        if not said: body = body[:at] + [f'<p class="src dateline">{esc(date_line(v))}</p>'] + body[at:]
+    return '\n'.join(src_folds(v, body))
+# The Source line and the Date line under it start folded (owner, 8 Dec 2026: on a phone they took room under the notes,
+# and most readers don't need them), one fold for each run of them, named for what it holds. The fold carries the class
+# "src" too, so the timeline's copy of the notes still leaves the whole of it out (_without, below).
+def src_folds(v, body):
+    out_, run = [], []
+    def close():
+        if not run: return
+        has = {'dateline' in x[:30] for x in run}
+        name = 'Source and date' if has == {True, False} else 'Date' if True in has else 'Source'
+        out_.append(f'<details class="src"><summary>{name}</summary>' + ''.join(run) + '</details>'); run.clear()
+    for x in body:
+        if x.startswith('<p class="src'):
+            if not x.endswith('</p>') or x.count('<p') != 1: sys.exit(f'build_site.py: {v}: a Source line that is not one paragraph')
+            run.append(x)
+        else: close(); out_.append(x)
+    close()
+    return out_
 
 # A version without notes of its own is marked before its line, so it isn't taken for notes: "No notes" (a version that
 # came out, with the archive's line about it), "Not released" (a number never live: 13.3, or 14.2, whose release was 14.2.1)
@@ -375,10 +420,7 @@ for v in reversed(shown):
     y = P.J[v]['date'][:4]
     if firm(v): nxt = y
     YEAR[v] = min(y, nxt) if (y and nxt) else (y or nxt or '')
-# An event's threads (thread_links.py: data/event_links.json): the Timeline forum's bar places those threads on the event,
-# so its note names them (checked below); a list by profession (the 18.7 rebalance) is shown under its note.
-_el = os.path.join(out, 'data', 'event_links.json')
-EVENT_LINKS = json.load(open(_el, encoding='utf-8')) if os.path.exists(_el) else {}
+# (EVENT_LINKS, an event's threads, is read above with the version pages' lists of threads)
 for _k in EVENT_LINKS:
     if not any(e['marker'] == _k for e in events): print('event threads for an unknown event:', _k)
 # the icons at a row's end: a page of ours (a version's page, an event's note), and the row's own link
@@ -540,7 +582,6 @@ def prof_list(e):
     rows_ = [r_ for _, r_ in sorted([(x[3], item(x)) for x in ls] + [(p_, f'<li class="none"><span class="why">{p_}: not found</span></li>')
                                      for p_ in PROF if p_ not in {x[3] for x in ls}], key=lambda t: t[0])]
     return f'<p>{esc(PROF_LEAD)}</p><ul class="ev-links">{"".join(rows_)}</ul>'
-PROF_LEAD = "Each profession's forum thread on the changes:"
 def prof_plain(e):
     """prof_list in words, for events.csv: " Each profession's ...: Adventurer: title (address); ...; Enforcer: not found." """
     ls = {x[3]: x for x in EVENT_LINKS.get(e['marker'], [])}
