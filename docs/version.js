@@ -160,26 +160,31 @@
   const hint = document.createElement('div');
   hint.className = 'swipehint'; hint.setAttribute('aria-hidden', 'true'); document.body.append(hint);
   let t = null;       // the swipe under way: where it started, how far it has gone, and which way it is going
-  function settle() {
+  // the notes back in place: sliding, or at once (now) as a new touch begins, so it starts from them in place
+  function settle(now) {
     t = null; hint.classList.remove('on');
+    if (now === true) { main.style.transition = ''; main.style.transform = ''; main.style.opacity = ''; return; }
     if (!main.style.transform) return;
     main.style.transition = 'transform 0.15s ease-out, opacity 0.15s ease-out';
     main.style.transform = ''; main.style.opacity = '';
     setTimeout(() => { if (!t) main.style.transition = ''; }, 200);
   }
-  // the page, or a box the touch began in, scrolls sideways: a sideways drag there is the reader's, to see the rest
+  // the notes, or a box the touch began in, run wider than the screen: a sideways drag there is the reader's, to see
+  // the rest. (The notes' own width, not the page's: notes left shifted to the right by a swipe just let go make the
+  // page measure wider for a moment, and the next swipe was ignored; code review of #35)
   const wide = el => {
-    const d = document.documentElement;
-    if (d.scrollWidth > d.clientWidth + 1) return true;
+    if (main.scrollWidth > main.clientWidth + 1) return true;
     for (; el && el !== document.body; el = el.parentElement)
       if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
     return false;
   };
-  // where letting go would go now, or nothing: the one test both for the label and for going (however slowly)
+  // where letting go would go now, or nothing: the one test both for the label and for going (however slowly). Text
+  // selected during the swipe stops it too: a long press can select a word and drag on in the same touch, which
+  // started with nothing selected (code review of #35)
   const target = s => { const a = s.dx < 0 ? to.next : to.prev;
-    return a && s.axis === 'x' && Math.abs(s.dx) >= far() && Math.abs(s.dx) > 2 * Math.abs(s.dy) ? a : null; };
+    return a && s.axis === 'x' && Math.abs(s.dx) >= far() && Math.abs(s.dx) > 2 * Math.abs(s.dy) && !String(getSelection() || '') ? a : null; };
   addEventListener('touchstart', e => {
-    settle();
+    settle(true);
     if (e.touches.length !== 1) return;
     const p = e.touches[0];
     if (p.clientX < EDGE || p.clientX > innerWidth - EDGE) return;
