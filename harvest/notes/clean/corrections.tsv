@@ -35,11 +35,11 @@ version	line	before	after	kind	decision
 12.8	1/78	which where designed	which were designed	typo	accepted
 12.8.2	1/5	Fixed a memoryleak in the client	Fixed a memory leak in the client	typo	accepted
 12.9	1/13	re-arrange it self!	re-arrange itself!	typo	accepted
-13.0	1/5	Previously you where unable	Previously you were unable	typo	accepted
-13.0	1/16	None of the team member can be	None of the team members can be	typo	accepted
-13.0	1/52	you get will receive	you will receive	typo	accepted
-13.0	1/67	If target is of not from the same side	If target is not from the same side	typo	accepted
-13.0	1/89	from executing n hostile nano	from executing a hostile nano	typo	accepted
+13.0	1/7	Previously you where unable	Previously you were unable	typo	accepted
+13.0	1/18	None of the team member can be	None of the team members can be	typo	accepted
+13.0	1/54	you get will receive	you will receive	typo	accepted
+13.0	1/69	If target is of not from the same side	If target is not from the same side	typo	accepted
+13.0	1/97	from executing n hostile nano	from executing a hostile nano	typo	accepted
 13.2.3	1/2	the feedback you recive	the feedback you receive	typo	accepted
 13.4	1/9	that were in accessible	that were inaccessible	typo	accepted
 13.8	1/10	after they where opened	after they were opened	typo	accepted
