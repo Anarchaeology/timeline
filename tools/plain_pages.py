@@ -257,7 +257,7 @@ DATE_FROM = {'patch file': 'the day Funcom put the patch on its download server'
              'notes posted': 'the day Funcom posted the notes',
              'in the notes': "the date in Funcom's notes",
              'listed': "the date of Funcom's news post",
-             'decided': 'worked out from several sources',
+             'decided': 'from several sources',     # (owner, 7 Dec 2026: not "worked out", which foregrounds the work)
              'saved by': 'estimate: it came out on or before this day, the date of the earliest saved copy of its notes',
              'on or before': 'estimate: it came out on or before this day',
              'first post': 'estimate: the date of the first forum thread about it',

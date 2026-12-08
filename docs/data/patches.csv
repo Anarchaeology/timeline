@@ -5,7 +5,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 11.3,live,2001-06-25,"estimate: it came out on or before this day, the date of the earliest saved copy of its notes",yes,115,,,,https://anarchaeology.github.io/timeline/v/11.3.html
 11.4,live,2001-06-25,"estimate: about this day, from a fan site's news post",no,0,,,"A beta patch shortly before launch. Its notes haven't been found. Funcom's in-game message called it ""the launch patch"": a rehearsal for the 27 June launch that wiped every character, followed by a beta event that raised everyone to level 75. (The message is quoted in a news post on the fan site the Vault.)",https://anarchaeology.github.io/timeline/v/11.4.html
 11.5,live,2001-06-26,the day a fan site reported it,no,0,,,"Funcom's download page of 3 July 2001 offers the patch to 11.5, but its notes haven't been found. A fan site reported it out on the evening of 26 June 2001 (news), the day before launch, and a screenshot put up that day shows the game's launcher at 11.5 on both the player's computer and Funcom's servers (picture). Its follow-up builds, 11.5.1 to 11.5.12, were server patches: the game's launcher showed 11.5 throughout, until the client patch to 12.1. Notes survive for some of them, from 11.5.2 to 11.5.12.",https://anarchaeology.github.io/timeline/v/11.5.html
-11.5.1,live,2001-06-30,"estimate: it came out on or before this day, since 11.5.2 came after it",no,0,,,"Its notes haven't been found. It is known from the notes of 11.5.2, headed ""Changes from 11.5.1 to 11.5.2"".",https://anarchaeology.github.io/timeline/v/11.5.1.html
+11.5.1,live,2001-06-30,"estimate: it came out on or before this day, since 11.5.2 came after it",no,0,,,"Its notes haven't been found. It appears in the notes of 11.5.2, headed ""Changes from 11.5.1 to 11.5.2"".",https://anarchaeology.github.io/timeline/v/11.5.1.html
 11.5.2,live,2001-06-30,estimate: it came out on or before this day; a fan site filed its notes among June's,yes,3,,,,https://anarchaeology.github.io/timeline/v/11.5.2.html
 11.5.3,live,2001-06-30,"estimate: it came out on or before this day, since 11.5.5 came after it",yes,3,,,,https://anarchaeology.github.io/timeline/v/11.5.3.html
 11.5.4,live,2001-06-30,"estimate: it came out on or before this day, since 11.5.5 came after it",yes,1,,,,https://anarchaeology.github.io/timeline/v/11.5.4.html
@@ -15,7 +15,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 11.5.11,live,2001-07-04,"estimate: it came out on or before this day, the date of a fan site's news post about it",yes,4,,,,https://anarchaeology.github.io/timeline/v/11.5.11.html
 11.5.12,live,2001-07-06,"estimate: it came out on or before this day, since 12.1 came after it",yes,2,,,,https://anarchaeology.github.io/timeline/v/11.5.12.html
 12.0,live,2001-07-06,"estimate: it came out on or before this day, since 12.1 came after it",no,0,,,"Funcom offered patches from 12.0 to 12.1 and to later versions, but its notes haven't been found, and on 6 July 2001 the live servers went from 11.5 straight to 12.1.",https://anarchaeology.github.io/timeline/v/12.0.html
-12.1,live,2001-07-06,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/12.1.html
+12.1,live,2001-07-06,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/12.1.html
 12.1.1,live,2001-07-09,the day a fan site posted Funcom's patch message,yes,6,,,,https://anarchaeology.github.io/timeline/v/12.1.1.html
 12.1.2,live,2001-07-12,the day of Funcom's patch message,yes,2,,,,https://anarchaeology.github.io/timeline/v/12.1.2.html
 12.1.3,live,2001-07-14,"estimate: it came out on or before this day, since 12.2 came after it",yes,2,,,,https://anarchaeology.github.io/timeline/v/12.1.3.html
@@ -29,21 +29,21 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 12.3,live,2001-07-29,the day Funcom put the patch on its download server,yes,31,yes,,,https://anarchaeology.github.io/timeline/v/12.3.html
 12.3.1,live,2001-07-31,"estimate: it came out on or before this day, since 12.3.2 came after it",yes,4,,,,https://anarchaeology.github.io/timeline/v/12.3.1.html
 12.3.2,live,2001-07-31,"the day of Funcom's update about it, as a fan site copied it",yes,2,,,,https://anarchaeology.github.io/timeline/v/12.3.2.html
-12.3.5,live,2001-08-09,"estimate: it came out on or before this day, since 12.4 came after it",no,0,,,"Its notes haven't been found. It is known from the notes of 12.4, headed ""Changes from 12.3.5 to 12.4"".",https://anarchaeology.github.io/timeline/v/12.3.5.html
+12.3.5,live,2001-08-09,"estimate: it came out on or before this day, since 12.4 came after it",no,0,,,"Its notes haven't been found. It appears in the notes of 12.4, headed ""Changes from 12.3.5 to 12.4"".",https://anarchaeology.github.io/timeline/v/12.3.5.html
 12.4,live,2001-08-09,the day a fan site posted its notes,yes,2,,,,https://anarchaeology.github.io/timeline/v/12.4.html
 12.5,live,2001-08-23,the day a fan site reported it going up,yes,58,yes,,,https://anarchaeology.github.io/timeline/v/12.5.html
 12.5.1,test build,,,no,0,,12.5,"Funcom's 12.51, a step on the way to 12.5; its notes are on this page.",https://anarchaeology.github.io/timeline/v/12.5.html
-12.5.2,live,2001-09-07,"estimate: it came out on or before this day, since 12.5.3 came after it",no,0,,,"Its notes haven't been found. It is known from the notes of 12.5.3, headed ""Changes from 12.5.2-12.5.3"".",https://anarchaeology.github.io/timeline/v/12.5.2.html
+12.5.2,live,2001-09-07,"estimate: it came out on or before this day, since 12.5.3 came after it",no,0,,,"Its notes haven't been found. It appears in the notes of 12.5.3, headed ""Changes from 12.5.2-12.5.3"".",https://anarchaeology.github.io/timeline/v/12.5.2.html
 12.5.3,live,2001-09-07,the day a fan site reported it,yes,3,yes,,,https://anarchaeology.github.io/timeline/v/12.5.3.html
-12.5.4,live,2001-09-13,"estimate: it came out on or before this day, since 12.5.5 came after it",no,0,,,"Its notes haven't been found. It is known from the notes of 12.5.5, headed ""Changes from 12.5.4-12.5.5"".",https://anarchaeology.github.io/timeline/v/12.5.4.html
+12.5.4,live,2001-09-13,"estimate: it came out on or before this day, since 12.5.5 came after it",no,0,,,"Its notes haven't been found. It appears in the notes of 12.5.5, headed ""Changes from 12.5.4-12.5.5"".",https://anarchaeology.github.io/timeline/v/12.5.4.html
 12.5.5,live,2001-09-13,the day a fan site reported it,yes,4,,,,https://anarchaeology.github.io/timeline/v/12.5.5.html
-12.6,live,2001-09-21,worked out from several sources,yes,51,yes,,,https://anarchaeology.github.io/timeline/v/12.6.html
+12.6,live,2001-09-21,from several sources,yes,51,yes,,,https://anarchaeology.github.io/timeline/v/12.6.html
 12.6.1,live,2001-09-21,the day a fan site reported it,yes,1,,,,https://anarchaeology.github.io/timeline/v/12.6.1.html
 12.6.2,live,2001-09-24,the day a fan site reported it,yes,4,,,,https://anarchaeology.github.io/timeline/v/12.6.2.html
 12.6.3,test build,,,no,0,,12.6,"Funcom's 12.63, the last test-server step, put live as 12.6; its notes are on this page.",https://anarchaeology.github.io/timeline/v/12.6.html
 12.7,live,2001-09-26,the day Funcom put the patch on its download server,yes,6,,,,https://anarchaeology.github.io/timeline/v/12.7.html
 12.7.1,live,2001-09-27,the day a fan site reported it,yes,7,,,,https://anarchaeology.github.io/timeline/v/12.7.1.html
-12.7.3,live,2001-10-04,"estimate: it came out on or before this day, since 12.7.4 came after it",no,0,,,"Its notes haven't been found. It is known from the notes of 12.7.4, headed ""Changes 12.7.3-12.7.4"". Funcom's update of 3 October 2001 suggests why: ""One more patch to fix exploits, so one more patch without a changes text, sorry.""",https://anarchaeology.github.io/timeline/v/12.7.3.html
+12.7.3,live,2001-10-04,"estimate: it came out on or before this day, since 12.7.4 came after it",no,0,,,"Its notes haven't been found. It appears in the notes of 12.7.4, headed ""Changes 12.7.3-12.7.4"". Funcom's update of 3 October 2001 suggests why: ""One more patch to fix exploits, so one more patch without a changes text, sorry.""",https://anarchaeology.github.io/timeline/v/12.7.3.html
 12.7.4,live,2001-10-04,the day a fan site reported it,yes,2,,,,https://anarchaeology.github.io/timeline/v/12.7.4.html
 12.8,live,2001-10-24,the day Funcom put the patch on its download server,yes,84,,,,https://anarchaeology.github.io/timeline/v/12.8.html
 12.8.1,live,2001-10-31,"estimate: it came out on or before this day, since 12.9 came after it",yes,6,,,,https://anarchaeology.github.io/timeline/v/12.8.1.html
@@ -98,7 +98,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 14.7.8,live,2003-02-05,the day Funcom put the patch on its download server,yes,36,,,,https://anarchaeology.github.io/timeline/v/14.7.8.html
 14.7.10,live,2003-02-26,the day Funcom put the patch on its download server,yes,25,,,,https://anarchaeology.github.io/timeline/v/14.7.10.html
 14.8,live,2003-04-24,"the day Funcom moved it to, as a fan site reported",yes,103,,,,https://anarchaeology.github.io/timeline/v/14.8.html
-14.8.1,live,2003-04-29,worked out from several sources,yes,6,,,,https://anarchaeology.github.io/timeline/v/14.8.1.html
+14.8.1,live,2003-04-29,from several sources,yes,6,,,,https://anarchaeology.github.io/timeline/v/14.8.1.html
 14.8.2,live,2003-05-28,the day Funcom put the patch on its download server,yes,8,,,,https://anarchaeology.github.io/timeline/v/14.8.2.html
 14.9,live,2003-07-03,the day Funcom put the patch on its download server,yes,19,,,,https://anarchaeology.github.io/timeline/v/14.9.html
 14.9.1,live,2003-07-31,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/14.9.1.html
@@ -106,15 +106,15 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 15.0.1,live,2003-09-04,the day Funcom put the patch on its download server,yes,59,,,,https://anarchaeology.github.io/timeline/v/15.0.1.html
 15.0.2,live,2003-09-07,the day Funcom put the patch on its download server,yes,18,,,,https://anarchaeology.github.io/timeline/v/15.0.2.html
 15.0.3,live,2003-09-08,the day Funcom put the patch on its download server,yes,3,,,,https://anarchaeology.github.io/timeline/v/15.0.3.html
-15.0.4,live,2003-09-09,the day a fan site reported it going up,no,0,,,15.0.4's own notes haven't been found.,https://anarchaeology.github.io/timeline/v/15.0.4.html
+15.0.4,live,2003-09-09,the day a fan site reported it going up,no,0,,,Its notes haven't been found.,https://anarchaeology.github.io/timeline/v/15.0.4.html
 15.0.5,live,2003-09-12,the day a fan site reported a client patch,yes,9,,,,https://anarchaeology.github.io/timeline/v/15.0.5.html
 15.0.6,live,2003-09-19,the day Funcom put the patch on its download server,yes,31,,,,https://anarchaeology.github.io/timeline/v/15.0.6.html
 15.0.7,live,2003-09-25,the day Funcom put the patch on its download server,yes,12,,,,https://anarchaeology.github.io/timeline/v/15.0.7.html
 15.0.8,live,2003-10-02,the day Funcom put the patch on its download server,yes,5,,,,https://anarchaeology.github.io/timeline/v/15.0.8.html
 15.1,live,2003-10-15,the day Funcom put the patch on its download server,yes,12,,,,https://anarchaeology.github.io/timeline/v/15.1.html
 15.1.1,live,2003-10-16,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/15.1.1.html
-15.2,live,2003-11-06,worked out from several sources,yes,76,,,,https://anarchaeology.github.io/timeline/v/15.2.html
-15.2.1,live,2003-11-12,worked out from several sources,yes,8,,,,https://anarchaeology.github.io/timeline/v/15.2.1.html
+15.2,live,2003-11-06,from several sources,yes,76,,,,https://anarchaeology.github.io/timeline/v/15.2.html
+15.2.1,live,2003-11-12,from several sources,yes,8,,,,https://anarchaeology.github.io/timeline/v/15.2.1.html
 15.2.2,live,2003-11-19,the day Funcom put the patch on its download server,yes,8,,,,https://anarchaeology.github.io/timeline/v/15.2.2.html
 15.3,live,2003-12-04,the day Funcom put the patch on its download server,yes,57,,,,https://anarchaeology.github.io/timeline/v/15.3.html
 15.3.1,live,2003-12-05,the day Funcom put the patch on its download server,no,0,,,"Its notes haven't been found. It came out the day after 15.3, so it was probably a quick fix.",https://anarchaeology.github.io/timeline/v/15.3.1.html
@@ -150,7 +150,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 15.8.5,live,2005-03-16,the day Funcom put the patch on its download server,yes,2,,,,https://anarchaeology.github.io/timeline/v/15.8.5.html
 15.8.6,live,2005-03-22,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/15.8.6.html
 15.8.7,live,2005-03-22,the day Funcom put the patch on its download server,no,0,,,"Its notes haven't been found. It came out the same day as 15.8.6, so it was probably a quick fix for that update.",https://anarchaeology.github.io/timeline/v/15.8.7.html
-15.9,live,2005-04-26,worked out from several sources,yes,64,,,,https://anarchaeology.github.io/timeline/v/15.9.html
+15.9,live,2005-04-26,from several sources,yes,64,,,,https://anarchaeology.github.io/timeline/v/15.9.html
 15.9.1,live,2005-04-28,the day Funcom put the patch on its download server,yes,5,,,,https://anarchaeology.github.io/timeline/v/15.9.1.html
 15.9.2,live,2005-05-04,the day Funcom put the patch on its download server,yes,3,,,,https://anarchaeology.github.io/timeline/v/15.9.2.html
 15.9.3,live,2005-05-19,the day Funcom put the patch on its download server,yes,5,,,,https://anarchaeology.github.io/timeline/v/15.9.3.html
@@ -194,7 +194,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 17.0.3,live,2007-01-11,the day Funcom put the patch on its download server,yes,13,,,,https://anarchaeology.github.io/timeline/v/17.0.3.html
 17.0.4,live,2007-01-18,the day Funcom put the patch on its download server,yes,16,,,,https://anarchaeology.github.io/timeline/v/17.0.4.html
 17.0.5,live,2007-01-23,the day Funcom posted the notes,yes,6,,,,https://anarchaeology.github.io/timeline/v/17.0.5.html
-17.1,live,2007-02-08,worked out from several sources,yes,72,,,,https://anarchaeology.github.io/timeline/v/17.1.html
+17.1,live,2007-02-08,from several sources,yes,72,,,,https://anarchaeology.github.io/timeline/v/17.1.html
 17.1.1,live,2007-02-09,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/17.1.1.html
 17.1.2,live,2007-02-14,the day Funcom posted the notes,yes,33,,,,https://anarchaeology.github.io/timeline/v/17.1.2.html
 17.2,live,2007-03-14,the day Funcom put the patch on its download server,yes,55,,,,https://anarchaeology.github.io/timeline/v/17.2.html
@@ -203,9 +203,9 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 17.3.1,live,2007-05-03,the day Funcom put the patch on its download server,yes,12,,,,https://anarchaeology.github.io/timeline/v/17.3.1.html
 17.4,live,2007-06-12,the date of Funcom's news post,yes,40,,,,https://anarchaeology.github.io/timeline/v/17.4.html
 17.4.1,live,2007-06-14,the day Funcom posted the notes,yes,9,,,,https://anarchaeology.github.io/timeline/v/17.4.1.html
-17.5,live,2007-08-07,worked out from several sources,yes,82,,,,https://anarchaeology.github.io/timeline/v/17.5.html
+17.5,live,2007-08-07,from several sources,yes,82,,,,https://anarchaeology.github.io/timeline/v/17.5.html
 17.5.1,live,2007-08-22,estimate: it came out on or before this day,yes,2,,,,https://anarchaeology.github.io/timeline/v/17.5.1.html
-17.5.2,live,2007-08-22,worked out from several sources,yes,12,,,,https://anarchaeology.github.io/timeline/v/17.5.2.html
+17.5.2,live,2007-08-22,from several sources,yes,12,,,,https://anarchaeology.github.io/timeline/v/17.5.2.html
 17.5.3,live,2007-08-24,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/17.5.3.html
 17.6,live,2007-10-09,the day Funcom posted the notes,yes,93,,,,https://anarchaeology.github.io/timeline/v/17.6.html
 17.6.1,live,2007-10-09,the day Funcom posted the notes,yes,1,,,,https://anarchaeology.github.io/timeline/v/17.6.1.html
@@ -218,7 +218,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 17.7.3,live,2008-01-30,the day Funcom posted the notes,yes,1,,,,https://anarchaeology.github.io/timeline/v/17.7.3.html
 17.8,live,2008-03-12,the day Funcom put the patch on its download server,yes,109,,,,https://anarchaeology.github.io/timeline/v/17.8.html
 17.8.1,live,2008-03-18,the date of Funcom's news post,yes,13,,,,https://anarchaeology.github.io/timeline/v/17.8.1.html
-17.8.2,live,2008-05-07,worked out from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/17.8.2.html
+17.8.2,live,2008-05-07,from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/17.8.2.html
 17.9,live,2008-06-18,the day Funcom put the patch on its download server,yes,55,,,,https://anarchaeology.github.io/timeline/v/17.9.html
 17.9.1,live,2008-06-19,the day Funcom put the patch on its download server,yes,3,,,,https://anarchaeology.github.io/timeline/v/17.9.1.html
 17.9.2,live,2008-07-02,the day Funcom put the patch on its download server,yes,2,,,,https://anarchaeology.github.io/timeline/v/17.9.2.html
@@ -253,7 +253,7 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.3.7,live,2010-06-10,the day Funcom posted the notes,yes,11,,,,https://anarchaeology.github.io/timeline/v/18.3.7.html
 18.3.8,live,2010-06-23,the day Funcom posted the notes,yes,5,,,,https://anarchaeology.github.io/timeline/v/18.3.8.html
 18.3.9,live,2010-07-13,the day Funcom put the patch on its download server,no,0,,,"It came out the same day as 18.3.10, and Funcom posted one set of notes for the two, headed ""18.3.9/18.3.10 Update Notes"".",https://anarchaeology.github.io/timeline/v/18.3.9.html
-18.3.10,live,2010-07-13,worked out from several sources,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.3.10.html
+18.3.10,live,2010-07-13,from several sources,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.3.10.html
 18.3.11,live,2010-08-05,the day Funcom posted the notes,yes,10,yes,,,https://anarchaeology.github.io/timeline/v/18.3.11.html
 18.3.12,live,2010-08-17,the day Funcom posted the notes,yes,11,,,,https://anarchaeology.github.io/timeline/v/18.3.12.html
 18.3.13,live,2010-09-30,the day Funcom posted the notes,yes,13,,,,https://anarchaeology.github.io/timeline/v/18.3.13.html
@@ -274,12 +274,12 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.4.13,live,2011-12-12,the day Funcom posted the notes,yes,24,,,,https://anarchaeology.github.io/timeline/v/18.4.13.html
 18.4.14,live,2012-01-18,the day Funcom posted the notes,yes,15,,,,https://anarchaeology.github.io/timeline/v/18.4.14.html
 18.4.15,live,2012-02-09,the day Funcom posted the notes,yes,18,,,,https://anarchaeology.github.io/timeline/v/18.4.15.html
-18.5,live,2012-06-19,worked out from several sources,yes,76,,,,https://anarchaeology.github.io/timeline/v/18.5.html
+18.5,live,2012-06-19,from several sources,yes,76,,,,https://anarchaeology.github.io/timeline/v/18.5.html
 18.5.1,live,2012-07-19,the day Funcom posted the notes,yes,40,,,,https://anarchaeology.github.io/timeline/v/18.5.1.html
 18.5.2,live,2012-10-03,the day Funcom posted the notes,yes,73,,,,https://anarchaeology.github.io/timeline/v/18.5.2.html
 18.5.3,live,2012-10-15,the day Funcom posted the notes,yes,23,,,,https://anarchaeology.github.io/timeline/v/18.5.3.html
 18.5.4,live,2012-11-08,the day Funcom posted the notes,yes,10,,,,https://anarchaeology.github.io/timeline/v/18.5.4.html
-18.6,live,2013-02-26,worked out from several sources,yes,30,,,,https://anarchaeology.github.io/timeline/v/18.6.html
+18.6,live,2013-02-26,from several sources,yes,30,,,,https://anarchaeology.github.io/timeline/v/18.6.html
 18.6.1,live,2013-03-06,the day Funcom posted the notes,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.6.1.html
 18.6.2,live,2013-05-06,the date in Funcom's notes,yes,25,,,,https://anarchaeology.github.io/timeline/v/18.6.2.html
 18.6.3,live,2013-05-22,the date in Funcom's notes,yes,4,,,,https://anarchaeology.github.io/timeline/v/18.6.3.html
@@ -300,14 +300,14 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.6.18,live,2015-01-12,the day Funcom put the patch on its download server,no,0,,,"A step on the way to 18.6.19, which came out the same day; 18.6.19's notes cover both.",https://anarchaeology.github.io/timeline/v/18.6.18.html
 18.6.19,live,2015-01-12,the date in Funcom's notes,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.6.19.html
 18.6.20,live,2015-02-11,the date in Funcom's notes,yes,5,yes,,,https://anarchaeology.github.io/timeline/v/18.6.20.html
-18.7,live,2015-04-21,worked out from several sources,yes,576,,,,https://anarchaeology.github.io/timeline/v/18.7.html
+18.7,live,2015-04-21,from several sources,yes,576,,,,https://anarchaeology.github.io/timeline/v/18.7.html
 18.7.1,live,2015-04-28,the day Funcom posted the notes,yes,38,,,,https://anarchaeology.github.io/timeline/v/18.7.1.html
 18.7.2,live,2015-05-07,the date in Funcom's notes,yes,17,,,,https://anarchaeology.github.io/timeline/v/18.7.2.html
 18.7.3,live,2015-05-12,the date in Funcom's notes,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.7.3.html
-18.7.4,live,2015-06-11,worked out from several sources,yes,73,,,,https://anarchaeology.github.io/timeline/v/18.7.4.html
+18.7.4,live,2015-06-11,from several sources,yes,73,,,,https://anarchaeology.github.io/timeline/v/18.7.4.html
 18.7.20,test build,,,no,0,,18.7,"Probably test build 18.7.0.20, from February 2015.",https://anarchaeology.github.io/timeline/v/18.7.html
 18.8,live,2015-06-25,the day Funcom put the patch on its download server,yes,9,,,,https://anarchaeology.github.io/timeline/v/18.8.html
-18.8.1,live,2015-06-29,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.1.html
+18.8.1,live,2015-06-29,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.1.html
 18.8.2,live,2015-07-09,the date in Funcom's notes,yes,6,,,,https://anarchaeology.github.io/timeline/v/18.8.2.html
 18.8.3,live,2015-09-10,the date in Funcom's notes,yes,23,,,,https://anarchaeology.github.io/timeline/v/18.8.3.html
 18.8.4,live,2015-09-16,the date in Funcom's notes,yes,10,,,,https://anarchaeology.github.io/timeline/v/18.8.4.html
@@ -323,12 +323,12 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.8.14,live,2016-05-16,the date in Funcom's notes,yes,7,,,,https://anarchaeology.github.io/timeline/v/18.8.14.html
 18.8.15,live,2016-06-23,the date in Funcom's notes,yes,64,,,,https://anarchaeology.github.io/timeline/v/18.8.15.html
 18.8.16,live,2016-10-11,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.16.html
-18.8.17,live,2016-11-17,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.17.html
+18.8.17,live,2016-11-17,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.17.html
 18.8.18,live,2016-12-19,the day Funcom put the patch on its download server,yes,12,,,,https://anarchaeology.github.io/timeline/v/18.8.18.html
 18.8.19,live,2017-01-11,the date in Funcom's notes,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.19.html
 18.8.20,live,2017-02-01,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 2 items, both market terminals.",https://anarchaeology.github.io/timeline/v/18.8.20.html
 18.8.21,live,2017-02-06,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 2 items, both market terminals.",https://anarchaeology.github.io/timeline/v/18.8.21.html
-18.8.22,live,2017-02-15,worked out from several sources,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.22.html
+18.8.22,live,2017-02-15,from several sources,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.22.html
 18.8.23,live,2017-06-20,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 16 new items, most of them the Cybernetic Assassin armor set.",https://anarchaeology.github.io/timeline/v/18.8.23.html
 18.8.24,live,2017-09-18,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.24.html
 18.8.25,live,2018-05-01,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. On 2 May 2018 a player on the Athen Paladins forum wrote: ""It's only an exploit fixing patch. They won't comment on what is fixed."" (forum) The fan item database AOItems lists what changed: 12 changed items, among them the weapons Alien Flesh Ripper and Bane of Ice.",https://anarchaeology.github.io/timeline/v/18.8.25.html
@@ -342,30 +342,30 @@ version,status,date,date_how,notes,note_lines,combined,see,line,url
 18.8.33,live,2019-02-20,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.33.html
 18.8.34,live,2019-02-24,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 1 new and 8 changed items. The main one was the Worn Cyberdeck, which had its expansion requirements removed; the others include a new ""Welcome to Rubi-Ka"" item and the Insurance Terminal, probably for the RK2019 server.",https://anarchaeology.github.io/timeline/v/18.8.34.html
 18.8.35,live,2019-03-01,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 2 new and 63 changed items, among them the Crude Silencer's, Frontline Surveyor and Prototype Ofab sets.",https://anarchaeology.github.io/timeline/v/18.8.35.html
-18.8.36,live,2019-03-07,worked out from several sources,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.36.html
+18.8.36,live,2019-03-07,from several sources,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.36.html
 18.8.37,live,2019-03-08,the day Funcom put the patch on its download server,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.37.html
 18.8.38,live,2019-03-12,the day Funcom put the patch on its download server,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.38.html
 18.8.39,live,2019-03-19,the day Funcom put the patch on its download server,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.39.html
 18.8.40,live,2019-04-15,the day Funcom put the patch on its download server,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.40.html
 18.8.41,live,2019-05-09,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 1 new and 9 changed items, the Biomare Explorer Pack and desert rider items.",https://anarchaeology.github.io/timeline/v/18.8.41.html
 18.8.42,live,2019-06-11,the day Funcom put the patch on its download server,no,0,,,"Funcom posted no notes for this update. The fan item database AOItems lists what changed: 38 new items, among them Blademaster gear and the Kabuto of Yamauchi.",https://anarchaeology.github.io/timeline/v/18.8.42.html
-18.8.43,live,2019-06-27,worked out from several sources,no,0,,,"Funcom announced this update on its forum (""Server Update: June 27"") but posted no notes. The announcement called it a small update that also turned on Shadowlands on the RK2019 server.",https://anarchaeology.github.io/timeline/v/18.8.43.html
-18.8.44,live,2019-08-22,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.44.html
-18.8.45,live,2019-12-17,worked out from several sources,no,0,,,"Funcom announced this update on its forum (""Server Update: December 17"") but posted no notes. It started the 2019 Winter Event; Funcom's announcement of the event (""Winter Event 2019: December 17 - January 6"") describes what was new: Santaleet's seasonal missions against an alien menace, and Father Time, ""now more formidable"", with new seasonal loot.",https://anarchaeology.github.io/timeline/v/18.8.45.html
-18.8.46,live,2020-02-25,worked out from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.46.html
-18.8.47,live,2020-03-05,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.47.html
-18.8.48,live,2020-03-10,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.48.html
-18.8.49,live,2020-05-12,worked out from several sources,no,0,,,"Funcom announced this update on its forum (""Server update: May 12, 2020"") but posted no notes. The announcement called it a small backend update.",https://anarchaeology.github.io/timeline/v/18.8.49.html
-18.8.50,live,2020-06-17,worked out from several sources,yes,4,,,,https://anarchaeology.github.io/timeline/v/18.8.50.html
-18.8.51,live,2020-06-19,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.51.html
-18.8.52,live,2020-06-23,worked out from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.52.html
-18.8.53,live,2020-07-14,worked out from several sources,no,0,,,"Funcom announced this update on its forum (""Hotfix: July 14"") but posted no notes.",https://anarchaeology.github.io/timeline/v/18.8.53.html
-18.8.54,live,2020-10-28,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.54.html
-18.8.55,live,2020-10-30,worked out from several sources,yes,4,,,,https://anarchaeology.github.io/timeline/v/18.8.55.html
-18.8.56,live,2021-02-15,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.56.html
-18.8.57,live,2021-03-04,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.57.html
-18.8.58,live,2021-06-16,worked out from several sources,no,0,,,"Funcom announced this update on its forum (""Server Downtime: June 16, 2021"") but posted no notes. It was the 20th anniversary update; Funcom's announcement of the event (""Zomg AO 20th anniversary event: June 16 - July 19!"") names what was new: the Desert Nomad Arena, a single-team raid for level 201 and up, and Abmouth, Zaal, T.A.M., Cerubin and Atma as world bosses on Rubi-Ka 2019.",https://anarchaeology.github.io/timeline/v/18.8.58.html
-18.8.59,live,2021-06-23,worked out from several sources,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.59.html
-18.8.60,live,2021-08-11,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.60.html
-18.8.61,live,2021-12-14,worked out from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.61.html
-18.8.62,live,2023-06-08,worked out from several sources,no,0,,,"Funcom announced this update on its forum as server maintenance (""Server Maintenance: June 8, 2023"") but posted no notes. Its announcement says the game ""has been updated to address a serious issue related to a server crash"", with some database cleanup. Players remember it bringing the yearly anniversary loot; Funcom's 22nd-anniversary announcement followed on 26 June 2023.",https://anarchaeology.github.io/timeline/v/18.8.62.html
+18.8.43,live,2019-06-27,from several sources,no,0,,,"Funcom announced this update on its forum (""Server Update: June 27"") but posted no notes. The announcement called it a small update that also turned on Shadowlands on the RK2019 server.",https://anarchaeology.github.io/timeline/v/18.8.43.html
+18.8.44,live,2019-08-22,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.44.html
+18.8.45,live,2019-12-17,from several sources,no,0,,,"Funcom announced this update on its forum (""Server Update: December 17"") but posted no notes. It started the 2019 Winter Event; Funcom's announcement of the event (""Winter Event 2019: December 17 - January 6"") describes what was new: Santaleet's seasonal missions against an alien menace, and Father Time, ""now more formidable"", with new seasonal loot.",https://anarchaeology.github.io/timeline/v/18.8.45.html
+18.8.46,live,2020-02-25,from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.46.html
+18.8.47,live,2020-03-05,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.47.html
+18.8.48,live,2020-03-10,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.48.html
+18.8.49,live,2020-05-12,from several sources,no,0,,,"Funcom announced this update on its forum (""Server update: May 12, 2020"") but posted no notes. The announcement called it a small backend update.",https://anarchaeology.github.io/timeline/v/18.8.49.html
+18.8.50,live,2020-06-17,from several sources,yes,4,,,,https://anarchaeology.github.io/timeline/v/18.8.50.html
+18.8.51,live,2020-06-19,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.51.html
+18.8.52,live,2020-06-23,from several sources,yes,3,,,,https://anarchaeology.github.io/timeline/v/18.8.52.html
+18.8.53,live,2020-07-14,from several sources,no,0,,,"Funcom announced this update on its forum (""Hotfix: July 14"") but posted no notes.",https://anarchaeology.github.io/timeline/v/18.8.53.html
+18.8.54,live,2020-10-28,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.54.html
+18.8.55,live,2020-10-30,from several sources,yes,4,,,,https://anarchaeology.github.io/timeline/v/18.8.55.html
+18.8.56,live,2021-02-15,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.56.html
+18.8.57,live,2021-03-04,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.57.html
+18.8.58,live,2021-06-16,from several sources,no,0,,,"Funcom announced this update on its forum (""Server Downtime: June 16, 2021"") but posted no notes. It was the 20th anniversary update; Funcom's announcement of the event (""Zomg AO 20th anniversary event: June 16 - July 19!"") names what was new: the Desert Nomad Arena, a single-team raid for level 201 and up, and Abmouth, Zaal, T.A.M., Cerubin and Atma as world bosses on Rubi-Ka 2019.",https://anarchaeology.github.io/timeline/v/18.8.58.html
+18.8.59,live,2021-06-23,from several sources,yes,2,,,,https://anarchaeology.github.io/timeline/v/18.8.59.html
+18.8.60,live,2021-08-11,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.60.html
+18.8.61,live,2021-12-14,from several sources,yes,1,,,,https://anarchaeology.github.io/timeline/v/18.8.61.html
+18.8.62,live,2023-06-08,from several sources,no,0,,,"Funcom announced this update on its forum as server maintenance (""Server Maintenance: June 8, 2023"") but posted no notes. Its announcement says the game ""has been updated to address a serious issue related to a server crash"", with some database cleanup. Players remember it bringing the yearly anniversary loot; Funcom's 22nd-anniversary announcement followed on 26 June 2023.",https://anarchaeology.github.io/timeline/v/18.8.62.html

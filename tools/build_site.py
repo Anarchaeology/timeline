@@ -180,7 +180,7 @@ def date_line(v):
     if not j['date']: return ''
     w = P.date_why(v, j['date_from'].split(', ')[-1]).replace('the day Funcom moved it to,', 'the day Funcom moved its release to,')
     if w.startswith('estimate: '): w = 'is an estimate: ' + w[len('estimate: '):]
-    elif w.startswith('worked out'): w = 'was ' + w
+    elif w.startswith('from several sources'): w = 'comes ' + w
     elif w.startswith('the '): w = 'is ' + w
     else: sys.exit(f'build_site.py: {v}: a date explanation with no wording for its Date line: {w}')
     return f'The date of {nice(j["date"])} ' + w.replace('this day', 'that day') + ('' if w.endswith('.') else '.')
