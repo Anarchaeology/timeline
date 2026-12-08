@@ -667,8 +667,8 @@
   // (also in sessionStorage: Firefox drops a history state set while leaving, and kept the one a click on a link had
   // set before, so a row closed since came back open; owner, 8 Dec 2026. So the copy in sessionStorage is this history
   // entry's own, by an id the entry gets as the page loads, when a history state is kept, and the newer of the two
-  // copies is the one read. A # changed alone, a pasted link, makes a new entry: it gets its own id then, not the one
-  // before it's: code review of #34)
+  // copies is the one read. A # changed alone, a pasted link, makes a new entry: it gets its own id then, not the id of
+  // the entry before it: code review of #34)
   function skey() {
     let id = history.state && history.state.entry;
     if (!id) {
