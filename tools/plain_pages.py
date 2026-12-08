@@ -257,7 +257,7 @@ DATE_FROM = {'patch file': 'the day Funcom put the patch on its download server'
              'notes posted': 'the day Funcom posted the notes',
              'in the notes': "the date in Funcom's notes",
              'listed': "the date of Funcom's news post",
-             'decided': 'worked out from several sources',
+             'decided': 'from several sources',     # (owner, 7 Dec 2026: not "worked out", which foregrounds the work)
              'saved by': 'estimate: it came out on or before this day, the date of the earliest saved copy of its notes',
              'on or before': 'estimate: it came out on or before this day',
              'first post': 'estimate: the date of the first forum thread about it',
@@ -279,7 +279,9 @@ OTHER_UPDATE = 'Another copy of this update, which differs'
 EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
 # a version whose notes go on to repeat another version's: how many of its own lines come first, and whose notes the
 # rest repeats (content audit; owner, 1 Dec 2026: the launcher lists 17.5's whole content list under 17.5.1's two fixes)
-REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3')}       # (18.3.1: owner, 5 Dec 2026)
+# (18.3.1: owner, 5 Dec 2026; 13.0.3, its Fixer section, all three of which came with 13.0: owner, 7 Dec 2026, code review of #30)
+# (one line: clean_notes.py reads it with a one-line pattern)
+REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3'), '13.0.3': (8, '13.0')}
 REPEAT_NOTE = "The rest of Funcom's list repeats the notes of {v}"
 # a version cut short this way is shown from its cleaned notes, the repeated lines marked x there: so the pages and the
 # tags (tags_merge.py, which reads only the cleaned notes) agree on which lines are left out (code review of #20)
@@ -489,7 +491,7 @@ SOURCES = [
     ('h2', 'One copy of each'),
     # (owner, 2 Dec 2026: the shown copy is Funcom's own where there is one; the link is the earliest copy's, saved if it was)
     ('p', "The same notes often appeared in several places, and were saved many times. Each set is shown once: from "
-          "Funcom's own copy where there is one, else from the fullest. The source line under it names the earliest copy, "
+          "Funcom's copy where there is one, else from the fullest. The source line under it names the earliest copy, "
           "links to a saved copy of it where one exists, and says where else the same notes appeared. Where two copies "
           "differ, the lines only one of them has are added to the one shown, and the source line says so. "
           # (owner, 5 Dec 2026: the notes cleanup, harvest/notes/clean)

@@ -221,7 +221,7 @@ def _set(d, i, ps, kind='', why=OWNER):
     elif i not in d or set(d[i]['ps']) != set(ps): d[i] = dict(ps=ps, conf='sure', kind=kind, reason=why)
     else: d[i]['conf'] = 'sure'
 # The re-reading after the owner's check (results/reread_*.tsv: id, tags, reason; 7 Dec 2026): the lines after 15.4,
-# which he did not read, read again by what his check showed each tag to mean (review/retag/GUIDE.md and
+# which he did not read (and in reread_2.tsv, the lines 13.0 gained from its live message after his check), read again by what his check showed each tag to mean (review/retag/GUIDE.md and
 # OWNER_EXAMPLES.md), each change checked by a second reader. A row gives a line's whole set of tags. Read after every
 # other reading and before the owner's own lines, which nothing changes; the names rule skips a re-read line as it
 # skips a checked one. The look-alike headings rule (bare_heading) skips a re-read line too: where a

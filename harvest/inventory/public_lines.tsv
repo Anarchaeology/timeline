@@ -14,7 +14,7 @@ version	show	kind	text	date_note
 14.7	on:14.7.1	series name	There was no live 14.7: the live servers went from 14.6.1 straight to 14.7.1.
 14.21	hidden	drop
 15.0	page	box client	The version in the Shadowlands box. The live servers went from 14.9.1 straight to [15.0.1](15.0.1) on 4 September 2003, and Shadowlands opened on 9 September, on [15.0.4](15.0.4).	
-15.0.4	page	notes lost	15.0.4's own notes haven't been found.	
+15.0.4	page	notes lost	Its notes haven't been found.	
 15.3.1	page	notes lost	Its notes haven't been found. It came out the day after [15.3](15.3), so it was probably a quick fix.
 15.6	on:15.6.1	series name	There was no live 15.6: the live servers went from 15.5.6 straight to 15.6.1, at the launch of Alien Invasion.
 15.8.7	page	notes lost	Its notes haven't been found. It came out the same day as [15.8.6](15.8.6), so it was probably a quick fix for that update.
@@ -48,9 +48,9 @@ version	show	kind	text	date_note
 18.8.62	page	announced, no notes	Funcom announced this update on its forum as server maintenance ("[Server Maintenance: June 8, 2023](https://forums.funcom.com/t/server-maintenance-june-8-2023/230691)") but posted no notes. Its announcement says the game "has been updated to address a serious issue related to a server crash", with some database cleanup. Players remember it bringing the yearly anniversary loot; Funcom's 22nd-anniversary announcement followed on 26 June 2023.
 12.5.1	under:12.5	test build	Funcom's 12.51, a step on the way to 12.5; its notes are on this page.	
 12.6.3	under:12.6	test build	Funcom's 12.63, the last test-server step, put live as 12.6; its notes are on this page.
-11.5.1	page	known from the next notes	Its notes haven't been found. It is known from the notes of [11.5.2](11.5.2), headed "Changes from 11.5.1 to 11.5.2".	
-12.5.2	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.5.3](12.5.3), headed "Changes from 12.5.2-12.5.3".	
-12.7.3	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.7.4](12.7.4), headed "Changes 12.7.3-12.7.4". Funcom's update of 3 October 2001 suggests why: "One more patch to fix exploits, so one more patch without a changes text, sorry."	
-12.3.5	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.4](12.4), headed "Changes from 12.3.5 to 12.4".	
-12.5.4	page	known from the next notes	Its notes haven't been found. It is known from the notes of [12.5.5](12.5.5), headed "Changes from 12.5.4-12.5.5".	
+11.5.1	page	known from the next notes	Its notes haven't been found. It appears in the notes of [11.5.2](11.5.2), headed "Changes from 11.5.1 to 11.5.2".	
+12.5.2	page	known from the next notes	Its notes haven't been found. It appears in the notes of [12.5.3](12.5.3), headed "Changes from 12.5.2-12.5.3".	
+12.7.3	page	known from the next notes	Its notes haven't been found. It appears in the notes of [12.7.4](12.7.4), headed "Changes 12.7.3-12.7.4". Funcom's update of 3 October 2001 suggests why: "One more patch to fix exploits, so one more patch without a changes text, sorry."	
+12.3.5	page	known from the next notes	Its notes haven't been found. It appears in the notes of [12.4](12.4), headed "Changes from 12.3.5 to 12.4".	
+12.5.4	page	known from the next notes	Its notes haven't been found. It appears in the notes of [12.5.5](12.5.5), headed "Changes from 12.5.4-12.5.5".	
 18.3.9	page	notes shared	It came out the same day as [18.3.10](18.3.10), and Funcom posted one set of notes for the two, headed "18.3.9/18.3.10 Update Notes".	

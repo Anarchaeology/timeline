@@ -33,10 +33,10 @@ id	family	value	confidence	kind	reason
 12.9.1/1/1	pets	Pets	sure	pet	MP heal pets heal correctly alongside other heal nanos
 13.0.2/1/3	pets	Pets	sure	pet buff	Trade-skill pet trimmers fixed
 13.0.3/1/7	pets	Pets	sure	system	Pets do 50% damage in PvP
-13.0/1/95	pets	Pets	sure	pet	False-profession Agents can no longer learn Engineer/Bureaucrat pet nanos
-13.0/1/96	pets	Pets	sure	other	Pet changes section heading
-13.0/1/97	pets	Pets	sure	system	Pet pathfinding in dungeons
-13.0/1/98	pets	Pets	sure	system	/pet report names the pet
+13.0/1/109	pets	Pets	sure	pet	False-profession Agents can no longer learn Engineer/Bureaucrat pet nanos
+13.0/1/114	pets	Pets	sure	other	Pet changes section heading
+13.0/1/115	pets	Pets	sure	system	Pet pathfinding in dungeons
+13.0/1/116	pets	Pets	sure	system	/pet report names the pet
 13.2/1/48	pets	Pets	sure	pet	Bureaucrat pets attack faster, more AC and evade
 13.4/1/15	pets	Pets	sure	charm	Charmed monsters treated as pets
 13.4/1/18	pets	Pets	sure	pet	MP third pet, psychosis/mesmerize

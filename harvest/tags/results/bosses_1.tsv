@@ -2,8 +2,8 @@ id	family	value	confidence	kind	reason
 12.8/1/66	bosses	Bosses	sure	other	new unique outdoor boss monsters added across the playfields with unique loot
 12.9/1/11	bosses	Bosses	likely	dungeon	new Steps of Madness dungeon with unique monsters; its boss is Neleb the Deranged (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_steps-of-madness)
 12.9/1/20	bosses	Bosses	sure	dungeon	a boss monster now uses its nanos in combat (follows the Steps of Madness notes)
-13.0/1/82	bosses	Bosses	likely	dungeon	new Cyborg Barracks dungeon with unique monsters; boss Commander Jocasta (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_cyborg-barracks)
-13.0/1/84	bosses	Bosses	likely	other	more unique monsters added (outdoor uniques)
+13.0/1/95	bosses	Bosses	likely	dungeon	new Cyborg Barracks dungeon with unique monsters; boss Commander Jocasta (AO-Universe: classic-ao_encounter-guides-3_low-level-encounter_cyborg-barracks)
+13.0/1/97	bosses	Bosses	likely	other	more unique monsters added (outdoor uniques)
 13.2/1/35	bosses	Bosses	sure	dungeon	Steps of Madness bosses' hit points reduced
 13.2/1/36	bosses	Bosses	sure	other	all boss monsters now get help from their family when attacked
 13.8/1/31	bosses	Bosses	unsure	dungeon	new Smugglers Den dungeon; line names no boss (Mantis Queen nearby per AO-Universe: classic-ao_encounter-guides-3_mid-level-encounter_the-mantis-and-smugglers-den)

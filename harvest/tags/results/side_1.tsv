@@ -11,10 +11,10 @@ id	family	value	confidence	kind	reason
 12.8/1/22	side	Omni;Clan;Neutral	likely	other	space-folding warp to the hometown of your faction, separate nanos per side
 12.8/1/76	side	Clan	sure	items	more higher-level tools for the Clan side
 12.8/1/77	side	Neutral	sure	items	superior general shops for Neutral players
-13.0/1/15	side	Omni;Clan;Neutral	likely	other	organisation founding team cannot include an opposing side
-13.0/1/19	side	Omni;Clan;Neutral	likely	other	organisation members must all be of the same side
-13.0/1/67	side	Omni;Clan;Neutral	likely	other	cannot invite someone of another side to an organisation
-13.0/1/108	side	Clan	sure	items	title level requirement removed from second Clan token board
+13.0/1/18	side	Omni;Clan;Neutral	likely	other	organisation founding team cannot include an opposing side
+13.0/1/22	side	Omni;Clan;Neutral	likely	other	organisation members must all be of the same side
+13.0/1/72	side	Omni;Clan;Neutral	likely	other	cannot invite someone of another side to an organisation
+13.0/1/126	side	Clan	sure	items	title level requirement removed from second Clan token board
 13.4/1/9	side	Omni	unsure	places	inaccessible mission entrances removed in Omni-Entertainment; side incidental
 13.6/1/70	side	Omni	likely	places	Grid exits for Rome and Omni HQ swapped
 13.8/1/4	side	Neutral	sure	pvp	Neutrals now get PvP titles

@@ -52,7 +52,7 @@ of their own but the `section` of the lines under them, and lines the pages don'
 | `version` | the version number, as the site names it (`12.6.2`) |
 | `date` | the version's date (`YYYY-MM-DD`) |
 | `date_how` | how that date is known, in words ("the day Funcom put the patch on its download server"; "estimate: on or before…") |
-| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own. Where Funcom's list for a version goes on to repeat another version's notes (17.5.1 repeats 17.5, 18.3.1 repeats 18.3), the repeat is left out, here and on the page, which says so under the notes. 15.4's list runs on to repeat its own last 63 lines (`1/133` to `1/195`: the first is only the tail of `1/70`'s sentence, cut off mid-word, and the rest are word for word what `1/71` to `1/132` say): that second copy is left out too, without a note on the page |
+| `part` | `notes` for the version's own notes; `later update` for changes Funcom made while it was live, without a number of their own. Where Funcom's list for a version goes on to repeat another version's notes (17.5.1 repeats 17.5, 18.3.1 repeats 18.3, 13.0.3's Fixer section repeats 13.0's), the repeat is left out, here and on the page, which says so under the notes. 15.4's list runs on to repeat its own last 63 lines (`1/133` to `1/195`: the first is only the tail of `1/70`'s sentence, cut off mid-word, and the rest are word for word what `1/71` to `1/132` say): that second copy is left out too, without a note on the page |
 | `part_date` | a later update's own date |
 | `set_heading` | the heading Funcom gave the notes ("Changes from 12.5-12.6") |
 | `section` | the heading inside the notes that the line falls under ("Pet changes"); a heading is not a row of its own |
@@ -66,7 +66,7 @@ of their own but the `section` of the lines under them, and lines the pages don'
 
 ### The events
 
-`docs/data/events.csv` has one row per event on the timeline (154):
+`docs/data/events.csv` has one row per event on the timeline (162):
 
 | Column | Meaning |
 |---|---|
@@ -133,7 +133,7 @@ the full build, and in the short one under "Building" below):
   changes (18.7's "Lowered skill requirements of Spec 4 nanos", for Keepers at 1/304 and for Shades at 1/403).
 - **The text is Funcom's words, cleaned for reading** (`harvest/notes/clean/`, below): headings made consistent, a
   title or first line that only restates the version or date left out, a capital at the start of every line, every
-  change a bullet, and 212 major typos corrected. Every word change is listed in `harvest/notes/clean/corrections.tsv`
+  change a bullet, and 213 major typos and lost words corrected. Every word change is listed in `harvest/notes/clean/corrections.tsv`
   (version, line, before, after), and the build checks that each cleaned line has the scraped line's words apart from
   those. The scraped text is in `harvest/notes/versions/*.json`. For the versions marked `combined`, the note was put
   together by hand from several copies, with lines that only repeat others (or never went live) left out;

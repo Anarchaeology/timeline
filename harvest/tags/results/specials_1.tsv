@@ -6,8 +6,8 @@ id	family	value	confidence	kind	reason
 11.3/1/92	specials	Weapon specials	sure		names Brawl, Dimach
 11.3/1/115	specials	Weapon specials	sure		names Full-Auto
 12.3/1/33	specials	Weapon specials	sure		special attack requirements
-13.0/1/4	specials	Weapon specials	sure		special attacks capped in PvP
-13.0/1/105	specials	Weapon specials	sure		special attack availability bug
+13.0/1/6	specials	Weapon specials	sure		special attacks capped in PvP
+13.0/1/123	specials	Weapon specials	sure		special attack availability bug
 13.6/1/19	specials	Weapon specials	sure		names Brawl
 13.8/1/9	specials	Weapon specials	sure		names Brawl, Dimach
 13.8/1/27	specials	Weapon specials	sure		Bow Special Attack (special arrows) (owner: the Bow special attack counts)

@@ -13,7 +13,7 @@ id	family	value	confidence	kind	reason
 12.8/1/79	pvp	PvP	sure	other	Vehicle equip times changed to stop getaways in PvP areas
 12.9/1/17	pvp	PvP	likely	other	Untargetable spots used for advantage in PvP removed
 13.0.3/1/7	pvp	PvP	sure	balance	Pets do 50% damage in PvP
-13.0/1/4	pvp	PvP	sure	balance	PvP damage halved and specials capped at 40% of health
+13.0/1/6	pvp	PvP	sure	balance	PvP damage halved and specials capped at 40% of health
 13.4/1/24	pvp	PvP	sure	other	PvP Changes heading
 13.4/1/25	pvp	PvP	sure	flags	Warning when attacking outside your PvP level range
 13.8/1/2	pvp	PvP	sure	flags	PvP grace period fixed
