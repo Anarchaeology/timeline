@@ -77,8 +77,8 @@ os.makedirs(out, exist_ok=True)
 
 # --- every thread and article as one table: data/forum-threads.csv, so an agent can find a thread with one request
 # rather than paging through the lists (GitHub Pages refuses a visitor who fetches many pages quickly), as the forum
-# archive's data/threads.csv. One row per thread, oldest first. "posts" is the thread's own count, as the lists show it;
-# "saved" the posts on its pages here (code review of #28: 19 threads are saved only in part). "gaps" is the thread's own
+# archive's data/threads.csv. One row per thread, oldest first. "posts" is the thread's own count on Funcom's forum;
+# "saved" the posts on its pages here, the count the lists show (owner, 8 Dec 2026: the number we have, as the forum archive) (code review of #28: 19 threads are saved only in part). "gaps" is the thread's own
 # sentence on what wasn't saved, read from its last page, which alone carries a note such as "This thread continued
 # after 2003" (code review of #28); "source" and "source_url" its link to the copy it was rebuilt from (or Funcom's original).
 SRC = re.compile(r'<p class="smallfont tf-source">(.*?)</p>', re.S)
@@ -88,7 +88,7 @@ for board, ts in items.items():
     for j in ts:
         pages = [open(os.path.join(t_dir, f'{j["key"]}{"" if i == 1 else f"-{i}"}.html'), encoding='utf-8').read()
                  for i in range(1, j['pages'] + 1)]
-        saved = sum(s.count('<article class="tborder post"') for s in pages)
+        saved = j['saved'] = sum(s.count('<article class="tborder post"') for s in pages)
         m = SRC.search(pages[-1])
         p = m.group(1) if m else ''
         a = re.search(r'<a href="([^"]*)">([^<]*)</a>', p)
@@ -121,7 +121,7 @@ def row(j):
             f'<td><a class="tf-title" href="../t/{esc(j["key"])}.html">{esc(j["title"])}</a>{multipage(j)}'
             + (f'<span class="tf-v smallfont">{vs}</span>' if vs else '') + '</td>'     # beside the title (owner, 2 Dec 2026)
             f'<td class="tf-hide">{esc(j["by"])}</td><td class="tf-date">{esc(nice(j["started"]))}</td>'
-            f'<td class="tf-num tf-hide">{j["posts"]:,}</td></tr>')
+            f'<td class="tf-num tf-hide">{j["saved"]:,}</td></tr>')
 def pages_nav(board, n, cur):
     if n <= 1: return ''
     links = ' '.join(f'<strong>{i}</strong>' if i == cur else f'<a href="{board}{"" if i == 1 else f"-{i}"}.html">{i}</a>' for i in range(1, n + 1))
@@ -151,7 +151,7 @@ def board_row(board):
     newest = max(ts, key=lambda j: j['started']) if ts else None
     return (f'<tr><td class="tf-icon"><img src="img/forum_old.gif" alt="" width="32" height="32"></td>'
             f'<td><a class="tf-title" href="{board}.html">{esc(BOARDS[board][0])}</a><span class="tf-sub">{esc(BOARDS[board][1])}</span></td>'
-            f'<td class="tf-hide">{esc(span)}</td><td class="tf-num">{len(ts):,}</td><td class="tf-num tf-hide">{sum(j["posts"] for j in ts):,}</td></tr>')
+            f'<td class="tf-hide">{esc(span)}</td><td class="tf-num">{len(ts):,}</td><td class="tf-num tf-hide">{sum(j["saved"] for j in ts):,}</td></tr>')
 # a shared link's card for the front page and search: the intro's first sentence (owner, 3 Dec 2026)
 FRONT = ("The forum threads and Funcom articles linked by the Timeline, from Funcom's Anarchy Online forums of 2001 to 2023, "
          'shown the way the forum looked in 2005-06.')

@@ -115,8 +115,8 @@ the full build, and in the short one under "Building" below):
 | `board` | "Patch and event threads" or "Funcom's letters and articles" |
 | `title`, `by` | its title, and who started or wrote it |
 | `started` | when, as the page shows it (`YYYY-MM-DD HH:MM` for forum threads, `YYYY-MM-DD` for most articles) |
-| `posts` | the thread's own number of posts, as the forum's lists show it, where that is known; where it isn't (a thread whose last pages or later replies weren't saved), the number saved |
-| `saved` | how many posts are on its pages here. Fewer than `posts` only where the thread's own count is known, so to find every thread saved only in part, look for a non-empty `gaps`, not `saved` < `posts` |
+| `posts` | the thread's own number of posts on Funcom's forum, where that is known; where it isn't (a thread whose last pages or later replies weren't saved), the number saved |
+| `saved` | how many posts are on its pages here, the number the site's lists show (the Timeline forum's boards, the patch pages and the events page). Fewer than `posts` only where the thread's own count is known, so to find every thread saved only in part, look for a non-empty `gaps`, not `saved` < `posts` |
 | `pages` | how many pages it has here |
 | `patches` | the version pages that link it, `; `-separated; empty if only events do |
 | `events` | the events whose notes link it (their titles, as `event` in `events.csv`), `; `-separated |
