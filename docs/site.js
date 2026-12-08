@@ -491,8 +491,9 @@
   // --- links: the address says what the reader is looking for and where they are, so copying it shares both ---
   // ?q=search&tags=pets,engineer&all=1&era=..&only=1 then #: the version or event the reader is on (#18.7, #ev-...), a
   // line of a version (#18.7/1/380: version/set/line), or a year a link went to (#y2004). One place, never a list
-  // (owner, 6 Dec 2026): other versions left open aren't in the address; Back and reload reopen them from the
-  // page's history entry. An older link's open=18.7,15.5 still opens those. A pixel scroll position isn't shared.
+  // (owner, 6 Dec 2026): other versions left open aren't in the address; Back and Forward reopen them from the
+  // page's history entry, and a reload starts over from the address alone (owner, 8 Dec 2026). An older link's
+  // open=18.7,15.5 still opens those. A pixel scroll position isn't shared.
   let linked = '', anchor = '', here = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
   const lineVersion = id => id.split('/')[0];
   // a row by its name in the address: a version by its number ("18.7"), an event by its id ("ev-...")
@@ -658,13 +659,15 @@
   readUrl();
   apply();
 
-  // Back, Forward and reload bring the place on the page back too (kept with this page's own history entry); a
-  // shared link opens at its line, or at its first opened version
+  // Back and Forward bring the place on the page back too (kept with this page's own history entry), when the browser
+  // didn't keep the page whole; a reload starts over, as a fresh visit to the address does, with only what the address
+  // names open: readers reach for it to close everything (owner, 8 Dec 2026); a shared link opens at its line, or at
+  // its first opened version
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';    // the page is too short until the versions reopen
-  // (also in sessionStorage: a reload in Firefox drops a history state set while leaving, and kept the one a click on a
-  // link had set before, so a row closed since came back open on every reload, until a fresh visit; owner, 8 Dec 2026.
-  // So the copy in sessionStorage is this history entry's own, by an id the entry gets as the page loads, when a history
-  // state is kept, and the newer of the two copies is the one read)
+  // (also in sessionStorage: Firefox drops a history state set while leaving, and kept the one a click on a link had
+  // set before, so a row closed since came back open; owner, 8 Dec 2026. So the copy in sessionStorage is this history
+  // entry's own, by an id the entry gets as the page loads, when a history state is kept, and the newer of the two
+  // copies is the one read)
   let entry = history.state && history.state.entry;
   if (!entry) {
     entry = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -675,7 +678,7 @@
   // the place, and the versions open (no longer in the address: owner, 6 Dec 2026)
   function keep() {
     const isOpen = [...list.querySelectorAll('.v.is-open, .event.is-open')];
-    // (stepped: the open rows the steps opened, not the reader: the steps close them as they move on, after a reload too)
+    // (stepped: the open rows the steps opened, not the reader: the steps close them as they move on, after Back too)
     const t = { y: scrollY, open: isOpen.map(key), stepped: isOpen.filter(li => li._stepped).map(key), mark: !!list.querySelector('.linkedrow'), at: Date.now() };
     try { history.replaceState({ ...(history.state || {}), timeline: t }, ''); } catch (err) {}
     try { const j = JSON.stringify(t); sessionStorage.setItem(SKEY, j); sessionStorage.setItem(UKEY(), j); } catch (err) {}
@@ -696,7 +699,7 @@
   async function restore(open, fresh) {
     ready = false;
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
-    const k = !fresh && (nav === 'back_forward' || nav === 'reload') ? kept() : null;
+    const k = !fresh && nav === 'back_forward' ? kept() : null;      // not on a reload: it starts over (above)
     if (k && k.open) open = [...new Set([...open, ...k.open])];
     // what the opened versions' heights depend on, before they open
     // (the notes file for tags too: their matching lines, the count and the steps come from its lines)
@@ -719,11 +722,12 @@
     }
     showStepper();
     // a row is marked only when the address's own # named it, not one the reader opened before the page had loaded
-    // (code review of #13); nor an event that is the stop stepped to (amber, above)
+    // (code review of #13); nor an event that is the stop stepped to (amber, above); nor on a reload, whose # is most
+    // likely the row the reader opened, not one a link went to (owner, 8 Dec 2026)
     let h0 = location.hash.slice(1);
     try { h0 = decodeURIComponent(h0); } catch (err) {}
     const named = !!h0 && (h0 === here || h0 === anchor) && atStop < 0;
-    const row = (!k || k.mark) && named && markRow(), toV = row ? key(row) : '';
+    const row = (!k || k.mark) && named && (fresh || nav !== 'reload') && markRow(), toV = row ? key(row) : '';
     ready = true; syncUrl();
     const toRow = v => { const li = v && rowOf(v);
       // (room above a linked row for its label)
