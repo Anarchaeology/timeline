@@ -141,3 +141,84 @@
   new IntersectionObserver(es => { const e = es[es.length - 1]; show(e.intersectionRatio < 1 && e.boundingClientRect.top < 40); },
     { threshold: [0, 1], rootMargin: '-40px 0px 0px 0px' }).observe(nav);
 })();
+
+// On a touch screen, a swipe to the left goes to the next patch and one to the right to the previous, as the ← → links
+// do (owner, 8 Dec 2026: a try, on a phone, before keeping it). The notes follow the finger a little, and once the swipe
+// is far enough a label says where letting go will go; let go short of that and they come back. Not from near the
+// screen's edges, where the browser's own swipe goes Back and Forward; not while zoomed in, where a sideways drag moves
+// the page; not with text selected; not where something can be scrolled sideways (nothing can today, but a wide image
+// or a long unbroken word would make it so); and only clearly sideways, so a scroll down the notes never turns a page.
+// The label shows exactly while letting go would go (code review of #35: it showed for a swipe that had drifted too
+// far down, and with text selected, and then letting go did nothing).
+(() => {
+  const nav = document.querySelector('header.bar .prevnext'), main = document.querySelector('main');
+  if (!nav || !main || !('ontouchstart' in window)) return;
+  const to = { prev: nav.querySelector('a[rel=prev]'), next: nav.querySelector('a[rel=next]') };
+  if (!to.prev && !to.next) return;
+  const EDGE = 32, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const far = () => Math.max(60, innerWidth * 0.2);
+  const hint = document.createElement('div');
+  hint.className = 'swipehint'; hint.setAttribute('aria-hidden', 'true'); document.body.append(hint);
+  let t = null;       // the swipe under way: where it started, how far it has gone, and which way it is going
+  // the notes back in place: sliding, or at once (now) as a new touch begins, so it starts from them in place
+  function settle(now) {
+    t = null; hint.classList.remove('on');
+    if (now === true) { main.style.transition = ''; main.style.transform = ''; main.style.opacity = ''; return; }
+    if (!main.style.transform) return;
+    main.style.transition = 'transform 0.15s ease-out, opacity 0.15s ease-out';
+    main.style.transform = ''; main.style.opacity = '';
+    setTimeout(() => { if (!t) main.style.transition = ''; }, 200);
+  }
+  // the notes, or a box the touch began in, run wider than the screen: a sideways drag there is the reader's, to see
+  // the rest. (The notes' own width, not the page's: notes left shifted to the right by a swipe just let go make the
+  // page measure wider for a moment, and the next swipe was ignored; code review of #35)
+  const wide = el => {
+    if (main.scrollWidth > main.clientWidth + 1) return true;
+    for (; el && el !== document.body; el = el.parentElement)
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    return false;
+  };
+  // where letting go would go now, or nothing: the one test both for the label and for going (however slowly). Text
+  // selected during the swipe stops it too: a long press can select a word and drag on in the same touch, which
+  // started with nothing selected (code review of #35)
+  const target = s => { const a = s.dx < 0 ? to.next : to.prev;
+    return a && s.axis === 'x' && Math.abs(s.dx) >= far() && Math.abs(s.dx) > 2 * Math.abs(s.dy) && !String(getSelection() || '') ? a : null; };
+  addEventListener('touchstart', e => {
+    settle(true);
+    if (e.touches.length !== 1) return;
+    const p = e.touches[0];
+    if (p.clientX < EDGE || p.clientX > innerWidth - EDGE) return;
+    if (window.visualViewport && visualViewport.scale > 1.01) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (String(getSelection() || '')) return;                 // text selected: a drag may be the reader's, on it
+    if (wide(e.target)) return;
+    t = { x: p.clientX, y: p.clientY, dx: 0, dy: 0, axis: '' };
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!t) return;
+    if (e.touches.length !== 1) { settle(); return; }          // a second finger: a pinch, not a swipe
+    const p = e.touches[0];
+    t.dx = p.clientX - t.x; t.dy = p.clientY - t.y;
+    // which way it goes is settled once it has gone 10px: down the page is a scroll, and the swipe is over
+    if (!t.axis && Math.hypot(t.dx, t.dy) > 10) t.axis = Math.abs(t.dx) > 2 * Math.abs(t.dy) ? 'x' : 'y';
+    if (t.axis === 'y') { settle(); return; }
+    if (t.axis !== 'x') return;
+    // the first or the last patch, toward the side with none: the notes stay put (back, if the finger has turned round)
+    if (!(t.dx < 0 ? to.next : to.prev)) { main.style.transform = ''; main.style.opacity = ''; hint.classList.remove('on'); return; }
+    if (!calm.matches) { main.style.transition = ''; main.style.transform = `translateX(${t.dx * 0.35}px)`; main.style.opacity = String(1 - Math.min(Math.abs(t.dx) / innerWidth, 0.5)); }
+    const a = target(t);
+    if (a) { hint.textContent = a.textContent; hint.classList.toggle('r', t.dx < 0); }
+    hint.classList.toggle('on', !!a);
+  }, { passive: true });
+  addEventListener('touchend', () => {
+    if (!t) return;
+    const a = target(t);
+    if (!a) { settle(); return; }
+    // the label stays as the next page loads, saying where it is going; if that takes long, or is stopped, the page
+    // comes back as it was (code review of #35: it stayed shifted and faded until touched)
+    t = null; location.href = a.href;
+    setTimeout(() => { if (!t) settle(); }, 1000);
+  }, { passive: true });
+  addEventListener('touchcancel', settle, { passive: true });
+  addEventListener('pageshow', settle);       // back to this page from the browser's back-forward cache: as it was
+})();
