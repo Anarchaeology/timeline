@@ -153,6 +153,8 @@ def mid_posts(s):
         if b: out.append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
                              d=when(plain(dd.group(1))) if dd else '', h=b.group(1).strip(), pid=pid, av=avatar_of(p)))
     return out
+# A thread whose only copy may stop short, though it shows no missing page: said under its last page (code review of #31)
+LATER_GAPS = {'477415': "The only saved copy is from 14 January 2007, two days after the last post here; any later replies weren't saved."}
 def later_thread(tid):
     t = dict(title='', board='', original='', posts=[])
     seen = set()
@@ -189,6 +191,7 @@ def later_thread(tid):
             b = re.search(r'<blockquote class="postcontent restore[^"]*">(.*?)</blockquote>', p, re.S)
             if b: t['posts'].append(dict(a=plain(a.group(1)) if a else '?', ut=plain(ut.group(1)) if ut else '',
                                          d=when(plain(dd.group(1))) if dd else '', h=b.group(1), pid=pid, av=avatar_of(p), pg=n))
+    if tid in LATER_GAPS: t['notes'], t['partial'] = [LATER_GAPS[tid]], True
     return t
 def page_gaps(t):
     """For a thread whose saved pages skip some in the middle (371994: pages 1, 5 and 6 of 6), each post's number on the
