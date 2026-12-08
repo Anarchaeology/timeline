@@ -466,6 +466,12 @@ a.notelink.copied::after { content: "Link copied"; position: absolute; left: cal
 .minibar .md { font: 400 0.85rem var(--body); color: var(--muted); }
 @media (max-width: 400px) { .minibar .md { display: none; } }
 @media (prefers-reduced-motion: reduce) { .minibar, .minibar.on { transition: none; } }
+/* a swipe to the next or previous patch, far enough to go: where letting go goes, at the side it comes from (version.js) */
+.swipehint { position: fixed; top: 50%; left: 0.75rem; z-index: 30; transform: translateY(-50%); padding: 0.35rem 0.7rem;
+  font: 500 0.9rem var(--mono); color: var(--bg); background: var(--notum); border-radius: 6px; pointer-events: none;
+  opacity: 0; transition: opacity 0.1s; }
+.swipehint.r { left: auto; right: 0.75rem; }
+.swipehint.on { opacity: 1; }
 /* a line a link jumps to stops below the pinned bar */
 .version [data-l] { scroll-margin-top: 3.5rem; }
 html:has(body.version) { scroll-padding-top: 3.5rem; }
