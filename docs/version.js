@@ -146,7 +146,10 @@
 // do (owner, 8 Dec 2026: a try, on a phone, before keeping it). The notes follow the finger a little, and once the swipe
 // is far enough a label says where letting go will go; let go short of that and they come back. Not from near the
 // screen's edges, where the browser's own swipe goes Back and Forward; not while zoomed in, where a sideways drag moves
-// the page; not with text selected; and only clearly sideways, so a scroll down the notes never turns a page.
+// the page; not with text selected; not where something can be scrolled sideways (nothing can today, but a wide image
+// or a long unbroken word would make it so); and only clearly sideways, so a scroll down the notes never turns a page.
+// The label shows exactly while letting go would go (code review of #35: it showed for a swipe that had drifted too
+// far down, and with text selected, and then letting go did nothing).
 (() => {
   const nav = document.querySelector('header.bar .prevnext'), main = document.querySelector('main');
   if (!nav || !main || !('ontouchstart' in window)) return;
@@ -164,6 +167,17 @@
     main.style.transform = ''; main.style.opacity = '';
     setTimeout(() => { if (!t) main.style.transition = ''; }, 200);
   }
+  // the page, or a box the touch began in, scrolls sideways: a sideways drag there is the reader's, to see the rest
+  const wide = el => {
+    const d = document.documentElement;
+    if (d.scrollWidth > d.clientWidth + 1) return true;
+    for (; el && el !== document.body; el = el.parentElement)
+      if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    return false;
+  };
+  // where letting go would go now, or nothing: the one test both for the label and for going (however slowly)
+  const target = s => { const a = s.dx < 0 ? to.next : to.prev;
+    return a && s.axis === 'x' && Math.abs(s.dx) >= far() && Math.abs(s.dx) > 2 * Math.abs(s.dy) ? a : null; };
   addEventListener('touchstart', e => {
     settle();
     if (e.touches.length !== 1) return;
@@ -171,6 +185,8 @@
     if (p.clientX < EDGE || p.clientX > innerWidth - EDGE) return;
     if (window.visualViewport && visualViewport.scale > 1.01) return;
     if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (String(getSelection() || '')) return;                 // text selected: a drag may be the reader's, on it
+    if (wide(e.target)) return;
     t = { x: p.clientX, y: p.clientY, dx: 0, dy: 0, axis: '' };
   }, { passive: true });
   addEventListener('touchmove', e => {
@@ -182,19 +198,21 @@
     if (!t.axis && Math.hypot(t.dx, t.dy) > 10) t.axis = Math.abs(t.dx) > 2 * Math.abs(t.dy) ? 'x' : 'y';
     if (t.axis === 'y') { settle(); return; }
     if (t.axis !== 'x') return;
-    const a = t.dx < 0 ? to.next : to.prev;
-    if (!a) return;                                            // the first or the last patch: nothing that way
+    // the first or the last patch, toward the side with none: the notes stay put (back, if the finger has turned round)
+    if (!(t.dx < 0 ? to.next : to.prev)) { main.style.transform = ''; main.style.opacity = ''; hint.classList.remove('on'); return; }
     if (!calm.matches) { main.style.transition = ''; main.style.transform = `translateX(${t.dx * 0.35}px)`; main.style.opacity = String(1 - Math.min(Math.abs(t.dx) / innerWidth, 0.5)); }
-    const on = Math.abs(t.dx) >= far();
-    if (on) { hint.textContent = a.textContent; hint.classList.toggle('r', t.dx < 0); }
-    hint.classList.toggle('on', on);
+    const a = target(t);
+    if (a) { hint.textContent = a.textContent; hint.classList.toggle('r', t.dx < 0); }
+    hint.classList.toggle('on', !!a);
   }, { passive: true });
   addEventListener('touchend', () => {
     if (!t) return;
-    const s = t, a = s.dx < 0 ? to.next : to.prev;
-    // (however slowly: once the label shows, letting go goes, as it says)
-    const go = a && s.axis === 'x' && Math.abs(s.dx) >= far() && Math.abs(s.dx) > 2 * Math.abs(s.dy) && !String(getSelection() || '');
-    if (go) { t = null; location.href = a.href; } else settle();
+    const a = target(t);
+    if (!a) { settle(); return; }
+    // the label stays as the next page loads, saying where it is going; if that takes long, or is stopped, the page
+    // comes back as it was (code review of #35: it stayed shifted and faded until touched)
+    t = null; location.href = a.href;
+    setTimeout(() => { if (!t) settle(); }, 1000);
   }, { passive: true });
   addEventListener('touchcancel', settle, { passive: true });
   addEventListener('pageshow', settle);       // back to this page from the browser's back-forward cache: as it was
