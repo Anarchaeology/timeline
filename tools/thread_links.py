@@ -517,7 +517,7 @@ for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.tsv'), encoding='
             open(os.path.join(out_t, key + ('' if i == 1 else f'-{i}') + '.html'), 'w', encoding='utf-8', newline='\n').write(
                 capsule(t, [v for v in vs if v in version_pages], key, i, n, total))
         # a list counts the posts saved, the ones a reader can open (owner, 8 Dec 2026: the number we have); the page
-        # itself still says how many the forum had ("586 posts, the first 20 saved")
+        # itself still says how many the forum had ("Only the first 20 of its 586 posts were saved.")
         u, posts = f'../t/{key}.html', len(t['posts'])
         counts['hosted as capsules'] += 1
     # the sort's titles were read the lossy way (23 have U+FFFD); the page's own title, read right, replaces those
