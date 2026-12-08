@@ -130,7 +130,10 @@ def preview(title, desc=TAGLINE, name=None):
     return (f'<meta name="description" content="{esc(desc)}"><meta property="og:type" content="website">'
             f'<meta property="og:site_name" content="{esc(site)}"><meta property="og:title" content="{esc(name)}">'
             f'<meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
-            '<meta name="twitter:card" content="summary">')
+            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="{CARD_COLOR}">')
+# The card's stripe is the site's orange (owner, 8 Dec 2026: with the site's icon), the dark theme's --amber, on every
+# page of the section; a phone's browser tints its address bar with it too, which the owner was fine with
+CARD_COLOR = '#e2a35a'
 def head(title, depth, extra='', desc=TAGLINE, name=None):
     up = '../' * depth
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -904,9 +907,6 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
 # event's s/ev-....html to ./#ev-..., or with "#note" to its note on the events page. By script, not <meta refresh>: a
 # chat app runs no script, and one that followed a refresh would read the timeline's card instead. Without script, the
 # page shows the card's words and a link on. Not for search engines: the timeline and the patch pages are the pages.
-# The card's stripe is the site's orange (owner, 8 Dec 2026: with the site's icon), the dark theme's --amber; only here,
-# where no one stays: a phone's browser tints its address bar with theme-color, so the pages readers stay on have none.
-CARD_COLOR = '#e2a35a'
 os.makedirs(os.path.join(out, 's'), exist_ok=True)
 SHARE = {}
 for v in ALL:
@@ -919,7 +919,7 @@ for e in events:
 for k, (title, card, name, desc, to, js, label) in SHARE.items():
     go = f'<script>(function(){{var h=location.hash.slice(1);location.replace({js})}})()</script>'
     open(os.path.join(out, 's', f'{k}.html'), 'w', encoding='utf-8', newline='\n').write(
-        head(title, 1, f'<meta name="robots" content="noindex"><meta name="theme-color" content="{CARD_COLOR}">' + go,
+        head(title, 1, '<meta name="robots" content="noindex">' + go,
              desc=desc, name=card) + '<body class="prose">'
         + text_top(name, esc(desc), '../') + f'<main class="wrap text"><p><a href="{esc(to)}">{label}</a></p></main></body></html>')
 for f in os.listdir(os.path.join(out, 's')):         # a row gone (an event renamed) leaves no page behind
