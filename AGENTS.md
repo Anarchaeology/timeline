@@ -133,7 +133,7 @@ the full build, and in the short one under "Building" below):
   changes (18.7's "Lowered skill requirements of Spec 4 nanos", for Keepers at 1/304 and for Shades at 1/403).
 - **The text is Funcom's words, cleaned for reading** (`harvest/notes/clean/`, below): headings made consistent, a
   title or first line that only restates the version or date left out, a capital at the start of every line, every
-  change a bullet, and 212 major typos corrected. Every word change is listed in `harvest/notes/clean/corrections.tsv`
+  change a bullet, and 213 major typos and lost words corrected. Every word change is listed in `harvest/notes/clean/corrections.tsv`
   (version, line, before, after), and the build checks that each cleaned line has the scraped line's words apart from
   those. The scraped text is in `harvest/notes/versions/*.json`. For the versions marked `combined`, the note was put
   together by hand from several copies, with lines that only repeat others (or never went live) left out;
