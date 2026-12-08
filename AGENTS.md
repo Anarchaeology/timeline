@@ -137,7 +137,8 @@ the full build, and in the short one under "Building" below):
   (version, line, before, after), and the build checks that each cleaned line has the scraped line's words apart from
   those. The scraped text is in `harvest/notes/versions/*.json`. For the versions marked `combined`, the note was put
   together by hand from several copies, with lines that only repeat others (or never went live) left out;
-  `harvest/inventory/combined_notes.json` holds each, and each version page explains it under the notes.
+  `harvest/inventory/combined_notes.json` holds each, and each version page explains it under the notes, in its Source line (inside the closed
+  "Source and date" fold).
 - **Dates vary in certainty.** `date_how` (or `date_from` in the JSON) says how each is known. "Saved by" and "on or
   before" dates are upper bounds; `harvest/inventory/decisions.tsv` gives the reasoning for every decided date.
 - **Some versions have no notes** (35): versions known to have gone live, from a patch file, an announcement, or the next
