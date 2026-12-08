@@ -279,7 +279,9 @@ OTHER_UPDATE = 'Another copy of this update, which differs'
 EXTRA_LINES = 'Also in another copy of these notes, but not in the one above:'
 # a version whose notes go on to repeat another version's: how many of its own lines come first, and whose notes the
 # rest repeats (content audit; owner, 1 Dec 2026: the launcher lists 17.5's whole content list under 17.5.1's two fixes)
-REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3')}       # (18.3.1: owner, 5 Dec 2026)
+# (18.3.1: owner, 5 Dec 2026; 13.0.3, its Fixer section, all three of which came with 13.0: owner, 7 Dec 2026, code review of #30)
+# (one line: clean_notes.py reads it with a one-line pattern)
+REPEATS = {'17.5.1': (2, '17.5'), '18.3.1': (22, '18.3'), '13.0.3': (8, '13.0')}
 REPEAT_NOTE = "The rest of Funcom's list repeats the notes of {v}"
 # a version cut short this way is shown from its cleaned notes, the repeated lines marked x there: so the pages and the
 # tags (tags_merge.py, which reads only the cleaned notes) agree on which lines are left out (code review of #20)

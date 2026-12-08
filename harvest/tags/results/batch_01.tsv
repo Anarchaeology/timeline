@@ -66,17 +66,17 @@ id	professions	confidence	reason
 12.9.1/1/1	Meta-Physicist	sure	names MP
 12.9.2/1/3	Adventurer	unsure	Sparrow Flight possibly an Adventurer nano
 13.0/1/8	Bureaucrat	unsure	fear and charm nanos mainly Bureaucrat
-13.0/1/93	Engineer	sure	Engineer heading
-13.0/1/94	Engineer	sure	names Engineers
-13.0/1/96	Doctor	sure	Doctor heading
-13.0/1/97	Doctor	sure	names Doctors
-13.0/1/98	Meta-Physicist	sure	Metaphysicist heading
-13.0/1/99	Meta-Physicist	sure	names Metaphysicists
-13.0/1/100	Meta-Physicist	likely	under the MP heading
-13.0/1/101	Meta-Physicist	likely	under the MP heading
-13.0/1/102	Agent	sure	Agent heading
-13.0/1/103	Agent;Engineer;Bureaucrat	sure	names Agents, engineer and bureaucrat
-13.0/1/123	Fixer	sure	names fixer
+13.0/1/99	Engineer	sure	Engineer heading
+13.0/1/100	Engineer	sure	names Engineers
+13.0/1/102	Doctor	sure	Doctor heading
+13.0/1/103	Doctor	sure	names Doctors
+13.0/1/104	Meta-Physicist	sure	Metaphysicist heading
+13.0/1/105	Meta-Physicist	sure	names Metaphysicists
+13.0/1/106	Meta-Physicist	likely	under the MP heading
+13.0/1/107	Meta-Physicist	likely	under the MP heading
+13.0/1/108	Agent	sure	Agent heading
+13.0/1/109	Agent;Engineer;Bureaucrat	sure	names Agents, engineer and bureaucrat
+13.0/1/129	Fixer	sure	names fixer
 13.0.1/1/3	Engineer	sure	names Engineer
 13.0.2/1/3	Engineer;Bureaucrat	likely	pet trimmers are Engi/Crat robot-pet items
 13.0.3/1/6	Nano-Technician	sure	names NT
