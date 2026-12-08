@@ -661,22 +661,31 @@
   // Back, Forward and reload bring the place on the page back too (kept with this page's own history entry); a
   // shared link opens at its line, or at its first opened version
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';    // the page is too short until the versions reopen
-  // (also in sessionStorage, by address: a reload in some browsers drops a history state set while leaving; code review)
-  const SKEY = () => 'timeline-y:' + location.href;
+  // (also in sessionStorage: a reload in Firefox drops a history state set while leaving, and kept the one a click on a
+  // link had set before, so a row closed since came back open on every reload, until a fresh visit; owner, 8 Dec 2026.
+  // So the copy in sessionStorage is this history entry's own, by an id the entry gets as the page loads, when a history
+  // state is kept, and the newer of the two copies is the one read)
+  let entry = history.state && history.state.entry;
+  if (!entry) {
+    entry = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    try { history.replaceState({ ...(history.state || {}), entry }, ''); } catch (err) {}
+  }
+  const SKEY = 'timeline-at:' + entry;
+  const UKEY = () => 'timeline-y:' + location.href;    // by address too, for a browser that loses the whole history state
   // the place, and the versions open (no longer in the address: owner, 6 Dec 2026)
   function keep() {
     const isOpen = [...list.querySelectorAll('.v.is-open, .event.is-open')];
     // (stepped: the open rows the steps opened, not the reader: the steps close them as they move on, after a reload too)
-    const t = { y: scrollY, open: isOpen.map(key), stepped: isOpen.filter(li => li._stepped).map(key), mark: !!list.querySelector('.linkedrow') };
+    const t = { y: scrollY, open: isOpen.map(key), stepped: isOpen.filter(li => li._stepped).map(key), mark: !!list.querySelector('.linkedrow'), at: Date.now() };
     try { history.replaceState({ ...(history.state || {}), timeline: t }, ''); } catch (err) {}
-    try { sessionStorage.setItem(SKEY(), JSON.stringify(t)); } catch (err) {}
+    try { const j = JSON.stringify(t); sessionStorage.setItem(SKEY, j); sessionStorage.setItem(UKEY(), j); } catch (err) {}
   }
   function kept() {
-    if (history.state && history.state.timeline && history.state.timeline.y != null) return history.state.timeline;
-    try {
-      const t = JSON.parse(sessionStorage.getItem(SKEY()));
-      return typeof t === 'number' ? { y: t } : t && t.y != null ? t : null;     // a number: kept before 6 Dec 2026
-    } catch (err) { return null; }
+    const ok = t => t && t.y != null ? t : null;
+    const stored = k => { try { return ok(JSON.parse(sessionStorage.getItem(k))); } catch (err) { return null; } };
+    const h = ok(history.state && history.state.timeline), s = stored(SKEY);
+    if (h && s) return (s.at || 0) >= (h.at || 0) ? s : h;
+    return h || s || stored(UKEY());
   }
   // typing or choosing before the page finished loading (fonts, the logo) is the reader's, not overwritten when the
   // address is read again at pageshow (code review)
