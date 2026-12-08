@@ -477,6 +477,14 @@ _want = {r['id'] for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.
          if r['bin'] in ('keep', 'funcom') and r['source'] == 'legacy'}
 _want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)
           if r['saved copy'] and r['started'].lstrip('~') < '2004'}
+# the developers' letters of 2002-03 that were forum threads (dev_letters_extra.tsv, kind archive-thread): hosted here
+# too, so a letter on a version page opens the Timeline forum's copy, which leads back to the timeline, rather than the
+# forum archive's (owner, 8 Dec 2026). dev_letters.py links them; they stay off the versions' forum lists (they are
+# under "From the developers")
+_dlx = os.path.join(harvest, 'inventory', 'dev_letters_extra.tsv')
+OLD_LETTERS = [r for r in csv.DictReader(open(_dlx, encoding='utf-8'), delimiter='\t') if r['kind'] == 'archive-thread'] \
+    if os.path.exists(_dlx) else []
+_want |= {r['ref'] for r in OLD_LETTERS}
 load_archive(_want)
 HOSTED_OLD = set(ARCHIVE)
 def host_old(k, vs):
@@ -617,6 +625,12 @@ for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.t
         links.setdefault(pg, []).append([r['title'], ('../' + u) if u.startswith('t/') else u, posts, r['started'].lstrip('~')[:10]])
         ev_counts['also on its version page'] += 1
     ev_counts['linked'] += 1
+for r in OLD_LETTERS:          # (one an event's thread too is hosted already, naming that event's version)
+    if r['ref'] in HOSTED_OLD:
+        lv = live_at(r['date'])
+        host_old(r['ref'], [lv] if lv in version_pages else [])
+        ev_counts['2002-03 letters hosted'] += 1
+    else: ev_counts['2002-03 letters not in the archive data'] += 1
 for k in ev: ev[k].sort(key=lambda x: (x[3] != '', x[3], -x[2]))     # a general thread first, then by profession
 json.dump(ev, open(os.path.join(site, 'data', 'event_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 json.dump(POST_PAGES, open(os.path.join(site, 'data', 'post_pages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
