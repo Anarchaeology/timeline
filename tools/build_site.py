@@ -121,7 +121,8 @@ TAGLINE = 'The history of Anarchy Online told through its patch notes and major 
 def preview(title, desc=TAGLINE, name=None):
     """What a shared link shows (owner, 2 Dec 2026), as the other sections' pages have. The card mirrors the page's
     header (owner, 3 Dec 2026): the small line is the trail ("Anarchaeology / Timeline"), the title the page's own name
-    ("14.2.1"), read from the page title ("Anarchy Online 14.2.1 - Timeline - Anarchaeology"), or given (an event's).
+    read from the page title ("Anarchy Online 14.2.1 - Timeline - Anarchaeology"), or given: a patch's "Patch 14.2.1"
+    (owner, 8 Dec 2026: a bare number said little in a chat), an event's title.
     Its text is the section's line, or the patch's or event's own (owner, 8 Dec 2026: Discord shows a card for every
     link anyway, so make it say what was linked): card_patch, card_event."""
     parts = title.split(' - ')
@@ -358,7 +359,7 @@ for v in ALL:
     bar = (f'<header class="bar"><div class="wrap"><div class="masthead">'
            + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
            + f'</div>{nav}</div></header>')
-    page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1, desc=card_patch(v))
+    page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1, desc=card_patch(v), name=f'Patch {v}')
             + f'<body class="version">{bar}<main class="wrap">{evs}<div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
@@ -903,19 +904,23 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
 # event's s/ev-....html to ./#ev-..., or with "#note" to its note on the events page. By script, not <meta refresh>: a
 # chat app runs no script, and one that followed a refresh would read the timeline's card instead. Without script, the
 # page shows the card's words and a link on. Not for search engines: the timeline and the patch pages are the pages.
+# The card's stripe is the site's orange (owner, 8 Dec 2026: with the site's icon), the dark theme's --amber; only here,
+# where no one stays: a phone's browser tints its address bar with theme-color, so the pages readers stay on have none.
+CARD_COLOR = '#e2a35a'
 os.makedirs(os.path.join(out, 's'), exist_ok=True)
 SHARE = {}
 for v in ALL:
-    SHARE[v] = (f'Anarchy Online {v} - Timeline - Anarchaeology', v, card_patch(v), f'../#{v}',
+    SHARE[v] = (f'Anarchy Online {v} - Timeline - Anarchaeology', f'Patch {v}', v, card_patch(v), f'../#{v}',
                 f"'../#{v}'+(h?'/'+h:'')", f'{esc(v)} on the timeline')
 for e in events:
     k = 'ev-' + ev_slug(e['marker'])
-    SHARE[k] = (f'{e["marker"]} - Timeline - Anarchaeology', e['marker'], card_event(e), f'../#{k}',
+    SHARE[k] = (f'{e["marker"]} - Timeline - Anarchaeology', e['marker'], e['marker'], card_event(e), f'../#{k}',
                 f"h==='note'?'../events.html#{k[3:]}':'../#{k}'", 'This event on the timeline')
-for k, (title, name, desc, to, js, label) in SHARE.items():
+for k, (title, card, name, desc, to, js, label) in SHARE.items():
     go = f'<script>(function(){{var h=location.hash.slice(1);location.replace({js})}})()</script>'
     open(os.path.join(out, 's', f'{k}.html'), 'w', encoding='utf-8', newline='\n').write(
-        head(title, 1, '<meta name="robots" content="noindex">' + go, desc=desc, name=name) + '<body class="prose">'
+        head(title, 1, f'<meta name="robots" content="noindex"><meta name="theme-color" content="{CARD_COLOR}">' + go,
+             desc=desc, name=card) + '<body class="prose">'
         + text_top(name, esc(desc), '../') + f'<main class="wrap text"><p><a href="{esc(to)}">{label}</a></p></main></body></html>')
 for f in os.listdir(os.path.join(out, 's')):         # a row gone (an event renamed) leaves no page behind
     if f.endswith('.html') and f[:-5] not in SHARE: os.remove(os.path.join(out, 's', f))
