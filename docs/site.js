@@ -491,8 +491,9 @@
   // --- links: the address says what the reader is looking for and where they are, so copying it shares both ---
   // ?q=search&tags=pets,engineer&all=1&era=..&only=1 then #: the version or event the reader is on (#18.7, #ev-...), a
   // line of a version (#18.7/1/380: version/set/line), or a year a link went to (#y2004). One place, never a list
-  // (owner, 6 Dec 2026): other versions left open aren't in the address; Back and reload reopen them from the
-  // page's history entry. An older link's open=18.7,15.5 still opens those. A pixel scroll position isn't shared.
+  // (owner, 6 Dec 2026): other versions left open aren't in the address; Back and Forward reopen them from the
+  // page's history entry, and a reload starts over from the address alone (owner, 8 Dec 2026). An older link's
+  // open=18.7,15.5 still opens those. A pixel scroll position isn't shared.
   let linked = '', anchor = '', here = '', ready = false;    // ready: the address read and its versions open, so the view may rewrite it
   const lineVersion = id => id.split('/')[0];
   // a row by its name in the address: a version by its number ("18.7"), an event by its id ("ev-...")
@@ -658,25 +659,40 @@
   readUrl();
   apply();
 
-  // Back, Forward and reload bring the place on the page back too (kept with this page's own history entry); a
-  // shared link opens at its line, or at its first opened version
+  // Back and Forward bring the place on the page back too (kept with this page's own history entry), when the browser
+  // didn't keep the page whole; a reload starts over, as a fresh visit to the address does, with only what the address
+  // names open: readers reach for it to close everything (owner, 8 Dec 2026); a shared link opens at its line, or at
+  // its first opened version
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';    // the page is too short until the versions reopen
-  // (also in sessionStorage, by address: a reload in some browsers drops a history state set while leaving; code review)
-  const SKEY = () => 'timeline-y:' + location.href;
+  // (also in sessionStorage: Firefox drops a history state set while leaving, and kept the one a click on a link had
+  // set before, so a row closed since came back open; owner, 8 Dec 2026. So the copy in sessionStorage is this history
+  // entry's own, by an id the entry gets as the page loads, when a history state is kept, and the newer of the two
+  // copies is the one read. A # changed alone, a pasted link, makes a new entry: it gets its own id then, not the id of
+  // the entry before it: code review of #34)
+  function skey() {
+    let id = history.state && history.state.entry;
+    if (!id) {
+      id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try { history.replaceState({ ...(history.state || {}), entry: id }, ''); } catch (err) {}
+    }
+    return 'timeline-at:' + id;
+  }
+  skey();
+  const UKEY = () => 'timeline-y:' + location.href;    // by address too, for a browser that loses the whole history state
   // the place, and the versions open (no longer in the address: owner, 6 Dec 2026)
   function keep() {
     const isOpen = [...list.querySelectorAll('.v.is-open, .event.is-open')];
-    // (stepped: the open rows the steps opened, not the reader: the steps close them as they move on, after a reload too)
-    const t = { y: scrollY, open: isOpen.map(key), stepped: isOpen.filter(li => li._stepped).map(key), mark: !!list.querySelector('.linkedrow') };
+    // (stepped: the open rows the steps opened, not the reader: the steps close them as they move on, after Back too)
+    const t = { y: scrollY, open: isOpen.map(key), stepped: isOpen.filter(li => li._stepped).map(key), mark: !!list.querySelector('.linkedrow'), at: Date.now() };
     try { history.replaceState({ ...(history.state || {}), timeline: t }, ''); } catch (err) {}
-    try { sessionStorage.setItem(SKEY(), JSON.stringify(t)); } catch (err) {}
+    try { const j = JSON.stringify(t); sessionStorage.setItem(skey(), j); sessionStorage.setItem(UKEY(), j); } catch (err) {}
   }
   function kept() {
-    if (history.state && history.state.timeline && history.state.timeline.y != null) return history.state.timeline;
-    try {
-      const t = JSON.parse(sessionStorage.getItem(SKEY()));
-      return typeof t === 'number' ? { y: t } : t && t.y != null ? t : null;     // a number: kept before 6 Dec 2026
-    } catch (err) { return null; }
+    const ok = t => t && t.y != null ? t : null;
+    const stored = k => { try { return ok(JSON.parse(sessionStorage.getItem(k))); } catch (err) { return null; } };
+    const h = ok(history.state && history.state.timeline), s = stored(skey());
+    if (h && s) return (s.at || 0) >= (h.at || 0) ? s : h;
+    return h || s || stored(UKEY());
   }
   // typing or choosing before the page finished loading (fonts, the logo) is the reader's, not overwritten when the
   // address is read again at pageshow (code review)
@@ -687,7 +703,11 @@
   async function restore(open, fresh) {
     ready = false;
     const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
-    const k = !fresh && (nav === 'back_forward' || nav === 'reload') ? kept() : null;
+    // what was kept as the page was left; its rows and place come back on Back and Forward, not on a reload, which starts
+    // over (above), unless the browser reloaded a tab it had thrown away to save memory (Chrome says so): the reader
+    // didn't ask for that one (code review of #34)
+    const saved = !fresh && (nav === 'back_forward' || nav === 'reload') ? kept() : null;
+    const k = nav === 'back_forward' || document.wasDiscarded ? saved : null;
     if (k && k.open) open = [...new Set([...open, ...k.open])];
     // what the opened versions' heights depend on, before they open
     // (the notes file for tags too: their matching lines, the count and the steps come from its lines)
@@ -703,18 +723,21 @@
       at = atStop; wandered = false;
       // marked as the line stepped to (amber), not as a linked one on top of it; and its patch, opened by the steps (before
       // the reload, or for whoever the address was shared with), not the reader: the steps close it as they move on
-      // (code review of #25)
+      // (code review of #25); what was kept says which, after a reload too, though its rows don't come back (code
+      // review of #34: a patch the reader had opened by hand was closed by the next step)
       const s = stops[at]; stopEl(s).classList.add('cur'); stopEl(s).classList.remove('linked');
-      for (const li of rows) li._stepped = !!(k && (k.stepped || []).includes(key(li)));
-      s.li._stepped = !(k && (k.open || []).includes(key(s.li)) && !(k.stepped || []).includes(key(s.li)));
+      for (const li of rows) li._stepped = !!(saved && (saved.stepped || []).includes(key(li)));
+      s.li._stepped = !(saved && (saved.open || []).includes(key(s.li)) && !(saved.stepped || []).includes(key(s.li)));
     }
     showStepper();
     // a row is marked only when the address's own # named it, not one the reader opened before the page had loaded
-    // (code review of #13); nor an event that is the stop stepped to (amber, above)
+    // (code review of #13); nor an event that is the stop stepped to (amber, above); nor on a reload, whose # is most
+    // likely the row the reader opened, not one a link went to (owner, 8 Dec 2026). A line the address names keeps its
+    // "Linked line" on a reload: only a link puts a line there (the steps' own line is amber, above; code review of #34)
     let h0 = location.hash.slice(1);
     try { h0 = decodeURIComponent(h0); } catch (err) {}
     const named = !!h0 && (h0 === here || h0 === anchor) && atStop < 0;
-    const row = (!k || k.mark) && named && markRow(), toV = row ? key(row) : '';
+    const row = named && (k ? k.mark : fresh || nav !== 'reload') && markRow(), toV = row ? key(row) : '';
     ready = true; syncUrl();
     const toRow = v => { const li = v && rowOf(v);
       // (room above a linked row for its label)
@@ -742,7 +765,7 @@
   // what to show (read again: the browser may put the form back after this script ran)
   window.addEventListener('pageshow', e => { if (!e.persisted) restore(touched ? urlOpen() : readUrl()); });
   // a link pasted over this one that differs only after the # (another line) doesn't reload the page
-  window.addEventListener('hashchange', () => restore(readUrl(), true));
+  window.addEventListener('hashchange', () => { skey(); restore(readUrl(), true); });     // (its new entry's id, above)
   // the notes, quietly, once the page has loaded (owner, 6 Dec 2026), unless an open or a search has asked already:
   // a row then opens, and a search answers, with nothing more to fetch
   if (document.readyState === 'complete') loadNotes(); else addEventListener('load', () => loadNotes(), { once: true });

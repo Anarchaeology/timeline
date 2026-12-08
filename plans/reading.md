@@ -4,6 +4,10 @@ Agreed with the owner on 6 December 2026. All three phases are merged and live (
 and the pointers for AI agents are built (see Alongside). Kept up to date as the work goes: what is decided, what each
 phase does, and when it counts as done.
 
+Since then (owner, 8 December 2026, PR #34): a reload starts over, with only the row the address names open, so where
+the phases below say Back and reload keep the place, that is now Back and Forward. The steps still know, after a
+reload, which open patch they opened.
+
 Wording on the site follows the owner's rule (PR #21): "patch" for a change and its notes, "version" for the game as it
 stood at a point in time.
 
