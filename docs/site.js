@@ -595,11 +595,12 @@
   lbtn.innerHTML = LINK_SVG;
   function unCopied() { clearTimeout(copiedTimer); lbtn.classList.remove('copied'); lbtn.innerHTML = LINK_SVG; }
   // the line alone, in its whole note (owner, 1 Dec 2026: "just a direct line link"): not this view's search or
-  // filters, and the address bar goes on holding the view
+  // filters, and the address bar goes on holding the view. By the patch's share page (s/12.6.html#1/35), which sends
+  // a reader on to ./#12.6/1/35 and gives a chat app the patch's card, not the timeline's (owner, 8 Dec 2026)
   function putLink(el) {
     if (lbtn.parentElement === el) return;
     unCopied();
-    lbtn.href = `${location.pathname}#${el.closest('li.v').dataset.v}/${el.dataset.l}`;
+    lbtn.href = `s/${el.closest('li.v').dataset.v}.html#${el.dataset.l}`;
     el.append(lbtn);
   }
   list.addEventListener('mouseover', e => {

@@ -5,7 +5,7 @@
 #   python -I build_site.py HARVEST OUT
 # Reads what plain_pages.py reads (and builds the plain pages again: it is imported for its text, so the prototype shows
 # exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
-# OUT/v/<version>.html, OUT/data/notes.json. OUT/site.css, site.js and version.js are written by hand (version.js
+# OUT/v/<version>.html, OUT/s/<row>.html (share pages), OUT/data/notes.json. OUT/site.css, site.js and version.js are written by hand (version.js
 # serves the version pages and, for its notes' link icons, the events page).
 import sys, os, re, json, html, csv, collections
 from html.parser import HTMLParser
@@ -38,7 +38,7 @@ def md_plain(t):
     t = P.STAR_BOLD.sub(r'\1', t.replace('**', ''))           # bold, in two stars or the launcher's one: the words only
     return re.sub(r'^' + P.MARK.pattern, '', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)).strip()
 
-def snippet(v):
+def snippet(v, n=170):
     j = P.J[v]
     own = [n for n in j['notes'] if not n['filed'].startswith('dated update')]
     C = P.CLEAN.get(v, {})
@@ -56,7 +56,7 @@ def snippet(v):
         first = next((r for r in C.get(1, {}).get('rows', []) if r['kind'] != 'x'), None)      # the cleaned notes, where there are
         s = (md_plain(first['text'].replace('\\*', '\x00')).replace('\x00', '*') if first else
              md_plain((P.tidy(later[0]['text']) or [[0, 0, 0, '']])[0][3]) if later else '')      # as the notes show
-    return s[:170] + ('…' if len(s) > 170 else '')
+    return s[:n] + ('…' if len(s) > n else '')
 
 # A one-line row shows a date only for a series name the live servers skipped (14.2 went live as 14.2.1: "on or before"
 # that day, as 12.0 before 12.1; owner, 1 Dec 2026), never for a number not shown to exist (13.3, 14.3)
@@ -118,21 +118,39 @@ if _same: sys.exit('build_site.py: events whose names give the same id: ' + ', '
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">')
 TAGLINE = 'The history of Anarchy Online told through its patch notes and major events.'
-def preview(title):
+def preview(title, desc=TAGLINE, name=None):
     """What a shared link shows (owner, 2 Dec 2026), as the other sections' pages have. The card mirrors the page's
     header (owner, 3 Dec 2026): the small line is the trail ("Anarchaeology / Timeline"), the title the page's own name
-    ("14.2.1"), read from the page title ("Anarchy Online 14.2.1 - Timeline - Anarchaeology")."""
+    read from the page title ("Anarchy Online 14.2.1 - Timeline - Anarchaeology"), or given: a patch's "Patch 14.2.1"
+    (owner, 8 Dec 2026: a bare number said little in a chat), an event's title.
+    Its text is the section's line, or the patch's or event's own (owner, 8 Dec 2026: Discord shows a card for every
+    link anyway, so make it say what was linked): card_patch, card_event."""
     parts = title.split(' - ')
-    site, name = ('Anarchaeology', 'Timeline') if len(parts) <= 2 else ('Anarchaeology / Timeline', parts[0].removeprefix('Anarchy Online '))
-    return (f'<meta name="description" content="{TAGLINE}"><meta property="og:type" content="website">'
+    site, name = ('Anarchaeology', 'Timeline') if len(parts) <= 2 else ('Anarchaeology / Timeline', name or parts[0].removeprefix('Anarchy Online '))
+    return (f'<meta name="description" content="{esc(desc)}"><meta property="og:type" content="website">'
             f'<meta property="og:site_name" content="{esc(site)}"><meta property="og:title" content="{esc(name)}">'
-            f'<meta property="og:description" content="{TAGLINE}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
-            '<meta name="twitter:card" content="summary">')
-def head(title, depth, extra=''):
+            f'<meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="https://anarchaeology.github.io/logo.png">'
+            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="{CARD_COLOR}">')
+# The card's stripe is the site's orange (owner, 8 Dec 2026: with the site's icon), the dark theme's --amber, on every
+# page of the section; a phone's browser tints its address bar with it too, which the owner was fine with
+CARD_COLOR = '#e2a35a'
+def head(title, depth, extra='', desc=TAGLINE, name=None):
     up = '../' * depth
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title>{preview(title)}<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
+            f'<title>{esc(title)}</title>{preview(title, desc, name)}<link rel="icon" type="image/png" href="https://anarchaeology.github.io/favicon.png">{FONTS}'
             f'<link rel="stylesheet" href="{up}{ASSET["site.css"]}">{extra}</head>')
+# A card's text: the date, then the start of the notes or the note, cut at a word near CARD_CHARS (Discord shows about
+# 350 characters; a short card takes less room in a chat). A patch's: its date and its first lines, as its timeline row
+# shows them; an event's: its date and the start of its note, without the links' "(saved copy)" asides.
+CARD_CHARS = 160
+def _cut(s, n=CARD_CHARS):
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(' ,;:·—-(') + '…'
+def card_patch(v):
+    return ' · '.join(x for x in (date_short(v), _cut(snippet(v, 10 ** 6))) if x)
+def card_event(e):
+    note = re.sub(r'\s*\(\[[^\]]+\]\([^)\s]+\)\)', '', EV_SRC.get(e['marker'], ''))      # "(saved copy)", "(forum)": links alone
+    return ' · '.join(x for x in (event_date(e), _cut(md_plain(note))) if x)
 # The masthead, the same in every section of the site: the logo two lines tall, beside the trail and the page's name,
 # then one line under it (owner, 3 Dec 2026). Site-relative links, so a local preview of the whole site stays local.
 def masthead(name, line, more=''):
@@ -344,7 +362,7 @@ for v in ALL:
     bar = (f'<header class="bar"><div class="wrap"><div class="masthead">'
            + masthead(f'<span class="page">{esc(v)}</span>', f'<p class="date">{date}{badge}</p>', ' <a href="../">Timeline</a> <span class="sep">/</span>')
            + f'</div>{nav}</div></header>')
-    page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1)
+    page = (head(f'Anarchy Online {v} - Timeline - Anarchaeology', 1, desc=card_patch(v), name=f'Patch {v}')
             + f'<body class="version">{bar}<main class="wrap">{evs}<div class="notes" id="notes">{notes_html(v)}</div>{letters_html(v)}{forum_html(v)}</main>{ARROWS}<script src="../{ASSET['version.js']}" defer></script></body></html>')
     open(os.path.join(out, 'v', f'{v}.html'), 'w', encoding='utf-8', newline='\n').write(page)
 
@@ -376,11 +394,13 @@ CHEV = ('<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="1
 LINK_ICON = icon('M6.5 9.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2L7.7 4.1M9.5 6.5a3 3 0 0 0-4.2 0L3 8.8A3 3 0 0 0 7.2 13l1.1-1.1')
 # a link to a row of the timeline, left of the row's own icon, shown while the pointer is on the row's own line, and on
 # a phone on an opened version or event (owner, 6 Dec 2026; site.css):
-# a click copies it (site.js). "./#..." so it is the row alone, not the search the page was opened with; not a tab stop
+# a click copies it (site.js). The row alone, not the search the page was opened with; not a tab stop
 # until shown (site.js gives an opened row's one back to the keyboard; an event's too, since events open: 6 Dec 2026)
-# (named, as the pop-out is: code review of #13)
+# (named, as the pop-out is: code review of #13). The link is the row's share page, s/<row>.html, which sends a reader on
+# to "./#<row>" and gives a chat app the row's own card (owner, 8 Dec 2026: Discord drops the part after "#", so every
+# "./#..." link showed the timeline's card); see SHARE below
 def row_link(frag, name):
-    return (f'<a class="rowlink" href="./#{esc(frag)}" tabindex="-1" title="Copy a link to {name}" '
+    return (f'<a class="rowlink" href="s/{esc(frag)}.html" tabindex="-1" title="Copy a link to {name}" '
             f'aria-label="Copy a link to {name}">{LINK_ICON}</a>')
 # --- links to our own copies (owner, 5 Dec 2026) -----------------------------------------------------------------------
 # A link on the timeline's own pages (the timeline, the events page, the version pages) to an individual posting we host
@@ -866,8 +886,9 @@ ev_html = ''.join(
     # back to the version page that lists it, the one live at the time (owner, 5 Dec 2026)
     + (f' · <a href="v/{esc(EV_VER[e["marker"]])}.html">{esc(EV_VER[e["marker"]])}</a>' if e['marker'] in EV_VER else '')
     # a link to this note, right of the date and version, the same place on every note however its title wraps (owner,
-    # 6 Dec 2026); a click copies it (version.js), as a timeline row's link icon does
-    + f' <a class="notelink" href="#{ev_slug(e["marker"])}" title="Copy a link to this note" '
+    # 6 Dec 2026); a click copies it (version.js), as a timeline row's link icon does. Its event's share page, which
+    # "#note" sends on to this note, here, and gives a chat app the event's card (owner, 8 Dec 2026; SHARE below)
+    + f' <a class="notelink" href="s/ev-{ev_slug(e["marker"])}.html#note" title="Copy a link to this note" '
       f'aria-label="Copy a link to this note">{LINK_ICON}</a>'     # (short: it is read as part of the heading; code review of #19)
     + f'</span>{esc(e["marker"])}</h2>'
     f'<p>{re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", ev_link(e), esc(EV_SRC.get(e["marker"], "")))}</p>{prof_list(e)}</section>'
@@ -878,6 +899,32 @@ open(os.path.join(out, 'events.html'), 'w', encoding='utf-8', newline='\n').writ
     + text_top('Events', 'Every event on the timeline with where it comes from and how its date is known.')
     + '<main class="wrap text">'
     f'{ev_html}</main><script src="{ASSET["version.js"]}" defer></script></body></html>')
+
+# --- share pages: s/<row>.html, one for each row with a link icon (owner, 8 Dec 2026). A chat app (Discord) drops the part
+# of a link after "#" before it fetches the page for its card, so every link to a row of the timeline ("./#12.6",
+# "./#ev-...") showed the timeline's own card. A share page carries the row's card (the patch's page has the same one)
+# and sends a reader on at once to the row: s/12.6.html to ./#12.6, s/12.6.html#1/35 to the line ./#12.6/1/35, and an
+# event's s/ev-....html to ./#ev-..., or with "#note" to its note on the events page. By script, not <meta refresh>: a
+# chat app runs no script, and one that followed a refresh would read the timeline's card instead. Without script, the
+# page shows the card's words and a link on. Not for search engines: the timeline and the patch pages are the pages.
+os.makedirs(os.path.join(out, 's'), exist_ok=True)
+SHARE = {}
+for v in ALL:
+    SHARE[v] = (f'Anarchy Online {v} - Timeline - Anarchaeology', f'Patch {v}', v, card_patch(v), f'../#{v}',
+                f"'../#{v}'+(h?'/'+h:'')", f'{esc(v)} on the timeline')
+for e in events:
+    k = 'ev-' + ev_slug(e['marker'])
+    SHARE[k] = (f'{e["marker"]} - Timeline - Anarchaeology', e['marker'], e['marker'], card_event(e), f'../#{k}',
+                f"h==='note'?'../events.html#{k[3:]}':'../#{k}'", 'This event on the timeline')
+for k, (title, card, name, desc, to, js, label) in SHARE.items():
+    go = f'<script>(function(){{var h=location.hash.slice(1);location.replace({js})}})()</script>'
+    open(os.path.join(out, 's', f'{k}.html'), 'w', encoding='utf-8', newline='\n').write(
+        head(title, 1, '<meta name="robots" content="noindex">' + go,
+             desc=desc, name=card) + '<body class="prose">'
+        + text_top(name, esc(desc), '../') + f'<main class="wrap text"><p><a href="{esc(to)}">{label}</a></p></main></body></html>')
+for f in os.listdir(os.path.join(out, 's')):         # a row gone (an event renamed) leaves no page behind
+    if f.endswith('.html') and f[:-5] not in SHARE: os.remove(os.path.join(out, 's', f))
+print('share pages:', len(SHARE))
 
 # --- the events as one table: data/events.csv, so the events can be read without a clone (code review of #11): each
 # one's date as the timeline shows it, its title, the version page that lists it, and its published note in plain text,
