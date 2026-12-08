@@ -57,7 +57,8 @@ for _r in csv.DictReader(open(_dt, encoding='utf-8'), delimiter='	') if os.path.
 # 537176, Means to Lindelu 595958 and 595960, Genele and Macrosun leaving 612052, Odonoptera as community manager
 # 615254, Kintaii's farewell 601510), from the 2025 copies; and DoctorSmooth's level 1 Cure for Baldness (harvest/events/twink/496417, whole); then the other threads the timeline's own pages
 # linked on the Wayback Machine (owner, 5 Dec 2026: link our own copy): Dredd's recipe, IronCircle and Stexer threads (twink),
-# the milestones list, the Fixer PvP thread and the Sector 42 raid thread (players), and the threads Funcom's notes link (funcomlinks)
+# the milestones list, the Fixer PvP thread, the Sector 42 raid thread and the Collector's confirmed loot (players), and the
+# threads Funcom's notes link (funcomlinks: 17.0.2's link to Silirrion's update of 3 January 2007 added 8 Dec 2026)
 EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/20190915202838/http://forums.anarchy-online.com/showthread.php?560681-Level-1-Trader-Lilgatester'),
          '371994': ('events/slayer/pages', 'https://web.archive.org/web/2025/https://forums-archive.anarchy-online.com/showthread.php?371994-For-those-who-said-it-was-impossible'),
          '412347': ('events/grass/412347', 'https://web.archive.org/web/20250603015600/https://forums-archive.anarchy-online.com/showthread.php?412347-Dear-FC-you-ve-gimped-the-deserts-(weird-tile-coloring-problem)'),
@@ -91,7 +92,9 @@ EXTRA = {'560681': ('events/belt/pages', 'https://web.archive.org/web/2019091520
          '473768': ('events/funcomlinks/473768', 'https://web.archive.org/web/20070125052718/http://forums.anarchy-online.com/showthread.php?t=473768'),
          '473772': ('events/funcomlinks/473772', 'https://web.archive.org/web/20061218044008/http://forums.anarchy-online.com/showthread.php?t=473772'),
          '473775': ('events/funcomlinks/473775', 'https://web.archive.org/web/20070125052630/http://forums.anarchy-online.com/showthread.php?t=473775'),
-         '473814': ('events/funcomlinks/473814', 'https://web.archive.org/web/20070125052729/http://forums.anarchy-online.com/showthread.php?t=473814')}
+         '473814': ('events/funcomlinks/473814', 'https://web.archive.org/web/20070125052729/http://forums.anarchy-online.com/showthread.php?t=473814'),
+         '477415': ('events/funcomlinks/477415', 'https://web.archive.org/web/20070114042754/http://forums.anarchy-online.com/showthread.php?t=477415'),
+         '574836': ('events/players/574836', 'https://web.archive.org/web/20250530084214/https://forums-archive.anarchy-online.com/showthread.php?574836-Confirmed-Collector-Loot')}
 for tid, (folder, wb) in EXTRA.items():
     d = os.path.join(harvest, folder)
     for f in os.listdir(d) if os.path.isdir(d) and tid not in pages else []:
