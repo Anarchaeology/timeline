@@ -489,7 +489,7 @@ SOURCES = [
     ('h2', 'One copy of each'),
     # (owner, 2 Dec 2026: the shown copy is Funcom's own where there is one; the link is the earliest copy's, saved if it was)
     ('p', "The same notes often appeared in several places, and were saved many times. Each set is shown once: from "
-          "Funcom's own copy where there is one, else from the fullest. The source line under it names the earliest copy, "
+          "Funcom's copy where there is one, else from the fullest. The source line under it names the earliest copy, "
           "links to a saved copy of it where one exists, and says where else the same notes appeared. Where two copies "
           "differ, the lines only one of them has are added to the one shown, and the source line says so. "
           # (owner, 5 Dec 2026: the notes cleanup, harvest/notes/clean)
