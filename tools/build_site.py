@@ -5,6 +5,7 @@
 #   python -I build_site.py HARVEST OUT
 # Reads what plain_pages.py reads (and builds the plain pages again: it is imported for its text, so the prototype shows
 # exactly the wording in text.html) and HARVEST/inventory/events.tsv. Writes OUT/index.html, OUT/sources.html,
+# OUT/patches.html (every patch with notes by its number),
 # OUT/v/<version>.html, OUT/s/<row>.html (share pages), OUT/data/notes.json. OUT/site.css, site.js and version.js are written by hand (version.js
 # serves the version pages and, for its notes' link icons, the events page).
 import sys, os, re, json, html, csv, collections
@@ -366,11 +367,13 @@ def letters_html(v):
     li = lambda r: (f'<li><a href="{esc(("../" + r["link"]) if r["link"].startswith("t/") else r["link"])}">{esc(r["title"])}</a> '
                     f'<span class="why">{"by " if r["how"].startswith(("first saved", "month")) else ""}{esc(nice(r["date"]))}</span></li>')
     return f'<section class="forum-links"><h2>From the developers</h2><ul>{"".join(li(r) for r in ls)}</ul></section>'
-# the timeline's foot: the two pages on where it all comes from, the Timeline forum, and the source code on GitHub, with
+# the timeline's foot: every patch with notes by its number (owner, 8 Dec 2026), the two pages on where it all comes
+# from, the Timeline forum, every line of the notes as a CSV, and the source code on GitHub, with
 # the arrow the site uses for a link that leaves it (owner, 5 Dec 2026: on the timeline itself, not its other pages)
 def foot(up=''):
     sep = '<span class="sep" aria-hidden="true"> ·&nbsp;</span>'
-    return (f'<footer class="wrap foot"><a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
+    return (f'<footer class="wrap foot"><a href="{up}patches.html">All patches</a>{sep}'
+            f'<a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
             f'<a href="{up}forum/index.html">Timeline forum</a>{sep}'
             # every line of the notes in one table, for a reader (or an agent) working through them all (owner, 6 Dec 2026)
             f'<a href="{up}data/patch-notes.csv">All patch notes (CSV)</a>{sep}'
@@ -916,6 +919,30 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
     head('Sources - Timeline - Anarchaeology', 0) + '<body class="prose">'
     + text_top('Sources', 'How these patch notes were found.') +
     f'<main class="wrap text">{src}</main></body></html>')
+
+# --- every patch number on one page (owner, 8 Dec 2026: for a reader who knows the patch they want and looks it up by its
+# number; dense, just the numbers; only patches with notes, their own or later updates (15.0.4, 18.8.35), owner, 8 Dec
+# 2026): a block for each major
+# number, a line for each series (14.4: 14.4.2, 14.4.3), each number linked to its page with its date as the tooltip; no
+# search box (owner, 8 Dec 2026). Linked from the timeline's foot ---
+# sorted by number, not taken in ALL's order (summary.tsv's), so a row out of place there can't misplace one here (code
+# review of #44)
+_with_notes = sorted((v for v in ALL if P.J[v]['notes']), key=_vk)
+_majors = {}
+for v in _with_notes: _majors.setdefault(v.split('.')[0], {}).setdefault('.'.join(v.split('.')[:2]), []).append(v)
+_blocks = ''.join(
+    # the series lines in one box beside the major number (code review of #44: not the heading spanning a set count of rows)
+    f'<section class="major"><h2>{esc(m)}</h2><div class="lines">' + ''.join(
+        '<p class="series">' + ''.join(
+            f'<a href="v/{esc(v)}.html" title="{esc(date_short(v))}">{esc(v)}</a>'
+            for v in vs) + '</p>' for vs in ss.values()) + '</div></section>'
+    for m, ss in _majors.items())
+open(os.path.join(out, 'patches.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('All patches - Timeline - Anarchaeology', 0) + '<body class="prose patches">'
+    + text_top('All patches', f'Every patch with notes: {len(_with_notes)} of the {len(ALL)}.') +
+    '<main class="wrap">'
+    f'<div class="pgrid">{_blocks}</div></main>'
+    '</body></html>')
 
 # --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
 # HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a
