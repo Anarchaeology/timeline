@@ -370,7 +370,8 @@ def letters_html(v):
 # the arrow the site uses for a link that leaves it (owner, 5 Dec 2026: on the timeline itself, not its other pages)
 def foot(up=''):
     sep = '<span class="sep" aria-hidden="true"> ·&nbsp;</span>'
-    return (f'<footer class="wrap foot"><a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
+    return (f'<footer class="wrap foot"><a href="{up}patches.html">All patches</a>{sep}'
+            f'<a href="{up}sources.html">Sources</a>{sep}<a href="{up}events.html">Events</a>{sep}'
             f'<a href="{up}forum/index.html">Timeline forum</a>{sep}'
             # every line of the notes in one table, for a reader (or an agent) working through them all (owner, 6 Dec 2026)
             f'<a href="{up}data/patch-notes.csv">All patch notes (CSV)</a>{sep}'
@@ -916,6 +917,26 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
     head('Sources - Timeline - Anarchaeology', 0) + '<body class="prose">'
     + text_top('Sources', 'How these patch notes were found.') +
     f'<main class="wrap text">{src}</main></body></html>')
+
+# --- every patch number on one page (owner, 8 Dec 2026: for a reader who knows the patch they want and looks it up by its
+# number; dense, just the numbers; only patches with notes of their own, owner, 8 Dec 2026): a block for each major
+# number, a line for each series (14.4: 14.4.2, 14.4.3), each number linked to its page with its date as the tooltip; no
+# search box (owner, 8 Dec 2026). Linked from the timeline's foot ---
+_with_notes = [v for v in ALL if own_notes(v)]
+_majors = {}
+for v in _with_notes: _majors.setdefault(v.split('.')[0], {}).setdefault('.'.join(v.split('.')[:2]), []).append(v)
+_blocks = ''.join(
+    f'<section class="major"><h2>{esc(m)}</h2>' + ''.join(
+        '<p class="series">' + ''.join(
+            f'<a href="v/{esc(v)}.html" title="{esc(date_short(v))}">{esc(v)}</a>'
+            for v in vs) + '</p>' for vs in ss.values()) + '</section>'
+    for m, ss in _majors.items())
+open(os.path.join(out, 'patches.html'), 'w', encoding='utf-8', newline='\n').write(
+    head('All patches - Timeline - Anarchaeology', 0) + '<body class="prose patches">'
+    + text_top('All patches', f'Every patch with notes: {len(_with_notes)} of the {len(ALL)}') +
+    '<main class="wrap">'
+    f'<div class="pgrid">{_blocks}</div></main>'
+    '</body></html>')
 
 # --- where the events come from (owner, 1 Dec 2026): every event, in date order, with how it is known and dated;
 # HARVEST/inventory/event_sources.tsv, one entry per event in plain words, with [label](target) links: a web address, a

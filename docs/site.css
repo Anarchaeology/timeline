@@ -478,3 +478,12 @@ a.notelink.copied::after { content: "Link copied"; position: absolute; left: cal
 /* a line a link jumps to stops below the pinned bar */
 .version [data-l] { scroll-margin-top: 3.5rem; }
 html:has(body.version) { scroll-padding-top: 3.5rem; }
+
+/* every patch with notes by its number (patches.html): a block a major number, a line a series, just the numbers */
+.patches main { padding-bottom: 3rem; }
+.patches .pgrid { margin-top: 0.75rem; }
+.pgrid .major { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0 0.6rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.pgrid h2 { grid-row: span 99; margin: 0; font-size: 1.2rem; line-height: 1.6rem; color: var(--muted); }
+.pgrid .series { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 0.15rem; margin: 0; }
+.pgrid a { padding: 0.05rem 0.35rem; border-radius: 3px; font: 500 0.92rem/1.5rem var(--mono); color: var(--notum); text-decoration: none; }
+@media (hover: hover) { .pgrid a:hover { background: var(--surface); text-decoration: underline; } }
