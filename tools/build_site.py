@@ -921,12 +921,13 @@ open(os.path.join(out, 'sources.html'), 'w', encoding='utf-8', newline='\n').wri
     f'<main class="wrap text">{src}</main></body></html>')
 
 # --- every patch number on one page (owner, 8 Dec 2026: for a reader who knows the patch they want and looks it up by its
-# number; dense, just the numbers; only patches with notes of their own, owner, 8 Dec 2026): a block for each major
+# number; dense, just the numbers; only patches with notes, their own or later updates (15.0.4, 18.8.35), owner, 8 Dec
+# 2026): a block for each major
 # number, a line for each series (14.4: 14.4.2, 14.4.3), each number linked to its page with its date as the tooltip; no
 # search box (owner, 8 Dec 2026). Linked from the timeline's foot ---
 # sorted by number, not taken in ALL's order (summary.tsv's), so a row out of place there can't misplace one here (code
 # review of #44)
-_with_notes = sorted((v for v in ALL if own_notes(v)), key=_vk)
+_with_notes = sorted((v for v in ALL if P.J[v]['notes']), key=_vk)
 _majors = {}
 for v in _with_notes: _majors.setdefault(v.split('.')[0], {}).setdefault('.'.join(v.split('.')[:2]), []).append(v)
 _blocks = ''.join(
@@ -938,7 +939,7 @@ _blocks = ''.join(
     for m, ss in _majors.items())
 open(os.path.join(out, 'patches.html'), 'w', encoding='utf-8', newline='\n').write(
     head('All patches - Timeline - Anarchaeology', 0) + '<body class="prose patches">'
-    + text_top('All patches', f'Every patch with notes: {len(_with_notes)} of the {len(ALL)}') +
+    + text_top('All patches', f'Every patch with notes: {len(_with_notes)} of the {len(ALL)}.') +
     '<main class="wrap">'
     f'<div class="pgrid">{_blocks}</div></main>'
     '</body></html>')
