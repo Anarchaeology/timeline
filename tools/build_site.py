@@ -472,6 +472,12 @@ def _key(u):
     # copy its timeline row did, the one with the bar back to the timeline)
     m = re.match(r'(?i)anarchaeology\.github\.io/forums/thread/(\d+)(?:-(\d+))?\.html$', u)
     if m: return ('thread', m.group(1), int(m.group(2) or 1))
+    # the beta forum of 2001 (aoforums.funcom.com, also reached as r101.d1.funcom.com), the archive's l pages: a numbering
+    # of its own, so a kind of its own (the l lowercase only: L is another kind of page here; code review of #43)
+    m = re.match(r'(?i:anarchaeology\.github\.io)/forums/thread/l(\d+)(?:-(\d+))?\.html$', u)
+    if m: return ('lthread', m.group(1), int(m.group(2) or 1))
+    m = re.match(r'(?i)(?:aoforums\.funcom\.com|r101\.d1\.funcom\.com)/(?:showthread|printthread)\.php\?(?:.*?[&;])?threadid=(\d+)', u)
+    if m: return ('lthread', m.group(1), 1)
     m = re.match(r'(?i)forums\.funcom\.com/t/(?:[^/]+/)?(\d+)(?:/(\d+))?', u)
     if m: return ('topic', m.group(1), int(m.group(2) or 1))           # forums.funcom.com/t/slug/ID/N: post N of topic ID
     m = re.search(r'func_id=(\d+)', u)
@@ -480,8 +486,11 @@ def _key(u):
     return ('url', host.lower() + '/' + rest.rstrip('/'))
 # a hosted page's kind, from its name: one numbering for the vBulletin forum's threads (O 2001-03, F 2004-15, L older
 # copies), others for forums.funcom.com topics (N) and Funcom's articles (A...): a bare number means nothing across kinds
-def _ns(f): return 'T' if f[:1] in 'FOL' else 'N' if f[:1] == 'N' else 'A'
+def _ns(f): return 'Tl' if f[:2] == 'Ol' else 'T' if f[:1] in 'FOL' else 'N' if f[:1] == 'N' else 'A'     # (Ol: the 2001 beta forum's)
 _OWN, _POSTS, _IDS = {}, {}, {}
+# a beta-forum copy's posts in order, its pages in turn: (page, the post's anchor or None; a thread saved from its printed
+# view has few post ids)
+_ORDER = collections.defaultdict(list)
 def _pnum(f): m = re.search(r'-(\d+)\.html$', f); return int(m.group(1)) if m else 1
 for _f in sorted((f for f in os.listdir(os.path.join(out, 't')) if f.endswith('.html')), key=lambda f: (re.sub(r'(-\d+)?\.html$', '', f), _pnum(f))):
     _s = open(os.path.join(out, 't', _f), encoding='utf-8').read()
@@ -489,9 +498,12 @@ for _f in sorted((f for f in os.listdir(os.path.join(out, 't')) if f.endswith('.
     # only a thread's first page stands for the thread: every page carries the same "saved copy" link (code review of #8)
     if _m and _pnum(_f) == 1:
         _k = _key(_m.group(1))
-        _OWN.setdefault(_k[:2] + (1,) if _k[0] in ('thread', 'topic') else _k, 't/' + _f)
+        _OWN.setdefault(_k[:2] + (1,) if _k[0] in ('thread', 'topic', 'lthread') else _k, 't/' + _f)
     _ids = re.findall(r'\bid="(p[\d-]+)"', _s)
     _IDS['t/' + _f] = set(_ids)
+    if _f.startswith('Ol'):
+        _ORDER[re.sub(r'(-\d+)?\.html$', '', _f)] += [('t/' + _f, _a.group(1)) for _a in
+                                                      re.finditer(r'<article class="[^"]*\bpost\b[^"]*"(?: id="(p[\d-]+)")?', _s)]
     for _p in _ids: _POSTS.setdefault((_ns(_f), _p[1:]), 't/' + _f)
 # each saved post's page on the forum, as thread_links.py read it (data/post_pages.json: {page name: [[post id, page]]})
 _pp = os.path.join(out, 'data', 'post_pages.json')
@@ -502,10 +514,16 @@ def _own(u, up):
     k = _key(u); frag = u.split('#', 1)[1] if '#' in u else ''
     if frag and not re.match(r'(?:post|p)\d+$', frag): return None     # an anchor of the original page's own: keep it
     t = None
-    if k[0] in ('thread', 'topic'): t = _OWN.get(k[:2] + (1,))
+    if k[0] in ('thread', 'topic', 'lthread'): t = _OWN.get(k[:2] + (1,))
     elif k[0] == 'post': t = _POSTS.get(('T', k[1])); frag = 'p' + k[1]
     else: t = _OWN.get(k)
     if t and k[0] == 'topic' and k[2] > 1 and not frag: frag = f'p{k[1]}-{k[2]}'       # post N of a forums.funcom.com topic
+    if t and k[0] == 'lthread' and k[2] > 1 and not frag:     # the archive's page N of a beta thread (20 posts a page, ours
+        order = _ORDER.get(_base(t), [])                      # 100): its first post, or the page it's on when it has no
+        if (k[2] - 1) * 20 >= len(order): return None         # id (code review of #43)
+        page, anchor = order[(k[2] - 1) * 20]
+        if not anchor: return '../' * up + page
+        t, frag = page, anchor
     if t and k[0] == 'thread' and k[2] > 1 and not frag:      # the original's page N: the first post we saved from it
         saved = _PAGEOF.get(_base(t), [])
         if saved:
@@ -1014,7 +1032,7 @@ The forum threads and Funcom articles the timeline links, copied onto this site:
 and Funcom's letters, news and press releases from 1999 to 2014. To find threads, read the thread table above, one
 request, and filter it by title, date, patch or event; then fetch only the threads you need, rather than paging through
 the forum's lists. Thread pages are plain HTML: `t/<thread>.html`, then `t/<thread>-2.html` and so on (the table's
-`pages` column says how many). Threads from 2001-03 are also in the forum archive
+`pages` column says how many; an `Ol` page is the 2001 beta forum's, numbered on its own: the archive's `l` page). Threads from 2001-03 are also in the forum archive
 (https://anarchaeology.github.io/forums/llms.txt), with the rest of those years' forum; the archive ends with 2003, so
 later threads are only here.
 
@@ -1049,7 +1067,7 @@ def _fix(path, up):
         global _swapped
         u = _html.unescape(m.group(1)); o = _own(u, up)
         if o: _swapped += 1; return 'href="' + esc(o) + '"'
-        if _key(u)[0] in ('thread', 'post', 'topic') and 'anarchaeology.github.io/' not in u:     # (our forum archive is ours)
+        if _key(u)[0] in ('thread', 'post', 'topic', 'lthread') and 'anarchaeology.github.io/' not in u:     # (our forum archive is ours)
             _outside.append((os.path.relpath(path, out), u))
         return m.group(0)
     s2 = re.sub(r'href="(https?://[^"]+)"', rep, s)

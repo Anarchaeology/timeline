@@ -103,14 +103,15 @@ other characters turned into one `-`, trimmed, and cut at 60 characters (`tools/
 The Timeline forum (`docs/forum/`, thread pages in `docs/t/`) holds copies of the forum threads and Funcom articles the
 timeline links: forum threads from 2001 to 2023 on one board, Funcom's letters, news and press releases from 1999 to
 2014 on the other. Threads from 2001-03 are also in the forum archive (https://anarchaeology.github.io/forums/, its own
-repository), with the rest of those years' forum; later threads are only here.
+repository), with the rest of those years' forum; later threads are only here. A page named `Ol` (`Ol154`) is a thread of
+the 2001 beta forum, which numbers its threads and posts on its own: the archive's `l154.html`, not its `154.html`.
 
 `docs/data/forum-threads.csv` has one row per thread or article, oldest first, written by `tools/forum_lists.py` (in
 the full build, and in the short one under "Building" below):
 
 | Column | Meaning |
 |---|---|
-| `thread` | its page name (`O62121`): `O` forum threads of 2001-03, `F` 2004-17, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles and Community News |
+| `thread` | its page name (`O62121`): `O` forum threads of 2001-03 (`Ol154`: the 2001 beta forum's own numbering, the archive's `l154.html`, not thread 154), `F` 2004-17, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles and Community News |
 | `url` | its first page; a thread of several pages goes on at `<thread>-2.html` and so on |
 | `board` | "Patch and event threads" or "Funcom's letters and articles" |
 | `title`, `by` | its title, and who started or wrote it |
@@ -156,7 +157,7 @@ the full build, and in the short one under "Building" below):
 | `docs/` | the built site (GitHub Pages). `index.html` the timeline; `v/<version>.html` the version pages; `events.html`; `sources.html` (how the notes were found); `llms.txt` (for AI agents: the data tables to read rather than the pages, served at `/timeline/llms.txt`) |
 | `docs/data/` | besides the CSV files: `notes.json` (what the timeline opens and searches, in one file: each version's notes as an opened row shows them, `h`, and its text a line at a time with line ids, `l`; each event's note; about 1.6 MB, so read `patch-notes.csv` instead for the notes), `tags.json` (tags by version and line), `forum_links.json` / `event_links.json` (threads placed on versions and events) |
 | `docs/s/` | share pages, one per patch (`12.6.html`) and event (`ev-<id>.html`): what a row's or line's link icon copies. Each carries that patch's or event's link-preview card and sends the reader on by script to its row on the timeline (`s/12.6.html#1/35` to the line; an event's `#note` to its note on the events page). Nothing to read there: the timeline and `data/` hold it all |
-| `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages; `docs/data/forum-threads.csv` lists them, see "The Timeline forum" above). Page names: `F` 2004-17 forum threads, `O` 2001-03, `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles; the 2002-03 developer letters are `O` pages filed with Funcom's letters too |
+| `docs/t/`, `docs/forum/` | the Timeline forum: copies of forum threads and Funcom articles the timeline links (about 2,000 pages; `docs/data/forum-threads.csv` lists them, see "The Timeline forum" above). Page names: `F` 2004-17 forum threads, `O` 2001-03 (`Ol` the 2001 beta forum's), `N` forums.funcom.com topics, `L` forum threads filed with Funcom's letters, `A` Funcom's articles; the 2002-03 developer letters are `O` pages filed with Funcom's letters too |
 | `harvest/inventory/` | the hand-kept data: `decisions.tsv` (each version's dating decision), `date_notes.tsv`, `public_lines.tsv` (what the site says about a version without a page of notes), `events.tsv`, `event_sources.tsv`, `event_threads.tsv`, `fan_notes.json` (notes copied from fan sites' news), `combined_notes.json`, `dev_letters.tsv` (developer letters 2001-2015) |
 | `harvest/notes/` | the notes as pulled from the sources: `versions/*.json`, `summary.tsv` (one line per version number found, test builds and typos included), `left_out.tsv` |
 | `harvest/notes/clean/` | **the notes as the site shows them**, one file per version: each line with its id (`1/23`; `1/12+1/13` where two scraped lines were one sentence) and its kind (`h` heading, `p` paragraph, `-` bullet, `--` one level in, `x` not shown), then its text in Markdown (`**bold**`, `[words](link)`, `\*` a star). `corrections.tsv` lists every word changed; `review.tsv` and `typos_proposed.tsv` the questions the owner decided. Written once by `tools/clean_notes.py`, then kept by hand |
