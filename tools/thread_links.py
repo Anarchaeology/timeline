@@ -302,7 +302,10 @@ for _r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.
 # The Timeline forum's two boards (owner, 2 Dec 2026): the forum threads the timeline links, and Funcom's own articles
 BOARDS = {'threads': ('Patch and event threads', "The forum threads linked by the timeline, from Funcom's forums of 2001 to 2023."),
           'articles': ("Funcom's letters and articles", "Funcom's own columns and news: letters from the game director, Friday with Means, monthly updates and more.")}
-def board_of(key): return 'articles' if key[:1] in 'AL' else 'threads'
+# (with them the 2002-03 developer letters that were forum threads, hosted as O pages: LETTER_KEYS, filled from
+# OLD_LETTERS below; code review of #42)
+LETTER_KEYS = set()
+def board_of(key): return 'articles' if key[:1] in 'AL' or key in LETTER_KEYS else 'threads'
 def info(key, board, title, by, started, posts, versions, pages_n):
     """What the thread lists read from a thread's page (forum_lists.py), and Pagefind's filters for search."""
     j = json.dumps(dict(key=key, board=board, title=title, by=by, started=started, posts=posts, versions=versions, pages=pages_n), ensure_ascii=False)
@@ -477,6 +480,15 @@ _want = {r['id'] for r in csv.DictReader(open(os.path.join(harvest, 'taste_sort.
          if r['bin'] in ('keep', 'funcom') and r['source'] == 'legacy'}
 _want |= {r['thread'] for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)
           if r['saved copy'] and r['started'].lstrip('~') < '2004'}
+# the developers' letters of 2002-03 that were forum threads (dev_letters_extra.tsv, kind archive-thread): hosted here
+# too, so a letter on a version page opens the Timeline forum's copy, which leads back to the timeline, rather than the
+# forum archive's (owner, 8 Dec 2026). dev_letters.py links them; they are filed on the letters board, and stay off the
+# versions' forum lists, also when one is an event's thread too (they are under "From the developers")
+_dlx = os.path.join(harvest, 'inventory', 'dev_letters_extra.tsv')
+OLD_LETTERS = [r for r in csv.DictReader(open(_dlx, encoding='utf-8'), delimiter='\t') if r['kind'] == 'archive-thread'] \
+    if os.path.exists(_dlx) else []
+LETTER_KEYS |= {'O' + r['ref'] for r in OLD_LETTERS}
+_want |= {r['ref'] for r in OLD_LETTERS}
 load_archive(_want)
 HOSTED_OLD = set(ARCHIVE)
 def host_old(k, vs):
@@ -613,16 +625,28 @@ for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.t
                     capsule(t, vs, key, i, n, total))
         u, posts = f't/{key}.html', len(t['posts'])          # the posts saved, as the version lists
     ev[r['event']].append([r['title'], u, posts, label])
-    if vs and _thread_id(u) not in {_thread_id(x[1]) for x in links.get(pg, [])}:
+    if (vs and _thread_id(u) not in {_thread_id(x[1]) for x in links.get(pg, [])}
+            and not (u.startswith('t/O') and _thread_id(u) and 'O' + _thread_id(u) in LETTER_KEYS)):   # a letter: listed by dev_letters.py
         links.setdefault(pg, []).append([r['title'], ('../' + u) if u.startswith('t/') else u, posts, r['started'].lstrip('~')[:10]])
         ev_counts['also on its version page'] += 1
     ev_counts['linked'] += 1
+# the 2002-03 letters not already written as an event's thread, on the version live the day each was posted (a page
+# written above names its event's version; forum_lists.py adds the letter's own to its bar, from the version page that
+# lists it under "From the developers")
+letter_counts = collections.Counter()
+for r in OLD_LETTERS:
+    if r['ref'] not in HOSTED_OLD: letter_counts['not in the archive data'] += 1; continue
+    if os.path.exists(os.path.join(out_t, f'O{r["ref"]}.html')): letter_counts['already hosted (an event thread)'] += 1; continue
+    lv = live_at(r['date'])
+    host_old(r['ref'], [lv] if lv in version_pages else [])
+    letter_counts['hosted'] += 1
 for k in ev: ev[k].sort(key=lambda x: (x[3] != '', x[3], -x[2]))     # a general thread first, then by profession
 json.dump(ev, open(os.path.join(site, 'data', 'event_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 json.dump(POST_PAGES, open(os.path.join(site, 'data', 'post_pages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 for v in links: links[v].sort(key=lambda x: -x[2])
 json.dump(links, open(os.path.join(site, 'data', 'forum_links.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('event threads:', dict(ev_counts), '- events with threads:', len(ev))
+print('2002-03 letters:', dict(letter_counts))
 
 # ---------- links between threads (owner, 1 Dec 2026: as the forum archive does) ----------
 # A link in a post to a forum thread or post goes to our own copy where we have one: a hosted post (every post keeps its

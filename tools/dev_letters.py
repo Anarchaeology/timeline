@@ -151,7 +151,8 @@ for x in out:
     open(os.path.join(site, 't', f'A{fid}.html'), 'w', encoding='utf-8', newline='\n').write(letter_page(x, body, author(x, fid), f'A{fid}'))
     x['link'] = f't/A{fid}.html'; hosted += 1
 # --- the letters of 2001-2007 (owner, 1 Dec 2026): HARVEST/inventory/dev_letters_extra.tsv, gathered from the forum dump,
-# Funcom's old news pages and the Wayback Machine. kind: archive-thread (in the 2001-03 forum archive: linked there),
+# Funcom's old news pages and the Wayback Machine. kind: archive-thread (a 2001-03 forum thread: thread_links.py hosts it
+# from the forum archive's data, else it links the archive's page),
 # news-2001 / news-2004 (Funcom's site before 2007: the text in <div id="content">), wsp-article (the 2007+ site, as
 # above), old-forum-thread (a 2004-07 thread saved from the Wayback: hosted like the others).
 def news_body(s, ts):
@@ -208,8 +209,9 @@ for r in csv.DictReader(open(_ex, encoding='utf-8'), delimiter='\t') if os.path.
     x = dict(date=r['date'], how=r['how'], series=r['series'], title=r['title'].strip(), link=r['original'] or '', source=f'{r["kind"]} {r["ref"]}')
     local = os.path.join(repo, r['local']) if r.get('local') else ''
     ts = (re.search(r'/web/(\d+)', r['original'] or '') or [None, '2004'])[1]
-    if r['kind'] == 'archive-thread':
-        x['link'] = f'https://anarchaeology.github.io/forums/thread/{r["ref"]}.html'
+    if r['kind'] == 'archive-thread':          # the Timeline forum's copy (thread_links.py hosts these), else the archive's
+        x['link'] = (f't/O{r["ref"]}.html' if os.path.exists(os.path.join(site, 't', f'O{r["ref"]}.html'))
+                     else f'https://anarchaeology.github.io/forums/thread/{r["ref"]}.html')
     elif local and os.path.exists(local):
         ref = re.sub(r'[^A-Za-z0-9_]+', '_', r['ref'])
         if r['kind'] in ('news-2001', 'news-2004', 'wsp-article', 'press'):
