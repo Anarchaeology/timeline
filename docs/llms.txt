@@ -22,7 +22,7 @@ The forum threads and Funcom articles the timeline links, copied onto this site:
 and Funcom's letters, news and press releases from 1999 to 2014. To find threads, read the thread table above, one
 request, and filter it by title, date, patch or event; then fetch only the threads you need, rather than paging through
 the forum's lists. Thread pages are plain HTML: `t/<thread>.html`, then `t/<thread>-2.html` and so on (the table's
-`pages` column says how many). Threads from 2001-03 are also in the forum archive
+`pages` column says how many; an `Ol` page is the 2001 beta forum's, numbered on its own: the archive's `l` page). Threads from 2001-03 are also in the forum archive
 (https://anarchaeology.github.io/forums/llms.txt), with the rest of those years' forum; the archive ends with 2003, so
 later threads are only here.
 

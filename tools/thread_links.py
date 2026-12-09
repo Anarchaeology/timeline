@@ -395,7 +395,8 @@ def capsule(t, versions, key, cur=1, n=1, total=0):
 import gzip
 ARCHIVE_POSTS_PER_PAGE = 20          # the archive's own pages (BuildForum.cs PostsPerPage), for its post anchors
 _tj = os.path.join(harvest, '..', '..', 'ao_forum_harvest', 'threads.jsonl.gz')
-ARCHIVE, ARCHIVE_POST = {}, {}
+# (the 2001 beta forum's threads, the archive's l pages, number their posts on their own: ARCHIVE_POST_L)
+ARCHIVE, ARCHIVE_POST, ARCHIVE_POST_L = {}, {}, {}
 _ad = os.path.join(harvest, '..', '..', 'anarchaeology-forums', 'thread')
 archive_threads = {f[:-5] for f in os.listdir(_ad) if f.endswith('.html') and '-' not in f} if os.path.isdir(_ad) else set()
 def load_archive(want):
@@ -404,9 +405,8 @@ def load_archive(want):
         for l in f:
             j = json.loads(l)
             k = j['key']
-            if not k.startswith('l'):
-                for i, p_ in enumerate(j['posts']):
-                    if p_.get('pid'): ARCHIVE_POST[str(p_['pid'])] = (k, i)
+            for i, p_ in enumerate(j['posts']):
+                if p_.get('pid'): (ARCHIVE_POST_L if k.startswith('l') else ARCHIVE_POST)[str(p_['pid'])] = (k, i)
             if k in want: ARCHIVE[k] = j
 def archive_file(k, page): return f'{k}.html' if page <= 1 else f'{k}-{page}.html'
 def archive_thread(k, hosted):
@@ -421,7 +421,7 @@ def archive_thread(k, hosted):
             if t_ in archive_threads: return f'{attr}="https://anarchaeology.github.io/forums/thread/{t_}.html'
             return f'{attr}="@gone'
         pid = what[2:]
-        at = ARCHIVE_POST.get(pid)
+        at = (ARCHIVE_POST_L if k.startswith('l') else ARCHIVE_POST).get(pid)      # a post of the same forum (code review of #43)
         if at and at[0] in hosted: return f'{attr}="O{archive_file(at[0], at[1] // PER_PAGE + 1)}#p{pid}'
         if at: return f'{attr}="https://anarchaeology.github.io/forums/thread/{archive_file(at[0], at[1] // ARCHIVE_POSTS_PER_PAGE + 1)}#post{pid}'
         return f'{attr}="@gone'
@@ -600,7 +600,7 @@ ev, ev_counts = collections.defaultdict(list), collections.Counter()
 # an event's threads are listed on the version page the event is on too (owner, 5 Dec 2026: the over-equipping threads
 # belong on 14.2.1), and their pages name that version
 EV_PAGE = {r['marker']: r['page'].strip() for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'events.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE)}
-def _thread_id(u): m = re.findall(r'(?:\bt/[A-Z]+|/forums/thread/)(\d+)', u); return m[0] if m else u
+def _thread_id(u): m = re.findall(r'(?:\bt/[A-Z]+|/forums/thread/)(l?\d+)', u); return m[0] if m else u    # (l: the beta forum's)
 for r in csv.DictReader(open(os.path.join(harvest, 'inventory', 'event_threads.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
     if not r['saved copy']: ev_counts['no saved copy'] += 1; continue
     pg = EV_PAGE.get(r['event'], '')
@@ -660,7 +660,9 @@ archive_threads = {f[:-5] for f in os.listdir(os.path.join(harvest, '..', '..', 
 def post_map(folder):
     pm, tm = {}, {}
     for f in os.listdir(folder):
-        if not f.endswith('.html'): continue
+        # (not the 2001 beta forum's threads, Ol: their thread and post numbers are their own, and the links fixed here are
+        # to forums.anarchy-online.com; code review of #43)
+        if not f.endswith('.html') or f.startswith('Ol'): continue
         k = f[:-5].split('-')[0]
         if f[:-5] == k: tm[k[1:]] = f                       # page 1 of thread <id>
         for pid in re.findall(r'<article class="[^"]*post[^"]*" id="p(\d+)"', open(os.path.join(folder, f), encoding='utf-8').read()):
