@@ -488,7 +488,9 @@ def _key(u):
 # copies), others for forums.funcom.com topics (N) and Funcom's articles (A...): a bare number means nothing across kinds
 def _ns(f): return 'Tl' if f[:2] == 'Ol' else 'T' if f[:1] in 'FOL' else 'N' if f[:1] == 'N' else 'A'     # (Ol: the 2001 beta forum's)
 _OWN, _POSTS, _IDS = {}, {}, {}
-_ORDER = collections.defaultdict(list)          # each copy's post anchors in order, its pages in turn (for the beta forum's)
+# a beta-forum copy's posts in order, its pages in turn: (page, the post's anchor or None; a thread saved from its printed
+# view has few post ids)
+_ORDER = collections.defaultdict(list)
 def _pnum(f): m = re.search(r'-(\d+)\.html$', f); return int(m.group(1)) if m else 1
 for _f in sorted((f for f in os.listdir(os.path.join(out, 't')) if f.endswith('.html')), key=lambda f: (re.sub(r'(-\d+)?\.html$', '', f), _pnum(f))):
     _s = open(os.path.join(out, 't', _f), encoding='utf-8').read()
@@ -499,7 +501,9 @@ for _f in sorted((f for f in os.listdir(os.path.join(out, 't')) if f.endswith('.
         _OWN.setdefault(_k[:2] + (1,) if _k[0] in ('thread', 'topic', 'lthread') else _k, 't/' + _f)
     _ids = re.findall(r'\bid="(p[\d-]+)"', _s)
     _IDS['t/' + _f] = set(_ids)
-    if _f.startswith('Ol'): _ORDER[re.sub(r'(-\d+)?\.html$', '', _f)] += _ids
+    if _f.startswith('Ol'):
+        _ORDER[re.sub(r'(-\d+)?\.html$', '', _f)] += [('t/' + _f, _a.group(1)) for _a in
+                                                      re.finditer(r'<article class="[^"]*\bpost\b[^"]*"(?: id="(p[\d-]+)")?', _s)]
     for _p in _ids: _POSTS.setdefault((_ns(_f), _p[1:]), 't/' + _f)
 # each saved post's page on the forum, as thread_links.py read it (data/post_pages.json: {page name: [[post id, page]]})
 _pp = os.path.join(out, 'data', 'post_pages.json')
@@ -515,9 +519,11 @@ def _own(u, up):
     else: t = _OWN.get(k)
     if t and k[0] == 'topic' and k[2] > 1 and not frag: frag = f'p{k[1]}-{k[2]}'       # post N of a forums.funcom.com topic
     if t and k[0] == 'lthread' and k[2] > 1 and not frag:     # the archive's page N of a beta thread (20 posts a page, ours
-        order = _ORDER.get(_base(t), [])                      # 100): its first post (code review of #43)
-        if (k[2] - 1) * 20 >= len(order): return None
-        frag = order[(k[2] - 1) * 20]
+        order = _ORDER.get(_base(t), [])                      # 100): its first post, or the page it's on when it has no
+        if (k[2] - 1) * 20 >= len(order): return None         # id (code review of #43)
+        page, anchor = order[(k[2] - 1) * 20]
+        if not anchor: return '../' * up + page
+        t, frag = page, anchor
     if t and k[0] == 'thread' and k[2] > 1 and not frag:      # the original's page N: the first post we saved from it
         saved = _PAGEOF.get(_base(t), [])
         if saved:
