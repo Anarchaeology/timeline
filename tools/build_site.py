@@ -893,7 +893,12 @@ index = (head('Timeline - Anarchaeology', 0, '<link rel="alternate" type="text/p
          '<header class="top"><div class="wrap masthead">' + masthead('Timeline', f'<p class="lede">{esc(P.INDEX_INTRO)}</p>') + '</div></header>'
          '<main class="wrap"><section class="controls" aria-label="Search and filters">'
          # the search box and Filter on one line, Filter at its right (owner, 6 Dec 2026); no Year filter (4 Dec 2026)
-         '<div class="qrow"><div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
+         # the way back to the front page for a reader far down the timeline: the logo, shown in this pinned row once
+         # the masthead and its own link have scrolled out of sight (owner, 11 Dec 2026; site.css, site.js). The logo
+         # alone, no words beside it (owner's choice on the Strategy Guide, where it came first)
+         '<div class="qrow"><a class="home" href="/" aria-label="Anarchaeology, the front page" title="Anarchaeology, the front page">'
+         '<img src="/logo.png" alt="" width="30" height="30"></a>'
+         '<div class="qbox"><input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search the notes">'
          f'<button type="button" id="qclear">Clear</button></div>{tag_picker}'
          '</div><div id="chips" class="chips" hidden></div>'
          # the count, and beside it the steps through every matching line on the timeline (plans/reading.md, phase 3:
