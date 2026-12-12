@@ -413,6 +413,14 @@
   if (ctl && window.ResizeObserver)
     new ResizeObserver(() => document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px')).observe(ctl);
   if (ctl) document.documentElement.style.setProperty('--ctl', ctl.offsetHeight + 'px');   // at once too, before the first report
+  // with the masthead out of sight, the pinned row shows the logo that leads to the front page (site.css)
+  const masthead = $('.top');
+  if (ctl && masthead) {
+    const away = () => document.body.toggleAttribute('data-away', masthead.getBoundingClientRect().bottom <= 1);
+    addEventListener('scroll', away, { passive: true });
+    addEventListener('resize', away);
+    away();
+  }
   // ...and under an open row's pinned bar. site.css: --rowh, set on each open row (a patch or an event) to its own
   // height, and kept current while it is open: a long date wraps on a narrow phone, the fonts swap in, an event's title
   // runs to two lines (code review of #22: one height for the page was taken from the first open row, 0px if hidden)
