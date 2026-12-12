@@ -218,24 +218,36 @@
   let origin = null;         // the reader's place when that began
   let rest = null;           // where the page was last put at the top of the results; null: not put there by this
   let acted = false;         // the reader has stepped, or opened or closed a row, since then
-  let lastRow = null;        // ...and the row they last opened, closed or clicked into
+  let lastRow = null, lastRowY = 0;   // ...the row they last opened, closed or clicked into, and where the page was then
+  // ...or has given the page something that scrolls it (the wheel, a touch, the keys, a mouse button outside the search
+  // area: the scrollbar, a middle click): the page being somewhere else counts as the reader having gone into the
+  // results only after one of these. A window resized, a phone turned or its keyboard opening moves a short page of
+  // results too, and the reader was then not put back where the search began (code review of #47)
+  let input = false;
+  // the place read before the rows went, kept while a data file they wait for is fetched: every row is hidden till it
+  // comes, nothing can be held or put at the top, and the apply that follows the load settles it (code review of #47:
+  // the first tag picked on a page lost an opened row, and a first search from far down ended with the masthead in view)
+  let pending = null;
   const onScreen = el => !!el && el.getClientRects().length > 0;
   // what the reader is taken to be reading, the thing held still: the line stepped to, if it is in view; else the row
   // they last opened, closed or clicked into, if it is (not any open row in view: one opened long before the search,
   // its first lines showing at the foot of the window, was held and the results being read went off screen: browser
-  // test); else the first row shown that reaches below the pinned area, by more than a sliver (12 px: a row all but
+  // test. For the same reason "in view" is the upper half of the window, where a step puts its line: at the foot, the
+  // rows above it are what is being read; a row clicked counts anywhere in the window until the page is scrolled: code
+  // review of #47); else the first row shown that reaches below the pinned area, by more than a sliver (12 px: a row all but
   // scrolled away isn't what is being read). Only one row can stay where it is while hidden rows come back between
   // the results, and the one at the top is where a page is read from. In an opened patch that reaches up under the
   // pinned area, the line of its notes there (its lines keep their place in the page less well than its row: a search
   // marks them, and "Matching lines only" hides some)
   function placeNow() {
-    const y = readAt(), inView = el => { const r = el.getBoundingClientRect(); return r.bottom > y && r.top < innerHeight; };
+    const y = readAt(), inView = (el, foot) => { const r = el.getBoundingClientRect(); return r.bottom > y && r.top < foot; };
+    const half = y + (innerHeight - y) / 2;
     const cur = list.querySelector('.cur');
-    const stepped = cur && onScreen(cur) && inView(cur) ? rows.find(li => li.contains(cur)) : null;
-    const li = stepped || (lastRow && !lastRow.hidden && inView(lastRow) && lastRow)
+    const stepped = cur && onScreen(cur) && inView(cur, half) ? rows.find(li => li.contains(cur)) : null;
+    const li = stepped || (lastRow && !lastRow.hidden && inView(lastRow, Math.abs(scrollY - lastRowY) <= 2 ? innerHeight : half) && lastRow)
       || rows.find(li => !li.hidden && li.getBoundingClientRect().bottom > y + 12);
     if (!li) return null;
-    const p = { li, liTop: li.getBoundingClientRect().top, el: stepped ? cur : li };
+    const p = { y, li, liTop: li.getBoundingClientRect().top, el: stepped ? cur : li };
     if (!stepped && li.classList.contains('is-open') && p.liTop < y) {
       const under = y + (parseFloat(getComputedStyle(li).getPropertyValue('--rowh')) || 0);
       p.el = [...li.querySelectorAll('.notes [data-l]')].find(x => onScreen(x) && x.getBoundingClientRect().bottom > under) || li;
@@ -243,36 +255,51 @@
     p.top = p.el.getBoundingClientRect().top;
     return p;
   }
-  // put it back where it was on screen: the line if it is still shown, else its row; false if neither is
+  // put it back where it was in the window: the line if it is still shown, else its row; false if neither is. Two
+  // things move it from there (both: code review of #47):
+  // - the pinned area grown over it in the same change (the chips come with the first tag or era, the count line wraps
+  //   on a phone): it goes down by as much, to be as far under that area as it was. (Not up when the area shrinks, as
+  //   on a search cleared: the row stays where the eye has it, and more shows above it);
+  // - a line that is gone (it no longer matches under "Matching lines only", or its patch was closed) leaves its row,
+  //   whose top was far above the window while its notes were read: the row's head goes to the reading place, not back
+  //   up there with unrelated rows in the window
   function hold(p) {
     const el = p && (onScreen(p.el) ? p.el : onScreen(p.li) ? p.li : null);
     if (!el) return false;
-    window.scrollBy({ top: el.getBoundingClientRect().top - (el === p.el ? p.top : p.liTop), behavior: 'instant' });
+    const y = readAt();
+    let to = el === p.el ? p.top : p.liTop;
+    if (el !== p.el && to < p.y) to = y;
+    else if (y > p.y && to < y) to += y - p.y;
+    window.scrollBy({ top: el.getBoundingClientRect().top - to, behavior: 'instant' });
     return true;
   }
-  // the first row just under the pinned area (a reader above that, the masthead still in view, is left there)
-  function toTop() {
+  // the first row just under the pinned area (a reader above that, the masthead still in view, is left there: by
+  // where they were before the rows changed, sy, as a page with every row hidden while a data file is fetched is too
+  // short to be anywhere but its top, and the masthead came back into view over the results)
+  function toTop(sy) {
     const y = Math.max(0, list.getBoundingClientRect().top + scrollY - readAt());
-    if (scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
-    rest = scrollY; acted = false; lastRow = null;
+    if (Math.max(scrollY, sy) > y) window.scrollTo({ top: y, behavior: 'instant' });
+    rest = scrollY; acted = false; input = false; lastRow = null;
   }
   function settle(was) {
-    if (!was.narrow && !narrow) return;
-    if (!was.narrow) { origin = was.p; toTop(); return; }
+    // (a search begun and given up while its data was on the way: the rows are back, and so is the reader)
+    if (!was.narrow && !narrow) { if (was.kept) hold(was.p); return; }
+    if (!was.narrow) { origin = was.p; toTop(was.sy); return; }
     if (!narrow) {
       // (no results, so nothing at the reading place: back to where the search began)
       if (!hold(was.moved && was.p ? was.p : origin)) hold(origin);
-      origin = null; rest = null; acted = false; lastRow = null;
+      origin = null; rest = null; acted = false; input = false; lastRow = null;
       return;
     }
-    if (was.moved && hold(was.p)) acted = true; else toTop();
+    if (was.moved && hold(was.p)) acted = true; else toTop(was.sy);
   }
 
   let searchedFor = null;      // the search box's text when apply last ran (Enter: has the search run yet?)
   function apply() {
     searchedFor = q.value;
     // where the reader is, read before the rows change
-    const was = ready ? { narrow, moved: acted || rest === null || Math.abs(scrollY - rest) > 2, p: placeNow() } : null;
+    const was = !ready ? null : pending
+      || { narrow, moved: acted || rest === null || (input && Math.abs(scrollY - rest) > 2), p: placeNow(), sy: scrollY };
     const ts = terms(), marks = index ? ts : [];
     const ers = era.list, want = chosen(), m = mode();
     const lt = want.filter(k => !SWITCH.includes(k)), evOn = want.includes(EV), pvOn = want.includes(PV), nnOn = want.includes(NN);
@@ -328,7 +355,10 @@
     showStepper();
     syncUrl();
     narrow = ts.length > 0 || want.length > 0 || ers.length > 0;
-    if (was) settle(was); else { origin = null; rest = null; acted = false; lastRow = null; }
+    if (!was) { origin = null; rest = null; acted = false; input = false; lastRow = null; pending = null; }
+    // (the rows are hidden for want of a data file, not by the search: settled by the apply its load, or a retry, brings)
+    else if ((ts.length && !index) || (lt.length && !tags)) pending = { ...was, kept: true };
+    else { pending = null; settle(was); }
   }
   const searched = () => index ? terms() : [];
 
@@ -393,7 +423,7 @@
   // reader did, not by where the line is: during a step's own smooth scroll it is out of view for a moment, and a
   // quick second step went back to the start of the screen: browser test, 6 Dec 2026)
   let wandered = true;      // the reader has moved the page themselves since the last step
-  const byReader = () => { wandered = true; };
+  const byReader = () => { wandered = true; input = true; };
   for (const t of ['wheel', 'touchmove']) addEventListener(t, byReader, { passive: true });
   // The keys that scroll the page, each where it does (code review of #25): Page Up and Down anywhere, the search box
   // included; the arrows, Home and End except where a field takes them (the search box, a text field, a list, a radio
@@ -403,9 +433,13 @@
     const k = e.key, t = e.target;
     if (/^Page(Up|Down)$/.test(k)
         || (/^(Home|End|Arrow(Up|Down))$/.test(k) && !t.closest('input:not([type=checkbox]), textarea, select, [contenteditable]'))
-        || (k === ' ' && !t.closest('input, textarea, select, button, summary, [contenteditable], #fnav'))) wandered = true;
+        || (k === ' ' && !t.closest('input, textarea, select, button, summary, [contenteditable], #fnav'))) byReader();
   });
-  addEventListener('mousedown', e => { if (e.target === document.documentElement || e.clientX >= document.documentElement.clientWidth) wandered = true; });
+  addEventListener('mousedown', e => {
+    if (e.target === document.documentElement || e.clientX >= document.documentElement.clientWidth) wandered = true;
+    // (for the place kept through a search, above: the scrollbar, a middle click's own scrolling, a selection dragged)
+    if (!(e.target instanceof Element) || !e.target.closest('.controls')) input = true;
+  });
   let stepping = Promise.resolve();      // steps taken quickly, one after another, each from where the last one ended
   const step = d => (stepping = stepping.then(() => stepOnce(d), () => stepOnce(d)));
   async function stepOnce(d) {
@@ -559,10 +593,10 @@
   });
   list.addEventListener('click', e => {
     const btn = e.target.closest('button[aria-expanded]');
-    if (btn) { if (!ready) touched = true; acted = true; lastRow = btn.closest('li'); openVersion(lastRow, btn.getAttribute('aria-expanded') !== 'true'); return; }
+    if (btn) { if (!ready) touched = true; acted = true; lastRow = btn.closest('li'); openVersion(lastRow, btn.getAttribute('aria-expanded') !== 'true'); lastRowY = scrollY; return; }
     // a click into an open version's notes (or event's note) makes it the one the reader is on (the address's #)
     const li = e.target.closest('.v.is-open, .event.is-open');
-    if (li && e.target.closest('.open')) { acted = true; lastRow = li; }
+    if (li && e.target.closest('.open')) { acted = true; lastRow = li; lastRowY = scrollY; }
     if (li && e.target.closest('.open') && !e.target.closest('a') && here !== key(li)) { goTo(key(li), e.target); syncUrl(); }
   });
 
