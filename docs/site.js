@@ -203,9 +203,76 @@
     }).join('');      // (how several tags combine is said where it is chosen, in the Filter panel: owner, 6 Dec 2026)
   }
 
+  // --- the reader's place when a search or the filters change what is shown (owner, 12 Dec 2026) ---
+  // Rows hidden or shown above the reader used to leave the page at the same number of pixels down: far along the
+  // timeline a search ended at the bottom of its results, and clearing it put the reader somewhere near 2001, the
+  // result they had been reading thousands of pixels away (the browser's own scroll anchoring is off: site.css). Now:
+  // - a search or filter beginning shows its results from the top, and remembers where the reader was;
+  // - ending (the box cleared, the last tag or era removed), it puts the reader back there, unless they have gone into
+  //   the results (scrolled, stepped, opened or closed a row): then what they are reading stays where it is on screen
+  //   and the rows hidden around it come back;
+  // - changing meanwhile (another letter, another tag), what they are reading stays if they had gone in and it is still
+  //   shown; else the new results from the top.
+  // Not while the page is being put where the address or Back says (ready, below): restore places it.
+  let narrow = false;        // a search, tags or an era were hiding rows when apply last ran
+  let origin = null;         // the reader's place when that began
+  let rest = null;           // where the page was last put at the top of the results; null: not put there by this
+  let acted = false;         // the reader has stepped, or opened or closed a row, since then
+  let lastRow = null;        // ...and the row they last opened, closed or clicked into
+  const onScreen = el => !!el && el.getClientRects().length > 0;
+  // what the reader is taken to be reading, the thing held still: the line stepped to, if it is in view; else the row
+  // they last opened, closed or clicked into, if it is (not any open row in view: one opened long before the search,
+  // its first lines showing at the foot of the window, was held and the results being read went off screen: browser
+  // test); else the first row shown that reaches below the pinned area, by more than a sliver (12 px: a row all but
+  // scrolled away isn't what is being read). Only one row can stay where it is while hidden rows come back between
+  // the results, and the one at the top is where a page is read from. In an opened patch that reaches up under the
+  // pinned area, the line of its notes there (its lines keep their place in the page less well than its row: a search
+  // marks them, and "Matching lines only" hides some)
+  function placeNow() {
+    const y = readAt(), inView = el => { const r = el.getBoundingClientRect(); return r.bottom > y && r.top < innerHeight; };
+    const cur = list.querySelector('.cur');
+    const stepped = cur && onScreen(cur) && inView(cur) ? rows.find(li => li.contains(cur)) : null;
+    const li = stepped || (lastRow && !lastRow.hidden && inView(lastRow) && lastRow)
+      || rows.find(li => !li.hidden && li.getBoundingClientRect().bottom > y + 12);
+    if (!li) return null;
+    const p = { li, liTop: li.getBoundingClientRect().top, el: stepped ? cur : li };
+    if (!stepped && li.classList.contains('is-open') && p.liTop < y) {
+      const under = y + (parseFloat(getComputedStyle(li).getPropertyValue('--rowh')) || 0);
+      p.el = [...li.querySelectorAll('.notes [data-l]')].find(x => onScreen(x) && x.getBoundingClientRect().bottom > under) || li;
+    }
+    p.top = p.el.getBoundingClientRect().top;
+    return p;
+  }
+  // put it back where it was on screen: the line if it is still shown, else its row; false if neither is
+  function hold(p) {
+    const el = p && (onScreen(p.el) ? p.el : onScreen(p.li) ? p.li : null);
+    if (!el) return false;
+    window.scrollBy({ top: el.getBoundingClientRect().top - (el === p.el ? p.top : p.liTop), behavior: 'instant' });
+    return true;
+  }
+  // the first row just under the pinned area (a reader above that, the masthead still in view, is left there)
+  function toTop() {
+    const y = Math.max(0, list.getBoundingClientRect().top + scrollY - readAt());
+    if (scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
+    rest = scrollY; acted = false; lastRow = null;
+  }
+  function settle(was) {
+    if (!was.narrow && !narrow) return;
+    if (!was.narrow) { origin = was.p; toTop(); return; }
+    if (!narrow) {
+      // (no results, so nothing at the reading place: back to where the search began)
+      if (!hold(was.moved && was.p ? was.p : origin)) hold(origin);
+      origin = null; rest = null; acted = false; lastRow = null;
+      return;
+    }
+    if (was.moved && hold(was.p)) acted = true; else toTop();
+  }
+
   let searchedFor = null;      // the search box's text when apply last ran (Enter: has the search run yet?)
   function apply() {
     searchedFor = q.value;
+    // where the reader is, read before the rows change
+    const was = ready ? { narrow, moved: acted || rest === null || Math.abs(scrollY - rest) > 2, p: placeNow() } : null;
     const ts = terms(), marks = index ? ts : [];
     const ers = era.list, want = chosen(), m = mode();
     const lt = want.filter(k => !SWITCH.includes(k)), evOn = want.includes(EV), pvOn = want.includes(PV), nnOn = want.includes(NN);
@@ -260,6 +327,8 @@
     for (const li of list.querySelectorAll('.v.is-open')) { const box = li.querySelector('.open'); if (box.dataset.loaded) refresh(box, li.dataset.v, marks); }
     showStepper();
     syncUrl();
+    narrow = ts.length > 0 || want.length > 0 || ers.length > 0;
+    if (was) settle(was); else { origin = null; rest = null; acted = false; lastRow = null; }
   }
   const searched = () => index ? terms() : [];
 
@@ -357,7 +426,7 @@
   // pinned row; the address names it, so copying the address shares that line (owner, 6 Dec 2026)
   async function goStop(i) {
     const s = stops[i], prev = at >= 0 ? stops[at] : null;
-    at = i; wandered = false;
+    at = i; wandered = false; acted = true;
     if (prev && prev.li !== s.li && prev.li._stepped && prev.li.classList.contains('is-open')) { await openVersion(prev.li, false, true); prev.li._stepped = false; }
     if (!s.li.classList.contains('is-open')) { await openVersion(s.li, true, true); s.li._stepped = true; }
     for (const x of list.querySelectorAll('.cur')) x.classList.remove('cur');
@@ -490,9 +559,10 @@
   });
   list.addEventListener('click', e => {
     const btn = e.target.closest('button[aria-expanded]');
-    if (btn) { if (!ready) touched = true; openVersion(btn.closest('li'), btn.getAttribute('aria-expanded') !== 'true'); return; }
+    if (btn) { if (!ready) touched = true; acted = true; lastRow = btn.closest('li'); openVersion(lastRow, btn.getAttribute('aria-expanded') !== 'true'); return; }
     // a click into an open version's notes (or event's note) makes it the one the reader is on (the address's #)
     const li = e.target.closest('.v.is-open, .event.is-open');
+    if (li && e.target.closest('.open')) { acted = true; lastRow = li; }
     if (li && e.target.closest('.open') && !e.target.closest('a') && here !== key(li)) { goTo(key(li), e.target); syncUrl(); }
   });
 
